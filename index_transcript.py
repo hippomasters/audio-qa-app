@@ -1,5 +1,9 @@
 import json
+import os
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+
 import chromadb
+from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer
 import time
 from collections import Counter
@@ -58,7 +62,7 @@ def index_transcript():
     model = SentenceTransformer(EMBEDDING_MODEL)
     print("✅ Model loaded.")
 
-    client = chromadb.PersistentClient(path=CHROMA_DB_PATH)
+    client = chromadb.PersistentClient(path=CHROMA_DB_PATH, settings=Settings(anonymized_telemetry=False))
     collection = client.get_or_create_collection(name=COLLECTION_NAME)
     print(f"✅ ChromaDB collection '{COLLECTION_NAME}' ready.")
 

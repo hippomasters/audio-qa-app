@@ -1,4 +1,8 @@
+import os
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+
 import chromadb
+from chromadb.config import Settings
 import ollama
 from sentence_transformers import SentenceTransformer
 import time
@@ -43,7 +47,7 @@ def main():
     print("✅ Embedding model loaded.")
 
     print("▶️  Connecting to ChromaDB...")
-    collection = chromadb.PersistentClient(path=CHROMA_DB_PATH).get_or_create_collection(name=COLLECTION_NAME)
+    collection = chromadb.PersistentClient(path=CHROMA_DB_PATH, settings=Settings(anonymized_telemetry=False)).get_or_create_collection(name=COLLECTION_NAME)
     print("✅ ChromaDB connection successful.")
 
     print("\n✅ All tools loaded. You can now ask questions about your audio.")

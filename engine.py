@@ -1,11 +1,14 @@
+import os
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+
 import torch
 import torchaudio
 from transformers import pipeline
 from pyannote.audio import Pipeline
 import chromadb
+from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer
 from collections import Counter
-import os
 import json
 import ffmpeg
 import uuid
@@ -204,7 +207,7 @@ def run_indexing(all_segments: list, session_folder: str):
         print(f"❌ Engine Error: Could not load embedding model for indexing.")
         return False
     db_path = os.path.join(session_folder, "chroma_db")
-    client = chromadb.PersistentClient(path=db_path)
+    client = chromadb.PersistentClient(path=db_path, settings=Settings(anonymized_telemetry=False))
     collection = client.get_or_create_collection(name="audio_transcript")
 
     segments_by_file = {}
@@ -367,7 +370,7 @@ def ask_question(question: str, session_folder: str):
         yield "ERROR: The database for this session has not been indexed yet."
         return
 
-    client = chromadb.PersistentClient(path=db_path)
+    client = chromadb.PersistentClient(path=db_path, settings=Settings(anonymized_telemetry=False))
     collection = client.get_collection(name="audio_transcript")
     question_embedding = embedding_model.encode(question).tolist()
     results = collection.query(

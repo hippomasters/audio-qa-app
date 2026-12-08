@@ -1,7 +1,32 @@
+# Deny new files by default. Review and explicitly allow each new source file.
+# This is Git hygiene, not access control; tracked files and git add -f bypass it.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/ask_question.py
+!/create_timeline.py
+!/transcribe_hf.py
+!/index_transcript.py
+!/engine.py
+!/streamlit_app.py
+!/Test.mp3
+!/.streamlit/
+/.streamlit/*
+!/.streamlit/config.toml
+
+# Explicit defense-in-depth for secrets and private/generated data.
+.env
+.env.*
+*.env
+*secrets*
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.venv/
 venv/
 __pycache__/
 chroma_db/
 sessions/
-sessions/
-sessions/
-.streamlit/secrets.toml

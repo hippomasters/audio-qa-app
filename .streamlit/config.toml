@@ -1,2 +1,9 @@
 [server]
+address = "127.0.0.1"
+enableCORS = true
+enableXsrfProtection = true
+# Existing upload limit retained until resource limits are agreed and tested.
 maxUploadSize = 2048
+
+[browser]
+gatherUsageStats = false
