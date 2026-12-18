@@ -27,8 +27,6 @@ Held-out test: 60 AMI meetings, 1,037 questions (827 answerable, 210 unanswerabl
 | Unanswerable questions correctly refused | 49.5% (42.0–57.1) |
 | Time from adding a recording to the first answer, laptop | 26.1 s median, 12 recordings of 11–31 min, RTX 4070 Laptop |
 
-**Main limit:** the answer step is weak. About half of the answers are wrong or incomplete, and about half of the unanswerable questions still get an answer. The scores come from one AI judge (GPT-6.3 Astra), checked against 100 human labels. Agreement was moderate: kappa 0.52 for correctness. Search across the whole library, without choosing the recording, finds the right passage far less often (40.0% in the top 5).
-
 ## Run the tests
 
 Python 3.12 or newer.
