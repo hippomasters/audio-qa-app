@@ -1,0 +1,1 @@
+{"model": "google/gemma-4-31B-it", "quant": "bitsandbytes nf4 double-quant, compute fp16", "shard": 0, "items": 50, "prompt_tokens": 71975, "new_tokens": 2281, "secs": 1426, "torch": "2.11.0+cu130", "transformers": "5.27.1"}

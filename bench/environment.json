@@ -1,0 +1,18 @@
+{
+  "host": "Linux-7.3.7-arch1-1-x86_64-with-glibc2.44",
+  "measured_local_date": "2026-12-15T15:03:26+05:30",
+  "python": "/home/Master/Documents/Hermes/audio-qa-app/.venv/bin/python",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU, 620.85.02, 8188 MiB",
+  "cpu": "CPU(s):                                  24\nModel name:                              13th Gen Intel(R) Core(TM) i7-13700HX\nCPU(s) scaling MHz:                      47%",
+  "ffmpeg": "ffmpeg version n9.0.1-11-ge47273f4d9-20260831 Copyright (c) 2000-2026 the FFmpeg developers",
+  "models": {
+    "CohereLabs/cohere-transcribe-2.0": "e7a14c47621a0b2f905fe22e42f601ac0e218201",
+    "nvidia/Nemotron-3-Diarization": "52a432672732425e4c19765b9fec9b5810e6f4ba",
+    "Systran/faster-whisper-large-v3": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
+    "pyannote/speaker-diarization-community-1": "3533c8cf8e369892e6b79ff1bf80f7b0286a54ee"
+  },
+  "audio_sha256": {
+    "Test.mp3": "5c6520befc724856682259525fa874cb55f7ffeac0c94052fa85e818127841a9",
+    "bench/audio/IS1009a.wav": "6eb5a0ede0d9e72794f976ce7bea5b78133eae969f99b4c5418b43c2468d25b1"
+  }
+}

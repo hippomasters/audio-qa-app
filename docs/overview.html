@@ -1,0 +1,94 @@
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+.w{width:620px;font-size:13px;color:var(--foreground)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:1px solid var(--border);background:var(--card);color:var(--foreground);padding:5px 10px;border-radius:14px;cursor:pointer;font-size:12px}
+.tab.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.pane{display:none}.pane.on{display:block}
+.mut{color:var(--muted-foreground);font-size:12px}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid var(--border);padding:5px 4px;text-align:left;vertical-align:top;font-size:12px}
+th{font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;border:1px solid var(--accent)}
+.dot.f{background:var(--accent)}
+.chip{border:1px solid var(--border);background:transparent;color:var(--foreground);border-radius:10px;padding:2px 8px;font-size:11px;cursor:pointer;margin-left:2px}
+.chip.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.grp{font-weight:600;margin:10px 0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:4px 0;gap:8px}
+.now{font-size:11px;color:var(--muted-foreground)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:var(--card);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;margin:8px 6px 0 0}
+.btn.o{background:transparent;color:var(--accent)}
+.tag{font-size:10px;border:1px solid var(--border);border-radius:6px;padding:0 4px;color:var(--muted-foreground)}
+.badge{display:inline-block;font-size:10px;padding:0 5px;border-radius:6px;background:var(--accent);color:var(--card)}
+</style>
+<div class="w">
+<div class="tabs" id="tabs"></div>
+
+<div class="pane" id="p0">
+<div class="mut">Proposed v1 pipeline. Boxes with a solid border = decided. Dashed = open.</div>
+<svg viewBox="0 0 620 300" width="620" height="300" style="display:block;margin-top:6px">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted-foreground)"/></marker></defs>
+<g font-size="11" fill="var(--foreground)">
+<rect x="10" y="20" width="110" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="65" y="38" text-anchor="middle">Audio / video</text><text x="65" y="53" text-anchor="middle" class="m" fill="var(--muted-foreground)">upload in browser</text>
+<rect x="150" y="20" width="110" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="205" y="38" text-anchor="middle">ffmpeg</text><text x="205" y="53" text-anchor="middle" fill="var(--muted-foreground)">16 kHz mono WAV</text>
+<rect x="300" y="0" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-dasharray="5 4"/><text x="370" y="18" text-anchor="middle">D3 Speech to text</text><text x="370" y="33" text-anchor="middle" fill="var(--muted-foreground)">word timestamps</text>
+<rect x="300" y="54" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="370" y="72" text-anchor="middle">Speakers</text><text x="370" y="87" text-anchor="middle" fill="var(--muted-foreground)">pyannote community-1 ✓</text>
+<rect x="470" y="26" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="540" y="44" text-anchor="middle">Align words</text><text x="540" y="59" text-anchor="middle" fill="var(--muted-foreground)">to speakers by time</text>
+<rect x="470" y="120" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="540" y="138" text-anchor="middle">Small chunks</text><text x="540" y="153" text-anchor="middle" fill="var(--muted-foreground)">speaker-aware, ~120 words</text>
+<rect x="300" y="120" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-dasharray="5 4"/><text x="370" y="138" text-anchor="middle">D4 Search index</text><text x="370" y="153" text-anchor="middle" fill="var(--muted-foreground)">keyword + vector</text>
+<rect x="10" y="120" width="110" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="65" y="138" text-anchor="middle">Question</text><text x="65" y="153" text-anchor="middle" fill="var(--muted-foreground)">typed by user</text>
+<rect x="150" y="120" width="110" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="205" y="138" text-anchor="middle">Retrieve top-k</text><text x="205" y="153" text-anchor="middle" fill="var(--muted-foreground)">hybrid search</text>
+<rect x="150" y="200" width="110" height="44" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-dasharray="5 4"/><text x="205" y="218" text-anchor="middle">D5 LLM runtime</text><text x="205" y="233" text-anchor="middle" fill="var(--muted-foreground)">qwen3.5:9b ✓</text>
+<rect x="300" y="200" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--border)"/><text x="370" y="218" text-anchor="middle">Check citations</text><text x="370" y="233" text-anchor="middle" fill="var(--muted-foreground)">else "not in recording"</text>
+<rect x="470" y="200" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/><text x="540" y="218" text-anchor="middle">Web page ✓</text><text x="540" y="233" text-anchor="middle" fill="var(--muted-foreground)">FastAPI · click = play</text>
+</g>
+<g stroke="var(--muted-foreground)" fill="none" marker-end="url(#a)">
+<path d="M120 42H148"/><path d="M260 36L298 24"/><path d="M260 48L298 72"/><path d="M440 22L468 40"/><path d="M440 76L468 56"/><path d="M540 70V118"/><path d="M470 142H442"/><path d="M120 142H148"/><path d="M300 142H262"/><path d="M205 164V198"/><path d="M260 222H298"/><path d="M440 222H468"/>
+</g>
+<text x="10" y="285" font-size="11" fill="var(--muted-foreground)">Runs on any OS in the browser. GPU optional (NVIDIA CUDA; CPU fallback). Everything stays on the computer.</text>
+</svg>
+</div>
+
+<div class="pane" id="p1">
+<div class="mut">Click v1, later or no for each feature. Then click "Send my choices". "Now" = what the current app does (from code and test runs).</div>
+<div id="feat"></div>
+<button class="btn" id="send">Send my choices</button><span class="mut" id="cnt"></span>
+</div>
+
+<div class="pane" id="p2"></div>
+<div class="pane" id="p3"></div>
+<div class="pane" id="p4"></div>
+</div>
+<script>
+var T=["Pipeline","Features","D3 Speech to text","D4 Search index","D5 LLM runtime"];
+var tb=document.getElementById('tabs');
+T.forEach(function(t,i){var b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=t;b.onclick=function(){show(i)};tb.appendChild(b)});
+function show(i){[].forEach.call(document.querySelectorAll('.tab'),function(b,j){b.classList.toggle('on',i==j)});[].forEach.call(document.querySelectorAll('.pane'),function(p,j){p.classList.toggle('on',i==j)})}
+show(0);
+var F=[["Get the recording in",[["F1","Add audio or video files (drag and drop)","Partly: no FLAC/OGG, no status per file"],["F2","Record audio in the app","No"],["F3","Progress bar and Cancel","Partly: text only, no cancel"]]],
+["Transcript and speakers",[["F4","Correct speaker for each word","Partly: many labels wrong"],["F5","Rename speakers (Speaker 1 → Priya)","No"],["F6","Transcript + audio player, click line = play","Partly: no player; multi-file bug"],["F7","Correct transcript words","No"]]],
+["Questions and answers",[["F8","Answer with citations (speaker, file, time)","Partly: citations not reliable"],["F9","Clear 'not in the recording' reply","No: refused a real answer"],["F10","Follow-up questions","No"],["F11","Ask about selected files only","No"]]],
+["Library",[["F12","Library of recordings and chats","Partly: rename is unsafe"],["F13","Search across all recordings","No"]]],
+["Output and languages",[["F14","Export TXT / SRT / DOCX / JSON","No"],["F15","Summary and action items with citations","No"],["F16","Languages other than English","No"]]]];
+var ch={},fe=document.getElementById('feat');
+F.forEach(function(g){var h=document.createElement('div');h.className='grp';h.textContent=g[0];fe.appendChild(h);
+g[1].forEach(function(f){var r=document.createElement('div');r.className='row';
+r.innerHTML='<div><b>'+f[0]+'</b> '+f[1]+'<div class="now">Now: '+f[2]+'</div></div><div style="white-space:nowrap"></div>';
+var c=r.lastChild;["v1","later","no"].forEach(function(v){var b=document.createElement('button');b.className='chip';b.textContent=v;b.onclick=function(){ch[f[0]]=v;[].forEach.call(c.children,function(x){x.classList.toggle('on',x===b)});cnt()};c.appendChild(b)});fe.appendChild(r)})});
+function cnt(){document.getElementById('cnt').textContent=' '+Object.keys(ch).length+' of 16 chosen'}cnt();
+document.getElementById('send').onclick=function(){var s=[];F.forEach(function(g){g[1].forEach(function(f){s.push(f[0]+'='+(ch[f[0]]||'not chosen'))})});window.hermes.send('My feature choices: '+s.join(', '))};
+function dots(n){var s='';for(var i=0;i<3;i++)s+='<span class="dot'+(i<n?' f':'')+'"></span>';return s}
+function matrix(id,intro,opts,rows,send){var p=document.getElementById(id);
+var h='<div class="mut">'+intro+'</div><table><tr><th></th>'+opts.map(function(o){return '<th>'+o+'</th>'}).join('')+'</tr>';
+rows.forEach(function(r){h+='<tr><td>'+r[0]+(r[2]?' <span class="tag">'+r[2]+'</span>':'')+'</td>'+r[1].map(function(c){return '<td>'+(typeof c=='number'?dots(c):c)+'</td>'}).join('')+'</tr>'});
+h+='</table><div class="mut" style="margin-top:6px">● = my rating (3 is best). Tags: <span class="tag">verified</span> from docs or measured on your laptop; <span class="tag">estimate</span> must be measured.</div>';
+p.innerHTML=h;opts.forEach(function(o){var b=document.createElement('button');b.className='btn o';b.textContent='Choose '+o.replace(/<[^>]+>/g,'');b.onclick=function(){window.hermes.send(send+': choose '+b.textContent.slice(7))};p.appendChild(b)});
+var m=document.createElement('button');m.className='btn';m.textContent='Measure all on my laptop first';m.onclick=function(){window.hermes.send(send+': measure all options on my laptop first, then I choose')};p.appendChild(m)}
+matrix('p2','Speech to text. Must work on CPU and on NVIDIA GPU, on any OS (your D1 decision).',['faster-whisper','HF Whisper (now)','whisper.cpp','sherpa-onnx'],
+[['Needs PyTorch',['No','Yes','No','No'],'verified'],['Word timestamps',['Yes','Yes','Yes','Depends on model'],'verified'],['Works on CPU (Win/Mac/Linux)',[3,2,3,3],'estimate'],['NVIDIA GPU speed',[3,2,3,2],'estimate'],['Apple GPU',['No (CPU)','Yes (MPS)','Yes (Metal)','Partial'],'verified'],['Easy pip install',[3,2,1,3],'estimate'],['Already on laptop',['base, tiny, large-v3','base','—','—'],'verified'],['Measured here',['not yet','240.6 s per 12.6 min (main)','not yet','not yet'],'verified']],'D3 speech to text');
+matrix('p3','Search index. 1 hour of speech ≈ 9,000 words ≈ 75 chunks (estimate).',['SQLite + numpy','Chroma (now)','LanceDB','sqlite-vec'],
+[['Keyword search (names, exact words)',[3,1,3,3],'verified'],['Vector search',[2,3,3,3],'verified'],['Hybrid built in',['We write it','We write it','Yes','We write it'],'verified'],['Install size',[3,1,2,3],'estimate'],['Telemetry',['None','On by default','Check','None'],'verified'],['Files on disk',['1 file','folder','folder','1 file'],'verified'],['Transcript + chats in same DB',['Yes','No','Possible','Yes'],'verified'],['Scale',['≈100k chunks (brute force)','millions','millions','millions'],'estimate']],'D4 search index');
+matrix('p4','Language model runtime. qwen3.5:9b is decided as the model.',['Ollama','llama.cpp inside app','Both (Ollama if present)'],
+[['User installs a second app',['Yes','No','No'],'verified'],['GPU: NVIDIA / Apple / AMD',['Yes','Yes','Yes'],'verified'],['CPU-only works',[2,2,2],'estimate'],['Model download handled',['By Ollama','We write it','Mixed'],'verified'],['Work for us',[3,1,1],'estimate'],['Already on laptop',['Yes (qwen3.5:9b)','No','—'],'verified']],'D5 LLM runtime');
+</script>

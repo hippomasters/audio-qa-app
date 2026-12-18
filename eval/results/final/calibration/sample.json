@@ -1,0 +1,502 @@
+[
+ {
+  "cid": "c001",
+  "id": "qmsum-ES2012d-00",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c002",
+  "id": "own-multi_place-020",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c003",
+  "id": "qmsum-IS1009b-01",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c004",
+  "id": "misd-ES2012c-fe758f-06",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c005",
+  "id": "misd-IS1009c-f7c1f2-00",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c006",
+  "id": "misd-ES2007d-f77509-07",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c007",
+  "id": "misd-ES2007a-d3b34f-08",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c008",
+  "id": "misd-ES2003a-ad03c6-05",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c009",
+  "id": "misd-ES2003d-ad7527-01",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c010",
+  "id": "misd-IS1006d-4bf855-02",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c011",
+  "id": "misd-IS1006b-3391b7-00",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c012",
+  "id": "own-cross-015",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c013",
+  "id": "misd-ES2012a-3cfba3-07",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c014",
+  "id": "misd-ES2012a-3d34aa-08",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c015",
+  "id": "qmsum-IS1000a-01",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c016",
+  "id": "misd-IS1000b-ba779b-05",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c017",
+  "id": "misd-ES2012c-411871-09",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c018",
+  "id": "misd-ES2003c-a45bc4-05",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c019",
+  "id": "qmsum-ES2007b-04",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c020",
+  "id": "misd-ES2007a-d3b34f-06",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c021",
+  "id": "qmsum-IS1009c-05",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c022",
+  "id": "misd-ES2004c-2642cc-06",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c023",
+  "id": "qmsum-IS1009b-06",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c024",
+  "id": "qmsum-IS1009d-12",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c025",
+  "id": "qmsum-TS3003d-05",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c026",
+  "id": "misd-TS3010c-03f697-08",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c027",
+  "id": "own-unanswerable-004",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c028",
+  "id": "misd-IS1006d-ecd541-09",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c029",
+  "id": "qmsum-ES2010a-03",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c030",
+  "id": "misd-IS1008b-e5f48f-07",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c031",
+  "id": "misd-IS1006a-3f5a35-04",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c032",
+  "id": "qmsum-TS3003c-04",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c033",
+  "id": "misd-TS3010b-65eefd-08",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c034",
+  "id": "misd-ES2003a-892103-07",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c035",
+  "id": "misd-ES2010c-182b07-07",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c036",
+  "id": "own-multi_turn-020",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c037",
+  "id": "misd-ES2010d-5a2fea-08",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c038",
+  "id": "misd-TS3009a-d67586-09",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c039",
+  "id": "misd-TS3010a-315723-02",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c040",
+  "id": "misd-ES2007c-33f458-07",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c041",
+  "id": "misd-ES2012c-fe758f-04",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c042",
+  "id": "misd-ES2010a-08cc18-08",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c043",
+  "id": "misd-ES2003b-c39465-01",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c044",
+  "id": "misd-IS1006d-ecd541-06",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c045",
+  "id": "misd-IS1008b-2eb5b9-01",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c046",
+  "id": "misd-ES2012c-411871-05",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c047",
+  "id": "own-unanswerable-037",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c048",
+  "id": "misd-IS1000d-4cd594-02",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c049",
+  "id": "misd-IS1008a-f7a11b-03",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c050",
+  "id": "qmsum-ES2003c-01",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c051",
+  "id": "qmsum-IS1006d-02",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c052",
+  "id": "misd-ES2012a-3d34aa-04",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c053",
+  "id": "own-unanswerable-038",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c054",
+  "id": "misd-ES2010d-e4c7e1-08",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c055",
+  "id": "misd-ES2012a-3cfba3-04",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c056",
+  "id": "qmsum-TS3010c-05",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c057",
+  "id": "misd-ES2007c-dd1caf-09",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c058",
+  "id": "misd-ES2012c-411871-04",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c059",
+  "id": "misd-ES2003a-ad03c6-07",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c060",
+  "id": "misd-ES2012d-100c75-06",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c061",
+  "id": "misd-ES2007a-d3b34f-03",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c062",
+  "id": "own-disagreement-012",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c063",
+  "id": "own-change_of_opinion-012",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c064",
+  "id": "misd-TS3010a-315723-03",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c065",
+  "id": "own-unanswerable-031",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c066",
+  "id": "misd-IS1008a-b7a4fa-04",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c067",
+  "id": "qmsum-TS3003d-02",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c068",
+  "id": "misd-TS3010d-e2cdd8-03",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c069",
+  "id": "misd-TS3009c-56f3c3-09",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c070",
+  "id": "misd-TS3010a-d9567c-07",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c071",
+  "id": "misd-IS1009b-fb520d-05",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c072",
+  "id": "misd-TS3003b-414c03-01",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c073",
+  "id": "own-unanswerable-019",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c074",
+  "id": "qmsum-TS3003b-00",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c075",
+  "id": "misd-TS3010d-e2cdd8-00",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c076",
+  "id": "misd-ES2007a-d3b34f-09",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c077",
+  "id": "misd-TS3009d-81b022-04",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c078",
+  "id": "misd-IS1008d-3fbe57-09",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c079",
+  "id": "own-change_of_opinion-005",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c080",
+  "id": "misd-IS1000b-ba779b-08",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c081",
+  "id": "misd-IS1009d-aef47f-08",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c082",
+  "id": "misd-TS3009c-02cd32-02",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c083",
+  "id": "misd-ES2007c-33f458-04",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c084",
+  "id": "misd-TS3003b-414c03-08",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c085",
+  "id": "misd-TS3010c-88f9bb-06",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c086",
+  "id": "misd-TS3010c-88f9bb-08",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c087",
+  "id": "misd-TS3010a-d9567c-00",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c088",
+  "id": "misd-ES2010b-f6d4ca-08",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c089",
+  "id": "misd-IS1008a-b7a4fa-07",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c090",
+  "id": "misd-ES2007c-33f458-09",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c091",
+  "id": "misd-TS3010b-c4c34a-00",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c092",
+  "id": "misd-IS1006c-eea1dc-06",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c093",
+  "id": "qmsum-ES2012b-04",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c094",
+  "id": "misd-IS1006d-4bf855-06",
+  "stratum": "unans_answered"
+ },
+ {
+  "cid": "c095",
+  "id": "misd-IS1006d-ecd541-02",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c096",
+  "id": "misd-ES2004c-2642cc-03",
+  "stratum": "unans_refused"
+ },
+ {
+  "cid": "c097",
+  "id": "misd-IS1009c-923142-08",
+  "stratum": "ans_refused"
+ },
+ {
+  "cid": "c098",
+  "id": "misd-TS3009c-56f3c3-08",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c099",
+  "id": "qmsum-ES2004b-02",
+  "stratum": "ans_answered"
+ },
+ {
+  "cid": "c100",
+  "id": "misd-IS1000d-4cd594-05",
+  "stratum": "ans_answered"
+ }
+]

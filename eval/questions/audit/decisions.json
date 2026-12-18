@@ -1,0 +1,1624 @@
+{
+ "own-multi_turn-001": {
+  "id": "own-multi_turn-001",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-002": {
+  "id": "own-multi_turn-002",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-003": {
+  "id": "own-multi_turn-003",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "The speakers talked about a separate poster session at the conference. What did they say about it and how long it should be?",
+   "answer": "One speaker asked for a morning or an afternoon only for posters. Another speaker agreed, because the people who show the posters are there, but said presenters may not see other posters. A speaker would make it a whole morning or a whole afternoon. So the plan became about thirty talks plus one morning or afternoon of posters."
+  }
+ },
+ "own-multi_turn-004": {
+  "id": "own-multi_turn-004",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "The two annotators argued about marking 'damped Lyman alpha absorbers'. What did each side say?",
+   "answer": "One speaker thought it is a spectral feature, because you see these absorbers by their spectral feature. Another speaker said they are physical things, not spectral features. This speaker said you cannot point at one of them in a spectrum, because they sit at different redshifts."
+  }
+ },
+ "own-multi_place-001": {
+  "id": "own-multi_place-001",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-002": {
+  "id": "own-multi_place-002",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-003": {
+  "id": "own-multi_place-003",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-001": {
+  "id": "own-decision_reason-001",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-002": {
+  "id": "own-decision_reason-002",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-001": {
+  "id": "own-change_of_opinion-001",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-002": {
+  "id": "own-change_of_opinion-002",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-001": {
+  "id": "own-disagreement-001",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-002": {
+  "id": "own-disagreement-002",
+  "type": "disagreement",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross-001": {
+  "id": "own-cross-001",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-002": {
+  "id": "own-cross-002",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-003": {
+  "id": "own-cross-003",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-001": {
+  "id": "own-unanswerable-001",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-002": {
+  "id": "own-unanswerable-002",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-003": {
+  "id": "own-unanswerable-003",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-004": {
+  "id": "own-unanswerable-004",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross_unanswerable-001": {
+  "id": "own-cross_unanswerable-001",
+  "type": "cross_unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "reject",
+  "decision": "removed",
+  "why": [
+   "reviewers: fixable / reject"
+  ]
+ },
+ "own-multi_turn-005": {
+  "id": "own-multi_turn-005",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-006": {
+  "id": "own-multi_turn-006",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-007": {
+  "id": "own-multi_turn-007",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "disputed"
+ },
+ "own-multi_turn-008": {
+  "id": "own-multi_turn-008",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_place-004": {
+  "id": "own-multi_place-004",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "disputed"
+ },
+ "own-multi_place-005": {
+  "id": "own-multi_place-005",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-006": {
+  "id": "own-multi_place-006",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "The Project Manager talked about key rings that beep when you whistle. How did the team plan to use this idea to find a lost remote?",
+   "answer": "The Project Manager proposed a button attached to the TV that makes the remote beep. Later they said this needs a transmitter on the TV and a speaker on the remote. The Industrial Designer was to look at a speaker, an LED and a transmitter for locating the remote."
+  }
+ },
+ "own-decision_reason-003": {
+  "id": "own-decision_reason-003",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-004": {
+  "id": "own-decision_reason-004",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-003": {
+  "id": "own-change_of_opinion-003",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-004": {
+  "id": "own-change_of_opinion-004",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-003": {
+  "id": "own-disagreement-003",
+  "type": "disagreement",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-disagreement-004": {
+  "id": "own-disagreement-004",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-004": {
+  "id": "own-cross-004",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-005": {
+  "id": "own-cross-005",
+  "type": "cross",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross-006": {
+  "id": "own-cross-006",
+  "type": "cross",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-005": {
+  "id": "own-unanswerable-005",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-006": {
+  "id": "own-unanswerable-006",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-007": {
+  "id": "own-unanswerable-007",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-008": {
+  "id": "own-unanswerable-008",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-002": {
+  "id": "own-cross_unanswerable-002",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-009": {
+  "id": "own-multi_turn-009",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-010": {
+  "id": "own-multi_turn-010",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-011": {
+  "id": "own-multi_turn-011",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-012": {
+  "id": "own-multi_turn-012",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-007": {
+  "id": "own-multi_place-007",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_2",
+  "decision": "fixed",
+  "old": {
+   "question": "Which energy sources did the Industrial Designer list, which one did the team first choose, and what did they choose later?",
+   "answer": "The Industrial Designer listed a basic battery, a hand dynamo, kinetic energy and solar cells. The team first chose the basic battery because it is cheapest. Later, after the Marketing Expert asked for something new, the Industrial Designer suggested kinetic energy and the Project Manager liked it."
+  }
+ },
+ "own-multi_place-008": {
+  "id": "own-multi_place-008",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-009": {
+  "id": "own-multi_place-009",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-005": {
+  "id": "own-decision_reason-005",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-006": {
+  "id": "own-decision_reason-006",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-005": {
+  "id": "own-change_of_opinion-005",
+  "type": "change_of_opinion",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-change_of_opinion-006": {
+  "id": "own-change_of_opinion-006",
+  "type": "change_of_opinion",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-disagreement-005": {
+  "id": "own-disagreement-005",
+  "type": "disagreement",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-disagreement-006": {
+  "id": "own-disagreement-006",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-007": {
+  "id": "own-cross-007",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "reject",
+  "decision": "removed",
+  "why": [
+   "reviewers: fixable / reject"
+  ]
+ },
+ "own-cross-008": {
+  "id": "own-cross-008",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-009": {
+  "id": "own-cross-009",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "reject",
+  "decision": "removed",
+  "why": [
+   "reviewers: fixable / reject"
+  ]
+ },
+ "own-unanswerable-009": {
+  "id": "own-unanswerable-009",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-010": {
+  "id": "own-unanswerable-010",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "reject",
+  "decision": "disputed"
+ },
+ "own-unanswerable-011": {
+  "id": "own-unanswerable-011",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-012": {
+  "id": "own-unanswerable-012",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-003": {
+  "id": "own-cross_unanswerable-003",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-013": {
+  "id": "own-multi_turn-013",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-014": {
+  "id": "own-multi_turn-014",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-015": {
+  "id": "own-multi_turn-015",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[multi_turn ES2010c 'The Industrial Designer talked about a cherry cove'] multi_turn needs quotes in >= 3 different segments (has 2)\"]",
+   "reviewer_2: fix fails the script check: [\"[multi_turn ES2010c 'The Industrial Designer talked about a cherry cove'] multi_turn needs quotes in >= 3 different segments (has 2)\"]"
+  ]
+ },
+ "own-multi_turn-016": {
+  "id": "own-multi_turn-016",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_place-010": {
+  "id": "own-multi_place-010",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-011": {
+  "id": "own-multi_place-011",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_place-012": {
+  "id": "own-multi_place-012",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-007": {
+  "id": "own-decision_reason-007",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-008": {
+  "id": "own-decision_reason-008",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-change_of_opinion-007": {
+  "id": "own-change_of_opinion-007",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-008": {
+  "id": "own-change_of_opinion-008",
+  "type": "change_of_opinion",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-disagreement-007": {
+  "id": "own-disagreement-007",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-008": {
+  "id": "own-disagreement-008",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[disagreement ES2010c 'Did everyone agree about putting the company logo '] places closer than 60 s ([1527.17, 1541.05] and [1594.82, 1613.11])\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-cross-010": {
+  "id": "own-cross-010",
+  "type": "cross",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross-011": {
+  "id": "own-cross-011",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "The remote could find itself when a key phrase is said. What was the plan, and was it shown on the final model?",
+   "answer": "The Project Manager said the team should not do voice commands, only recognition for when the remote is lost. The Industrial Designer suggested a specific code like remote missing. At the last meeting the Industrial Designer said they could do it with the chip but the prototype does not show it, because it has only two dimensions."
+  }
+ },
+ "own-cross-012": {
+  "id": "own-cross-012",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-013": {
+  "id": "own-unanswerable-013",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-014": {
+  "id": "own-unanswerable-014",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-015": {
+  "id": "own-unanswerable-015",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-016": {
+  "id": "own-unanswerable-016",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-004": {
+  "id": "own-cross_unanswerable-004",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-017": {
+  "id": "own-multi_turn-017",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-018": {
+  "id": "own-multi_turn-018",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-019": {
+  "id": "own-multi_turn-019",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_2",
+  "decision": "fixed",
+  "old": {
+   "question": "How did the team argue about voice recognition when the chip was discussed? What did the User Interface designer and the Marketing Expert say in favour of it?",
+   "answer": "The Project Manager said phones have voice dialling. The User Interface designer replied that phones cost much more than the remote's price. The Project Manager then said the technology is not well developed and proposed to stay with buttons. Later the User Interface designer said that if voice is used for part of it, it should be used for the whole thing, and the Marketing Expert said users rank technological innovation as the second most important aspect."
+  }
+ },
+ "own-multi_turn-020": {
+  "id": "own-multi_turn-020",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-013": {
+  "id": "own-multi_place-013",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-014": {
+  "id": "own-multi_place-014",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_place-015": {
+  "id": "own-multi_place-015",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-009": {
+  "id": "own-decision_reason-009",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-010": {
+  "id": "own-decision_reason-010",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-change_of_opinion-009": {
+  "id": "own-change_of_opinion-009",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-010": {
+  "id": "own-change_of_opinion-010",
+  "type": "change_of_opinion",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-disagreement-009": {
+  "id": "own-disagreement-009",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-010": {
+  "id": "own-disagreement-010",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-013": {
+  "id": "own-cross-013",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "reject",
+  "decision": "removed",
+  "why": [
+   "reviewers: fixable / reject"
+  ]
+ },
+ "own-cross-014": {
+  "id": "own-cross-014",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-015": {
+  "id": "own-cross-015",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-017": {
+  "id": "own-unanswerable-017",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-018": {
+  "id": "own-unanswerable-018",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-019": {
+  "id": "own-unanswerable-019",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-020": {
+  "id": "own-unanswerable-020",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-005": {
+  "id": "own-cross_unanswerable-005",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-021": {
+  "id": "own-multi_turn-021",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[multi_turn IS1000a 'During the white-board exercise, how did the team '] multi_turn span must be 40-300 s (is 322.5)\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-multi_turn-022": {
+  "id": "own-multi_turn-022",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-023": {
+  "id": "own-multi_turn-023",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "disputed"
+ },
+ "own-multi_turn-024": {
+  "id": "own-multi_turn-024",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[multi_turn IS1000d 'When the team first presented the remote control w'] multi_turn needs exactly 1 place\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-multi_place-016": {
+  "id": "own-multi_place-016",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "The team talked about a blinking light on the remote control. What did they say it is for?",
+   "answer": "The User Interface Designer said a blinking light can show the battery level and can help to find the remote control in a dark room. The Marketing Expert liked a remote control that can be used in the dark, with buttons that feel different or light up."
+  }
+ },
+ "own-multi_place-017": {
+  "id": "own-multi_place-017",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-018": {
+  "id": "own-multi_place-018",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "What did the Project Manager say about the superior and the cost limit at the start of the meeting, and at the end?",
+   "answer": "At the start the Project Manager said the superior wrote again that the team must stay within the twelve Euro fifty budget, with no negotiation. At the end the Project Manager said the superior would be glad that the cost is fifty cents lower than they expected."
+  }
+ },
+ "own-decision_reason-011": {
+  "id": "own-decision_reason-011",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-012": {
+  "id": "own-decision_reason-012",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[decision_reason IS1000d 'At the end, why did the team go back to the first,'] places closer than 60 s ([2395.46, 2527.25] and [2532.66, 2545.99])\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-change_of_opinion-011": {
+  "id": "own-change_of_opinion-011",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-012": {
+  "id": "own-change_of_opinion-012",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-011": {
+  "id": "own-disagreement-011",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-012": {
+  "id": "own-disagreement-012",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-016": {
+  "id": "own-cross-016",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "reject",
+  "decision": "removed",
+  "why": [
+   "reviewers: fixable / reject"
+  ]
+ },
+ "own-cross-017": {
+  "id": "own-cross-017",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "reject",
+  "decision": "removed",
+  "why": [
+   "reviewers: fixable / reject"
+  ]
+ },
+ "own-cross-018": {
+  "id": "own-cross-018",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-021": {
+  "id": "own-unanswerable-021",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-022": {
+  "id": "own-unanswerable-022",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-023": {
+  "id": "own-unanswerable-023",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-024": {
+  "id": "own-unanswerable-024",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-006": {
+  "id": "own-cross_unanswerable-006",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-025": {
+  "id": "own-multi_turn-025",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-026": {
+  "id": "own-multi_turn-026",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-027": {
+  "id": "own-multi_turn-027",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-028": {
+  "id": "own-multi_turn-028",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "disputed"
+ },
+ "own-multi_place-019": {
+  "id": "own-multi_place-019",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-020": {
+  "id": "own-multi_place-020",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "What was proposed about turning the remote control on and off by itself, and what did the team say about it later?",
+   "answer": "The User Interface Designer proposed that power on and off could be fully automatic, so the TV turns on when you point the remote at it. The Industrial Designer later said automatic on and off is a bit problematic because people differ. At the end the Project Manager said it is not possible, and maybe in a next step if it works."
+  }
+ },
+ "own-multi_place-021": {
+  "id": "own-multi_place-021",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "disputed"
+ },
+ "own-decision_reason-013": {
+  "id": "own-decision_reason-013",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-014": {
+  "id": "own-decision_reason-014",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-013": {
+  "id": "own-change_of_opinion-013",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-014": {
+  "id": "own-change_of_opinion-014",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-013": {
+  "id": "own-disagreement-013",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[disagreement IS1006d 'Who doubted the strawberries on top of the remote '] places closer than 60 s ([927.64, 983.43] and [1002.5, 1039.01])\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-disagreement-014": {
+  "id": "own-disagreement-014",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-019": {
+  "id": "own-cross-019",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-020": {
+  "id": "own-cross-020",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "Across the team's meetings, what was said about speech recognition and its cost?",
+   "answer": "In the functional design meeting the Industrial Designer said a simple recogniser could cost about five Euros or less. In the conceptual meeting the Industrial Designer said speech recognition would take at least five Euros, so they wanted to reduce the cost of the display. In the last meeting the prototype had speech recognition with a microphone."
+  }
+ },
+ "own-cross-021": {
+  "id": "own-cross-021",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-025": {
+  "id": "own-unanswerable-025",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-026": {
+  "id": "own-unanswerable-026",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-027": {
+  "id": "own-unanswerable-027",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-028": {
+  "id": "own-unanswerable-028",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-007": {
+  "id": "own-cross_unanswerable-007",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-029": {
+  "id": "own-multi_turn-029",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-030": {
+  "id": "own-multi_turn-030",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: ['[multi_turn IS1008b \\'Someone said that a person in a movie could say \"o\\'] place 0: quote too short (< 4 words): \\'Very good point.\\'']",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-multi_turn-031": {
+  "id": "own-multi_turn-031",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-032": {
+  "id": "own-multi_turn-032",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "A speaker said they might hold a popcorn bowl in one hand and a cup of Coca-Cola in the other. What was the talk about, and what ideas came up?",
+   "answer": "The talk was about where to put the microphone on the prototype. The Industrial Designer said the place depends on the circuit board design. The User Interface Designer said the microphone should not be under the flip, and later that it could be on the side. The Project Manager said the sides may be good."
+  }
+ },
+ "own-multi_place-022": {
+  "id": "own-multi_place-022",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_place-023": {
+  "id": "own-multi_place-023",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-024": {
+  "id": "own-multi_place-024",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[multi_place IS1008a 'When the Project Manager asked whether the User In'] places closer than 60 s ([728.85, 772.22] and [805.79, 884.77])\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-decision_reason-015": {
+  "id": "own-decision_reason-015",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-016": {
+  "id": "own-decision_reason-016",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-015": {
+  "id": "own-change_of_opinion-015",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-016": {
+  "id": "own-change_of_opinion-016",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[change_of_opinion IS1008c 'The User Interface Designer suggested a flip scree'] places closer than 60 s ([1310.24, 1363.44] and [1417.59, 1439.26])\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-disagreement-015": {
+  "id": "own-disagreement-015",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-016": {
+  "id": "own-disagreement-016",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-022": {
+  "id": "own-cross-022",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-023": {
+  "id": "own-cross-023",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "What reasons did people give against titanium for the case of the remote control?",
+   "answer": "The User Interface Designer said steel or titanium is not economically viable. The Industrial Designer said titanium would be heavy. In a later meeting the Industrial Designer said that manufacturing said curved cases could not be made from titanium."
+  }
+ },
+ "own-cross-024": {
+  "id": "own-cross-024",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "What did the team say about the cost of a display on the remote control?",
+   "answer": "In one meeting the Marketing Expert said that the cost of a display had to be found out. In a later meeting the User Interface Designer said the display could be taken off if it was too expensive. The Marketing Expert then said that adding about two to three Euro per remote would bring the cost up to about twelve or twelve and a half."
+  }
+ },
+ "own-unanswerable-029": {
+  "id": "own-unanswerable-029",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-030": {
+  "id": "own-unanswerable-030",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-031": {
+  "id": "own-unanswerable-031",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-032": {
+  "id": "own-unanswerable-032",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-008": {
+  "id": "own-cross_unanswerable-008",
+  "type": "cross_unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-033": {
+  "id": "own-multi_turn-033",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[multi_turn TS3009a 'How did the team talk about changeable fronts and '] multi_turn needs exactly 1 place\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-multi_turn-034": {
+  "id": "own-multi_turn-034",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "decision": "removed",
+  "why": [
+   "reviewer_1: fix fails the script check: [\"[multi_turn TS3009b 'Where did the group want to put the L_C_D_ screen '] multi_turn needs exactly 1 place\"]",
+   "reviewer_2: fix quote is not inside the named segment"
+  ]
+ },
+ "own-multi_turn-035": {
+  "id": "own-multi_turn-035",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-036": {
+  "id": "own-multi_turn-036",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "What cost problems did the group find at the last meeting, and what did people say about the speaker and the chip?",
+   "answer": "The Project Manager said the sample speaker costs four and the costs must go to twelve and a half. The Marketing Expert said to kick the speaker out. The Project Manager said the advanced chip is needed for an L_C_D_ display. The Industrial Designer then said they have a huge problem and can never get below twelve and a half."
+  }
+ },
+ "own-multi_place-025": {
+  "id": "own-multi_place-025",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-026": {
+  "id": "own-multi_place-026",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_place-027": {
+  "id": "own-multi_place-027",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-decision_reason-017": {
+  "id": "own-decision_reason-017",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-018": {
+  "id": "own-decision_reason-018",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-017": {
+  "id": "own-change_of_opinion-017",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "How did the Industrial Designer's idea for the case material change in the second design meeting, and who pushed for it?",
+   "answer": "The Industrial Designer first kept hard plastic from the previous meeting, but said that as the others indicated it should be strong, plastic may not be enough. The Marketing Expert agreed it should change, and the Project Manager said plastic does not look strong. Later the Industrial Designer said the non-removable part could be titanium for a strong look, with a plastic front."
+  }
+ },
+ "own-change_of_opinion-018": {
+  "id": "own-change_of_opinion-018",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-017": {
+  "id": "own-disagreement-017",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-018": {
+  "id": "own-disagreement-018",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-025": {
+  "id": "own-cross-025",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-026": {
+  "id": "own-cross-026",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-027": {
+  "id": "own-cross-027",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-033": {
+  "id": "own-unanswerable-033",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-034": {
+  "id": "own-unanswerable-034",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-035": {
+  "id": "own-unanswerable-035",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-036": {
+  "id": "own-unanswerable-036",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross_unanswerable-009": {
+  "id": "own-cross_unanswerable-009",
+  "type": "cross_unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-037": {
+  "id": "own-multi_turn-037",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "Team members told about their own remote controls. One person has four remotes at home, for a TV, a video recorder, a DVD player and a satellite receiver. What did the team members say about their remotes?",
+   "answer": "The Industrial Designer said a remote they dropped broke, and that many small buttons are hard to use. The User Interface Designer said a LED on the remote that shows it works is convenient. The Marketing Expert had four remotes at home and said one for all would be nice."
+  }
+ },
+ "own-multi_turn-038": {
+  "id": "own-multi_turn-038",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-multi_turn-039": {
+  "id": "own-multi_turn-039",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-multi_turn-040": {
+  "id": "own-multi_turn-040",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "How did the team describe the yellow prototype with rubber sides and the joystick?",
+   "answer": "The User Interface Designer said it is yellow with rubber sides. A part can be turned inside to cover some buttons, so power, mute and the joystick still work. The Industrial Designer said up is channel up, down is channel down, right is volume up and left is volume down."
+  }
+ },
+ "own-multi_place-028": {
+  "id": "own-multi_place-028",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "fixable",
+  "fix_source": "reviewer_1",
+  "decision": "fixed",
+  "old": {
+   "question": "Which chip does a push-button, a scroll wheel and a display need? Did the team find a price for the chips?",
+   "answer": "The Industrial Designer read that a push-button needs a simple chip, a scroll wheel needs at least a regular chip, and a display needs an advanced chip, which costs more than a regular chip. The note gave no price. Later the Project Manager said the chip depends on the LCD and the scroll."
+  }
+ },
+ "own-multi_place-029": {
+  "id": "own-multi_place-029",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "disputed"
+ },
+ "own-multi_place-030": {
+  "id": "own-multi_place-030",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-019": {
+  "id": "own-decision_reason-019",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-decision_reason-020": {
+  "id": "own-decision_reason-020",
+  "type": "decision_reason",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-change_of_opinion-019": {
+  "id": "own-change_of_opinion-019",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-change_of_opinion-020": {
+  "id": "own-change_of_opinion-020",
+  "type": "change_of_opinion",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-disagreement-019": {
+  "id": "own-disagreement-019",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-disagreement-020": {
+  "id": "own-disagreement-020",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-028": {
+  "id": "own-cross-028",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-029": {
+  "id": "own-cross-029",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-cross-030": {
+  "id": "own-cross-030",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-037": {
+  "id": "own-unanswerable-037",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-038": {
+  "id": "own-unanswerable-038",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ },
+ "own-unanswerable-039": {
+  "id": "own-unanswerable-039",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-unanswerable-040": {
+  "id": "own-unanswerable-040",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "accept",
+  "decision": "kept"
+ },
+ "own-cross_unanswerable-010": {
+  "id": "own-cross_unanswerable-010",
+  "type": "cross_unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "disputed"
+ }
+}

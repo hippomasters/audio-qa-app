@@ -1,0 +1,8878 @@
+{
+ "meetings": [
+  {
+   "meeting": "ES2004a",
+   "stack": "decided",
+   "duration_s": 1049.3546875,
+   "uem": [
+    0.37,
+    1049.04
+   ],
+   "wer": {
+    "ref_words": 2676,
+    "hyp_words": 2386,
+    "sub": 66,
+    "del": 306,
+    "ins": 16,
+    "errors": 388,
+    "wer": 0.14499252615844543
+   },
+   "wer_full_file": {
+    "ref_words": 2676,
+    "hyp_words": 2386,
+    "sub": 66,
+    "del": 306,
+    "ins": 16,
+    "errors": 388,
+    "wer": 0.14499252615844543
+   },
+   "cpwer": {
+    "ref_words": 2676,
+    "errors": 472,
+    "cpwer": 0.17638266068759342,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.25211080603787306,
+    "miss": 0.24738002242932935,
+    "false_alarm": 0.002816556453587896,
+    "confusion": 0.0019142271549558128,
+    "ref_speech_s": 775.7699999999998
+   },
+   "der_turns_no_collar": {
+    "der": 0.2688779875031148,
+    "miss": 0.25696587721863223,
+    "false_alarm": 0.008089405802280276,
+    "confusion": 0.0038227044822023108,
+    "ref_speech_s": 923.4299999999998
+   },
+   "der_transcript": {
+    "der": 0.3280289260992328,
+    "miss": 0.32695257615015005,
+    "false_alarm": 0.00023202753393390747,
+    "confusion": 0.0008443224151488216,
+    "ref_speech_s": 775.7699999999998
+   },
+   "der_turns_no_overlap": {
+    "der": 0.22451027155052028,
+    "miss": 0.21985558973009584,
+    "false_alarm": 0.003593809108702249,
+    "confusion": 0.0010608727117222018,
+    "ref_speech_s": 607.9900000000004
+   },
+   "speaker_accuracy": {
+    "matched_words": 2317,
+    "right_speaker": 2226,
+    "accuracy": 0.9607250755287009
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2696,
+    "unmatched_ref_tokens": 379,
+    "unmatched_in_overlap": 265,
+    "all_ref_in_overlap": 663,
+    "top_unmatched": [
+     [
+      "yeah",
+      35
+     ],
+     [
+      "okay",
+      23
+     ],
+     [
+      "is",
+      15
+     ],
+     [
+      "it",
+      14
+     ],
+     [
+      "that",
+      11
+     ],
+     [
+      "i",
+      11
+     ],
+     [
+      "right",
+      9
+     ],
+     [
+      "a",
+      7
+     ],
+     [
+      "so",
+      7
+     ],
+     [
+      "to",
+      6
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2004b",
+   "stack": "decided",
+   "duration_s": 2345.493375,
+   "uem": [
+    0.2,
+    2341.97
+   ],
+   "wer": {
+    "ref_words": 6819,
+    "hyp_words": 6253,
+    "sub": 206,
+    "del": 625,
+    "ins": 59,
+    "errors": 890,
+    "wer": 0.1305176712127878
+   },
+   "wer_full_file": {
+    "ref_words": 6819,
+    "hyp_words": 6253,
+    "sub": 206,
+    "del": 625,
+    "ins": 59,
+    "errors": 890,
+    "wer": 0.1305176712127878
+   },
+   "cpwer": {
+    "ref_words": 6820,
+    "errors": 1093,
+    "cpwer": 0.16026392961876834,
+    "ref_speakers": 4,
+    "hyp_speakers": 5,
+    "mapping": {
+     "B": "SPEAKER_02",
+     "D": "SPEAKER_03",
+     "A": "SPEAKER_04",
+     "C": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.1990395500302027,
+    "miss": 0.19141737439781392,
+    "false_alarm": 0.005647466127893573,
+    "confusion": 0.001974709504495231,
+    "ref_speech_s": 1969.9100000000008
+   },
+   "der_turns_no_collar": {
+    "der": 0.21648865900897532,
+    "miss": 0.20386019121828722,
+    "false_alarm": 0.009090705537267197,
+    "confusion": 0.0035377622534209286,
+    "ref_speech_s": 2233.0499999999984
+   },
+   "der_transcript": {
+    "der": 0.2504505281967208,
+    "miss": 0.24717626693605393,
+    "false_alarm": 0.0013046281302193387,
+    "confusion": 0.0019696331304475483,
+    "ref_speech_s": 1969.9100000000008
+   },
+   "der_turns_no_overlap": {
+    "der": 0.18771228304015639,
+    "miss": 0.17919465441344168,
+    "false_alarm": 0.006427682000736122,
+    "confusion": 0.0020899466259785963,
+    "ref_speech_s": 1710.5699999999986
+   },
+   "speaker_accuracy": {
+    "matched_words": 5991,
+    "right_speaker": 5799,
+    "accuracy": 0.9679519278918377
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6846,
+    "unmatched_ref_tokens": 855,
+    "unmatched_in_overlap": 505,
+    "all_ref_in_overlap": 1247,
+    "top_unmatched": [
+     [
+      "yeah",
+      70
+     ],
+     [
+      "t",
+      30
+     ],
+     [
+      "okay",
+      29
+     ],
+     [
+      "it",
+      27
+     ],
+     [
+      "v",
+      25
+     ],
+     [
+      "that",
+      21
+     ],
+     [
+      "the",
+      21
+     ],
+     [
+      "is",
+      20
+     ],
+     [
+      "to",
+      20
+     ],
+     [
+      "right",
+      18
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 5,
+    "transcript": 5
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2004c",
+   "stack": "decided",
+   "duration_s": 2334.368,
+   "uem": [
+    0.02,
+    2331.7900000000004
+   ],
+   "wer": {
+    "ref_words": 7127,
+    "hyp_words": 6485,
+    "sub": 184,
+    "del": 703,
+    "ins": 61,
+    "errors": 948,
+    "wer": 0.13301529395257472
+   },
+   "wer_full_file": {
+    "ref_words": 7127,
+    "hyp_words": 6485,
+    "sub": 184,
+    "del": 703,
+    "ins": 61,
+    "errors": 948,
+    "wer": 0.13301529395257472
+   },
+   "cpwer": {
+    "ref_words": 7127,
+    "errors": 1129,
+    "cpwer": 0.15841167391609373,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "A": "SPEAKER_03",
+     "C": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.1863748192862774,
+    "miss": 0.18174601161640686,
+    "false_alarm": 0.0035305754939504003,
+    "confusion": 0.001098232175920122,
+    "ref_speech_s": 1971.3500000000015
+   },
+   "der_turns_no_collar": {
+    "der": 0.20316154816059143,
+    "miss": 0.1913324749272657,
+    "false_alarm": 0.008572179623697475,
+    "confusion": 0.0032568936096282176,
+    "ref_speech_s": 2244.4699999999975
+   },
+   "der_transcript": {
+    "der": 0.24560833946280516,
+    "miss": 0.2442767646536643,
+    "false_alarm": 0.0004286402718950232,
+    "confusion": 0.0009029345372458333,
+    "ref_speech_s": 1971.3500000000015
+   },
+   "der_turns_no_overlap": {
+    "der": 0.17404032869186384,
+    "miss": 0.16942253954722097,
+    "false_alarm": 0.003777114710618064,
+    "confusion": 0.0008406744340247998,
+    "ref_speech_s": 1689.120000000004
+   },
+   "speaker_accuracy": {
+    "matched_words": 6244,
+    "right_speaker": 6039,
+    "accuracy": 0.9671684817424727
+   },
+   "unmatched_profile": {
+    "ref_tokens": 7131,
+    "unmatched_ref_tokens": 887,
+    "unmatched_in_overlap": 609,
+    "all_ref_in_overlap": 1425,
+    "top_unmatched": [
+     [
+      "yeah",
+      57
+     ],
+     [
+      "okay",
+      38
+     ],
+     [
+      "i",
+      37
+     ],
+     [
+      "it",
+      35
+     ],
+     [
+      "the",
+      24
+     ],
+     [
+      "you",
+      22
+     ],
+     [
+      "is",
+      21
+     ],
+     [
+      "a",
+      18
+     ],
+     [
+      "l",
+      18
+     ],
+     [
+      "d",
+      18
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2004d",
+   "stack": "decided",
+   "duration_s": 2222.2906875,
+   "uem": [
+    3.68,
+    2222.25
+   ],
+   "wer": {
+    "ref_words": 6294,
+    "hyp_words": 5450,
+    "sub": 191,
+    "del": 891,
+    "ins": 47,
+    "errors": 1129,
+    "wer": 0.17937718462027327
+   },
+   "wer_full_file": {
+    "ref_words": 6294,
+    "hyp_words": 5450,
+    "sub": 191,
+    "del": 891,
+    "ins": 47,
+    "errors": 1129,
+    "wer": 0.17937718462027327
+   },
+   "cpwer": {
+    "ref_words": 6297,
+    "errors": 1372,
+    "cpwer": 0.2178815308877243,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "D": "SPEAKER_03",
+     "C": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.19950868833416505,
+    "miss": 0.18938909039186583,
+    "false_alarm": 0.007313372685679381,
+    "confusion": 0.0028062252566198515,
+    "ref_speech_s": 1687.3199999999993
+   },
+   "der_turns_no_collar": {
+    "der": 0.22445521908340668,
+    "miss": 0.20131853675309277,
+    "false_alarm": 0.017505743059744252,
+    "confusion": 0.005630939270569684,
+    "ref_speech_s": 2006.7699999999984
+   },
+   "der_transcript": {
+    "der": 0.2839384349145422,
+    "miss": 0.2812774103311791,
+    "false_alarm": 0.0006815541805942145,
+    "confusion": 0.001979470402768852,
+    "ref_speech_s": 1687.3199999999993
+   },
+   "der_turns_no_overlap": {
+    "der": 0.1778530547251734,
+    "miss": 0.16754420225630617,
+    "false_alarm": 0.008108128408118205,
+    "confusion": 0.0022007240607490315,
+    "ref_speech_s": 1331.3799999999978
+   },
+   "speaker_accuracy": {
+    "matched_words": 5250,
+    "right_speaker": 4985,
+    "accuracy": 0.9495238095238095
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6369,
+    "unmatched_ref_tokens": 1119,
+    "unmatched_in_overlap": 799,
+    "all_ref_in_overlap": 1771,
+    "top_unmatched": [
+     [
+      "yeah",
+      73
+     ],
+     [
+      "it",
+      49
+     ],
+     [
+      "is",
+      46
+     ],
+     [
+      "i",
+      36
+     ],
+     [
+      "the",
+      33
+     ],
+     [
+      "a",
+      24
+     ],
+     [
+      "that",
+      24
+     ],
+     [
+      "to",
+      22
+     ],
+     [
+      "okay",
+      20
+     ],
+     [
+      "we",
+      20
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2007a",
+   "stack": "decided",
+   "duration_s": 1206.304,
+   "uem": [
+    7.59,
+    1206.24
+   ],
+   "wer": {
+    "ref_words": 2674,
+    "hyp_words": 2477,
+    "sub": 126,
+    "del": 264,
+    "ins": 67,
+    "errors": 457,
+    "wer": 0.17090501121914733
+   },
+   "wer_full_file": {
+    "ref_words": 2674,
+    "hyp_words": 2477,
+    "sub": 126,
+    "del": 264,
+    "ins": 67,
+    "errors": 457,
+    "wer": 0.17090501121914733
+   },
+   "cpwer": {
+    "ref_words": 2672,
+    "errors": 534,
+    "cpwer": 0.1998502994011976,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_02",
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.28040619710974946,
+    "miss": 0.2699713578961057,
+    "false_alarm": 0.008742351256346457,
+    "confusion": 0.0016924879572973197,
+    "ref_speech_s": 768.0999999999982
+   },
+   "der_turns_no_collar": {
+    "der": 0.29236480385271235,
+    "miss": 0.2741379886960289,
+    "false_alarm": 0.01506081179001765,
+    "confusion": 0.0031660033666658003,
+    "ref_speech_s": 897.029999999998
+   },
+   "der_transcript": {
+    "der": 0.3229852883739102,
+    "miss": 0.31822028381721146,
+    "false_alarm": 0.001881265460226732,
+    "confusion": 0.00288373909647201,
+    "ref_speech_s": 768.0999999999982
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2677884258227458,
+    "miss": 0.2563033949929415,
+    "false_alarm": 0.009976970507391275,
+    "confusion": 0.001508060322413045,
+    "ref_speech_s": 673.0500000000001
+   },
+   "speaker_accuracy": {
+    "matched_words": 2291,
+    "right_speaker": 2218,
+    "accuracy": 0.9681361850720209
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2684,
+    "unmatched_ref_tokens": 393,
+    "unmatched_in_overlap": 213,
+    "all_ref_in_overlap": 543,
+    "top_unmatched": [
+     [
+      "yeah",
+      26
+     ],
+     [
+      "v",
+      15
+     ],
+     [
+      "t",
+      12
+     ],
+     [
+      "okay",
+      11
+     ],
+     [
+      "that",
+      11
+     ],
+     [
+      "is",
+      10
+     ],
+     [
+      "it",
+      9
+     ],
+     [
+      "d",
+      9
+     ],
+     [
+      "0",
+      8
+     ],
+     [
+      "kay",
+      7
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2007b",
+   "stack": "decided",
+   "duration_s": 1685.344,
+   "uem": [
+    0.02,
+    1682.73
+   ],
+   "wer": {
+    "ref_words": 4221,
+    "hyp_words": 3857,
+    "sub": 160,
+    "del": 458,
+    "ins": 94,
+    "errors": 712,
+    "wer": 0.16868040748637764
+   },
+   "wer_full_file": {
+    "ref_words": 4221,
+    "hyp_words": 3857,
+    "sub": 160,
+    "del": 458,
+    "ins": 94,
+    "errors": 712,
+    "wer": 0.16868040748637764
+   },
+   "cpwer": {
+    "ref_words": 4219,
+    "errors": 792,
+    "cpwer": 0.18772220905427828,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.26180636883760056,
+    "miss": 0.25708083754167815,
+    "false_alarm": 0.0030993816155575073,
+    "confusion": 0.0016261496803649214,
+    "ref_speech_s": 1340.5899999999967
+   },
+   "der_turns_no_collar": {
+    "der": 0.2718607735837749,
+    "miss": 0.26028967732904934,
+    "false_alarm": 0.008438368582075471,
+    "confusion": 0.003132727672650157,
+    "ref_speech_s": 1500.289999999998
+   },
+   "der_transcript": {
+    "der": 0.32847850573254983,
+    "miss": 0.3270574896127816,
+    "false_alarm": 0.0005408066597544115,
+    "confusion": 0.000880209460013818,
+    "ref_speech_s": 1340.589999999997
+   },
+   "der_turns_no_overlap": {
+    "der": 0.24784101459176328,
+    "miss": 0.24260339481843432,
+    "false_alarm": 0.003639182300699139,
+    "confusion": 0.0015984374726298364,
+    "ref_speech_s": 1141.7399999999982
+   },
+   "speaker_accuracy": {
+    "matched_words": 3623,
+    "right_speaker": 3526,
+    "accuracy": 0.9732266077836047
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4264,
+    "unmatched_ref_tokens": 641,
+    "unmatched_in_overlap": 383,
+    "all_ref_in_overlap": 880,
+    "top_unmatched": [
+     [
+      "i",
+      34
+     ],
+     [
+      "yeah",
+      28
+     ],
+     [
+      "it",
+      19
+     ],
+     [
+      "okay",
+      18
+     ],
+     [
+      "is",
+      15
+     ],
+     [
+      "a",
+      14
+     ],
+     [
+      "the",
+      13
+     ],
+     [
+      "you",
+      13
+     ],
+     [
+      "are",
+      12
+     ],
+     [
+      "we",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2007c",
+   "stack": "decided",
+   "duration_s": 2377.408,
+   "uem": [
+    5.43,
+    2377.37
+   ],
+   "wer": {
+    "ref_words": 6323,
+    "hyp_words": 5821,
+    "sub": 197,
+    "del": 614,
+    "ins": 112,
+    "errors": 923,
+    "wer": 0.14597501186145817
+   },
+   "wer_full_file": {
+    "ref_words": 6323,
+    "hyp_words": 5821,
+    "sub": 197,
+    "del": 614,
+    "ins": 112,
+    "errors": 923,
+    "wer": 0.14597501186145817
+   },
+   "cpwer": {
+    "ref_words": 6316,
+    "errors": 1083,
+    "cpwer": 0.17146928435718808,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "D": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.23909505296341188,
+    "miss": 0.2338041191960613,
+    "false_alarm": 0.003963469035736044,
+    "confusion": 0.0013274647316145185,
+    "ref_speech_s": 1849.3899999999996
+   },
+   "der_turns_no_collar": {
+    "der": 0.2516181036826465,
+    "miss": 0.239574738026988,
+    "false_alarm": 0.009439136884177407,
+    "confusion": 0.0026042287714810883,
+    "ref_speech_s": 2096.589999999999
+   },
+   "der_transcript": {
+    "der": 0.2974980939661201,
+    "miss": 0.2929966096929273,
+    "false_alarm": 0.0033713819151179932,
+    "confusion": 0.0011301023580748116,
+    "ref_speech_s": 1849.3899999999994
+   },
+   "der_turns_no_overlap": {
+    "der": 0.22922145991174572,
+    "miss": 0.22420297405703396,
+    "false_alarm": 0.003741110155607294,
+    "confusion": 0.0012773756991044398,
+    "ref_speech_s": 1593.1099999999997
+   },
+   "speaker_accuracy": {
+    "matched_words": 5512,
+    "right_speaker": 5347,
+    "accuracy": 0.9700653120464441
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6323,
+    "unmatched_ref_tokens": 811,
+    "unmatched_in_overlap": 503,
+    "all_ref_in_overlap": 1243,
+    "top_unmatched": [
+     [
+      "yeah",
+      70
+     ],
+     [
+      "i",
+      35
+     ],
+     [
+      "the",
+      28
+     ],
+     [
+      "that",
+      21
+     ],
+     [
+      "is",
+      21
+     ],
+     [
+      "it",
+      18
+     ],
+     [
+      "we",
+      15
+     ],
+     [
+      "a",
+      15
+     ],
+     [
+      "s",
+      15
+     ],
+     [
+      "you",
+      15
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2007d",
+   "stack": "decided",
+   "duration_s": 1249.5146875,
+   "uem": [
+    0.02,
+    1247.77
+   ],
+   "wer": {
+    "ref_words": 3379,
+    "hyp_words": 3094,
+    "sub": 126,
+    "del": 359,
+    "ins": 74,
+    "errors": 559,
+    "wer": 0.16543356022491862
+   },
+   "wer_full_file": {
+    "ref_words": 3379,
+    "hyp_words": 3094,
+    "sub": 126,
+    "del": 359,
+    "ins": 74,
+    "errors": 559,
+    "wer": 0.16543356022491862
+   },
+   "cpwer": {
+    "ref_words": 3379,
+    "errors": 686,
+    "cpwer": 0.20301864456939922,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "D": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2918620929258258,
+    "miss": 0.2828801487794164,
+    "false_alarm": 0.0077710677171153935,
+    "confusion": 0.0012108764292940145,
+    "ref_speech_s": 978.6300000000008
+   },
+   "der_turns_no_collar": {
+    "der": 0.3049376584677304,
+    "miss": 0.2856383581218239,
+    "false_alarm": 0.015552709308100253,
+    "confusion": 0.0037465910378062088,
+    "ref_speech_s": 1147.71
+   },
+   "der_transcript": {
+    "der": 0.35465395501875036,
+    "miss": 0.3507607573853239,
+    "false_alarm": 0.0031319293297773373,
+    "confusion": 0.000761268303649099,
+    "ref_speech_s": 978.6300000000007
+   },
+   "der_turns_no_overlap": {
+    "der": 0.28543905651783275,
+    "miss": 0.27500584752126683,
+    "false_alarm": 0.009214462458914097,
+    "confusion": 0.0012187465376518206,
+    "ref_speech_s": 812.3100000000015
+   },
+   "speaker_accuracy": {
+    "matched_words": 2905,
+    "right_speaker": 2774,
+    "accuracy": 0.9549053356282272
+   },
+   "unmatched_profile": {
+    "ref_tokens": 3390,
+    "unmatched_ref_tokens": 485,
+    "unmatched_in_overlap": 324,
+    "all_ref_in_overlap": 823,
+    "top_unmatched": [
+     [
+      "yeah",
+      47
+     ],
+     [
+      "is",
+      24
+     ],
+     [
+      "it",
+      22
+     ],
+     [
+      "i",
+      19
+     ],
+     [
+      "a",
+      12
+     ],
+     [
+      "that",
+      10
+     ],
+     [
+      "we",
+      10
+     ],
+     [
+      "are",
+      9
+     ],
+     [
+      "well",
+      8
+     ],
+     [
+      "you",
+      7
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2012a",
+   "stack": "decided",
+   "duration_s": 1104.533375,
+   "uem": [
+    19.69,
+    1102.0400000000002
+   ],
+   "wer": {
+    "ref_words": 2731,
+    "hyp_words": 2693,
+    "sub": 88,
+    "del": 127,
+    "ins": 89,
+    "errors": 304,
+    "wer": 0.11131453679970707
+   },
+   "wer_full_file": {
+    "ref_words": 2731,
+    "hyp_words": 2693,
+    "sub": 88,
+    "del": 127,
+    "ins": 89,
+    "errors": 304,
+    "wer": 0.11131453679970707
+   },
+   "cpwer": {
+    "ref_words": 2731,
+    "errors": 346,
+    "cpwer": 0.12669351885756133,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2801098889352113,
+    "miss": 0.27794524794492825,
+    "false_alarm": 0.0015553346374626434,
+    "confusion": 0.0006093063528204402,
+    "ref_speech_s": 935.4899999999993
+   },
+   "der_turns_no_collar": {
+    "der": 0.28725647720425845,
+    "miss": 0.28015665796344646,
+    "false_alarm": 0.0052520586463148285,
+    "confusion": 0.0018477605944971485,
+    "ref_speech_s": 995.7999999999993
+   },
+   "der_transcript": {
+    "der": 0.3059092026638442,
+    "miss": 0.30456765972912564,
+    "false_alarm": 0.0006199959379575706,
+    "confusion": 0.0007215469967610077,
+    "ref_speech_s": 935.4899999999992
+   },
+   "der_turns_no_overlap": {
+    "der": 0.277704769582455,
+    "miss": 0.2754685101542749,
+    "false_alarm": 0.0016067938113590126,
+    "confusion": 0.0006294656168210804,
+    "ref_speech_s": 905.5300000000004
+   },
+   "speaker_accuracy": {
+    "matched_words": 2518,
+    "right_speaker": 2487,
+    "accuracy": 0.9876886417791898
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2739,
+    "unmatched_ref_tokens": 221,
+    "unmatched_in_overlap": 69,
+    "all_ref_in_overlap": 151,
+    "top_unmatched": [
+     [
+      "yeah",
+      13
+     ],
+     [
+      "th",
+      9
+     ],
+     [
+      "i",
+      9
+     ],
+     [
+      "a",
+      8
+     ],
+     [
+      "that",
+      8
+     ],
+     [
+      "t",
+      7
+     ],
+     [
+      "v",
+      7
+     ],
+     [
+      "0",
+      6
+     ],
+     [
+      "the",
+      6
+     ],
+     [
+      "you",
+      6
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2012b",
+   "stack": "decided",
+   "duration_s": 2239.6666875,
+   "uem": [
+    44.37,
+    2228.25
+   ],
+   "wer": {
+    "ref_words": 5439,
+    "hyp_words": 5072,
+    "sub": 220,
+    "del": 463,
+    "ins": 96,
+    "errors": 779,
+    "wer": 0.1432248575105718
+   },
+   "wer_full_file": {
+    "ref_words": 5439,
+    "hyp_words": 5073,
+    "sub": 221,
+    "del": 462,
+    "ins": 96,
+    "errors": 779,
+    "wer": 0.1432248575105718
+   },
+   "cpwer": {
+    "ref_words": 5439,
+    "errors": 892,
+    "cpwer": 0.16400073542930685,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_02",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.24951106063995263,
+    "miss": 0.24644551122123198,
+    "false_alarm": 0.0022798052272058633,
+    "confusion": 0.000785744191514785,
+    "ref_speech_s": 1743.570000000003
+   },
+   "der_turns_no_collar": {
+    "der": 0.26083029647444306,
+    "miss": 0.25166720927546227,
+    "false_alarm": 0.00655331393944326,
+    "confusion": 0.0026097732595375357,
+    "ref_speech_s": 1904.380000000001
+   },
+   "der_transcript": {
+    "der": 0.2877888470207686,
+    "miss": 0.28560941057715034,
+    "false_alarm": 0.0015313408695949845,
+    "confusion": 0.0006480955740232776,
+    "ref_speech_s": 1743.570000000003
+   },
+   "der_turns_no_overlap": {
+    "der": 0.23993048135064923,
+    "miss": 0.23729681823324764,
+    "false_alarm": 0.002407381799438917,
+    "confusion": 0.000226281317962688,
+    "ref_speech_s": 1590.9400000000003
+   },
+   "speaker_accuracy": {
+    "matched_words": 4758,
+    "right_speaker": 4653,
+    "accuracy": 0.9779319041614124
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5459,
+    "unmatched_ref_tokens": 701,
+    "unmatched_in_overlap": 262,
+    "all_ref_in_overlap": 615,
+    "top_unmatched": [
+     [
+      "yeah",
+      60
+     ],
+     [
+      "i",
+      28
+     ],
+     [
+      "the",
+      25
+     ],
+     [
+      "0",
+      22
+     ],
+     [
+      "it",
+      19
+     ],
+     [
+      "that",
+      18
+     ],
+     [
+      "you",
+      18
+     ],
+     [
+      "s",
+      16
+     ],
+     [
+      "a",
+      16
+     ],
+     [
+      "v",
+      15
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2012c",
+   "stack": "decided",
+   "duration_s": 2208.693375,
+   "uem": [
+    15.36,
+    2204.92
+   ],
+   "wer": {
+    "ref_words": 6362,
+    "hyp_words": 5713,
+    "sub": 250,
+    "del": 740,
+    "ins": 91,
+    "errors": 1081,
+    "wer": 0.1699151210311223
+   },
+   "wer_full_file": {
+    "ref_words": 6362,
+    "hyp_words": 5714,
+    "sub": 250,
+    "del": 739,
+    "ins": 91,
+    "errors": 1080,
+    "wer": 0.16975793775542283
+   },
+   "cpwer": {
+    "ref_words": 6358,
+    "errors": 1308,
+    "cpwer": 0.20572507077697388,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_00",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.22962209045048257,
+    "miss": 0.22681210726612946,
+    "false_alarm": 0.00210195592530337,
+    "confusion": 0.0007080272590497426,
+    "ref_speech_s": 1807.8399999999967
+   },
+   "der_turns_no_collar": {
+    "der": 0.24332023432136102,
+    "miss": 0.23358119196139515,
+    "false_alarm": 0.007265325600534285,
+    "confusion": 0.002473716759431598,
+    "ref_speech_s": 2053.5899999999942
+   },
+   "der_transcript": {
+    "der": 0.2947246437737835,
+    "miss": 0.2937234489777838,
+    "false_alarm": 0.0005061288609610885,
+    "confusion": 0.0004950659350386156,
+    "ref_speech_s": 1807.8399999999967
+   },
+   "der_turns_no_overlap": {
+    "der": 0.21849206297339482,
+    "miss": 0.2163583131286061,
+    "false_alarm": 0.0020193834671965675,
+    "confusion": 0.00011436637759215104,
+    "ref_speech_s": 1530.1700000000012
+   },
+   "speaker_accuracy": {
+    "matched_words": 5377,
+    "right_speaker": 5143,
+    "accuracy": 0.9564813092802678
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6370,
+    "unmatched_ref_tokens": 993,
+    "unmatched_in_overlap": 597,
+    "all_ref_in_overlap": 1339,
+    "top_unmatched": [
+     [
+      "yeah",
+      131
+     ],
+     [
+      "it",
+      44
+     ],
+     [
+      "i",
+      40
+     ],
+     [
+      "that",
+      25
+     ],
+     [
+      "is",
+      25
+     ],
+     [
+      "and",
+      23
+     ],
+     [
+      "a",
+      22
+     ],
+     [
+      "the",
+      21
+     ],
+     [
+      "th",
+      19
+     ],
+     [
+      "you",
+      19
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2012d",
+   "stack": "decided",
+   "duration_s": 949.653375,
+   "uem": [
+    8.17,
+    948.01
+   ],
+   "wer": {
+    "ref_words": 2509,
+    "hyp_words": 2266,
+    "sub": 120,
+    "del": 321,
+    "ins": 78,
+    "errors": 519,
+    "wer": 0.20685532084495814
+   },
+   "wer_full_file": {
+    "ref_words": 2509,
+    "hyp_words": 2266,
+    "sub": 120,
+    "del": 321,
+    "ins": 78,
+    "errors": 519,
+    "wer": 0.20685532084495814
+   },
+   "cpwer": {
+    "ref_words": 2508,
+    "errors": 619,
+    "cpwer": 0.24681020733652312,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "B": "SPEAKER_01",
+     "C": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2549438524269808,
+    "miss": 0.24781793074698288,
+    "false_alarm": 0.004969906985226881,
+    "confusion": 0.0021560146947710384,
+    "ref_speech_s": 767.6199999999994
+   },
+   "der_turns_no_collar": {
+    "der": 0.2726080966982163,
+    "miss": 0.25626583122250246,
+    "false_alarm": 0.010598586855085421,
+    "confusion": 0.005743678620628396,
+    "ref_speech_s": 900.1199999999997
+   },
+   "der_transcript": {
+    "der": 0.3318894765639259,
+    "miss": 0.3286000885854991,
+    "false_alarm": 0.0025859149058126804,
+    "confusion": 0.000703473072614118,
+    "ref_speech_s": 767.6199999999994
+   },
+   "der_turns_no_overlap": {
+    "der": 0.23460149368371075,
+    "miss": 0.22652841104083848,
+    "false_alarm": 0.006234576980274638,
+    "confusion": 0.0018385056625976257,
+    "ref_speech_s": 611.9100000000003
+   },
+   "speaker_accuracy": {
+    "matched_words": 2080,
+    "right_speaker": 1976,
+    "accuracy": 0.95
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2524,
+    "unmatched_ref_tokens": 444,
+    "unmatched_in_overlap": 300,
+    "all_ref_in_overlap": 678,
+    "top_unmatched": [
+     [
+      "yeah",
+      58
+     ],
+     [
+      "the",
+      18
+     ],
+     [
+      "i",
+      16
+     ],
+     [
+      "kinda",
+      16
+     ],
+     [
+      "it",
+      16
+     ],
+     [
+      "yep",
+      15
+     ],
+     [
+      "is",
+      13
+     ],
+     [
+      "and",
+      12
+     ],
+     [
+      "that",
+      11
+     ],
+     [
+      "a",
+      10
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2003a",
+   "stack": "decided",
+   "duration_s": 1139.765375,
+   "uem": [
+    2.13,
+    1126.69
+   ],
+   "wer": {
+    "ref_words": 2048,
+    "hyp_words": 1999,
+    "sub": 75,
+    "del": 98,
+    "ins": 49,
+    "errors": 222,
+    "wer": 0.1083984375
+   },
+   "wer_full_file": {
+    "ref_words": 2048,
+    "hyp_words": 1999,
+    "sub": 75,
+    "del": 98,
+    "ins": 49,
+    "errors": 222,
+    "wer": 0.1083984375
+   },
+   "cpwer": {
+    "ref_words": 2048,
+    "errors": 226,
+    "cpwer": 0.1103515625,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "A": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.25063731890816465,
+    "miss": 0.24810358763912294,
+    "false_alarm": 0.0025181869054279556,
+    "confusion": 1.554436361375056e-05,
+    "ref_speech_s": 643.3199999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.2600826999796161,
+    "miss": 0.25373460295273975,
+    "false_alarm": 0.006027780204419272,
+    "confusion": 0.0003203168224570578,
+    "ref_speech_s": 686.8199999999993
+   },
+   "der_transcript": {
+    "der": 0.2761922526891759,
+    "miss": 0.27379064851085105,
+    "false_alarm": 0.0023782876329042665,
+    "confusion": 2.3316545420631367e-05,
+    "ref_speech_s": 643.3199999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2448496001824024,
+    "miss": 0.24234972232627172,
+    "false_alarm": 0.0024998778561306652,
+    "confusion": 0.0,
+    "ref_speech_s": 614.0299999999996
+   },
+   "speaker_accuracy": {
+    "matched_words": 1882,
+    "right_speaker": 1870,
+    "accuracy": 0.9936238044633369
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2063,
+    "unmatched_ref_tokens": 181,
+    "unmatched_in_overlap": 56,
+    "all_ref_in_overlap": 124,
+    "top_unmatched": [
+     [
+      "the",
+      10
+     ],
+     [
+      "okay",
+      7
+     ],
+     [
+      "0",
+      7
+     ],
+     [
+      "kay",
+      6
+     ],
+     [
+      "in",
+      5
+     ],
+     [
+      "v",
+      5
+     ],
+     [
+      "you",
+      4
+     ],
+     [
+      "yeah",
+      4
+     ],
+     [
+      "would",
+      4
+     ],
+     [
+      "t",
+      4
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2003b",
+   "stack": "decided",
+   "duration_s": 2109.813375,
+   "uem": [
+    4.35,
+    2100.45
+   ],
+   "wer": {
+    "ref_words": 5654,
+    "hyp_words": 5465,
+    "sub": 166,
+    "del": 299,
+    "ins": 110,
+    "errors": 575,
+    "wer": 0.10169791298195967
+   },
+   "wer_full_file": {
+    "ref_words": 5654,
+    "hyp_words": 5465,
+    "sub": 166,
+    "del": 299,
+    "ins": 110,
+    "errors": 575,
+    "wer": 0.10169791298195967
+   },
+   "cpwer": {
+    "ref_words": 5654,
+    "errors": 661,
+    "cpwer": 0.11690838344534843,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "C": "SPEAKER_00",
+     "B": "SPEAKER_01",
+     "A": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.23499437477704785,
+    "miss": 0.23315863128721398,
+    "false_alarm": 0.0016381746837530744,
+    "confusion": 0.0001975688060807989,
+    "ref_speech_s": 1822.149999999998
+   },
+   "der_turns_no_collar": {
+    "der": 0.2482577285375127,
+    "miss": 0.24226890970821702,
+    "false_alarm": 0.004988129579047128,
+    "confusion": 0.0010006892502485844,
+    "ref_speech_s": 1958.65
+   },
+   "der_transcript": {
+    "der": 0.2652717943089204,
+    "miss": 0.26210246137804205,
+    "false_alarm": 0.0026369947589387787,
+    "confusion": 0.0005323381719395698,
+    "ref_speech_s": 1822.1499999999983
+   },
+   "der_turns_no_overlap": {
+    "der": 0.225996082902159,
+    "miss": 0.2241135373732042,
+    "false_alarm": 0.001745154783829207,
+    "confusion": 0.00013739074512562647,
+    "ref_speech_s": 1710.4499999999966
+   },
+   "speaker_accuracy": {
+    "matched_words": 5200,
+    "right_speaker": 5113,
+    "accuracy": 0.9832692307692308
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5676,
+    "unmatched_ref_tokens": 476,
+    "unmatched_in_overlap": 170,
+    "all_ref_in_overlap": 427,
+    "top_unmatched": [
+     [
+      "yeah",
+      31
+     ],
+     [
+      "a",
+      17
+     ],
+     [
+      "v",
+      17
+     ],
+     [
+      "t",
+      15
+     ],
+     [
+      "it",
+      14
+     ],
+     [
+      "d",
+      14
+     ],
+     [
+      "the",
+      14
+     ],
+     [
+      "i",
+      14
+     ],
+     [
+      "okay",
+      12
+     ],
+     [
+      "you",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2003c",
+   "stack": "decided",
+   "duration_s": 2256.928,
+   "uem": [
+    11.81,
+    2251.5499999999997
+   ],
+   "wer": {
+    "ref_words": 6015,
+    "hyp_words": 5852,
+    "sub": 188,
+    "del": 313,
+    "ins": 150,
+    "errors": 651,
+    "wer": 0.10822942643391521
+   },
+   "wer_full_file": {
+    "ref_words": 6015,
+    "hyp_words": 5852,
+    "sub": 188,
+    "del": 313,
+    "ins": 150,
+    "errors": 651,
+    "wer": 0.10822942643391521
+   },
+   "cpwer": {
+    "ref_words": 6013,
+    "errors": 731,
+    "cpwer": 0.12156993181440214,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "A": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.22683294754089656,
+    "miss": 0.22332440375562285,
+    "false_alarm": 0.002538427527373821,
+    "confusion": 0.0009701162578998743,
+    "ref_speech_s": 1922.4499999999978
+   },
+   "der_turns_no_collar": {
+    "der": 0.23891652953581258,
+    "miss": 0.22995999478822224,
+    "false_alarm": 0.006944209860874657,
+    "confusion": 0.0020123248867156694,
+    "ref_speech_s": 2072.229999999998
+   },
+   "der_transcript": {
+    "der": 0.26423053915576356,
+    "miss": 0.26214205831100845,
+    "false_alarm": 0.0018596062316312719,
+    "confusion": 0.00022887461312384792,
+    "ref_speech_s": 1922.4499999999975
+   },
+   "der_turns_no_overlap": {
+    "der": 0.22155288186341257,
+    "miss": 0.21820648584386285,
+    "false_alarm": 0.00268592312095449,
+    "confusion": 0.0006604728985951999,
+    "ref_speech_s": 1816.880000000001
+   },
+   "speaker_accuracy": {
+    "matched_words": 5520,
+    "right_speaker": 5453,
+    "accuracy": 0.9878623188405797
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6025,
+    "unmatched_ref_tokens": 505,
+    "unmatched_in_overlap": 195,
+    "all_ref_in_overlap": 456,
+    "top_unmatched": [
+     [
+      "yeah",
+      30
+     ],
+     [
+      "i",
+      20
+     ],
+     [
+      "c",
+      19
+     ],
+     [
+      "d",
+      19
+     ],
+     [
+      "okay",
+      19
+     ],
+     [
+      "l",
+      17
+     ],
+     [
+      "the",
+      17
+     ],
+     [
+      "is",
+      14
+     ],
+     [
+      "it",
+      13
+     ],
+     [
+      "that",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2003d",
+   "stack": "decided",
+   "duration_s": 2351.029375,
+   "uem": [
+    0.04,
+    2344.85
+   ],
+   "wer": {
+    "ref_words": 6197,
+    "hyp_words": 5863,
+    "sub": 260,
+    "del": 462,
+    "ins": 128,
+    "errors": 850,
+    "wer": 0.1371631434565112
+   },
+   "wer_full_file": {
+    "ref_words": 6197,
+    "hyp_words": 5867,
+    "sub": 260,
+    "del": 462,
+    "ins": 132,
+    "errors": 854,
+    "wer": 0.13780861707277714
+   },
+   "cpwer": {
+    "ref_words": 6201,
+    "errors": 956,
+    "cpwer": 0.15416868247056925,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2435192479386595,
+    "miss": 0.23628748490100304,
+    "false_alarm": 0.0051625439840353214,
+    "confusion": 0.0020692190536211494,
+    "ref_speech_s": 1904.1000000000013
+   },
+   "der_turns_no_collar": {
+    "der": 0.25756469807564736,
+    "miss": 0.24370082472272234,
+    "false_alarm": 0.010233197459476158,
+    "confusion": 0.003630675893448904,
+    "ref_speech_s": 2109.7999999999997
+   },
+   "der_transcript": {
+    "der": 0.2881755159918099,
+    "miss": 0.28489049944856093,
+    "false_alarm": 0.00190378656583167,
+    "confusion": 0.0013812299774172685,
+    "ref_speech_s": 1904.1000000000013
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2354108603280494,
+    "miss": 0.22804347329464955,
+    "false_alarm": 0.005542673733267407,
+    "confusion": 0.001824713300132452,
+    "ref_speech_s": 1750.9599999999982
+   },
+   "speaker_accuracy": {
+    "matched_words": 5511,
+    "right_speaker": 5410,
+    "accuracy": 0.9816730176011613
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6252,
+    "unmatched_ref_tokens": 741,
+    "unmatched_in_overlap": 323,
+    "all_ref_in_overlap": 749,
+    "top_unmatched": [
+     [
+      "yeah",
+      45
+     ],
+     [
+      "i",
+      32
+     ],
+     [
+      "is",
+      24
+     ],
+     [
+      "it",
+      23
+     ],
+     [
+      "the",
+      22
+     ],
+     [
+      "l",
+      22
+     ],
+     [
+      "c",
+      20
+     ],
+     [
+      "d",
+      16
+     ],
+     [
+      "a",
+      16
+     ],
+     [
+      "we",
+      16
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2010a",
+   "stack": "decided",
+   "duration_s": 644.288,
+   "uem": [
+    19.21,
+    640.77
+   ],
+   "wer": {
+    "ref_words": 1550,
+    "hyp_words": 1457,
+    "sub": 38,
+    "del": 120,
+    "ins": 27,
+    "errors": 185,
+    "wer": 0.11935483870967742
+   },
+   "wer_full_file": {
+    "ref_words": 1550,
+    "hyp_words": 1485,
+    "sub": 38,
+    "del": 120,
+    "ins": 55,
+    "errors": 213,
+    "wer": 0.13741935483870968
+   },
+   "cpwer": {
+    "ref_words": 1551,
+    "errors": 218,
+    "cpwer": 0.14055448098001289,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.27712067416691516,
+    "miss": 0.2685973392650888,
+    "false_alarm": 0.0037323009795951997,
+    "confusion": 0.004791033922231148,
+    "ref_speech_s": 467.54000000000025
+   },
+   "der_turns_no_collar": {
+    "der": 0.2955037038454898,
+    "miss": 0.2758264265068993,
+    "false_alarm": 0.011255096376547808,
+    "confusion": 0.008422180962042686,
+    "ref_speech_s": 522.4300000000003
+   },
+   "der_transcript": {
+    "der": 0.30186721991701204,
+    "miss": 0.3007336270693413,
+    "false_alarm": 0.0,
+    "confusion": 0.0011335928476707286,
+    "ref_speech_s": 467.54000000000025
+   },
+   "der_turns_no_overlap": {
+    "der": 0.260696843793278,
+    "miss": 0.25561872828437326,
+    "false_alarm": 0.003729620720654959,
+    "confusion": 0.0013484947882497513,
+    "ref_speech_s": 411.5699999999999
+   },
+   "speaker_accuracy": {
+    "matched_words": 1396,
+    "right_speaker": 1364,
+    "accuracy": 0.9770773638968482
+   },
+   "unmatched_profile": {
+    "ref_tokens": 1556,
+    "unmatched_ref_tokens": 160,
+    "unmatched_in_overlap": 113,
+    "all_ref_in_overlap": 285,
+    "top_unmatched": [
+     [
+      "it",
+      9
+     ],
+     [
+      "yeah",
+      9
+     ],
+     [
+      "i",
+      8
+     ],
+     [
+      "d",
+      6
+     ],
+     [
+      "like",
+      5
+     ],
+     [
+      "a",
+      5
+     ],
+     [
+      "is",
+      5
+     ],
+     [
+      "alright",
+      4
+     ],
+     [
+      "kay",
+      4
+     ],
+     [
+      "but",
+      4
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2010b",
+   "stack": "decided",
+   "duration_s": 1751.9786875,
+   "uem": [
+    85.33,
+    1751.93
+   ],
+   "wer": {
+    "ref_words": 4834,
+    "hyp_words": 4412,
+    "sub": 98,
+    "del": 462,
+    "ins": 40,
+    "errors": 600,
+    "wer": 0.12412081092263136
+   },
+   "wer_full_file": {
+    "ref_words": 4834,
+    "hyp_words": 4457,
+    "sub": 98,
+    "del": 462,
+    "ins": 85,
+    "errors": 645,
+    "wer": 0.13342987174182872
+   },
+   "cpwer": {
+    "ref_words": 4835,
+    "errors": 749,
+    "cpwer": 0.1549120992761117,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_02",
+     "C": "SPEAKER_03",
+     "D": "SPEAKER_00",
+     "B": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.20981441985840932,
+    "miss": 0.20570070203501412,
+    "false_alarm": 0.0019587369294114883,
+    "confusion": 0.0021549808939837416,
+    "ref_speech_s": 1350.359999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.2259373306725528,
+    "miss": 0.2117303448002438,
+    "false_alarm": 0.009462513380998306,
+    "confusion": 0.004744472491310713,
+    "ref_speech_s": 1513.3399999999988
+   },
+   "der_transcript": {
+    "der": 0.2507220296809745,
+    "miss": 0.2484189401344833,
+    "false_alarm": 0.0007886785746025377,
+    "confusion": 0.001514410971888675,
+    "ref_speech_s": 1350.359999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2022678862297964,
+    "miss": 0.19869690514973123,
+    "false_alarm": 0.0018919934845258357,
+    "confusion": 0.0016789875955393304,
+    "ref_speech_s": 1197.1499999999978
+   },
+   "speaker_accuracy": {
+    "matched_words": 4281,
+    "right_speaker": 4134,
+    "accuracy": 0.9656622284512965
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4860,
+    "unmatched_ref_tokens": 579,
+    "unmatched_in_overlap": 365,
+    "all_ref_in_overlap": 924,
+    "top_unmatched": [
+     [
+      "the",
+      25
+     ],
+     [
+      "yeah",
+      21
+     ],
+     [
+      "v",
+      20
+     ],
+     [
+      "it",
+      19
+     ],
+     [
+      "okay",
+      18
+     ],
+     [
+      "and",
+      17
+     ],
+     [
+      "kay",
+      16
+     ],
+     [
+      "is",
+      16
+     ],
+     [
+      "you",
+      14
+     ],
+     [
+      "t",
+      14
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2010c",
+   "stack": "decided",
+   "duration_s": 1837.76,
+   "uem": [
+    33.3,
+    1832.44
+   ],
+   "wer": {
+    "ref_words": 5521,
+    "hyp_words": 5120,
+    "sub": 136,
+    "del": 460,
+    "ins": 59,
+    "errors": 655,
+    "wer": 0.11863792791161022
+   },
+   "wer_full_file": {
+    "ref_words": 5521,
+    "hyp_words": 5133,
+    "sub": 136,
+    "del": 460,
+    "ins": 72,
+    "errors": 668,
+    "wer": 0.12099257380909255
+   },
+   "cpwer": {
+    "ref_words": 5521,
+    "errors": 824,
+    "cpwer": 0.14924832457888063,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_02",
+     "B": "SPEAKER_01",
+     "D": "SPEAKER_00",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.18907781037338514,
+    "miss": 0.18350329614773092,
+    "false_alarm": 0.0033061259786994054,
+    "confusion": 0.0022683882469547974,
+    "ref_speech_s": 1503.2700000000011
+   },
+   "der_turns_no_collar": {
+    "der": 0.2108880480227957,
+    "miss": 0.19600355032350097,
+    "false_alarm": 0.009798425711814343,
+    "confusion": 0.005086071987480357,
+    "ref_speech_s": 1712.520000000001
+   },
+   "der_transcript": {
+    "der": 0.23833043964158085,
+    "miss": 0.2375388320128779,
+    "false_alarm": 0.0001796084535712025,
+    "confusion": 0.0006119991751317458,
+    "ref_speech_s": 1503.2700000000011
+   },
+   "der_turns_no_overlap": {
+    "der": 0.1694123268784851,
+    "miss": 0.16516262455348715,
+    "false_alarm": 0.0033566773202978292,
+    "confusion": 0.0008930250047001203,
+    "ref_speech_s": 1276.5600000000009
+   },
+   "speaker_accuracy": {
+    "matched_words": 4924,
+    "right_speaker": 4756,
+    "accuracy": 0.9658813972380179
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5531,
+    "unmatched_ref_tokens": 607,
+    "unmatched_in_overlap": 439,
+    "all_ref_in_overlap": 1115,
+    "top_unmatched": [
+     [
+      "yeah",
+      50
+     ],
+     [
+      "it",
+      20
+     ],
+     [
+      "kay",
+      18
+     ],
+     [
+      "i",
+      18
+     ],
+     [
+      "okay",
+      15
+     ],
+     [
+      "that",
+      14
+     ],
+     [
+      "the",
+      14
+     ],
+     [
+      "right",
+      12
+     ],
+     [
+      "a",
+      11
+     ],
+     [
+      "and",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "ES2010d",
+   "stack": "decided",
+   "duration_s": 969.221375,
+   "uem": [
+    8.11,
+    969.18
+   ],
+   "wer": {
+    "ref_words": 3055,
+    "hyp_words": 2690,
+    "sub": 99,
+    "del": 388,
+    "ins": 23,
+    "errors": 510,
+    "wer": 0.16693944353518822
+   },
+   "wer_full_file": {
+    "ref_words": 3055,
+    "hyp_words": 2690,
+    "sub": 99,
+    "del": 388,
+    "ins": 23,
+    "errors": 510,
+    "wer": 0.16693944353518822
+   },
+   "cpwer": {
+    "ref_words": 3050,
+    "errors": 625,
+    "cpwer": 0.20491803278688525,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "D": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.22781276291971359,
+    "miss": 0.21897866047981912,
+    "false_alarm": 0.005851158758891164,
+    "confusion": 0.0029829436810032937,
+    "ref_speech_s": 784.4600000000011
+   },
+   "der_turns_no_collar": {
+    "der": 0.25300126916754856,
+    "miss": 0.22965690864074015,
+    "false_alarm": 0.016530387200132068,
+    "confusion": 0.006813973326676362,
+    "ref_speech_s": 961.2600000000007
+   },
+   "der_transcript": {
+    "der": 0.31042373097417414,
+    "miss": 0.30914896871733505,
+    "false_alarm": 0.0004589144124621289,
+    "confusion": 0.0008158478443769328,
+    "ref_speech_s": 784.460000000001
+   },
+   "der_turns_no_overlap": {
+    "der": 0.1969505340078683,
+    "miss": 0.18770200955592942,
+    "false_alarm": 0.007974985947161001,
+    "confusion": 0.0012735385047778804,
+    "ref_speech_s": 569.28
+   },
+   "speaker_accuracy": {
+    "matched_words": 2577,
+    "right_speaker": 2450,
+    "accuracy": 0.9507178890182383
+   },
+   "unmatched_profile": {
+    "ref_tokens": 3070,
+    "unmatched_ref_tokens": 493,
+    "unmatched_in_overlap": 377,
+    "all_ref_in_overlap": 994,
+    "top_unmatched": [
+     [
+      "yeah",
+      26
+     ],
+     [
+      "it",
+      18
+     ],
+     [
+      "is",
+      16
+     ],
+     [
+      "i",
+      14
+     ],
+     [
+      "right",
+      12
+     ],
+     [
+      "the",
+      11
+     ],
+     [
+      "kay",
+      11
+     ],
+     [
+      "we",
+      11
+     ],
+     [
+      "okay",
+      10
+     ],
+     [
+      "alright",
+      10
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1009a",
+   "stack": "decided",
+   "duration_s": 838.8333125,
+   "uem": [
+    54.95,
+    805.72
+   ],
+   "wer": {
+    "ref_words": 1951,
+    "hyp_words": 1708,
+    "sub": 57,
+    "del": 253,
+    "ins": 10,
+    "errors": 320,
+    "wer": 0.16401845207585852
+   },
+   "wer_full_file": {
+    "ref_words": 1951,
+    "hyp_words": 1742,
+    "sub": 58,
+    "del": 252,
+    "ins": 43,
+    "errors": 353,
+    "wer": 0.18093285494618144
+   },
+   "cpwer": {
+    "ref_words": 1951,
+    "errors": 562,
+    "cpwer": 0.28805740645822653,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_01",
+     "D": "SPEAKER_00",
+     "C": "SPEAKER_03",
+     "B": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.24835373182333761,
+    "miss": 0.167504612936537,
+    "false_alarm": 0.00868417043319253,
+    "confusion": 0.0721649484536081,
+    "ref_speech_s": 590.7300000000001
+   },
+   "der_turns_no_collar": {
+    "der": 0.26697801408248484,
+    "miss": 0.17532691478660903,
+    "false_alarm": 0.020980025865785377,
+    "confusion": 0.07067107343009042,
+    "ref_speech_s": 695.8999999999996
+   },
+   "der_transcript": {
+    "der": 0.3118345098437516,
+    "miss": 0.24436713896365378,
+    "false_alarm": 0.01058859377380521,
+    "confusion": 0.0568787771062926,
+    "ref_speech_s": 590.7300000000001
+   },
+   "der_turns_no_overlap": {
+    "der": 0.22153150901745308,
+    "miss": 0.1588987463034711,
+    "false_alarm": 0.010121204548294058,
+    "confusion": 0.052511558165687935,
+    "ref_speech_s": 480.18000000000023
+   },
+   "speaker_accuracy": {
+    "matched_words": 1648,
+    "right_speaker": 1482,
+    "accuracy": 0.8992718446601942
+   },
+   "unmatched_profile": {
+    "ref_tokens": 1962,
+    "unmatched_ref_tokens": 314,
+    "unmatched_in_overlap": 238,
+    "all_ref_in_overlap": 538,
+    "top_unmatched": [
+     [
+      "yeah",
+      36
+     ],
+     [
+      "i",
+      14
+     ],
+     [
+      "yes",
+      14
+     ],
+     [
+      "okay",
+      12
+     ],
+     [
+      "it",
+      10
+     ],
+     [
+      "is",
+      8
+     ],
+     [
+      "so",
+      7
+     ],
+     [
+      "or",
+      7
+     ],
+     [
+      "a",
+      7
+     ],
+     [
+      "that",
+      6
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1009b",
+   "stack": "decided",
+   "duration_s": 2052.3333125,
+   "uem": [
+    37.32,
+    2026.9
+   ],
+   "wer": {
+    "ref_words": 5980,
+    "hyp_words": 5447,
+    "sub": 133,
+    "del": 576,
+    "ins": 43,
+    "errors": 752,
+    "wer": 0.12575250836120402
+   },
+   "wer_full_file": {
+    "ref_words": 5980,
+    "hyp_words": 5448,
+    "sub": 133,
+    "del": 576,
+    "ins": 44,
+    "errors": 753,
+    "wer": 0.12591973244147156
+   },
+   "cpwer": {
+    "ref_words": 5979,
+    "errors": 983,
+    "cpwer": 0.1644087640073591,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.12682886357264286,
+    "miss": 0.11741347050644628,
+    "false_alarm": 0.00433148134373164,
+    "confusion": 0.005083911722464943,
+    "ref_speech_s": 1747.669999999998
+   },
+   "der_turns_no_collar": {
+    "der": 0.14977533699450968,
+    "miss": 0.12503971315753826,
+    "false_alarm": 0.0153103677816614,
+    "confusion": 0.009425256055310015,
+    "ref_speech_s": 1982.97
+   },
+   "der_transcript": {
+    "der": 0.18666281391795944,
+    "miss": 0.18290352297630552,
+    "false_alarm": 0.0006809065784731497,
+    "confusion": 0.003078384363180746,
+    "ref_speech_s": 1747.669999999998
+   },
+   "der_turns_no_overlap": {
+    "der": 0.11369748342275708,
+    "miss": 0.107597189448569,
+    "false_alarm": 0.004360177702782714,
+    "confusion": 0.00174011627140537,
+    "ref_speech_s": 1517.1400000000003
+   },
+   "speaker_accuracy": {
+    "matched_words": 5271,
+    "right_speaker": 5029,
+    "accuracy": 0.9540884082716752
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6000,
+    "unmatched_ref_tokens": 729,
+    "unmatched_in_overlap": 495,
+    "all_ref_in_overlap": 1134,
+    "top_unmatched": [
+     [
+      "yeah",
+      107
+     ],
+     [
+      "a",
+      30
+     ],
+     [
+      "okay",
+      28
+     ],
+     [
+      "t",
+      26
+     ],
+     [
+      "and",
+      23
+     ],
+     [
+      "it",
+      22
+     ],
+     [
+      "yes",
+      22
+     ],
+     [
+      "v",
+      22
+     ],
+     [
+      "is",
+      20
+     ],
+     [
+      "i",
+      17
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1009c",
+   "stack": "decided",
+   "duration_s": 1820.8333125,
+   "uem": [
+    40.24,
+    1789.19
+   ],
+   "wer": {
+    "ref_words": 4240,
+    "hyp_words": 3981,
+    "sub": 130,
+    "del": 282,
+    "ins": 23,
+    "errors": 435,
+    "wer": 0.10259433962264151
+   },
+   "wer_full_file": {
+    "ref_words": 4240,
+    "hyp_words": 3981,
+    "sub": 130,
+    "del": 282,
+    "ins": 23,
+    "errors": 435,
+    "wer": 0.10259433962264151
+   },
+   "cpwer": {
+    "ref_words": 4242,
+    "errors": 522,
+    "cpwer": 0.12305516265912306,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_03",
+     "D": "SPEAKER_02",
+     "B": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.13475986325163533,
+    "miss": 0.12502757023517522,
+    "false_alarm": 0.007261310688980988,
+    "confusion": 0.0024709823274791202,
+    "ref_speech_s": 1450.839999999998
+   },
+   "der_turns_no_collar": {
+    "der": 0.15311306762599156,
+    "miss": 0.12954653034175906,
+    "false_alarm": 0.018915080942915163,
+    "confusion": 0.004651456341317328,
+    "ref_speech_s": 1584.4499999999982
+   },
+   "der_transcript": {
+    "der": 0.16804058338617633,
+    "miss": 0.1645426097984615,
+    "false_alarm": 0.0008788012461746544,
+    "confusion": 0.0026191723415401724,
+    "ref_speech_s": 1450.8399999999983
+   },
+   "der_turns_no_overlap": {
+    "der": 0.12645774466992232,
+    "miss": 0.1175479798906473,
+    "false_alarm": 0.0069905691534265044,
+    "confusion": 0.0019191956258485104,
+    "ref_speech_s": 1362.5500000000002
+   },
+   "speaker_accuracy": {
+    "matched_words": 3840,
+    "right_speaker": 3762,
+    "accuracy": 0.9796875
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4252,
+    "unmatched_ref_tokens": 412,
+    "unmatched_in_overlap": 163,
+    "all_ref_in_overlap": 382,
+    "top_unmatched": [
+     [
+      "yeah",
+      25
+     ],
+     [
+      "a",
+      23
+     ],
+     [
+      "i",
+      15
+     ],
+     [
+      "and",
+      12
+     ],
+     [
+      "d",
+      11
+     ],
+     [
+      "t",
+      11
+     ],
+     [
+      "okay",
+      10
+     ],
+     [
+      "v",
+      10
+     ],
+     [
+      "th",
+      8
+     ],
+     [
+      "is",
+      8
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1009d",
+   "stack": "decided",
+   "duration_s": 1944.5,
+   "uem": [
+    39.38,
+    1925.75
+   ],
+   "wer": {
+    "ref_words": 4548,
+    "hyp_words": 4209,
+    "sub": 105,
+    "del": 379,
+    "ins": 40,
+    "errors": 524,
+    "wer": 0.11521547933157432
+   },
+   "wer_full_file": {
+    "ref_words": 4548,
+    "hyp_words": 4224,
+    "sub": 105,
+    "del": 379,
+    "ins": 55,
+    "errors": 539,
+    "wer": 0.11851363236587512
+   },
+   "cpwer": {
+    "ref_words": 4549,
+    "errors": 696,
+    "cpwer": 0.15300065948560124,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03",
+     "D": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.16881175422493527,
+    "miss": 0.16078033043572224,
+    "false_alarm": 0.003290184115329102,
+    "confusion": 0.004741239673883933,
+    "ref_speech_s": 1481.68
+   },
+   "der_turns_no_collar": {
+    "der": 0.195789715863341,
+    "miss": 0.17087311630047325,
+    "false_alarm": 0.015667778672496305,
+    "confusion": 0.009248820890371422,
+    "ref_speech_s": 1738.599999999998
+   },
+   "der_transcript": {
+    "der": 0.22573362669402317,
+    "miss": 0.22190688947681006,
+    "false_alarm": 0.0007963932833001622,
+    "confusion": 0.0030303439339129383,
+    "ref_speech_s": 1481.68
+   },
+   "der_turns_no_overlap": {
+    "der": 0.14682626496234197,
+    "miss": 0.14087648842079079,
+    "false_alarm": 0.0037464449792173242,
+    "confusion": 0.0022033315623338524,
+    "ref_speech_s": 1279.88
+   },
+   "speaker_accuracy": {
+    "matched_words": 4082,
+    "right_speaker": 3905,
+    "accuracy": 0.9566389024987751
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4586,
+    "unmatched_ref_tokens": 504,
+    "unmatched_in_overlap": 333,
+    "all_ref_in_overlap": 888,
+    "top_unmatched": [
+     [
+      "yeah",
+      72
+     ],
+     [
+      "yes",
+      42
+     ],
+     [
+      "okay",
+      13
+     ],
+     [
+      "it",
+      12
+     ],
+     [
+      "i",
+      12
+     ],
+     [
+      "is",
+      11
+     ],
+     [
+      "we",
+      10
+     ],
+     [
+      "f",
+      7
+     ],
+     [
+      "s",
+      7
+     ],
+     [
+      "that",
+      7
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1006a",
+   "stack": "decided",
+   "duration_s": 850.666625,
+   "uem": [
+    19.68,
+    820.5699999999999
+   ],
+   "wer": {
+    "ref_words": 1790,
+    "hyp_words": 1459,
+    "sub": 60,
+    "del": 357,
+    "ins": 26,
+    "errors": 443,
+    "wer": 0.24748603351955306
+   },
+   "wer_full_file": {
+    "ref_words": 1790,
+    "hyp_words": 1459,
+    "sub": 60,
+    "del": 357,
+    "ins": 26,
+    "errors": 443,
+    "wer": 0.24748603351955306
+   },
+   "cpwer": {
+    "ref_words": 1792,
+    "errors": 532,
+    "cpwer": 0.296875,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_01",
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.35020381892297914,
+    "miss": 0.3426803976256889,
+    "false_alarm": 0.004155045412286965,
+    "confusion": 0.0033683758850032493,
+    "ref_speech_s": 699.149999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.3623466841605855,
+    "miss": 0.339585066129354,
+    "false_alarm": 0.015393085997446564,
+    "confusion": 0.0073685320337849285,
+    "ref_speech_s": 853.6299999999991
+   },
+   "der_transcript": {
+    "der": 0.4559608095544591,
+    "miss": 0.43818350854609167,
+    "false_alarm": 0.012236286919831455,
+    "confusion": 0.00554101408853604,
+    "ref_speech_s": 699.149999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.30100223195124143,
+    "miss": 0.29306163619194786,
+    "false_alarm": 0.0058266804017521445,
+    "confusion": 0.0021139153575413876,
+    "ref_speech_s": 465.9600000000001
+   },
+   "speaker_accuracy": {
+    "matched_words": 1379,
+    "right_speaker": 1292,
+    "accuracy": 0.9369108049311095
+   },
+   "unmatched_profile": {
+    "ref_tokens": 1803,
+    "unmatched_ref_tokens": 424,
+    "unmatched_in_overlap": 314,
+    "all_ref_in_overlap": 645,
+    "top_unmatched": [
+     [
+      "yeah",
+      67
+     ],
+     [
+      "okay",
+      14
+     ],
+     [
+      "is",
+      13
+     ],
+     [
+      "a",
+      11
+     ],
+     [
+      "it",
+      11
+     ],
+     [
+      "you",
+      9
+     ],
+     [
+      "huh",
+      7
+     ],
+     [
+      "no",
+      6
+     ],
+     [
+      "that",
+      6
+     ],
+     [
+      "the",
+      6
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1006b",
+   "stack": "decided",
+   "duration_s": 2160.128,
+   "uem": [
+    25.59,
+    2135.61
+   ],
+   "wer": {
+    "ref_words": 5104,
+    "hyp_words": 4541,
+    "sub": 165,
+    "del": 603,
+    "ins": 40,
+    "errors": 808,
+    "wer": 0.15830721003134796
+   },
+   "wer_full_file": {
+    "ref_words": 5104,
+    "hyp_words": 4543,
+    "sub": 165,
+    "del": 603,
+    "ins": 42,
+    "errors": 810,
+    "wer": 0.15869905956112854
+   },
+   "cpwer": {
+    "ref_words": 5101,
+    "errors": 937,
+    "cpwer": 0.18368947265242108,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.26049981309233466,
+    "miss": 0.2540350067066887,
+    "false_alarm": 0.0037683884161229214,
+    "confusion": 0.0026964179695229853,
+    "ref_speech_s": 1819.0800000000004
+   },
+   "der_turns_no_collar": {
+    "der": 0.27515388542640196,
+    "miss": 0.2579447264740742,
+    "false_alarm": 0.011800290913294775,
+    "confusion": 0.0054088680390329885,
+    "ref_speech_s": 2076.22
+   },
+   "der_transcript": {
+    "der": 0.31963410075422855,
+    "miss": 0.31817732040372154,
+    "false_alarm": 0.000283110143589079,
+    "confusion": 0.0011736702069179337,
+    "ref_speech_s": 1819.0800000000004
+   },
+   "der_turns_no_overlap": {
+    "der": 0.23002187578245661,
+    "miss": 0.22371941014456612,
+    "false_alarm": 0.004226901941146783,
+    "confusion": 0.00207556369674373,
+    "ref_speech_s": 1517.660000000001
+   },
+   "speaker_accuracy": {
+    "matched_words": 4351,
+    "right_speaker": 4200,
+    "accuracy": 0.9652953344058837
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5126,
+    "unmatched_ref_tokens": 775,
+    "unmatched_in_overlap": 492,
+    "all_ref_in_overlap": 1082,
+    "top_unmatched": [
+     [
+      "yeah",
+      76
+     ],
+     [
+      "okay",
+      44
+     ],
+     [
+      "it",
+      29
+     ],
+     [
+      "you",
+      20
+     ],
+     [
+      "i",
+      20
+     ],
+     [
+      "is",
+      18
+     ],
+     [
+      "v",
+      18
+     ],
+     [
+      "a",
+      17
+     ],
+     [
+      "t",
+      17
+     ],
+     [
+      "the",
+      16
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1006c",
+   "stack": "decided",
+   "duration_s": 1950.166625,
+   "uem": [
+    24.28,
+    1921.25
+   ],
+   "wer": {
+    "ref_words": 4576,
+    "hyp_words": 4030,
+    "sub": 155,
+    "del": 597,
+    "ins": 51,
+    "errors": 803,
+    "wer": 0.17548076923076922
+   },
+   "wer_full_file": {
+    "ref_words": 4576,
+    "hyp_words": 4030,
+    "sub": 155,
+    "del": 597,
+    "ins": 51,
+    "errors": 803,
+    "wer": 0.17548076923076922
+   },
+   "cpwer": {
+    "ref_words": 4578,
+    "errors": 983,
+    "cpwer": 0.2147225862822193,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_02",
+     "B": "SPEAKER_01",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2878526277977019,
+    "miss": 0.27993244378523363,
+    "false_alarm": 0.003977473536619791,
+    "confusion": 0.003942710475848408,
+    "ref_speech_s": 1725.9699999999984
+   },
+   "der_turns_no_collar": {
+    "der": 0.30309602040867445,
+    "miss": 0.28508747653958083,
+    "false_alarm": 0.01118552473344365,
+    "confusion": 0.006823019135649961,
+    "ref_speech_s": 1987.3899999999994
+   },
+   "der_transcript": {
+    "der": 0.3751948179864073,
+    "miss": 0.3734305926522474,
+    "false_alarm": 0.00031576446867569364,
+    "confusion": 0.0014484608654841895,
+    "ref_speech_s": 1725.9699999999984
+   },
+   "der_turns_no_overlap": {
+    "der": 0.23445166734381354,
+    "miss": 0.22852142388348962,
+    "false_alarm": 0.004656686564364989,
+    "confusion": 0.0012735568959589111,
+    "ref_speech_s": 1279.8799999999983
+   },
+   "speaker_accuracy": {
+    "matched_words": 3823,
+    "right_speaker": 3638,
+    "accuracy": 0.9516086842793617
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4584,
+    "unmatched_ref_tokens": 761,
+    "unmatched_in_overlap": 527,
+    "all_ref_in_overlap": 1220,
+    "top_unmatched": [
+     [
+      "yeah",
+      98
+     ],
+     [
+      "okay",
+      38
+     ],
+     [
+      "is",
+      22
+     ],
+     [
+      "l",
+      21
+     ],
+     [
+      "it",
+      20
+     ],
+     [
+      "so",
+      16
+     ],
+     [
+      "i",
+      16
+     ],
+     [
+      "the",
+      15
+     ],
+     [
+      "d",
+      15
+     ],
+     [
+      "you",
+      15
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1006d",
+   "stack": "decided",
+   "duration_s": 1839.166625,
+   "uem": [
+    31.66,
+    1810.0300000000002
+   ],
+   "wer": {
+    "ref_words": 4771,
+    "hyp_words": 3774,
+    "sub": 316,
+    "del": 1105,
+    "ins": 108,
+    "errors": 1529,
+    "wer": 0.3204778872353804
+   },
+   "wer_full_file": {
+    "ref_words": 4771,
+    "hyp_words": 3784,
+    "sub": 317,
+    "del": 1103,
+    "ins": 116,
+    "errors": 1536,
+    "wer": 0.32194508488786416
+   },
+   "cpwer": {
+    "ref_words": 4772,
+    "errors": 1770,
+    "cpwer": 0.3709136630343671,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_01",
+     "D": "SPEAKER_00",
+     "B": "SPEAKER_03",
+     "C": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.322388104626312,
+    "miss": 0.3048279806158364,
+    "false_alarm": 0.00753995725852618,
+    "confusion": 0.010020166751949435,
+    "ref_speech_s": 1661.1499999999974
+   },
+   "der_turns_no_collar": {
+    "der": 0.3406034569365951,
+    "miss": 0.3068904314712299,
+    "false_alarm": 0.018691186390404513,
+    "confusion": 0.015021839074960736,
+    "ref_speech_s": 2090.2899999999945
+   },
+   "der_transcript": {
+    "der": 0.4646540047557393,
+    "miss": 0.45919393191463553,
+    "false_alarm": 0.0009270685970563042,
+    "confusion": 0.004533004244047481,
+    "ref_speech_s": 1661.1499999999974
+   },
+   "der_turns_no_overlap": {
+    "der": 0.24688016839572807,
+    "miss": 0.22576626500848102,
+    "false_alarm": 0.011894022381168216,
+    "confusion": 0.009219881006078845,
+    "ref_speech_s": 931.1400000000009
+   },
+   "speaker_accuracy": {
+    "matched_words": 3376,
+    "right_speaker": 3051,
+    "accuracy": 0.9037322274881516
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4817,
+    "unmatched_ref_tokens": 1441,
+    "unmatched_in_overlap": 1086,
+    "all_ref_in_overlap": 2275,
+    "top_unmatched": [
+     [
+      "yeah",
+      165
+     ],
+     [
+      "is",
+      68
+     ],
+     [
+      "it",
+      63
+     ],
+     [
+      "okay",
+      54
+     ],
+     [
+      "0",
+      37
+     ],
+     [
+      "you",
+      33
+     ],
+     [
+      "and",
+      31
+     ],
+     [
+      "d",
+      31
+     ],
+     [
+      "that",
+      28
+     ],
+     [
+      "so",
+      27
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1008a",
+   "stack": "decided",
+   "duration_s": 943.8333125,
+   "uem": [
+    34.29,
+    903.5
+   ],
+   "wer": {
+    "ref_words": 2421,
+    "hyp_words": 2334,
+    "sub": 47,
+    "del": 103,
+    "ins": 16,
+    "errors": 166,
+    "wer": 0.06856670797191243
+   },
+   "wer_full_file": {
+    "ref_words": 2421,
+    "hyp_words": 2334,
+    "sub": 47,
+    "del": 103,
+    "ins": 16,
+    "errors": 166,
+    "wer": 0.06856670797191243
+   },
+   "cpwer": {
+    "ref_words": 2421,
+    "errors": 212,
+    "cpwer": 0.0875671210243701,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "C": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.14204402603570185,
+    "miss": 0.14060535799089366,
+    "false_alarm": 0.001438668044808206,
+    "confusion": 0.0,
+    "ref_speech_s": 715.9399999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.15875119464797638,
+    "miss": 0.1489773813316344,
+    "false_alarm": 0.008971009875755522,
+    "confusion": 0.0008028034405864397,
+    "ref_speech_s": 784.7500000000001
+   },
+   "der_transcript": {
+    "der": 0.15334385563036,
+    "miss": 0.15154202866161984,
+    "false_alarm": 0.0004050618766935666,
+    "confusion": 0.0013967650920465814,
+    "ref_speech_s": 715.9399999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.1362167300380228,
+    "miss": 0.13471044164960513,
+    "false_alarm": 0.001506288388417647,
+    "confusion": 0.0,
+    "ref_speech_s": 683.8
+   },
+   "speaker_accuracy": {
+    "matched_words": 2272,
+    "right_speaker": 2233,
+    "accuracy": 0.9828345070422535
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2421,
+    "unmatched_ref_tokens": 149,
+    "unmatched_in_overlap": 66,
+    "all_ref_in_overlap": 192,
+    "top_unmatched": [
+     [
+      "okay",
+      8
+     ],
+     [
+      "is",
+      7
+     ],
+     [
+      "yes",
+      7
+     ],
+     [
+      "yeah",
+      7
+     ],
+     [
+      "that",
+      6
+     ],
+     [
+      "th",
+      6
+     ],
+     [
+      "it",
+      5
+     ],
+     [
+      "a",
+      5
+     ],
+     [
+      "are",
+      5
+     ],
+     [
+      "and",
+      4
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1008b",
+   "stack": "decided",
+   "duration_s": 1768.5,
+   "uem": [
+    34.48,
+    1736.11
+   ],
+   "wer": {
+    "ref_words": 4239,
+    "hyp_words": 4041,
+    "sub": 118,
+    "del": 244,
+    "ins": 46,
+    "errors": 408,
+    "wer": 0.09624911535739561
+   },
+   "wer_full_file": {
+    "ref_words": 4239,
+    "hyp_words": 4092,
+    "sub": 118,
+    "del": 244,
+    "ins": 97,
+    "errors": 459,
+    "wer": 0.10828025477707007
+   },
+   "cpwer": {
+    "ref_words": 4240,
+    "errors": 452,
+    "cpwer": 0.10660377358490566,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_02",
+     "C": "SPEAKER_03",
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.13923077508581996,
+    "miss": 0.13655150366496874,
+    "false_alarm": 0.002302498877294047,
+    "confusion": 0.00037677254355719274,
+    "ref_speech_s": 1313.7900000000009
+   },
+   "der_turns_no_collar": {
+    "der": 0.15448901290547545,
+    "miss": 0.1450017439832571,
+    "false_alarm": 0.008531566096965634,
+    "confusion": 0.0009557028252527319,
+    "ref_speech_s": 1433.5000000000002
+   },
+   "der_transcript": {
+    "der": 0.17122980080530298,
+    "miss": 0.1706246812656507,
+    "false_alarm": 0.000529003874287275,
+    "confusion": 7.611566536501951e-05,
+    "ref_speech_s": 1313.7900000000009
+   },
+   "der_turns_no_overlap": {
+    "der": 0.13135710901635214,
+    "miss": 0.12882896864942445,
+    "false_alarm": 0.0024709611017628775,
+    "confusion": 5.717926516479887e-05,
+    "ref_speech_s": 1224.2199999999991
+   },
+   "speaker_accuracy": {
+    "matched_words": 3880,
+    "right_speaker": 3834,
+    "accuracy": 0.9881443298969073
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4253,
+    "unmatched_ref_tokens": 373,
+    "unmatched_in_overlap": 163,
+    "all_ref_in_overlap": 419,
+    "top_unmatched": [
+     [
+      "i",
+      16
+     ],
+     [
+      "t",
+      14
+     ],
+     [
+      "yeah",
+      14
+     ],
+     [
+      "yep",
+      12
+     ],
+     [
+      "the",
+      12
+     ],
+     [
+      "s",
+      11
+     ],
+     [
+      "v",
+      10
+     ],
+     [
+      "sure",
+      9
+     ],
+     [
+      "th",
+      9
+     ],
+     [
+      "a",
+      8
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1008c",
+   "stack": "decided",
+   "duration_s": 1546.3333125,
+   "uem": [
+    26.78,
+    1515.6
+   ],
+   "wer": {
+    "ref_words": 4032,
+    "hyp_words": 3744,
+    "sub": 113,
+    "del": 325,
+    "ins": 37,
+    "errors": 475,
+    "wer": 0.11780753968253968
+   },
+   "wer_full_file": {
+    "ref_words": 4032,
+    "hyp_words": 3744,
+    "sub": 113,
+    "del": 325,
+    "ins": 37,
+    "errors": 475,
+    "wer": 0.11780753968253968
+   },
+   "cpwer": {
+    "ref_words": 4033,
+    "errors": 556,
+    "cpwer": 0.13786263327547732,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.1777910466400486,
+    "miss": 0.17596852938077132,
+    "false_alarm": 0.001307373194556321,
+    "confusion": 0.0005151440647209799,
+    "ref_speech_s": 1281.1949999999995
+   },
+   "der_turns_no_collar": {
+    "der": 0.19058761139318722,
+    "miss": 0.18089859860469423,
+    "false_alarm": 0.00749608533784229,
+    "confusion": 0.002192927450650708,
+    "ref_speech_s": 1395.3949999999984
+   },
+   "der_transcript": {
+    "der": 0.22656972591994035,
+    "miss": 0.22607799749452498,
+    "false_alarm": 0.000117078196527443,
+    "confusion": 0.00037465022888793294,
+    "ref_speech_s": 1281.1949999999995
+   },
+   "der_turns_no_overlap": {
+    "der": 0.15833948422017774,
+    "miss": 0.1567782773043444,
+    "false_alarm": 0.0013420116755012454,
+    "confusion": 0.0002191952403320807,
+    "ref_speech_s": 1117.7250000000008
+   },
+   "speaker_accuracy": {
+    "matched_words": 3594,
+    "right_speaker": 3514,
+    "accuracy": 0.9777406789092933
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4036,
+    "unmatched_ref_tokens": 442,
+    "unmatched_in_overlap": 248,
+    "all_ref_in_overlap": 574,
+    "top_unmatched": [
+     [
+      "yeah",
+      23
+     ],
+     [
+      "the",
+      21
+     ],
+     [
+      "it",
+      20
+     ],
+     [
+      "is",
+      17
+     ],
+     [
+      "you",
+      11
+     ],
+     [
+      "yes",
+      10
+     ],
+     [
+      "and",
+      8
+     ],
+     [
+      "to",
+      8
+     ],
+     [
+      "th",
+      7
+     ],
+     [
+      "no",
+      7
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1008d",
+   "stack": "decided",
+   "duration_s": 1480.8333125,
+   "uem": [
+    30.61,
+    1440.42
+   ],
+   "wer": {
+    "ref_words": 4155,
+    "hyp_words": 3747,
+    "sub": 122,
+    "del": 443,
+    "ins": 35,
+    "errors": 600,
+    "wer": 0.1444043321299639
+   },
+   "wer_full_file": {
+    "ref_words": 4155,
+    "hyp_words": 3747,
+    "sub": 122,
+    "del": 443,
+    "ins": 35,
+    "errors": 600,
+    "wer": 0.1444043321299639
+   },
+   "cpwer": {
+    "ref_words": 4154,
+    "errors": 763,
+    "cpwer": 0.1836783822821377,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "C": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.1567714297832657,
+    "miss": 0.15190651906519323,
+    "false_alarm": 0.0027187513254438877,
+    "confusion": 0.002146159392628571,
+    "ref_speech_s": 1178.8500000000008
+   },
+   "der_turns_no_collar": {
+    "der": 0.17948964141955365,
+    "miss": 0.16307840023634776,
+    "false_alarm": 0.011824661176558423,
+    "confusion": 0.004586580006647479,
+    "ref_speech_s": 1353.949999999999
+   },
+   "der_transcript": {
+    "der": 0.21021334351274681,
+    "miss": 0.20832591084531665,
+    "false_alarm": 0.0002375196165755975,
+    "confusion": 0.0016499130508545736,
+    "ref_speech_s": 1178.8500000000006
+   },
+   "der_turns_no_overlap": {
+    "der": 0.14029445681565333,
+    "miss": 0.13622852711945535,
+    "false_alarm": 0.0027934627008107476,
+    "confusion": 0.0012724669953872445,
+    "ref_speech_s": 1005.9200000000001
+   },
+   "speaker_accuracy": {
+    "matched_words": 3605,
+    "right_speaker": 3438,
+    "accuracy": 0.9536754507628294
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4188,
+    "unmatched_ref_tokens": 583,
+    "unmatched_in_overlap": 363,
+    "all_ref_in_overlap": 920,
+    "top_unmatched": [
+     [
+      "yeah",
+      40
+     ],
+     [
+      "yes",
+      34
+     ],
+     [
+      "is",
+      20
+     ],
+     [
+      "it",
+      17
+     ],
+     [
+      "the",
+      14
+     ],
+     [
+      "that",
+      12
+     ],
+     [
+      "i",
+      11
+     ],
+     [
+      "to",
+      11
+     ],
+     [
+      "a",
+      11
+     ],
+     [
+      "not",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1000a",
+   "stack": "decided",
+   "duration_s": 1582.6666875,
+   "uem": [
+    37.25,
+    1514.6499999999999
+   ],
+   "wer": {
+    "ref_words": 2724,
+    "hyp_words": 2381,
+    "sub": 127,
+    "del": 394,
+    "ins": 51,
+    "errors": 572,
+    "wer": 0.20998531571218795
+   },
+   "wer_full_file": {
+    "ref_words": 2724,
+    "hyp_words": 2422,
+    "sub": 130,
+    "del": 389,
+    "ins": 87,
+    "errors": 606,
+    "wer": 0.22246696035242292
+   },
+   "cpwer": {
+    "ref_words": 2720,
+    "errors": 608,
+    "cpwer": 0.2235294117647059,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "C": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "A": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.29471947894898926,
+    "miss": 0.28833363388529,
+    "false_alarm": 0.005240211730012078,
+    "confusion": 0.0011456333336871533,
+    "ref_speech_s": 942.7099999999957
+   },
+   "der_turns_no_collar": {
+    "der": 0.30663141858589665,
+    "miss": 0.2880813692983259,
+    "false_alarm": 0.0152791468769611,
+    "confusion": 0.003270902410609616,
+    "ref_speech_s": 1115.8999999999987
+   },
+   "der_transcript": {
+    "der": 0.38055711724708446,
+    "miss": 0.36810896245929153,
+    "false_alarm": 0.011668487657922668,
+    "confusion": 0.0007796671298702857,
+    "ref_speech_s": 942.7099999999957
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2815593522728691,
+    "miss": 0.27537075811827194,
+    "false_alarm": 0.005154064401025764,
+    "confusion": 0.0010345297535714127,
+    "ref_speech_s": 807.1299999999989
+   },
+   "speaker_accuracy": {
+    "matched_words": 2209,
+    "right_speaker": 2144,
+    "accuracy": 0.9705749207786328
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2745,
+    "unmatched_ref_tokens": 536,
+    "unmatched_in_overlap": 272,
+    "all_ref_in_overlap": 584,
+    "top_unmatched": [
+     [
+      "yeah",
+      43
+     ],
+     [
+      "so",
+      21
+     ],
+     [
+      "i",
+      18
+     ],
+     [
+      "a",
+      18
+     ],
+     [
+      "yes",
+      17
+     ],
+     [
+      "it",
+      15
+     ],
+     [
+      "you",
+      13
+     ],
+     [
+      "to",
+      12
+     ],
+     [
+      "0",
+      12
+     ],
+     [
+      "w",
+      12
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1000b",
+   "stack": "decided",
+   "duration_s": 2343.6666875,
+   "uem": [
+    202.26,
+    2309.24
+   ],
+   "wer": {
+    "ref_words": 5477,
+    "hyp_words": 4918,
+    "sub": 194,
+    "del": 612,
+    "ins": 53,
+    "errors": 859,
+    "wer": 0.15683768486397662
+   },
+   "wer_full_file": {
+    "ref_words": 5477,
+    "hyp_words": 5090,
+    "sub": 202,
+    "del": 606,
+    "ins": 219,
+    "errors": 1027,
+    "wer": 0.18751141135658206
+   },
+   "cpwer": {
+    "ref_words": 5474,
+    "errors": 1050,
+    "cpwer": 0.1918158567774936,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "C": "SPEAKER_01",
+     "B": "SPEAKER_00",
+     "A": "SPEAKER_03",
+     "D": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.23328469729823345,
+    "miss": 0.2299247548283411,
+    "false_alarm": 0.003157140069588457,
+    "confusion": 0.00020280240030387523,
+    "ref_speech_s": 1824.4359999999974
+   },
+   "der_turns_no_collar": {
+    "der": 0.24868422500481865,
+    "miss": 0.2306095120449436,
+    "false_alarm": 0.014725771966779934,
+    "confusion": 0.0033489409930951186,
+    "ref_speech_s": 2090.2129999999956
+   },
+   "der_transcript": {
+    "der": 0.2886985347800628,
+    "miss": 0.28736935688618226,
+    "false_alarm": 0.000646775222589373,
+    "confusion": 0.000682402671291171,
+    "ref_speech_s": 1824.4359999999974
+   },
+   "der_turns_no_overlap": {
+    "der": 0.21538368376532466,
+    "miss": 0.21163367351508647,
+    "false_alarm": 0.0035828525183098535,
+    "confusion": 0.00016715773192833408,
+    "ref_speech_s": 1585.3289999999988
+   },
+   "speaker_accuracy": {
+    "matched_words": 4699,
+    "right_speaker": 4511,
+    "accuracy": 0.9599914875505426
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5539,
+    "unmatched_ref_tokens": 840,
+    "unmatched_in_overlap": 465,
+    "all_ref_in_overlap": 1000,
+    "top_unmatched": [
+     [
+      "yeah",
+      63
+     ],
+     [
+      "is",
+      27
+     ],
+     [
+      "i",
+      26
+     ],
+     [
+      "v",
+      26
+     ],
+     [
+      "a",
+      21
+     ],
+     [
+      "t",
+      21
+     ],
+     [
+      "okay",
+      20
+     ],
+     [
+      "yes",
+      20
+     ],
+     [
+      "it",
+      20
+     ],
+     [
+      "that",
+      19
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1000c",
+   "stack": "decided",
+   "duration_s": 2114.304,
+   "uem": [
+    12.73,
+    2082.9900000000002
+   ],
+   "wer": {
+    "ref_words": 5283,
+    "hyp_words": 4879,
+    "sub": 225,
+    "del": 496,
+    "ins": 92,
+    "errors": 813,
+    "wer": 0.15388983532084044
+   },
+   "wer_full_file": {
+    "ref_words": 5283,
+    "hyp_words": 4879,
+    "sub": 225,
+    "del": 496,
+    "ins": 92,
+    "errors": 813,
+    "wer": 0.15388983532084044
+   },
+   "cpwer": {
+    "ref_words": 5285,
+    "errors": 958,
+    "cpwer": 0.18126773888363293,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.21132968331403154,
+    "miss": 0.2074456884146994,
+    "false_alarm": 0.0031381976859812598,
+    "confusion": 0.0007457972133508675,
+    "ref_speech_s": 1709.5799999999988
+   },
+   "der_turns_no_collar": {
+    "der": 0.22563197158806875,
+    "miss": 0.2113290538540836,
+    "false_alarm": 0.01184340779899387,
+    "confusion": 0.002459509934991275,
+    "ref_speech_s": 1959.74
+   },
+   "der_transcript": {
+    "der": 0.2557967453994552,
+    "miss": 0.2540507025117283,
+    "false_alarm": 0.0006639057546298704,
+    "confusion": 0.0010821371330969989,
+    "ref_speech_s": 1709.5799999999988
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2036697067893178,
+    "miss": 0.19962238018084036,
+    "false_alarm": 0.003488736737573736,
+    "confusion": 0.0005585898709037236,
+    "ref_speech_s": 1530.6399999999994
+   },
+   "speaker_accuracy": {
+    "matched_words": 4572,
+    "right_speaker": 4411,
+    "accuracy": 0.9647856517935258
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5308,
+    "unmatched_ref_tokens": 736,
+    "unmatched_in_overlap": 395,
+    "all_ref_in_overlap": 877,
+    "top_unmatched": [
+     [
+      "yeah",
+      72
+     ],
+     [
+      "a",
+      46
+     ],
+     [
+      "i",
+      23
+     ],
+     [
+      "the",
+      22
+     ],
+     [
+      "you",
+      18
+     ],
+     [
+      "it",
+      17
+     ],
+     [
+      "yes",
+      14
+     ],
+     [
+      "and",
+      14
+     ],
+     [
+      "okay",
+      13
+     ],
+     [
+      "is",
+      13
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "IS1000d",
+   "stack": "decided",
+   "duration_s": 2618.333375,
+   "uem": [
+    7.27,
+    2571.5099999999998
+   ],
+   "wer": {
+    "ref_words": 7106,
+    "hyp_words": 6068,
+    "sub": 388,
+    "del": 1138,
+    "ins": 100,
+    "errors": 1626,
+    "wer": 0.22882071488882635
+   },
+   "wer_full_file": {
+    "ref_words": 7106,
+    "hyp_words": 6084,
+    "sub": 390,
+    "del": 1136,
+    "ins": 114,
+    "errors": 1640,
+    "wer": 0.2307908809456797
+   },
+   "cpwer": {
+    "ref_words": 7109,
+    "errors": 1964,
+    "cpwer": 0.27626951751301165,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_02",
+     "C": "SPEAKER_03",
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.22948707418738712,
+    "miss": 0.21517011971006608,
+    "false_alarm": 0.007566579741689471,
+    "confusion": 0.006750374735631562,
+    "ref_speech_s": 1948.0400000000022
+   },
+   "der_turns_no_collar": {
+    "der": 0.2528084505516932,
+    "miss": 0.21934863107560465,
+    "false_alarm": 0.02397544141719943,
+    "confusion": 0.009484378058889104,
+    "ref_speech_s": 2400.789999999996
+   },
+   "der_transcript": {
+    "der": 0.31023746945647923,
+    "miss": 0.30060471037555697,
+    "false_alarm": 0.0018043777335170629,
+    "confusion": 0.007828381347405173,
+    "ref_speech_s": 1948.0400000000022
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2191803047835958,
+    "miss": 0.20411255808827478,
+    "false_alarm": 0.00818287015778018,
+    "confusion": 0.006884876537540822,
+    "ref_speech_s": 1633.289999999998
+   },
+   "speaker_accuracy": {
+    "matched_words": 5620,
+    "right_speaker": 5288,
+    "accuracy": 0.9409252669039145
+   },
+   "unmatched_profile": {
+    "ref_tokens": 7204,
+    "unmatched_ref_tokens": 1584,
+    "unmatched_in_overlap": 858,
+    "all_ref_in_overlap": 1761,
+    "top_unmatched": [
+     [
+      "yeah",
+      117
+     ],
+     [
+      "i",
+      53
+     ],
+     [
+      "is",
+      53
+     ],
+     [
+      "it",
+      49
+     ],
+     [
+      "okay",
+      45
+     ],
+     [
+      "a",
+      43
+     ],
+     [
+      "d",
+      42
+     ],
+     [
+      "the",
+      40
+     ],
+     [
+      "c",
+      38
+     ],
+     [
+      "l",
+      37
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3003a",
+   "stack": "decided",
+   "duration_s": 1505.642625,
+   "uem": [
+    13.46,
+    1476.39
+   ],
+   "wer": {
+    "ref_words": 2520,
+    "hyp_words": 2332,
+    "sub": 98,
+    "del": 214,
+    "ins": 26,
+    "errors": 338,
+    "wer": 0.13412698412698412
+   },
+   "wer_full_file": {
+    "ref_words": 2520,
+    "hyp_words": 2332,
+    "sub": 98,
+    "del": 214,
+    "ins": 26,
+    "errors": 338,
+    "wer": 0.13412698412698412
+   },
+   "cpwer": {
+    "ref_words": 2519,
+    "errors": 372,
+    "cpwer": 0.14767764986105597,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "B": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.336398197781984,
+    "miss": 0.3310064398854058,
+    "false_alarm": 0.0025312657192143218,
+    "confusion": 0.00286049217736384,
+    "ref_speech_s": 926.4140000000009
+   },
+   "der_turns_no_collar": {
+    "der": 0.34907267701400846,
+    "miss": 0.33773504723362535,
+    "false_alarm": 0.005867652276299136,
+    "confusion": 0.00546997750408397,
+    "ref_speech_s": 1025.9639999999993
+   },
+   "der_transcript": {
+    "der": 0.369833573326827,
+    "miss": 0.36800393776432455,
+    "false_alarm": 0.0002968435278396417,
+    "confusion": 0.0015327920346627658,
+    "ref_speech_s": 926.4140000000009
+   },
+   "der_turns_no_overlap": {
+    "der": 0.3258227219166866,
+    "miss": 0.3216233587156434,
+    "false_alarm": 0.0026723220370275793,
+    "confusion": 0.0015270411640156533,
+    "ref_speech_s": 877.5139999999999
+   },
+   "speaker_accuracy": {
+    "matched_words": 2219,
+    "right_speaker": 2177,
+    "accuracy": 0.9810725552050473
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2535,
+    "unmatched_ref_tokens": 316,
+    "unmatched_in_overlap": 124,
+    "all_ref_in_overlap": 290,
+    "top_unmatched": [
+     [
+      "yeah",
+      22
+     ],
+     [
+      "a",
+      18
+     ],
+     [
+      "okay",
+      15
+     ],
+     [
+      "is",
+      10
+     ],
+     [
+      "it",
+      9
+     ],
+     [
+      "you",
+      8
+     ],
+     [
+      "0",
+      8
+     ],
+     [
+      "that",
+      7
+     ],
+     [
+      "the",
+      7
+     ],
+     [
+      "yep",
+      6
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3003b",
+   "stack": "decided",
+   "duration_s": 2210.304,
+   "uem": [
+    57.11,
+    2149.36
+   ],
+   "wer": {
+    "ref_words": 4664,
+    "hyp_words": 4355,
+    "sub": 120,
+    "del": 369,
+    "ins": 60,
+    "errors": 549,
+    "wer": 0.11771012006861063
+   },
+   "wer_full_file": {
+    "ref_words": 4664,
+    "hyp_words": 4396,
+    "sub": 125,
+    "del": 365,
+    "ins": 97,
+    "errors": 587,
+    "wer": 0.12585763293310462
+   },
+   "cpwer": {
+    "ref_words": 4663,
+    "errors": 600,
+    "cpwer": 0.12867252841518337,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.24336376957264133,
+    "miss": 0.24139288179517296,
+    "false_alarm": 0.0017407994962276953,
+    "confusion": 0.00023008828124067418,
+    "ref_speech_s": 1651.539999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.2535677011809947,
+    "miss": 0.2478934358692681,
+    "false_alarm": 0.004482285086513991,
+    "confusion": 0.0011919802252126131,
+    "ref_speech_s": 1820.499999999999
+   },
+   "der_transcript": {
+    "der": 0.2809953134650083,
+    "miss": 0.28028385627959335,
+    "false_alarm": 0.000272472964626982,
+    "confusion": 0.00043898422078795363,
+    "ref_speech_s": 1651.5399999999988
+   },
+   "der_turns_no_overlap": {
+    "der": 0.24195054107605615,
+    "miss": 0.24018505817202737,
+    "false_alarm": 0.0017273789564598385,
+    "confusion": 3.810394756893358e-05,
+    "ref_speech_s": 1574.6399999999962
+   },
+   "speaker_accuracy": {
+    "matched_words": 4180,
+    "right_speaker": 4113,
+    "accuracy": 0.9839712918660287
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4698,
+    "unmatched_ref_tokens": 518,
+    "unmatched_in_overlap": 244,
+    "all_ref_in_overlap": 516,
+    "top_unmatched": [
+     [
+      "yeah",
+      49
+     ],
+     [
+      "a",
+      22
+     ],
+     [
+      "v",
+      19
+     ],
+     [
+      "t",
+      16
+     ],
+     [
+      "i",
+      13
+     ],
+     [
+      "it",
+      13
+     ],
+     [
+      "that",
+      12
+     ],
+     [
+      "no",
+      12
+     ],
+     [
+      "percent",
+      11
+     ],
+     [
+      "s",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3003c",
+   "stack": "decided",
+   "duration_s": 2570.0,
+   "uem": [
+    21.26,
+    2280.36
+   ],
+   "wer": {
+    "ref_words": 4303,
+    "hyp_words": 4025,
+    "sub": 140,
+    "del": 315,
+    "ins": 37,
+    "errors": 492,
+    "wer": 0.114338833372066
+   },
+   "wer_full_file": {
+    "ref_words": 4303,
+    "hyp_words": 4046,
+    "sub": 147,
+    "del": 310,
+    "ins": 53,
+    "errors": 510,
+    "wer": 0.11852196142226354
+   },
+   "cpwer": {
+    "ref_words": 4302,
+    "errors": 545,
+    "cpwer": 0.12668526266852626,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2853581246621189,
+    "miss": 0.28351775382739547,
+    "false_alarm": 0.0016620849101094462,
+    "confusion": 0.0001782859246139746,
+    "ref_speech_s": 1738.7799999999984
+   },
+   "der_turns_no_collar": {
+    "der": 0.29633364128282946,
+    "miss": 0.2907958294839646,
+    "false_alarm": 0.004524218028243617,
+    "confusion": 0.0010135937706212807,
+    "ref_speech_s": 1894.249999999998
+   },
+   "der_transcript": {
+    "der": 0.3188672517512266,
+    "miss": 0.31726267842970257,
+    "false_alarm": 0.001153107351131186,
+    "confusion": 0.0004514659703928201,
+    "ref_speech_s": 1738.7799999999986
+   },
+   "der_turns_no_overlap": {
+    "der": 0.27902895043139275,
+    "miss": 0.27723686884549265,
+    "false_alarm": 0.0016719936445768755,
+    "confusion": 0.0001200879413232153,
+    "ref_speech_s": 1623.8099999999981
+   },
+   "speaker_accuracy": {
+    "matched_words": 3854,
+    "right_speaker": 3785,
+    "accuracy": 0.9820965230928905
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4307,
+    "unmatched_ref_tokens": 453,
+    "unmatched_in_overlap": 192,
+    "all_ref_in_overlap": 502,
+    "top_unmatched": [
+     [
+      "yeah",
+      57
+     ],
+     [
+      "the",
+      20
+     ],
+     [
+      "a",
+      18
+     ],
+     [
+      "it",
+      12
+     ],
+     [
+      "is",
+      12
+     ],
+     [
+      "that",
+      11
+     ],
+     [
+      "and",
+      10
+     ],
+     [
+      "d",
+      10
+     ],
+     [
+      "okay",
+      10
+     ],
+     [
+      "we",
+      9
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3003d",
+   "stack": "decided",
+   "duration_s": 2618.2,
+   "uem": [
+    11.79,
+    2591.56
+   ],
+   "wer": {
+    "ref_words": 5193,
+    "hyp_words": 4454,
+    "sub": 146,
+    "del": 768,
+    "ins": 29,
+    "errors": 943,
+    "wer": 0.1815906027344502
+   },
+   "wer_full_file": {
+    "ref_words": 5193,
+    "hyp_words": 4454,
+    "sub": 146,
+    "del": 768,
+    "ins": 29,
+    "errors": 943,
+    "wer": 0.1815906027344502
+   },
+   "cpwer": {
+    "ref_words": 5199,
+    "errors": 1082,
+    "cpwer": 0.20811694556645507,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.30027457002106306,
+    "miss": 0.2962644777175864,
+    "false_alarm": 0.002737137735967383,
+    "confusion": 0.001272954567509255,
+    "ref_speech_s": 1751.8299999999967
+   },
+   "der_turns_no_collar": {
+    "der": 0.31478404513268765,
+    "miss": 0.30261213134074955,
+    "false_alarm": 0.008824637499155621,
+    "confusion": 0.0033472762927824894,
+    "ref_speech_s": 2070.339999999997
+   },
+   "der_transcript": {
+    "der": 0.37207092012352777,
+    "miss": 0.37074088239155634,
+    "false_alarm": 0.0005622691699535197,
+    "confusion": 0.0007677685620179561,
+    "ref_speech_s": 1751.8299999999967
+   },
+   "der_turns_no_overlap": {
+    "der": 0.293250842895028,
+    "miss": 0.28938285424912424,
+    "false_alarm": 0.0031616892549206272,
+    "confusion": 0.0007062993909831298,
+    "ref_speech_s": 1500.7799999999995
+   },
+   "speaker_accuracy": {
+    "matched_words": 4347,
+    "right_speaker": 4180,
+    "accuracy": 0.9615827007131355
+   },
+   "unmatched_profile": {
+    "ref_tokens": 5271,
+    "unmatched_ref_tokens": 924,
+    "unmatched_in_overlap": 574,
+    "all_ref_in_overlap": 1311,
+    "top_unmatched": [
+     [
+      "yeah",
+      119
+     ],
+     [
+      "is",
+      29
+     ],
+     [
+      "it",
+      27
+     ],
+     [
+      "a",
+      26
+     ],
+     [
+      "that",
+      21
+     ],
+     [
+      "so",
+      20
+     ],
+     [
+      "i",
+      20
+     ],
+     [
+      "but",
+      20
+     ],
+     [
+      "you",
+      19
+     ],
+     [
+      "the",
+      18
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3009a",
+   "stack": "decided",
+   "duration_s": 1505.898625,
+   "uem": [
+    8.62,
+    1499.43
+   ],
+   "wer": {
+    "ref_words": 4094,
+    "hyp_words": 3786,
+    "sub": 210,
+    "del": 690,
+    "ins": 382,
+    "errors": 1282,
+    "wer": 0.31314118221787984
+   },
+   "wer_full_file": {
+    "ref_words": 4094,
+    "hyp_words": 3787,
+    "sub": 209,
+    "del": 690,
+    "ins": 383,
+    "errors": 1282,
+    "wer": 0.31314118221787984
+   },
+   "cpwer": {
+    "ref_words": 4095,
+    "errors": 1470,
+    "cpwer": 0.358974358974359,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "D": "SPEAKER_01",
+     "B": "SPEAKER_03",
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.2872483989956419,
+    "miss": 0.27005242624747605,
+    "false_alarm": 0.011262237562056568,
+    "confusion": 0.005933735186109332,
+    "ref_speech_s": 1222.669999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.29826636204811213,
+    "miss": 0.2684518209918018,
+    "false_alarm": 0.020998521704071925,
+    "confusion": 0.008816019352238406,
+    "ref_speech_s": 1488.1999999999985
+   },
+   "der_transcript": {
+    "der": 0.3867396762822351,
+    "miss": 0.36966638586045386,
+    "false_alarm": 0.010738792969484455,
+    "confusion": 0.006334497452296729,
+    "ref_speech_s": 1222.669999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.26867926204836085,
+    "miss": 0.24945297835238275,
+    "false_alarm": 0.014344740261903572,
+    "confusion": 0.004881543434074501,
+    "ref_speech_s": 900.3300000000021
+   },
+   "speaker_accuracy": {
+    "matched_words": 3203,
+    "right_speaker": 2974,
+    "accuracy": 0.9285045270059319
+   },
+   "unmatched_profile": {
+    "ref_tokens": 4110,
+    "unmatched_ref_tokens": 907,
+    "unmatched_in_overlap": 638,
+    "all_ref_in_overlap": 1468,
+    "top_unmatched": [
+     [
+      "yeah",
+      86
+     ],
+     [
+      "it",
+      51
+     ],
+     [
+      "a",
+      43
+     ],
+     [
+      "is",
+      32
+     ],
+     [
+      "d",
+      26
+     ],
+     [
+      "i",
+      21
+     ],
+     [
+      "well",
+      20
+     ],
+     [
+      "that",
+      19
+     ],
+     [
+      "0",
+      17
+     ],
+     [
+      "but",
+      17
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3009b",
+   "stack": "decided",
+   "duration_s": 2460.0533125,
+   "uem": [
+    61.63,
+    2450.51
+   ],
+   "wer": {
+    "ref_words": 7562,
+    "hyp_words": 6230,
+    "sub": 317,
+    "del": 1427,
+    "ins": 95,
+    "errors": 1839,
+    "wer": 0.24318963237238825
+   },
+   "wer_full_file": {
+    "ref_words": 7562,
+    "hyp_words": 6316,
+    "sub": 319,
+    "del": 1426,
+    "ins": 180,
+    "errors": 1925,
+    "wer": 0.2545622851097593
+   },
+   "cpwer": {
+    "ref_words": 7550,
+    "errors": 2217,
+    "cpwer": 0.2936423841059603,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "D": "SPEAKER_03",
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "B": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.21561875856215687,
+    "miss": 0.20453696314985897,
+    "false_alarm": 0.0056850417671830845,
+    "confusion": 0.005396753645114804,
+    "ref_speech_s": 2167.9699999999984
+   },
+   "der_turns_no_collar": {
+    "der": 0.23338218380856748,
+    "miss": 0.2132573266096621,
+    "false_alarm": 0.01283575085488313,
+    "confusion": 0.007289106344022258,
+    "ref_speech_s": 2599.769999999995
+   },
+   "der_transcript": {
+    "der": 0.34058589371624104,
+    "miss": 0.33537595077422605,
+    "false_alarm": 0.0008787021960635736,
+    "confusion": 0.004331240745951409,
+    "ref_speech_s": 2167.9699999999984
+   },
+   "der_turns_no_overlap": {
+    "der": 0.19388748047425175,
+    "miss": 0.18623402729763738,
+    "false_alarm": 0.005601649125502282,
+    "confusion": 0.002051804051112094,
+    "ref_speech_s": 1562.039999999998
+   },
+   "speaker_accuracy": {
+    "matched_words": 5832,
+    "right_speaker": 5397,
+    "accuracy": 0.9254115226337448
+   },
+   "unmatched_profile": {
+    "ref_tokens": 7603,
+    "unmatched_ref_tokens": 1771,
+    "unmatched_in_overlap": 1294,
+    "all_ref_in_overlap": 2813,
+    "top_unmatched": [
+     [
+      "yeah",
+      158
+     ],
+     [
+      "i",
+      58
+     ],
+     [
+      "it",
+      53
+     ],
+     [
+      "the",
+      51
+     ],
+     [
+      "d",
+      46
+     ],
+     [
+      "is",
+      44
+     ],
+     [
+      "alright",
+      43
+     ],
+     [
+      "well",
+      42
+     ],
+     [
+      "we",
+      39
+     ],
+     [
+      "a",
+      38
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3009c",
+   "stack": "decided",
+   "duration_s": 2580.0,
+   "uem": [
+    37.38,
+    2458.0
+   ],
+   "wer": {
+    "ref_words": 6957,
+    "hyp_words": 5759,
+    "sub": 273,
+    "del": 1293,
+    "ins": 95,
+    "errors": 1661,
+    "wer": 0.23875233577691535
+   },
+   "wer_full_file": {
+    "ref_words": 6957,
+    "hyp_words": 5963,
+    "sub": 333,
+    "del": 1255,
+    "ins": 261,
+    "errors": 1849,
+    "wer": 0.2657754779358919
+   },
+   "cpwer": {
+    "ref_words": 6956,
+    "errors": 2007,
+    "cpwer": 0.2885278895917194,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2602984159909491,
+    "miss": 0.25183386762210125,
+    "false_alarm": 0.0050396002262874055,
+    "confusion": 0.0034249481425605117,
+    "ref_speech_s": 2121.200000000001
+   },
+   "der_turns_no_collar": {
+    "der": 0.2783856056695533,
+    "miss": 0.26087783370915446,
+    "false_alarm": 0.012178982135166116,
+    "confusion": 0.005328789825232716,
+    "ref_speech_s": 2576.569999999995
+   },
+   "der_transcript": {
+    "der": 0.37484442768244364,
+    "miss": 0.3712238355647745,
+    "false_alarm": 0.0009782198755421332,
+    "confusion": 0.0026423722421269973,
+    "ref_speech_s": 2121.2000000000016
+   },
+   "der_turns_no_overlap": {
+    "der": 0.23258634004904666,
+    "miss": 0.22419960166379804,
+    "false_alarm": 0.0066524855366025485,
+    "confusion": 0.001734252848646041,
+    "ref_speech_s": 1476.1400000000028
+   },
+   "speaker_accuracy": {
+    "matched_words": 5400,
+    "right_speaker": 5013,
+    "accuracy": 0.9283333333333333
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6965,
+    "unmatched_ref_tokens": 1565,
+    "unmatched_in_overlap": 1196,
+    "all_ref_in_overlap": 2727,
+    "top_unmatched": [
+     [
+      "yeah",
+      184
+     ],
+     [
+      "the",
+      59
+     ],
+     [
+      "you",
+      43
+     ],
+     [
+      "it",
+      43
+     ],
+     [
+      "alright",
+      42
+     ],
+     [
+      "is",
+      37
+     ],
+     [
+      "well",
+      35
+     ],
+     [
+      "we",
+      35
+     ],
+     [
+      "i",
+      33
+     ],
+     [
+      "no",
+      33
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3009d",
+   "stack": "decided",
+   "duration_s": 2056.2,
+   "uem": [
+    33.6,
+    2054.0
+   ],
+   "wer": {
+    "ref_words": 6692,
+    "hyp_words": 5627,
+    "sub": 312,
+    "del": 1266,
+    "ins": 201,
+    "errors": 1779,
+    "wer": 0.265839808726838
+   },
+   "wer_full_file": {
+    "ref_words": 6692,
+    "hyp_words": 5705,
+    "sub": 312,
+    "del": 1266,
+    "ins": 279,
+    "errors": 1857,
+    "wer": 0.277495517035266
+   },
+   "cpwer": {
+    "ref_words": 6682,
+    "errors": 2149,
+    "cpwer": 0.32161029631846755,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_03",
+     "C": "SPEAKER_00",
+     "D": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.24035521085588193,
+    "miss": 0.2295683643365277,
+    "false_alarm": 0.006995269967801334,
+    "confusion": 0.0037915765515529254,
+    "ref_speech_s": 1854.1099999999983
+   },
+   "der_turns_no_collar": {
+    "der": 0.2574132051332421,
+    "miss": 0.23910888711318307,
+    "false_alarm": 0.012571119174558054,
+    "confusion": 0.005733198845500973,
+    "ref_speech_s": 2290.169999999996
+   },
+   "der_transcript": {
+    "der": 0.3746298763288049,
+    "miss": 0.3707547017167267,
+    "false_alarm": 0.0007685628145041118,
+    "confusion": 0.0031066117975740858,
+    "ref_speech_s": 1854.1099999999983
+   },
+   "der_turns_no_overlap": {
+    "der": 0.20300729878186366,
+    "miss": 0.1899104582431084,
+    "false_alarm": 0.009890560074910812,
+    "confusion": 0.0032062804638444383,
+    "ref_speech_s": 1196.0900000000004
+   },
+   "speaker_accuracy": {
+    "matched_words": 5132,
+    "right_speaker": 4716,
+    "accuracy": 0.9189399844115355
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6718,
+    "unmatched_ref_tokens": 1586,
+    "unmatched_in_overlap": 1255,
+    "all_ref_in_overlap": 2854,
+    "top_unmatched": [
+     [
+      "yeah",
+      141
+     ],
+     [
+      "it",
+      59
+     ],
+     [
+      "well",
+      57
+     ],
+     [
+      "the",
+      52
+     ],
+     [
+      "i",
+      49
+     ],
+     [
+      "no",
+      47
+     ],
+     [
+      "is",
+      41
+     ],
+     [
+      "you",
+      35
+     ],
+     [
+      "that",
+      35
+     ],
+     [
+      "but",
+      34
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3010a",
+   "stack": "decided",
+   "duration_s": 1041.024,
+   "uem": [
+    41.01,
+    945.0400000000001
+   ],
+   "wer": {
+    "ref_words": 1073,
+    "hyp_words": 1021,
+    "sub": 56,
+    "del": 74,
+    "ins": 22,
+    "errors": 152,
+    "wer": 0.14165890027958994
+   },
+   "wer_full_file": {
+    "ref_words": 1073,
+    "hyp_words": 1042,
+    "sub": 56,
+    "del": 74,
+    "ins": 43,
+    "errors": 173,
+    "wer": 0.16123019571295433
+   },
+   "cpwer": {
+    "ref_words": 1074,
+    "errors": 161,
+    "cpwer": 0.14990689013035383,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "D": "SPEAKER_03",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.38204665370730223,
+    "miss": 0.3776034434879184,
+    "false_alarm": 0.0027538646672223602,
+    "confusion": 0.0016893455521614796,
+    "ref_speech_s": 432.1199999999998
+   },
+   "der_turns_no_collar": {
+    "der": 0.396030324488691,
+    "miss": 0.386887157912275,
+    "false_alarm": 0.0067480318240522,
+    "confusion": 0.0023951347523638485,
+    "ref_speech_s": 480.13999999999965
+   },
+   "der_transcript": {
+    "der": 0.42605063408312505,
+    "miss": 0.41218874386744453,
+    "false_alarm": 0.006722669628806819,
+    "confusion": 0.007139220586873709,
+    "ref_speech_s": 432.1199999999998
+   },
+   "der_turns_no_overlap": {
+    "der": 0.37202513482756805,
+    "miss": 0.3673370936618658,
+    "false_alarm": 0.002943941418039992,
+    "confusion": 0.0017440997476622655,
+    "ref_speech_s": 404.21999999999997
+   },
+   "speaker_accuracy": {
+    "matched_words": 958,
+    "right_speaker": 945,
+    "accuracy": 0.9864300626304802
+   },
+   "unmatched_profile": {
+    "ref_tokens": 1081,
+    "unmatched_ref_tokens": 123,
+    "unmatched_in_overlap": 46,
+    "all_ref_in_overlap": 114,
+    "top_unmatched": [
+     [
+      "yeah",
+      9
+     ],
+     [
+      "is",
+      8
+     ],
+     [
+      "0",
+      6
+     ],
+     [
+      "it",
+      6
+     ],
+     [
+      "a",
+      6
+     ],
+     [
+      "okay",
+      5
+     ],
+     [
+      "v",
+      5
+     ],
+     [
+      "you",
+      4
+     ],
+     [
+      "t",
+      4
+     ],
+     [
+      "this",
+      3
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3010b",
+   "stack": "decided",
+   "duration_s": 2085.482625,
+   "uem": [
+    107.17,
+    1957.7
+   ],
+   "wer": {
+    "ref_words": 3398,
+    "hyp_words": 3197,
+    "sub": 112,
+    "del": 234,
+    "ins": 33,
+    "errors": 379,
+    "wer": 0.11153619776339023
+   },
+   "wer_full_file": {
+    "ref_words": 3398,
+    "hyp_words": 3237,
+    "sub": 112,
+    "del": 234,
+    "ins": 73,
+    "errors": 419,
+    "wer": 0.12330782813419659
+   },
+   "cpwer": {
+    "ref_words": 3397,
+    "errors": 393,
+    "cpwer": 0.11569031498380924,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.27379212216399473,
+    "miss": 0.2696051751753309,
+    "false_alarm": 0.0033705506398990976,
+    "confusion": 0.0008163963487647504,
+    "ref_speech_s": 1286.1399999999994
+   },
+   "der_turns_no_collar": {
+    "der": 0.28387716481248015,
+    "miss": 0.27413550865925146,
+    "false_alarm": 0.00789941507053547,
+    "confusion": 0.0018422410826932302,
+    "ref_speech_s": 1395.0399999999993
+   },
+   "der_transcript": {
+    "der": 0.30661125538432776,
+    "miss": 0.3048501718319929,
+    "false_alarm": 0.0013995365978820217,
+    "confusion": 0.0003615469544528838,
+    "ref_speech_s": 1286.1399999999996
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2696649979509346,
+    "miss": 0.2654101746124853,
+    "false_alarm": 0.0034834106085320014,
+    "confusion": 0.0007714127299173648,
+    "ref_speech_s": 1244.470000000001
+   },
+   "speaker_accuracy": {
+    "matched_words": 3054,
+    "right_speaker": 3031,
+    "accuracy": 0.9924688932547479
+   },
+   "unmatched_profile": {
+    "ref_tokens": 3412,
+    "unmatched_ref_tokens": 358,
+    "unmatched_in_overlap": 89,
+    "all_ref_in_overlap": 238,
+    "top_unmatched": [
+     [
+      "the",
+      18
+     ],
+     [
+      "d",
+      18
+     ],
+     [
+      "yeah",
+      16
+     ],
+     [
+      "okay",
+      11
+     ],
+     [
+      "c",
+      10
+     ],
+     [
+      "a",
+      9
+     ],
+     [
+      "l",
+      9
+     ],
+     [
+      "is",
+      8
+     ],
+     [
+      "v",
+      8
+     ],
+     [
+      "it",
+      7
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3010c",
+   "stack": "decided",
+   "duration_s": 2142.0,
+   "uem": [
+    47.5,
+    2051.5099999999998
+   ],
+   "wer": {
+    "ref_words": 3845,
+    "hyp_words": 3451,
+    "sub": 151,
+    "del": 432,
+    "ins": 38,
+    "errors": 621,
+    "wer": 0.16150845253576074
+   },
+   "wer_full_file": {
+    "ref_words": 3845,
+    "hyp_words": 3532,
+    "sub": 170,
+    "del": 414,
+    "ins": 101,
+    "errors": 685,
+    "wer": 0.17815344603381014
+   },
+   "cpwer": {
+    "ref_words": 3845,
+    "errors": 692,
+    "cpwer": 0.1799739921976593,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "B": "SPEAKER_02",
+     "C": "SPEAKER_03",
+     "D": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.2800385400136024,
+    "miss": 0.27470717146527635,
+    "false_alarm": 0.0024333106627368716,
+    "confusion": 0.002898057885589162,
+    "ref_speech_s": 1323.2999999999993
+   },
+   "der_turns_no_collar": {
+    "der": 0.29604350070735774,
+    "miss": 0.28347871562954874,
+    "false_alarm": 0.007931772010164703,
+    "confusion": 0.004633013067644268,
+    "ref_speech_s": 1491.4699999999978
+   },
+   "der_transcript": {
+    "der": 0.3324416232146905,
+    "miss": 0.32751832539862524,
+    "false_alarm": 0.0037330915136398845,
+    "confusion": 0.00119020630242537,
+    "ref_speech_s": 1323.2999999999993
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2645337544547092,
+    "miss": 0.2605392943401961,
+    "false_alarm": 0.0027192730589285907,
+    "confusion": 0.0012751870555844683,
+    "ref_speech_s": 1184.1399999999996
+   },
+   "speaker_accuracy": {
+    "matched_words": 3263,
+    "right_speaker": 3183,
+    "accuracy": 0.9754826846460313
+   },
+   "unmatched_profile": {
+    "ref_tokens": 3848,
+    "unmatched_ref_tokens": 585,
+    "unmatched_in_overlap": 269,
+    "all_ref_in_overlap": 584,
+    "top_unmatched": [
+     [
+      "yeah",
+      44
+     ],
+     [
+      "l",
+      28
+     ],
+     [
+      "c",
+      28
+     ],
+     [
+      "d",
+      28
+     ],
+     [
+      "it",
+      24
+     ],
+     [
+      "is",
+      22
+     ],
+     [
+      "but",
+      17
+     ],
+     [
+      "a",
+      16
+     ],
+     [
+      "you",
+      15
+     ],
+     [
+      "okay",
+      14
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "TS3010d",
+   "stack": "decided",
+   "duration_s": 1920.6999375,
+   "uem": [
+    8.64,
+    1777.71
+   ],
+   "wer": {
+    "ref_words": 2837,
+    "hyp_words": 2615,
+    "sub": 140,
+    "del": 297,
+    "ins": 75,
+    "errors": 512,
+    "wer": 0.18047232992597814
+   },
+   "wer_full_file": {
+    "ref_words": 2837,
+    "hyp_words": 2662,
+    "sub": 140,
+    "del": 297,
+    "ins": 122,
+    "errors": 559,
+    "wer": 0.1970391258371519
+   },
+   "cpwer": {
+    "ref_words": 2843,
+    "errors": 555,
+    "cpwer": 0.1952163207879001,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "B": "SPEAKER_02",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.3218086102888824,
+    "miss": 0.3172842744201722,
+    "false_alarm": 0.002627486979654335,
+    "confusion": 0.0018968488890558758,
+    "ref_speech_s": 1067.559999999999
+   },
+   "der_turns_no_collar": {
+    "der": 0.33322931636214387,
+    "miss": 0.3196468897556964,
+    "false_alarm": 0.00973106138370075,
+    "confusion": 0.0038513652227467514,
+    "ref_speech_s": 1217.7499999999984
+   },
+   "der_transcript": {
+    "der": 0.37601165274082854,
+    "miss": 0.3660824684326865,
+    "false_alarm": 0.008847277904754716,
+    "confusion": 0.0010819064033873117,
+    "ref_speech_s": 1067.559999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.31161710802685205,
+    "miss": 0.307771508586961,
+    "false_alarm": 0.0023114781104564782,
+    "confusion": 0.0015341213294345767,
+    "ref_speech_s": 971.2399999999996
+   },
+   "speaker_accuracy": {
+    "matched_words": 2430,
+    "right_speaker": 2375,
+    "accuracy": 0.977366255144033
+   },
+   "unmatched_profile": {
+    "ref_tokens": 2885,
+    "unmatched_ref_tokens": 455,
+    "unmatched_in_overlap": 172,
+    "all_ref_in_overlap": 422,
+    "top_unmatched": [
+     [
+      "yeah",
+      34
+     ],
+     [
+      "a",
+      20
+     ],
+     [
+      "it",
+      19
+     ],
+     [
+      "is",
+      17
+     ],
+     [
+      "c",
+      15
+     ],
+     [
+      "0",
+      14
+     ],
+     [
+      "yes",
+      14
+     ],
+     [
+      "l",
+      14
+     ],
+     [
+      "d",
+      12
+     ],
+     [
+      "okay",
+      11
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "scenario"
+  },
+  {
+   "meeting": "EN2001a",
+   "stack": "decided",
+   "duration_s": 5250.2400625,
+   "uem": [
+    3.34,
+    5132.57
+   ],
+   "wer": {
+    "ref_words": 16651,
+    "hyp_words": 15299,
+    "sub": 506,
+    "del": 1526,
+    "ins": 174,
+    "errors": 2206,
+    "wer": 0.13248453546333552
+   },
+   "wer_full_file": {
+    "ref_words": 16651,
+    "hyp_words": 15448,
+    "sub": 510,
+    "del": 1524,
+    "ins": 321,
+    "errors": 2355,
+    "wer": 0.14143294697015193
+   },
+   "cpwer": {
+    "ref_words": 16651,
+    "errors": 2510,
+    "cpwer": 0.15074169719536365,
+    "ref_speakers": 5,
+    "hyp_speakers": 5,
+    "mapping": {
+     "E": "SPEAKER_00",
+     "A": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "B": "SPEAKER_03",
+     "C": "SPEAKER_04"
+    }
+   },
+   "der_turns": {
+    "der": 0.17719046354515985,
+    "miss": 0.17568154506051537,
+    "false_alarm": 0.0010104465318498245,
+    "confusion": 0.0004984719527946616,
+    "ref_speech_s": 4443.580000000009
+   },
+   "der_turns_no_collar": {
+    "der": 0.18722954071512185,
+    "miss": 0.1793255683841119,
+    "false_alarm": 0.00628452265907195,
+    "confusion": 0.0016194496719379855,
+    "ref_speech_s": 4915.2499999999845
+   },
+   "der_transcript": {
+    "der": 0.2301792698679937,
+    "miss": 0.22926559215767914,
+    "false_alarm": 0.0005221015487511144,
+    "confusion": 0.0003915761615634541,
+    "ref_speech_s": 4443.580000000009
+   },
+   "der_turns_no_overlap": {
+    "der": 0.16222320220036182,
+    "miss": 0.16084670111318175,
+    "false_alarm": 0.0010451211958218472,
+    "confusion": 0.0003313798913581914,
+    "ref_speech_s": 3922.9900000000034
+   },
+   "speaker_accuracy": {
+    "matched_words": 14630,
+    "right_speaker": 14269,
+    "accuracy": 0.9753246753246754
+   },
+   "unmatched_profile": {
+    "ref_tokens": 16667,
+    "unmatched_ref_tokens": 2037,
+    "unmatched_in_overlap": 1109,
+    "all_ref_in_overlap": 2599,
+    "top_unmatched": [
+     [
+      "yeah",
+      170
+     ],
+     [
+      "i",
+      85
+     ],
+     [
+      "it",
+      81
+     ],
+     [
+      "is",
+      59
+     ],
+     [
+      "the",
+      53
+     ],
+     [
+      "m",
+      50
+     ],
+     [
+      "l",
+      47
+     ],
+     [
+      "x",
+      45
+     ],
+     [
+      "that",
+      45
+     ],
+     [
+      "okay",
+      44
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 5,
+    "diarizer_turns": 5,
+    "transcript": 5
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2001b",
+   "stack": "decided",
+   "duration_s": 3451.8826875,
+   "uem": [
+    3.09,
+    3441.98
+   ],
+   "wer": {
+    "ref_words": 10073,
+    "hyp_words": 9330,
+    "sub": 303,
+    "del": 837,
+    "ins": 94,
+    "errors": 1234,
+    "wer": 0.12250570832919687
+   },
+   "wer_full_file": {
+    "ref_words": 10073,
+    "hyp_words": 9330,
+    "sub": 303,
+    "del": 837,
+    "ins": 94,
+    "errors": 1234,
+    "wer": 0.12250570832919687
+   },
+   "cpwer": {
+    "ref_words": 10071,
+    "errors": 1465,
+    "cpwer": 0.14546718300069506,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_01",
+     "D": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.17124329896184698,
+    "miss": 0.167071037140146,
+    "false_alarm": 0.003521879831847638,
+    "confusion": 0.00065038198985331,
+    "ref_speech_s": 2852.1700000000055
+   },
+   "der_turns_no_collar": {
+    "der": 0.18074332925960224,
+    "miss": 0.1712623485079972,
+    "false_alarm": 0.008045625827478788,
+    "confusion": 0.0014353549241262473,
+    "ref_speech_s": 3142.0799999999967
+   },
+   "der_transcript": {
+    "der": 0.22320198305150582,
+    "miss": 0.2226234761602613,
+    "false_alarm": 0.0001910825792293728,
+    "confusion": 0.00038742431201514764,
+    "ref_speech_s": 2852.170000000005
+   },
+   "der_turns_no_overlap": {
+    "der": 0.16129624511391327,
+    "miss": 0.15698661507482428,
+    "false_alarm": 0.0038456982666721967,
+    "confusion": 0.00046393177241677654,
+    "ref_speech_s": 2532.6999999999975
+   },
+   "speaker_accuracy": {
+    "matched_words": 8952,
+    "right_speaker": 8718,
+    "accuracy": 0.9738605898123325
+   },
+   "unmatched_profile": {
+    "ref_tokens": 10100,
+    "unmatched_ref_tokens": 1148,
+    "unmatched_in_overlap": 611,
+    "all_ref_in_overlap": 1462,
+    "top_unmatched": [
+     [
+      "yeah",
+      116
+     ],
+     [
+      "it",
+      50
+     ],
+     [
+      "i",
+      43
+     ],
+     [
+      "that",
+      30
+     ],
+     [
+      "is",
+      29
+     ],
+     [
+      "but",
+      25
+     ],
+     [
+      "m",
+      23
+     ],
+     [
+      "the",
+      23
+     ],
+     [
+      "okay",
+      22
+     ],
+     [
+      "l",
+      21
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2001d",
+   "stack": "decided",
+   "duration_s": 3546.3786875,
+   "uem": [
+    20.84,
+    3366.4
+   ],
+   "wer": {
+    "ref_words": 10482,
+    "hyp_words": 9424,
+    "sub": 348,
+    "del": 1128,
+    "ins": 70,
+    "errors": 1546,
+    "wer": 0.1474909368441137
+   },
+   "wer_full_file": {
+    "ref_words": 10482,
+    "hyp_words": 9680,
+    "sub": 348,
+    "del": 1128,
+    "ins": 326,
+    "errors": 1802,
+    "wer": 0.17191375691661898
+   },
+   "cpwer": {
+    "ref_words": 10480,
+    "errors": 1720,
+    "cpwer": 0.16412213740458015,
+    "ref_speakers": 5,
+    "hyp_speakers": 5,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "B": "SPEAKER_02",
+     "D": "SPEAKER_01",
+     "E": "SPEAKER_03",
+     "C": "SPEAKER_04"
+    }
+   },
+   "der_turns": {
+    "der": 0.19838242678718518,
+    "miss": 0.19598028426837205,
+    "false_alarm": 0.001885744201203292,
+    "confusion": 0.0005163983176098246,
+    "ref_speech_s": 2807.9100000000026
+   },
+   "der_turns_no_collar": {
+    "der": 0.21065932202847756,
+    "miss": 0.20178561717672927,
+    "false_alarm": 0.006778435681634727,
+    "confusion": 0.0020952691701135724,
+    "ref_speech_s": 3126.089999999997
+   },
+   "der_transcript": {
+    "der": 0.26251909783433414,
+    "miss": 0.26193325284642516,
+    "false_alarm": 0.0002279275332898391,
+    "confusion": 0.000357917454619184,
+    "ref_speech_s": 2807.9100000000026
+   },
+   "der_turns_no_overlap": {
+    "der": 0.17602316099748516,
+    "miss": 0.17346184691739558,
+    "false_alarm": 0.002223304599028694,
+    "confusion": 0.0003380094810608976,
+    "ref_speech_s": 2381.589999999997
+   },
+   "speaker_accuracy": {
+    "matched_words": 9005,
+    "right_speaker": 8800,
+    "accuracy": 0.9772348695169351
+   },
+   "unmatched_profile": {
+    "ref_tokens": 10494,
+    "unmatched_ref_tokens": 1489,
+    "unmatched_in_overlap": 917,
+    "all_ref_in_overlap": 1989,
+    "top_unmatched": [
+     [
+      "yeah",
+      120
+     ],
+     [
+      "it",
+      67
+     ],
+     [
+      "i",
+      67
+     ],
+     [
+      "is",
+      39
+     ],
+     [
+      "the",
+      38
+     ],
+     [
+      "that",
+      34
+     ],
+     [
+      "not",
+      28
+     ],
+     [
+      "0",
+      24
+     ],
+     [
+      "okay",
+      23
+     ],
+     [
+      "to",
+      23
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 5,
+    "diarizer_turns": 5,
+    "transcript": 5
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2001e",
+   "stack": "decided",
+   "duration_s": 4069.7386875,
+   "uem": [
+    0.02,
+    3963.58
+   ],
+   "wer": {
+    "ref_words": 13202,
+    "hyp_words": 11890,
+    "sub": 351,
+    "del": 1399,
+    "ins": 87,
+    "errors": 1837,
+    "wer": 0.13914558400242388
+   },
+   "wer_full_file": {
+    "ref_words": 13202,
+    "hyp_words": 12131,
+    "sub": 365,
+    "del": 1391,
+    "ins": 320,
+    "errors": 2076,
+    "wer": 0.1572489016815634
+   },
+   "cpwer": {
+    "ref_words": 13200,
+    "errors": 2163,
+    "cpwer": 0.16386363636363635,
+    "ref_speakers": 5,
+    "hyp_speakers": 5,
+    "mapping": {
+     "D": "SPEAKER_00",
+     "B": "SPEAKER_01",
+     "A": "SPEAKER_02",
+     "E": "SPEAKER_03",
+     "C": "SPEAKER_04"
+    }
+   },
+   "der_turns": {
+    "der": 0.2073681943201794,
+    "miss": 0.20600540146469323,
+    "false_alarm": 0.0009223359954049843,
+    "confusion": 0.000440456860081179,
+    "ref_speech_s": 3621.2399999999993
+   },
+   "der_turns_no_collar": {
+    "der": 0.21600903776315392,
+    "miss": 0.2095706312687615,
+    "false_alarm": 0.005058747959879173,
+    "confusion": 0.00137965853451326,
+    "ref_speech_s": 4000.9899999999934
+   },
+   "der_transcript": {
+    "der": 0.2765364902630049,
+    "miss": 0.27530762943080345,
+    "false_alarm": 0.0010493643061493252,
+    "confusion": 0.00017949652605215734,
+    "ref_speech_s": 3621.2399999999993
+   },
+   "der_turns_no_overlap": {
+    "der": 0.17726943972549858,
+    "miss": 0.17567490286444834,
+    "false_alarm": 0.0010848905858411037,
+    "confusion": 0.0005096462752091361,
+    "ref_speech_s": 2972.6500000000055
+   },
+   "speaker_accuracy": {
+    "matched_words": 11460,
+    "right_speaker": 11101,
+    "accuracy": 0.9686736474694589
+   },
+   "unmatched_profile": {
+    "ref_tokens": 13226,
+    "unmatched_ref_tokens": 1766,
+    "unmatched_in_overlap": 1098,
+    "all_ref_in_overlap": 2675,
+    "top_unmatched": [
+     [
+      "yeah",
+      141
+     ],
+     [
+      "it",
+      79
+     ],
+     [
+      "the",
+      62
+     ],
+     [
+      "i",
+      55
+     ],
+     [
+      "that",
+      45
+     ],
+     [
+      "is",
+      41
+     ],
+     [
+      "okay",
+      32
+     ],
+     [
+      "s",
+      32
+     ],
+     [
+      "we",
+      32
+     ],
+     [
+      "cause",
+      31
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 5,
+    "diarizer_turns": 5,
+    "transcript": 5
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2002a",
+   "stack": "decided",
+   "duration_s": 2142.709375,
+   "uem": [
+    0.37,
+    2142.3700000000003
+   ],
+   "wer": {
+    "ref_words": 7846,
+    "hyp_words": 6278,
+    "sub": 314,
+    "del": 1622,
+    "ins": 54,
+    "errors": 1990,
+    "wer": 0.2536324241651797
+   },
+   "wer_full_file": {
+    "ref_words": 7846,
+    "hyp_words": 6278,
+    "sub": 314,
+    "del": 1622,
+    "ins": 54,
+    "errors": 1990,
+    "wer": 0.2536324241651797
+   },
+   "cpwer": {
+    "ref_words": 7839,
+    "errors": 2438,
+    "cpwer": 0.311009057277714,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "D": "SPEAKER_01",
+     "A": "SPEAKER_00",
+     "C": "SPEAKER_02",
+     "B": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.2845994287268772,
+    "miss": 0.26995569718638346,
+    "false_alarm": 0.005982337167728439,
+    "confusion": 0.008661394372765327,
+    "ref_speech_s": 2058.5599999999995
+   },
+   "der_turns_no_collar": {
+    "der": 0.29918664485072843,
+    "miss": 0.2764577553294935,
+    "false_alarm": 0.010939587236094865,
+    "confusion": 0.011789302285140081,
+    "ref_speech_s": 2530.2599999999925
+   },
+   "der_transcript": {
+    "der": 0.41477537696253924,
+    "miss": 0.41236106793098315,
+    "false_alarm": 0.00019431058604077177,
+    "confusion": 0.0022199984455152978,
+    "ref_speech_s": 2058.559999999999
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2024117070642455,
+    "miss": 0.1940338999522209,
+    "false_alarm": 0.005972578777301073,
+    "confusion": 0.0024052283347235108,
+    "ref_speech_s": 1234.8099999999986
+   },
+   "speaker_accuracy": {
+    "matched_words": 5941,
+    "right_speaker": 5431,
+    "accuracy": 0.9141558660158222
+   },
+   "unmatched_profile": {
+    "ref_tokens": 7869,
+    "unmatched_ref_tokens": 1928,
+    "unmatched_in_overlap": 1561,
+    "all_ref_in_overlap": 3418,
+    "top_unmatched": [
+     [
+      "yeah",
+      282
+     ],
+     [
+      "it",
+      66
+     ],
+     [
+      "i",
+      61
+     ],
+     [
+      "is",
+      56
+     ],
+     [
+      "you",
+      48
+     ],
+     [
+      "0",
+      46
+     ],
+     [
+      "that",
+      42
+     ],
+     [
+      "okay",
+      42
+     ],
+     [
+      "the",
+      40
+     ],
+     [
+      "not",
+      31
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2002b",
+   "stack": "decided",
+   "duration_s": 1786.848,
+   "uem": [
+    4.48,
+    1786.59
+   ],
+   "wer": {
+    "ref_words": 6243,
+    "hyp_words": 5062,
+    "sub": 271,
+    "del": 1266,
+    "ins": 85,
+    "errors": 1622,
+    "wer": 0.25981098830690375
+   },
+   "wer_full_file": {
+    "ref_words": 6243,
+    "hyp_words": 5062,
+    "sub": 271,
+    "del": 1266,
+    "ins": 85,
+    "errors": 1622,
+    "wer": 0.25981098830690375
+   },
+   "cpwer": {
+    "ref_words": 6243,
+    "errors": 1879,
+    "cpwer": 0.30097709434566716,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "C": "SPEAKER_03",
+     "D": "SPEAKER_00",
+     "B": "SPEAKER_02",
+     "A": "SPEAKER_01"
+    }
+   },
+   "der_turns": {
+    "der": 0.2898782325490959,
+    "miss": 0.27730045693175204,
+    "false_alarm": 0.006550165273186927,
+    "confusion": 0.006027610344156933,
+    "ref_speech_s": 1645.759999999996
+   },
+   "der_turns_no_collar": {
+    "der": 0.29999023853927387,
+    "miss": 0.2796966754519806,
+    "false_alarm": 0.011492835601588933,
+    "confusion": 0.008800727485704311,
+    "ref_speech_s": 1946.4299999999978
+   },
+   "der_transcript": {
+    "der": 0.4219643204355419,
+    "miss": 0.41030283881003177,
+    "false_alarm": 0.008345688314213588,
+    "confusion": 0.0033157933112965094,
+    "ref_speech_s": 1645.7599999999957
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2099602277315661,
+    "miss": 0.1992853105063381,
+    "false_alarm": 0.008812484858273358,
+    "confusion": 0.0018624323669546481,
+    "ref_speech_s": 990.6400000000019
+   },
+   "speaker_accuracy": {
+    "matched_words": 4721,
+    "right_speaker": 4401,
+    "accuracy": 0.9322177504765939
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6255,
+    "unmatched_ref_tokens": 1534,
+    "unmatched_in_overlap": 1132,
+    "all_ref_in_overlap": 2437,
+    "top_unmatched": [
+     [
+      "yeah",
+      192
+     ],
+     [
+      "i",
+      55
+     ],
+     [
+      "it",
+      55
+     ],
+     [
+      "is",
+      52
+     ],
+     [
+      "that",
+      40
+     ],
+     [
+      "okay",
+      37
+     ],
+     [
+      "you",
+      31
+     ],
+     [
+      "the",
+      28
+     ],
+     [
+      "0",
+      26
+     ],
+     [
+      "and",
+      26
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2002c",
+   "stack": "decided",
+   "duration_s": 2972.256,
+   "uem": [
+    20.66,
+    2889.6400000000003
+   ],
+   "wer": {
+    "ref_words": 11042,
+    "hyp_words": 9541,
+    "sub": 494,
+    "del": 1650,
+    "ins": 149,
+    "errors": 2293,
+    "wer": 0.20766165549719254
+   },
+   "wer_full_file": {
+    "ref_words": 11042,
+    "hyp_words": 9614,
+    "sub": 494,
+    "del": 1650,
+    "ins": 222,
+    "errors": 2366,
+    "wer": 0.21427277667089295
+   },
+   "cpwer": {
+    "ref_words": 11038,
+    "errors": 2761,
+    "cpwer": 0.25013589418372895,
+    "ref_speakers": 3,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "C": "SPEAKER_01",
+     "A": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.28345631806466276,
+    "miss": 0.27903667808788973,
+    "false_alarm": 0.002653821468957296,
+    "confusion": 0.0017658185078156922,
+    "ref_speech_s": 2944.8099999999995
+   },
+   "der_turns_no_collar": {
+    "der": 0.2917056490301968,
+    "miss": 0.2827623724790978,
+    "false_alarm": 0.0060080166670148675,
+    "confusion": 0.002935259884084124,
+    "ref_speech_s": 3345.5299999999947
+   },
+   "der_transcript": {
+    "der": 0.38322676165864544,
+    "miss": 0.38227933211310594,
+    "false_alarm": 0.0001409259001429583,
+    "confusion": 0.0008065036453965545,
+    "ref_speech_s": 2944.8099999999995
+   },
+   "der_turns_no_overlap": {
+    "der": 0.21260805076687983,
+    "miss": 0.20875598320085417,
+    "false_alarm": 0.00359399533840062,
+    "confusion": 0.0002580722276250266,
+    "ref_speech_s": 1840.5700000000004
+   },
+   "speaker_accuracy": {
+    "matched_words": 8922,
+    "right_speaker": 8407,
+    "accuracy": 0.9422775162519614
+   },
+   "unmatched_profile": {
+    "ref_tokens": 11062,
+    "unmatched_ref_tokens": 2140,
+    "unmatched_in_overlap": 1582,
+    "all_ref_in_overlap": 3969,
+    "top_unmatched": [
+     [
+      "yeah",
+      244
+     ],
+     [
+      "i",
+      62
+     ],
+     [
+      "that",
+      59
+     ],
+     [
+      "it",
+      58
+     ],
+     [
+      "is",
+      58
+     ],
+     [
+      "0",
+      49
+     ],
+     [
+      "you",
+      46
+     ],
+     [
+      "right",
+      43
+     ],
+     [
+      "okay",
+      43
+     ],
+     [
+      "the",
+      43
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 3,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2002d",
+   "stack": "decided",
+   "duration_s": 2209.8986875,
+   "uem": [
+    21.68,
+    2207.85
+   ],
+   "wer": {
+    "ref_words": 8082,
+    "hyp_words": 6470,
+    "sub": 335,
+    "del": 1675,
+    "ins": 63,
+    "errors": 2073,
+    "wer": 0.2564959168522643
+   },
+   "wer_full_file": {
+    "ref_words": 8082,
+    "hyp_words": 6470,
+    "sub": 335,
+    "del": 1675,
+    "ins": 63,
+    "errors": 2073,
+    "wer": 0.2564959168522643
+   },
+   "cpwer": {
+    "ref_words": 8074,
+    "errors": 2423,
+    "cpwer": 0.3000990834778301,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "A": "SPEAKER_00",
+     "B": "SPEAKER_01",
+     "D": "SPEAKER_02",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.3228738242552134,
+    "miss": 0.3062792818568725,
+    "false_alarm": 0.007110350130539652,
+    "confusion": 0.009484192267801294,
+    "ref_speech_s": 2236.879999999996
+   },
+   "der_turns_no_collar": {
+    "der": 0.33230439218353375,
+    "miss": 0.3086748707906508,
+    "false_alarm": 0.012194073747427018,
+    "confusion": 0.0114354476454559,
+    "ref_speech_s": 2675.8900000000017
+   },
+   "der_transcript": {
+    "der": 0.4584331747791569,
+    "miss": 0.4554334608919567,
+    "false_alarm": 0.0011288044061374418,
+    "confusion": 0.0018709094810627545,
+    "ref_speech_s": 2236.879999999996
+   },
+   "der_turns_no_overlap": {
+    "der": 0.2005698568769859,
+    "miss": 0.18731162606848037,
+    "false_alarm": 0.010264835219132426,
+    "confusion": 0.002993395589373106,
+    "ref_speech_s": 1214.34
+   },
+   "speaker_accuracy": {
+    "matched_words": 6091,
+    "right_speaker": 5663,
+    "accuracy": 0.9297323920538499
+   },
+   "unmatched_profile": {
+    "ref_tokens": 8099,
+    "unmatched_ref_tokens": 2008,
+    "unmatched_in_overlap": 1575,
+    "all_ref_in_overlap": 3518,
+    "top_unmatched": [
+     [
+      "yeah",
+      244
+     ],
+     [
+      "it",
+      96
+     ],
+     [
+      "i",
+      83
+     ],
+     [
+      "is",
+      75
+     ],
+     [
+      "that",
+      50
+     ],
+     [
+      "0",
+      48
+     ],
+     [
+      "okay",
+      42
+     ],
+     [
+      "the",
+      40
+     ],
+     [
+      "no",
+      33
+     ],
+     [
+      "right",
+      33
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2003a",
+   "stack": "decided",
+   "duration_s": 2240.277375,
+   "uem": [
+    14.41,
+    2240.17
+   ],
+   "wer": {
+    "ref_words": 6461,
+    "hyp_words": 6100,
+    "sub": 160,
+    "del": 463,
+    "ins": 102,
+    "errors": 725,
+    "wer": 0.11221173193004179
+   },
+   "wer_full_file": {
+    "ref_words": 6461,
+    "hyp_words": 6100,
+    "sub": 160,
+    "del": 463,
+    "ins": 102,
+    "errors": 725,
+    "wer": 0.11221173193004179
+   },
+   "cpwer": {
+    "ref_words": 6457,
+    "errors": 1004,
+    "cpwer": 0.1554901657116308,
+    "ref_speakers": 3,
+    "hyp_speakers": 3,
+    "mapping": {
+     "C": "SPEAKER_02",
+     "A": "SPEAKER_01",
+     "B": "SPEAKER_00"
+    }
+   },
+   "der_turns": {
+    "der": 0.21283610953390086,
+    "miss": 0.2099268612162055,
+    "false_alarm": 0.001874848915848213,
+    "confusion": 0.001034399401847168,
+    "ref_speech_s": 1778.8099999999993
+   },
+   "der_turns_no_collar": {
+    "der": 0.2214387375465064,
+    "miss": 0.21021248970011763,
+    "false_alarm": 0.008304826587431034,
+    "confusion": 0.0029214212589576873,
+    "ref_speech_s": 2002.4499999999978
+   },
+   "der_transcript": {
+    "der": 0.2638814713207142,
+    "miss": 0.24828115425481045,
+    "false_alarm": 0.013379731393459637,
+    "confusion": 0.0022205856724441236,
+    "ref_speech_s": 1778.8099999999993
+   },
+   "der_turns_no_overlap": {
+    "der": 0.20526238443008923,
+    "miss": 0.2030005047697546,
+    "false_alarm": 0.0017155782169487844,
+    "confusion": 0.0005463014433858605,
+    "ref_speech_s": 1565.0700000000022
+   },
+   "speaker_accuracy": {
+    "matched_words": 5849,
+    "right_speaker": 5615,
+    "accuracy": 0.9599931612241409
+   },
+   "unmatched_profile": {
+    "ref_tokens": 6479,
+    "unmatched_ref_tokens": 630,
+    "unmatched_in_overlap": 386,
+    "all_ref_in_overlap": 988,
+    "top_unmatched": [
+     [
+      "yeah",
+      69
+     ],
+     [
+      "i",
+      19
+     ],
+     [
+      "it",
+      15
+     ],
+     [
+      "c",
+      14
+     ],
+     [
+      "to",
+      13
+     ],
+     [
+      "p",
+      13
+     ],
+     [
+      "that",
+      12
+     ],
+     [
+      "the",
+      12
+     ],
+     [
+      "yep",
+      11
+     ],
+     [
+      "so",
+      10
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 3,
+    "diarizer_turns": 3,
+    "transcript": 3
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2004a",
+   "stack": "decided",
+   "duration_s": 3445.6746875,
+   "uem": [
+    0.08,
+    3445.6299999999997
+   ],
+   "wer": {
+    "ref_words": 10231,
+    "hyp_words": 8899,
+    "sub": 319,
+    "del": 1446,
+    "ins": 114,
+    "errors": 1879,
+    "wer": 0.18365751148470336
+   },
+   "wer_full_file": {
+    "ref_words": 10231,
+    "hyp_words": 8899,
+    "sub": 319,
+    "del": 1446,
+    "ins": 114,
+    "errors": 1879,
+    "wer": 0.18365751148470336
+   },
+   "cpwer": {
+    "ref_words": 10232,
+    "errors": 2310,
+    "cpwer": 0.22576231430805316,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "C": "SPEAKER_03",
+     "B": "SPEAKER_00",
+     "D": "SPEAKER_01",
+     "A": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.24081873025890324,
+    "miss": 0.23207406875134648,
+    "false_alarm": 0.005587648126568876,
+    "confusion": 0.003157013380987897,
+    "ref_speech_s": 3200.810000000005
+   },
+   "der_turns_no_collar": {
+    "der": 0.2549753551520221,
+    "miss": 0.23758278813497682,
+    "false_alarm": 0.0114417706644289,
+    "confusion": 0.005950796352616324,
+    "ref_speech_s": 3718.829999999992
+   },
+   "der_transcript": {
+    "der": 0.3455344116020637,
+    "miss": 0.336870979533306,
+    "false_alarm": 0.006767037093735619,
+    "confusion": 0.0018963949750220163,
+    "ref_speech_s": 3200.810000000005
+   },
+   "der_turns_no_overlap": {
+    "der": 0.19438148383325632,
+    "miss": 0.18580926228853098,
+    "false_alarm": 0.006593693098910907,
+    "confusion": 0.001978528445814421,
+    "ref_speech_s": 2378.030000000005
+   },
+   "speaker_accuracy": {
+    "matched_words": 8477,
+    "right_speaker": 8019,
+    "accuracy": 0.9459714521646809
+   },
+   "unmatched_profile": {
+    "ref_tokens": 10239,
+    "unmatched_ref_tokens": 1762,
+    "unmatched_in_overlap": 1260,
+    "all_ref_in_overlap": 3119,
+    "top_unmatched": [
+     [
+      "yeah",
+      189
+     ],
+     [
+      "okay",
+      64
+     ],
+     [
+      "it",
+      62
+     ],
+     [
+      "i",
+      54
+     ],
+     [
+      "the",
+      50
+     ],
+     [
+      "0",
+      46
+     ],
+     [
+      "is",
+      45
+     ],
+     [
+      "you",
+      31
+     ],
+     [
+      "right",
+      31
+     ],
+     [
+      "m",
+      30
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2005a",
+   "stack": "decided",
+   "duration_s": 5415.2346875,
+   "uem": [
+    0.02,
+    5297.84
+   ],
+   "wer": {
+    "ref_words": 15364,
+    "hyp_words": 14181,
+    "sub": 358,
+    "del": 1251,
+    "ins": 68,
+    "errors": 1677,
+    "wer": 0.10915126269200728
+   },
+   "wer_full_file": {
+    "ref_words": 15364,
+    "hyp_words": 14518,
+    "sub": 358,
+    "del": 1251,
+    "ins": 405,
+    "errors": 2014,
+    "wer": 0.13108565477740172
+   },
+   "cpwer": {
+    "ref_words": 15366,
+    "errors": 2134,
+    "cpwer": 0.1388780424313419,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "A": "SPEAKER_02",
+     "D": "SPEAKER_01",
+     "C": "SPEAKER_03"
+    }
+   },
+   "der_turns": {
+    "der": 0.20105116813964108,
+    "miss": 0.19945708681884797,
+    "false_alarm": 0.0008034406162860405,
+    "confusion": 0.0007906407045070611,
+    "ref_speech_s": 5078.159999999993
+   },
+   "der_turns_no_collar": {
+    "der": 0.20870960722445925,
+    "miss": 0.2038769811047032,
+    "false_alarm": 0.003222355202552906,
+    "confusion": 0.0016102709172031277,
+    "ref_speech_s": 5514.599999999983
+   },
+   "der_transcript": {
+    "der": 0.25558765379586246,
+    "miss": 0.2550471036753464,
+    "false_alarm": 4.3322778329208806e-05,
+    "confusion": 0.000497227342186863,
+    "ref_speech_s": 5078.159999999993
+   },
+   "der_turns_no_overlap": {
+    "der": 0.1884407666303281,
+    "miss": 0.18718106694273395,
+    "false_alarm": 0.0009012578673969407,
+    "confusion": 0.0003584418201972231,
+    "ref_speech_s": 4366.120000000002
+   },
+   "speaker_accuracy": {
+    "matched_words": 13773,
+    "right_speaker": 13325,
+    "accuracy": 0.9674725913018224
+   },
+   "unmatched_profile": {
+    "ref_tokens": 15384,
+    "unmatched_ref_tokens": 1611,
+    "unmatched_in_overlap": 1042,
+    "all_ref_in_overlap": 2780,
+    "top_unmatched": [
+     [
+      "yeah",
+      253
+     ],
+     [
+      "i",
+      55
+     ],
+     [
+      "okay",
+      52
+     ],
+     [
+      "the",
+      38
+     ],
+     [
+      "it",
+      36
+     ],
+     [
+      "is",
+      35
+     ],
+     [
+      "so",
+      33
+     ],
+     [
+      "a",
+      32
+     ],
+     [
+      "that",
+      31
+     ],
+     [
+      "s",
+      26
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  },
+  {
+   "meeting": "EN2006a",
+   "stack": "decided",
+   "duration_s": 3525.493375,
+   "uem": [
+    8.37,
+    3521.5600000000004
+   ],
+   "wer": {
+    "ref_words": 9557,
+    "hyp_words": 8152,
+    "sub": 409,
+    "del": 1535,
+    "ins": 130,
+    "errors": 2074,
+    "wer": 0.2170137072303024
+   },
+   "wer_full_file": {
+    "ref_words": 9557,
+    "hyp_words": 8152,
+    "sub": 409,
+    "del": 1535,
+    "ins": 130,
+    "errors": 2074,
+    "wer": 0.2170137072303024
+   },
+   "cpwer": {
+    "ref_words": 9558,
+    "errors": 2616,
+    "cpwer": 0.27369742623979915,
+    "ref_speakers": 4,
+    "hyp_speakers": 4,
+    "mapping": {
+     "B": "SPEAKER_00",
+     "A": "SPEAKER_03",
+     "D": "SPEAKER_01",
+     "C": "SPEAKER_02"
+    }
+   },
+   "der_turns": {
+    "der": 0.22580990789076205,
+    "miss": 0.2141008459155067,
+    "false_alarm": 0.009410283072556728,
+    "confusion": 0.0022987789026985765,
+    "ref_speech_s": 2277.2959999999953
+   },
+   "der_turns_no_collar": {
+    "der": 0.24708254913007843,
+    "miss": 0.21942752744919902,
+    "false_alarm": 0.02329880094755953,
+    "confusion": 0.004356220733319854,
+    "ref_speech_s": 2793.705999999991
+   },
+   "der_transcript": {
+    "der": 0.3492304030745252,
+    "miss": 0.342118898904667,
+    "false_alarm": 0.0047819870583362045,
+    "confusion": 0.0023295171115220357,
+    "ref_speech_s": 2277.2959999999953
+   },
+   "der_turns_no_overlap": {
+    "der": 0.21401991198413642,
+    "miss": 0.20025607698299075,
+    "false_alarm": 0.012092187713877826,
+    "confusion": 0.001671647287267826,
+    "ref_speech_s": 1651.0659999999957
+   },
+   "speaker_accuracy": {
+    "matched_words": 7621,
+    "right_speaker": 7064,
+    "accuracy": 0.926912478677339
+   },
+   "unmatched_profile": {
+    "ref_tokens": 9579,
+    "unmatched_ref_tokens": 1958,
+    "unmatched_in_overlap": 1351,
+    "all_ref_in_overlap": 3148,
+    "top_unmatched": [
+     [
+      "yeah",
+      149
+     ],
+     [
+      "is",
+      90
+     ],
+     [
+      "it",
+      85
+     ],
+     [
+      "i",
+      63
+     ],
+     [
+      "a",
+      57
+     ],
+     [
+      "that",
+      55
+     ],
+     [
+      "the",
+      49
+     ],
+     [
+      "not",
+      41
+     ],
+     [
+      "you",
+      37
+     ],
+     [
+      "0",
+      36
+     ]
+    ]
+   },
+   "speakers": {
+    "reference": 4,
+    "diarizer_turns": 4,
+    "transcript": 4
+   },
+   "type": "non-scenario"
+  }
+ ],
+ "pooled": {
+  "all": {
+   "wer_sub": 11692,
+   "wer_del": 39557,
+   "wer_ins": 4524,
+   "wer_errors": 55773,
+   "ref_words": 338197,
+   "wer": 0.1649127579487695,
+   "wer_full_file": 0.17096840007451278,
+   "cpwer": 0.19671966339145527,
+   "speaker_accuracy": {
+    "matched_words": 287692,
+    "right_speaker": 276157,
+    "accuracy": 0.9599050373315907
+   },
+   "unmatched": {
+    "ref_tokens": 339538,
+    "unmatched_ref_tokens": 51846,
+    "unmatched_in_overlap": 33062,
+    "all_ref_in_overlap": 76884
+   },
+   "der_turns": {
+    "der": 0.23337455563406376,
+    "miss": 0.2267259324245488,
+    "false_alarm": 0.0038656674981913377,
+    "confusion": 0.0027829557113236442
+   },
+   "der_turns_no_collar": {
+    "der": 0.24833256550720778,
+    "miss": 0.23305510343213381,
+    "false_alarm": 0.010448421430085559,
+    "confusion": 0.004829040644988423
+   },
+   "der_turns_no_overlap": {
+    "der": 0.20943077509817862,
+    "miss": 0.20359859837175526,
+    "false_alarm": 0.004239036452289757,
+    "confusion": 0.001593140274133594
+   },
+   "der_transcript": {
+    "der": 0.30305522806744206,
+    "miss": 0.2992116529106895,
+    "false_alarm": 0.001960990654851001,
+    "confusion": 0.0018825845019015152
+   }
+  },
+  "scenario": {
+   "wer_sub": 7524,
+   "wer_del": 23759,
+   "wer_ins": 3334,
+   "wer_errors": 34617,
+   "ref_words": 212963,
+   "wer": 0.1625493630348934,
+   "wer_full_file": 0.16721684048402774,
+   "cpwer": 0.19302414034362778,
+   "speaker_accuracy": {
+    "matched_words": 182250,
+    "right_speaker": 175344,
+    "accuracy": 0.9621069958847737
+   },
+   "unmatched": {
+    "ref_tokens": 214085,
+    "unmatched_ref_tokens": 31835,
+    "unmatched_in_overlap": 19438,
+    "all_ref_in_overlap": 44782
+   },
+   "der_turns": {
+    "der": 0.23738569595892411,
+    "miss": 0.23023949132248728,
+    "false_alarm": 0.004141447228948059,
+    "confusion": 0.0030047574074887604
+   },
+   "der_turns_no_collar": {
+    "der": 0.25372888238252345,
+    "miss": 0.23709776381553693,
+    "false_alarm": 0.011398308688438344,
+    "confusion": 0.005232809878548172
+   },
+   "der_turns_no_overlap": {
+    "der": 0.22043783852707252,
+    "miss": 0.21399753176901096,
+    "false_alarm": 0.0045020977980494755,
+    "confusion": 0.001938208960012047
+   },
+   "der_transcript": {
+    "der": 0.30037939940122477,
+    "miss": 0.29631923971532853,
+    "false_alarm": 0.0017745628974746833,
+    "confusion": 0.002285596788421584
+   }
+  },
+  "non-scenario": {
+   "wer_sub": 4168,
+   "wer_del": 15798,
+   "wer_ins": 1190,
+   "wer_errors": 21156,
+   "ref_words": 125234,
+   "wer": 0.16893175974575594,
+   "wer_full_file": 0.17734800453550953,
+   "cpwer": 0.20300397655588737,
+   "speaker_accuracy": {
+    "matched_words": 105442,
+    "right_speaker": 100813,
+    "accuracy": 0.9560990876500826
+   },
+   "unmatched": {
+    "ref_tokens": 125453,
+    "unmatched_ref_tokens": 20011,
+    "unmatched_in_overlap": 13624,
+    "all_ref_in_overlap": 32102
+   },
+   "der_turns": {
+    "der": 0.22572695473523122,
+    "miss": 0.22002701540600464,
+    "false_alarm": 0.0033398685617284673,
+    "confusion": 0.002360070767498104
+   },
+   "der_turns_no_collar": {
+    "der": 0.23795983018377334,
+    "miss": 0.22528435031876673,
+    "false_alarm": 0.008622559579187509,
+    "confusion": 0.004052920285819134
+   },
+   "der_turns_no_overlap": {
+    "der": 0.18644763793569538,
+    "miss": 0.18188525819191464,
+    "false_alarm": 0.0036897550721287087,
+    "confusion": 0.0008726246716520248
+   },
+   "der_transcript": {
+    "der": 0.3081569368224448,
+    "miss": 0.30472629960991904,
+    "false_alarm": 0.002316431993076458,
+    "confusion": 0.001114205219449275
+   }
+  },
+  "dev (4)": {
+   "wer_sub": 535,
+   "wer_del": 2395,
+   "wer_ins": 106,
+   "wer_errors": 3036,
+   "ref_words": 14993,
+   "wer": 0.202494497432135,
+   "wer_full_file": 0.20469552457813647,
+   "cpwer": 0.2563863136130194,
+   "speaker_accuracy": {
+    "matched_words": 12125,
+    "right_speaker": 11316,
+    "accuracy": 0.9332783505154639
+   },
+   "unmatched": {
+    "ref_tokens": 15062,
+    "unmatched_ref_tokens": 2937,
+    "unmatched_in_overlap": 2188,
+    "all_ref_in_overlap": 4909
+   },
+   "der_turns": {
+    "der": 0.28491472085091174,
+    "miss": 0.2650203126572746,
+    "false_alarm": 0.005050012938144403,
+    "confusion": 0.014844395255492766
+   },
+   "der_turns_no_collar": {
+    "der": 0.29933723037186105,
+    "miss": 0.27152919281684745,
+    "false_alarm": 0.010775658026174991,
+    "confusion": 0.017032379528838574
+   },
+   "der_turns_no_overlap": {
+    "der": 0.24331525070817245,
+    "miss": 0.2286503271057539,
+    "false_alarm": 0.005238253844562457,
+    "confusion": 0.009426669757856132
+   },
+   "der_transcript": {
+    "der": 0.37576784326414564,
+    "miss": 0.36488532391552947,
+    "false_alarm": 0.0016339291008058384,
+    "confusion": 0.009248590247810346
+   }
+  },
+  "not dev": {
+   "wer_sub": 11157,
+   "wer_del": 37162,
+   "wer_ins": 4418,
+   "wer_errors": 52737,
+   "ref_words": 323204,
+   "wer": 0.1631693914679274,
+   "wer_full_file": 0.16940384401183153,
+   "cpwer": 0.19395180752713456,
+   "speaker_accuracy": {
+    "matched_words": 275567,
+    "right_speaker": 264841,
+    "accuracy": 0.9610766165760051
+   },
+   "unmatched": {
+    "ref_tokens": 324476,
+    "unmatched_ref_tokens": 48909,
+    "unmatched_in_overlap": 30874,
+    "all_ref_in_overlap": 71975
+   },
+   "der_turns": {
+    "der": 0.23106771914110547,
+    "miss": 0.22501195123290146,
+    "false_alarm": 0.0038126585241289226,
+    "confusion": 0.002243109384075073
+   },
+   "der_turns_no_collar": {
+    "der": 0.24595161693058573,
+    "miss": 0.23125909460430505,
+    "false_alarm": 0.010433145699723534,
+    "confusion": 0.004259376626557128
+   },
+   "der_turns_no_overlap": {
+    "der": 0.20808080003346105,
+    "miss": 0.20260052451904995,
+    "false_alarm": 0.004199227113661469,
+    "confusion": 0.0012810484007496612
+   },
+   "der_transcript": {
+    "der": 0.2998007543278165,
+    "miss": 0.29627222847805346,
+    "false_alarm": 0.0019756292871708756,
+    "confusion": 0.0015528965625922209
+   }
+  }
+ },
+ "runs": {
+  "stack": "decided (library)",
+  "runs": [
+   {
+    "file": "ES2004b",
+    "audio_s": 2345.493375,
+    "timings": {
+     "ingest": 0.5986843889997999,
+     "asr": 25.76888745999986,
+     "diarize": 3.603129837999859,
+     "align": 0.00803591600015352,
+     "total": 29.988248056999964,
+     "audio_s": 2345.493375,
+     "rtf": 0.01278547548956516,
+     "vram_peak_mib": 6076.375
+    },
+    "words": 6167,
+    "segments": 586,
+    "speakers": 5,
+    "cpu_c_after": 93.0
+   },
+   {
+    "file": "ES2004c",
+    "audio_s": 2334.368,
+    "timings": {
+     "ingest": 0.24852974499981428,
+     "asr": 15.199736497000004,
+     "diarize": 3.2426158129999294,
+     "align": 0.008386691000168867,
+     "total": 18.708606059999966,
+     "audio_s": 2334.368,
+     "rtf": 0.00801442020281291,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 6327,
+    "segments": 661,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "ES2004d",
+    "audio_s": 2222.2906875,
+    "timings": {
+     "ingest": 0.22821215400017536,
+     "asr": 14.17112860400016,
+     "diarize": 3.0781872909999493,
+     "align": 0.0071478160000424396,
+     "total": 17.494004066000116,
+     "audio_s": 2222.2906875,
+     "rtf": 0.007872059296473166,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5286,
+    "segments": 748,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "ES2007a",
+    "audio_s": 1206.304,
+    "timings": {
+     "ingest": 0.141337779999958,
+     "asr": 7.515144459999874,
+     "diarize": 1.621323265000001,
+     "align": 0.0032057290000011562,
+     "total": 9.29012319100002,
+     "audio_s": 1206.304,
+     "rtf": 0.00770131176801206,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2369,
+    "segments": 338,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "ES2007b",
+    "audio_s": 1685.344,
+    "timings": {
+     "ingest": 0.17043221100016126,
+     "asr": 10.648686894999855,
+     "diarize": 2.3125845659999413,
+     "align": 0.09864914099989619,
+     "total": 13.239638170000035,
+     "audio_s": 1685.344,
+     "rtf": 0.007855748244868723,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 3759,
+    "segments": 405,
+    "speakers": 4,
+    "cpu_c_after": 97.0
+   },
+   {
+    "file": "ES2007c",
+    "audio_s": 2377.408,
+    "timings": {
+     "ingest": 0.2580574840001191,
+     "asr": 15.418076665000171,
+     "diarize": 3.3008070370001406,
+     "align": 0.007659879000129877,
+     "total": 18.993995982999877,
+     "audio_s": 2377.408,
+     "rtf": 0.00798937161101497,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5578,
+    "segments": 639,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "ES2007d",
+    "audio_s": 1249.5146875,
+    "timings": {
+     "ingest": 0.1435779690000345,
+     "asr": 7.981915473999834,
+     "diarize": 1.675365228000146,
+     "align": 0.004118273999893063,
+     "total": 9.814060181000059,
+     "audio_s": 1249.5146875,
+     "rtf": 0.007854297575833865,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2919,
+    "segments": 438,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "ES2012a",
+    "audio_s": 1104.533375,
+    "timings": {
+     "ingest": 0.12227993000010429,
+     "asr": 7.491712094999912,
+     "diarize": 1.492101643000069,
+     "align": 0.003278925000131494,
+     "total": 9.119338666999965,
+     "audio_s": 1104.533375,
+     "rtf": 0.008256281678224495,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2717,
+    "segments": 227,
+    "speakers": 4,
+    "cpu_c_after": 86.0
+   },
+   {
+    "file": "ES2012b",
+    "audio_s": 2239.6666875,
+    "timings": {
+     "ingest": 0.2067068599999402,
+     "asr": 15.768654776999938,
+     "diarize": 3.145120008000049,
+     "align": 0.007399145000135832,
+     "total": 19.137586115999966,
+     "audio_s": 2239.6666875,
+     "rtf": 0.008544836703966007,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5397,
+    "segments": 464,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "ES2012c",
+    "audio_s": 2208.693375,
+    "timings": {
+     "ingest": 0.23202794200005883,
+     "asr": 14.84608848500011,
+     "diarize": 3.109297152999943,
+     "align": 0.0080473189998429,
+     "total": 18.20508028900008,
+     "audio_s": 2208.693375,
+     "rtf": 0.008242466109176463,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5767,
+    "segments": 564,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "ES2012d",
+    "audio_s": 949.653375,
+    "timings": {
+     "ingest": 0.10710950299994693,
+     "asr": 6.196395753999923,
+     "diarize": 1.2572684069998559,
+     "align": 0.003916355999990628,
+     "total": 7.573893733999967,
+     "audio_s": 949.653375,
+     "rtf": 0.00797542970244271,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2317,
+    "segments": 309,
+    "speakers": 4,
+    "cpu_c_after": 99.0
+   },
+   {
+    "file": "ES2003a",
+    "audio_s": 1139.765375,
+    "timings": {
+     "ingest": 0.16737031499997101,
+     "asr": 7.318985950000069,
+     "diarize": 1.6190795039999557,
+     "align": 0.0034903240000403457,
+     "total": 9.11821490200009,
+     "audio_s": 1139.765375,
+     "rtf": 0.008000080632384618,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 1995,
+    "segments": 166,
+    "speakers": 4,
+    "cpu_c_after": 98.0
+   },
+   {
+    "file": "ES2003b",
+    "audio_s": 2109.813375,
+    "timings": {
+     "ingest": 0.2519557360001272,
+     "asr": 13.959084314000165,
+     "diarize": 3.0110749430000396,
+     "align": 0.00756566300015038,
+     "total": 17.239069121000057,
+     "audio_s": 2109.813375,
+     "rtf": 0.008170897637332522,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5510,
+    "segments": 467,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "ES2003c",
+    "audio_s": 2256.928,
+    "timings": {
+     "ingest": 0.2227280750000773,
+     "asr": 14.68622127399999,
+     "diarize": 3.3537564790001397,
+     "align": 0.09568813000009868,
+     "total": 18.367439215000104,
+     "audio_s": 2256.928,
+     "rtf": 0.008138247748709797,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5876,
+    "segments": 503,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "ES2003d",
+    "audio_s": 2351.029375,
+    "timings": {
+     "ingest": 0.22269844899983582,
+     "asr": 15.582482830000117,
+     "diarize": 3.370565825000085,
+     "align": 0.00894006199996511,
+     "total": 19.194075632000022,
+     "audio_s": 2351.029375,
+     "rtf": 0.008164115615101586,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5786,
+    "segments": 614,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "ES2010a",
+    "audio_s": 644.288,
+    "timings": {
+     "ingest": 0.07916564700008166,
+     "asr": 4.456362907000084,
+     "diarize": 0.8579158369998368,
+     "align": 0.0020487389999743755,
+     "total": 5.404858001000093,
+     "audio_s": 644.288,
+     "rtf": 0.008388885096416655,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 1411,
+    "segments": 163,
+    "speakers": 4,
+    "cpu_c_after": 97.0
+   },
+   {
+    "file": "ES2010b",
+    "audio_s": 1751.9786875,
+    "timings": {
+     "ingest": 0.17245764599988433,
+     "asr": 11.382331941000075,
+     "diarize": 2.496512710000161,
+     "align": 0.006591232000118907,
+     "total": 14.067315010999891,
+     "audio_s": 1751.9786875,
+     "rtf": 0.008029387064675632,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4347,
+    "segments": 499,
+    "speakers": 4,
+    "cpu_c_after": 93.0
+   },
+   {
+    "file": "ES2010c",
+    "audio_s": 1837.76,
+    "timings": {
+     "ingest": 0.17118421700001818,
+     "asr": 12.748612637000178,
+     "diarize": 2.6240174819999993,
+     "align": 0.0073069079999186215,
+     "total": 15.560540349999883,
+     "audio_s": 1837.76,
+     "rtf": 0.008467123209777057,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4971,
+    "segments": 579,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "ES2010d",
+    "audio_s": 969.221375,
+    "timings": {
+     "ingest": 0.12216573999990032,
+     "asr": 6.978241930999957,
+     "diarize": 1.3071289550000529,
+     "align": 0.003974202000108562,
+     "total": 8.421082512000112,
+     "audio_s": 969.221375,
+     "rtf": 0.008688502677729443,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2560,
+    "segments": 406,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "IS1009b",
+    "audio_s": 2052.3333125,
+    "timings": {
+     "ingest": 0.19268336599998293,
+     "asr": 13.733058151000023,
+     "diarize": 2.945590736999975,
+     "align": 0.008780732999866814,
+     "total": 16.889878510000017,
+     "audio_s": 2052.3333125,
+     "rtf": 0.008229598188135446,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5513,
+    "segments": 503,
+    "speakers": 4,
+    "cpu_c_after": 93.0
+   },
+   {
+    "file": "IS1009c",
+    "audio_s": 1820.8333125,
+    "timings": {
+     "ingest": 0.17294630599985794,
+     "asr": 11.330136822999975,
+     "diarize": 2.5871038909999697,
+     "align": 0.006203137000056813,
+     "total": 14.105713645999913,
+     "audio_s": 1820.8333125,
+     "rtf": 0.007746845111611452,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4134,
+    "segments": 374,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "IS1009d",
+    "audio_s": 1944.5,
+    "timings": {
+     "ingest": 0.1932085849998657,
+     "asr": 12.361391198000092,
+     "diarize": 2.7307885550001174,
+     "align": 0.0915228379999462,
+     "total": 15.387183699999923,
+     "audio_s": 1944.5,
+     "rtf": 0.007913182669066559,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4294,
+    "segments": 595,
+    "speakers": 4,
+    "cpu_c_after": 90.0
+   },
+   {
+    "file": "IS1006a",
+    "audio_s": 850.666625,
+    "timings": {
+     "ingest": 0.09091422799997417,
+     "asr": 7.132431592999865,
+     "diarize": 1.150462361000109,
+     "align": 0.005084365999891816,
+     "total": 8.388307181000073,
+     "audio_s": 850.666625,
+     "rtf": 0.009860863156586252,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 1967,
+    "segments": 259,
+    "speakers": 4,
+    "cpu_c_after": 97.0
+   },
+   {
+    "file": "IS1006b",
+    "audio_s": 2160.128,
+    "timings": {
+     "ingest": 0.19704856899988954,
+     "asr": 13.240009504999989,
+     "diarize": 3.076727111000082,
+     "align": 0.006515095999930054,
+     "total": 16.52976957199985,
+     "audio_s": 2160.128,
+     "rtf": 0.007652217633399432,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4598,
+    "segments": 550,
+    "speakers": 4,
+    "cpu_c_after": 87.0
+   },
+   {
+    "file": "IS1006c",
+    "audio_s": 1950.166625,
+    "timings": {
+     "ingest": 0.20634940599984475,
+     "asr": 11.720017933000008,
+     "diarize": 2.75014920600006,
+     "align": 0.006115915000009409,
+     "total": 14.692022692999899,
+     "audio_s": 1950.166625,
+     "rtf": 0.007533726864492873,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4060,
+    "segments": 538,
+    "speakers": 4,
+    "cpu_c_after": 91.0
+   },
+   {
+    "file": "IS1006d",
+    "audio_s": 1839.166625,
+    "timings": {
+     "ingest": 0.1875677440000345,
+     "asr": 12.853755160999981,
+     "diarize": 2.607148283000015,
+     "align": 0.006530654000016511,
+     "total": 15.664215470999807,
+     "audio_s": 1839.166625,
+     "rtf": 0.008517018120095457,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 3740,
+    "segments": 743,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "IS1008a",
+    "audio_s": 943.8333125,
+    "timings": {
+     "ingest": 0.09681725799987362,
+     "asr": 6.454440578999993,
+     "diarize": 1.2579473240000425,
+     "align": 0.003177131000029476,
+     "total": 7.8214895670000715,
+     "audio_s": 943.8333125,
+     "rtf": 0.008286939508717617,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2400,
+    "segments": 185,
+    "speakers": 4,
+    "cpu_c_after": 97.0
+   },
+   {
+    "file": "IS1008b",
+    "audio_s": 1768.5,
+    "timings": {
+     "ingest": 0.16868805300009626,
+     "asr": 11.056495466999877,
+     "diarize": 2.4713832590000493,
+     "align": 0.005410364999988815,
+     "total": 13.710781712000198,
+     "audio_s": 1768.5,
+     "rtf": 0.007752774504947808,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 4144,
+    "segments": 305,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "IS1008c",
+    "audio_s": 1546.3333125,
+    "timings": {
+     "ingest": 0.15499433400009366,
+     "asr": 9.410196154999994,
+     "diarize": 2.108009884000012,
+     "align": 0.004862038999817742,
+     "total": 11.687545327999942,
+     "audio_s": 1546.3333125,
+     "rtf": 0.007558231613793771,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 3765,
+    "segments": 358,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "IS1008d",
+    "audio_s": 1480.8333125,
+    "timings": {
+     "ingest": 0.14062125400005243,
+     "asr": 9.48701190199995,
+     "diarize": 2.0257111839998743,
+     "align": 0.005092157000035513,
+     "total": 11.667824060000157,
+     "audio_s": 1480.8333125,
+     "rtf": 0.007879228513776535,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 3726,
+    "segments": 408,
+    "speakers": 4,
+    "cpu_c_after": 89.0
+   },
+   {
+    "file": "IS1000a",
+    "audio_s": 1582.6666875,
+    "timings": {
+     "ingest": 0.1495601340000121,
+     "asr": 8.877148501999955,
+     "diarize": 2.1676133549999577,
+     "align": 0.004101340000033815,
+     "total": 11.207804224000029,
+     "audio_s": 1582.6666875,
+     "rtf": 0.00708159482506327,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 2518,
+    "segments": 377,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "IS1000b",
+    "audio_s": 2343.6666875,
+    "timings": {
+     "ingest": 0.23637987799997973,
+     "asr": 14.326185860000123,
+     "diarize": 3.2330415769999945,
+     "align": 0.09325455399994098,
+     "total": 17.89792452200004,
+     "audio_s": 2343.6666875,
+     "rtf": 0.007636719255967169,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5278,
+    "segments": 603,
+    "speakers": 4,
+    "cpu_c_after": 97.0
+   },
+   {
+    "file": "IS1000c",
+    "audio_s": 2114.304,
+    "timings": {
+     "ingest": 0.1946087470000748,
+     "asr": 13.02257227799987,
+     "diarize": 2.8963790749999134,
+     "align": 0.006889933999900677,
+     "total": 16.129721609999933,
+     "audio_s": 2114.304,
+     "rtf": 0.007628856403809448,
+     "vram_peak_mib": 6948.375
+    },
+    "words": 5024,
+    "segments": 517,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "IS1000d",
+    "audio_s": 2618.333375,
+    "timings": {
+     "ingest": 0.27673683000011806,
+     "asr": 16.357609099,
+     "diarize": 3.658313955000267,
+     "align": 0.00944720799998322,
+     "total": 20.311779444999956,
+     "audio_s": 2618.333375,
+     "rtf": 0.007757522261656217,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 6129,
+    "segments": 915,
+    "speakers": 4,
+    "cpu_c_after": 97.0
+   },
+   {
+    "file": "TS3003b",
+    "audio_s": 2210.304,
+    "timings": {
+     "ingest": 0.2091495509998822,
+     "asr": 13.13212105599996,
+     "diarize": 3.0383146600001965,
+     "align": 0.0062061440003162716,
+     "total": 16.39513210999985,
+     "audio_s": 2210.304,
+     "rtf": 0.007417591476104576,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 4586,
+    "segments": 458,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "TS3003c",
+    "audio_s": 2570.0,
+    "timings": {
+     "ingest": 0.23962534100019184,
+     "asr": 13.775025985999946,
+     "diarize": 3.5645242679997864,
+     "align": 0.005932181999924069,
+     "total": 17.59456151500035,
+     "audio_s": 2570.0,
+     "rtf": 0.006846132885214144,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 4360,
+    "segments": 465,
+    "speakers": 4,
+    "cpu_c_after": 90.0
+   },
+   {
+    "file": "TS3003d",
+    "audio_s": 2618.2,
+    "timings": {
+     "ingest": 0.23662054999977045,
+     "asr": 14.336637810999946,
+     "diarize": 3.6383262430003924,
+     "align": 0.006753020999894943,
+     "total": 18.227782572999786,
+     "audio_s": 2618.2,
+     "rtf": 0.006961951941410048,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 4567,
+    "segments": 728,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "TS3009a",
+    "audio_s": 1505.898625,
+    "timings": {
+     "ingest": 0.14574914300010278,
+     "asr": 11.502597083999717,
+     "diarize": 2.0579892790001395,
+     "align": 0.007801987000220834,
+     "total": 13.723542092000116,
+     "audio_s": 1505.898625,
+     "rtf": 0.009113191196386221,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 3952,
+    "segments": 577,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "TS3009b",
+    "audio_s": 2460.0533125,
+    "timings": {
+     "ingest": 0.24226108399989243,
+     "asr": 16.338582223999765,
+     "diarize": 3.37351001099978,
+     "align": 0.09468060400013201,
+     "total": 20.057956268999988,
+     "audio_s": 2460.0533125,
+     "rtf": 0.008153464059937924,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 6554,
+    "segments": 968,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "TS3009c",
+    "audio_s": 2580.0,
+    "timings": {
+     "ingest": 0.2333061770000313,
+     "asr": 16.424330131999795,
+     "diarize": 3.569798606999939,
+     "align": 0.009699367999928654,
+     "total": 20.24659418300007,
+     "audio_s": 2580.0,
+     "rtf": 0.007847517125193826,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 6157,
+    "segments": 1023,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "TS3009d",
+    "audio_s": 2056.2,
+    "timings": {
+     "ingest": 0.19020902700003717,
+     "asr": 14.688392668000233,
+     "diarize": 2.82987300700006,
+     "align": 0.009067430999948556,
+     "total": 17.72712099299997,
+     "audio_s": 2056.2,
+     "rtf": 0.008621301912751666,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 5752,
+    "segments": 963,
+    "speakers": 4,
+    "cpu_c_after": 92.0
+   },
+   {
+    "file": "TS3010a",
+    "audio_s": 1041.024,
+    "timings": {
+     "ingest": 0.11011323000002449,
+     "asr": 5.38020240700007,
+     "diarize": 1.407625451000058,
+     "align": 0.0017382579999321024,
+     "total": 6.9088319630000115,
+     "audio_s": 1041.024,
+     "rtf": 0.006636573184672027,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 1070,
+    "segments": 155,
+    "speakers": 4,
+    "cpu_c_after": 100.0
+   },
+   {
+    "file": "TS3010b",
+    "audio_s": 2085.482625,
+    "timings": {
+     "ingest": 0.18923012799996286,
+     "asr": 11.436434856000233,
+     "diarize": 2.849782240999957,
+     "align": 0.004793997999968269,
+     "total": 14.48955495500013,
+     "audio_s": 2085.482625,
+     "rtf": 0.006947818591871572,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 3394,
+    "segments": 401,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "TS3010c",
+    "audio_s": 2142.0,
+    "timings": {
+     "ingest": 0.24155400700010432,
+     "asr": 12.414833471999827,
+     "diarize": 2.9546521580000444,
+     "align": 0.005376268999953027,
+     "total": 15.625900102999822,
+     "audio_s": 2142.0,
+     "rtf": 0.007295004716619898,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 3678,
+    "segments": 523,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "TS3010d",
+    "audio_s": 1920.6999375,
+    "timings": {
+     "ingest": 0.1771510630001103,
+     "asr": 10.464732937000008,
+     "diarize": 2.605864143999952,
+     "align": 0.00456854399999429,
+     "total": 13.261503472000186,
+     "audio_s": 1920.6999375,
+     "rtf": 0.0069045160116272385,
+     "vram_peak_mib": 6950.375
+    },
+    "words": 2794,
+    "segments": 500,
+    "speakers": 4,
+    "cpu_c_after": 87.0
+   },
+   {
+    "file": "EN2001a",
+    "audio_s": 5250.2400625,
+    "timings": {
+     "ingest": 0.5142230730002666,
+     "asr": 36.14262845799976,
+     "diarize": 7.750615211999957,
+     "align": 0.1128267990002314,
+     "total": 44.52942797000014,
+     "audio_s": 5250.2400625,
+     "rtf": 0.00848140798133269,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 15072,
+    "segments": 1353,
+    "speakers": 5,
+    "cpu_c_after": 85.0
+   },
+   {
+    "file": "EN2001b",
+    "audio_s": 3451.8826875,
+    "timings": {
+     "ingest": 0.3741647769998053,
+     "asr": 22.68509383899982,
+     "diarize": 4.885894031000134,
+     "align": 0.013416272000085883,
+     "total": 27.967870213000424,
+     "audio_s": 3451.8826875,
+     "rtf": 0.008102207619707941,
+     "vram_peak_mib": 7097.5
+    },
+    "words": 9165,
+    "segments": 807,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "EN2001d",
+    "audio_s": 3546.3786875,
+    "timings": {
+     "ingest": 0.3640425249996042,
+     "asr": 23.841147378000187,
+     "diarize": 5.09696503799978,
+     "align": 0.015178898999693047,
+     "total": 29.327050550999957,
+     "audio_s": 3546.3786875,
+     "rtf": 0.00826957669646777,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 9409,
+    "segments": 892,
+    "speakers": 5,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "EN2001e",
+    "audio_s": 4069.7386875,
+    "timings": {
+     "ingest": 0.4162695820000408,
+     "asr": 28.241421188000004,
+     "diarize": 5.820456710999679,
+     "align": 0.105751156000224,
+     "total": 34.59324551899999,
+     "audio_s": 4069.7386875,
+     "rtf": 0.008500114669585893,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 11728,
+    "segments": 1099,
+    "speakers": 5,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "EN2002b",
+    "audio_s": 1786.848,
+    "timings": {
+     "ingest": 0.16726407500027562,
+     "asr": 13.979921319000368,
+     "diarize": 2.4487180780001836,
+     "align": 0.010451385999658669,
+     "total": 16.615734964999774,
+     "audio_s": 1786.848,
+     "rtf": 0.009298907889758824,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 5392,
+    "segments": 703,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "EN2002c",
+    "audio_s": 2972.256,
+    "timings": {
+     "ingest": 0.3276294219999727,
+     "asr": 21.291894873000274,
+     "diarize": 4.215605395000239,
+     "align": 0.014170348000334343,
+     "total": 25.85860714499995,
+     "audio_s": 2972.256,
+     "rtf": 0.008699993252600029,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 9301,
+    "segments": 1207,
+    "speakers": 4,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "EN2002d",
+    "audio_s": 2209.8986875,
+    "timings": {
+     "ingest": 0.23083918800011816,
+     "asr": 15.839604891999898,
+     "diarize": 3.07219992499995,
+     "align": 0.009969341000214627,
+     "total": 19.16230404800035,
+     "audio_s": 2209.8986875,
+     "rtf": 0.00867112332180176,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 6223,
+    "segments": 985,
+    "speakers": 4,
+    "cpu_c_after": 96.0
+   },
+   {
+    "file": "EN2003a",
+    "audio_s": 2240.277375,
+    "timings": {
+     "ingest": 0.24166308700023365,
+     "asr": 14.686654666999857,
+     "diarize": 3.1143088140001964,
+     "align": 0.009512567999991006,
+     "total": 18.06181818999994,
+     "audio_s": 2240.277375,
+     "rtf": 0.008062313350818863,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 5962,
+    "segments": 645,
+    "speakers": 3,
+    "cpu_c_after": 94.0
+   },
+   {
+    "file": "EN2004a",
+    "audio_s": 3445.6746875,
+    "timings": {
+     "ingest": 0.30321560999982466,
+     "asr": 22.579178087999935,
+     "diarize": 4.900625807999859,
+     "align": 0.10583052800029691,
+     "total": 27.89784674900011,
+     "audio_s": 3445.6746875,
+     "rtf": 0.008096483063304306,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 8649,
+    "segments": 1072,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   },
+   {
+    "file": "EN2005a",
+    "audio_s": 5415.2346875,
+    "timings": {
+     "ingest": 0.5362640150001425,
+     "asr": 35.538459885000066,
+     "diarize": 7.749420416000248,
+     "align": 0.022445005000008678,
+     "total": 43.8563769729999,
+     "audio_s": 5415.2346875,
+     "rtf": 0.00809870291941985,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 14546,
+    "segments": 1347,
+    "speakers": 4,
+    "cpu_c_after": 93.0
+   },
+   {
+    "file": "EN2006a",
+    "audio_s": 3525.493375,
+    "timings": {
+     "ingest": 0.3628371749996404,
+     "asr": 23.027069169000242,
+     "diarize": 4.895487561000209,
+     "align": 0.012654729000132647,
+     "total": 28.3072702999998,
+     "audio_s": 3525.493375,
+     "rtf": 0.008029307472461156,
+     "vram_peak_mib": 6966.375
+    },
+    "words": 7675,
+    "segments": 1335,
+    "speakers": 4,
+    "cpu_c_after": 95.0
+   }
+  ],
+  "dev_copied": [
+   "ES2004a",
+   "IS1009a",
+   "TS3003a",
+   "EN2002a"
+  ],
+  "load_s": {
+   "asr": 8.216185534000033,
+   "diarize": 0.41895635600008063
+  },
+  "load_vram_peak_mib": 5156.375,
+  "asr_batch_size": 8,
+  "thermal_paused_s": 215.02718710899353
+ }
+}

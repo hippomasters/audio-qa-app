@@ -1,0 +1,201 @@
+[
+{"type":"multi_turn","meeting":"TS3010a",
+"question":"Team members told about their own remote controls. One person has four remotes at home, for a TV, a video recorder, a DVD player and a satellite receiver. What did the team members say about their remotes?",
+"answer":"The Industrial Designer said a remote he dropped broke, and that many small buttons are hard to use. The User Interface Designer said a LED on the remote that shows it works is convenient. The Marketing Expert had four remotes at home and said one for all would be nice.",
+"self_contained":true,
+"places":[{"meeting":"TS3010a","label":"experiences with remote controls","quotes":[
+ {"text":"when I dropped it, uh it broke","near":593.28,"role":"ID"},
+ {"text":"I think it's positive if there's a a LED","near":644.87,"role":"UI"},
+ {"text":"We have uh four distinctive remote controls for that","near":682.28,"role":"ME"}]}],
+"roles_in_answer":["ID","UI","ME"],"note":"Three speakers, one stretch of the first meeting."},
+
+{"type":"multi_turn","meeting":"TS3010b",
+"question":"What did the usability lab-test with a hundred people show about current remote controls?",
+"answer":"The Marketing Expert said the lab-test had a hundred persons. Users disliked the look and feel of current remote controls. Fifty percent of the users use only ten percent of the buttons.",
+"self_contained":true,
+"places":[{"meeting":"TS3010b","label":"market findings","quotes":[
+ {"text":"we did a usability lab-test with a hundred persons","near":1001.10,"role":"ME"},
+ {"text":"our users, they disliked the look and feel of current remote controls","near":1037.96,"role":"ME"},
+ {"text":"fifty percent of the users only use ten percent of the buttons","near":1063.33,"role":"ME"}]}],
+"roles_in_answer":["ME"],"note":"Findings spread over three lines of one talk."},
+
+{"type":"multi_turn","meeting":"TS3010c",
+"question":"What did the Industrial Designer say young people want in materials and colours? What mouse-like part did he suggest?",
+"answer":"He said young people want soft materials and primary colours. He suggested hard plastic and also rubber, because young people like it. He also suggested a scroll push button like a mouse.",
+"self_contained":true,
+"places":[{"meeting":"TS3010c","label":"young people and materials","quotes":[
+ {"text":"they want like soft mat uh materials and primary colours","near":408.58,"role":"ID"},
+ {"text":"And also rubber because the younger people like that","near":477.41,"role":"ID"},
+ {"text":"It's a scroll push uh thing like a mouse","near":499.83,"role":"ID"}]}],
+"roles_in_answer":["ID"],"note":"One talk by the Industrial Designer."},
+
+{"type":"multi_turn","meeting":"TS3010d",
+"question":"How did the team describe the yellow prototype with rubber sides and the joystick?",
+"answer":"The User Interface Designer said it is yellow with rubber sides. A part can be turned inside to cover some buttons, so power, mute and the joystick still work. The Industrial Designer said up is channel up, down is channel down, right is volume up and left is volume down.",
+"self_contained":true,
+"places":[{"meeting":"TS3010d","label":"prototype description","quotes":[
+ {"text":"It's uh it's uh it's yellow. And uh, this is rubber.","near":44.40,"role":"UI"},
+ {"text":"can be uh uh turned inside","near":62.43,"role":"UI"},
+ {"text":"Up is channel up. Down is channel down.","near":120.05,"role":"ID"}]}],
+"roles_in_answer":["UI","ID"],"note":"Prototype talk."},
+
+{"type":"multi_place","meeting":"TS3010c",
+"question":"Which chip does a push-button, a scroll wheel and a display need? Did the team find a price for the chips?",
+"answer":"The Industrial Designer read that a push-button needs a simple chip, a scroll wheel needs at least a regular chip, and a display needs an advanced chip, which costs more than a regular chip. The note gave no price. Later the Project Manager said the chip depends on the LCD and the scroll.",
+"self_contained":false,
+"places":[
+ {"meeting":"TS3010c","label":"budget and LCD chip","quotes":[{"text":"I think our budget is too low to use and an L_C_D_","near":568.71,"role":"ID"}]},
+ {"meeting":"TS3010c","label":"chip note","quotes":[
+  {"text":"A scroll wheel requires minimally a regular chip","near":795.24,"role":"ID"},
+  {"text":"Yeah, more expensive. But how much?","near":811.46,"role":"PM"}]},
+ {"meeting":"TS3010c","label":"chip decision","quotes":[
+  {"text":"If we use a scroll, then we have the uh regular chip","near":1800.88,"role":"ID"},
+  {"text":"So, depends on the L_C_D_ and the scroll","near":1812.50,"role":"PM"}]}],
+"roles_in_answer":["ID","PM"],"note":"Chip types appear in many meetings; not self-contained."},
+
+{"type":"multi_place","meeting":"TS3010c",
+"question":"A team member named a battery like in a watch that is loaded when you shake it. Did the team use it?",
+"answer":"The Industrial Designer named the kinetic battery as an option, next to the basic battery from the supermarket. Later the Project Manager said kinetic makes it more expensive, so the team uses a normal battery. The Industrial Designer also said he thought it is more expensive.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010c","label":"battery options","quotes":[
+  {"text":"I think the best option is to use uh the basic battery","near":444.57,"role":"ID"},
+  {"text":"kinetic battery like uh within a watch","near":461.78,"role":"ID"}]},
+ {"meeting":"TS3010c","label":"battery decision","quotes":[
+  {"text":"Yeah, I think it's uh, yeah, more expensive","near":1774.64,"role":"ID"},
+  {"text":"Kinetic is uh ch makes it more expensive","near":1777.08,"role":"PM"}]}],
+"roles_in_answer":["ID","PM"],"note":"Two places, 1300 s apart."},
+
+{"type":"multi_place","meeting":"TS3010b",
+"question":"Why did the Project Manager say the remote does not need teletext? How did the Marketing Expert answer?",
+"answer":"The Project Manager said they have internet now, so teletext is not necessary. The Marketing Expert had said teletext is less relevant but also important, and later said he personally thinks teletext is a good option. The Project Manager said it is a new requirement and not his own.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010b","label":"market finding","quotes":[{"text":"teletext is uh less relevant but also important","near":1087.10,"role":"ME"}]},
+ {"meeting":"TS3010b","label":"new requirement","quotes":[{"text":"We have internet now so we don't need the teletext anymore","near":1431.46,"role":"PM"}]},
+ {"meeting":"TS3010b","label":"reaction","quotes":[
+  {"text":"I uh personally think uh teletext is a good option","near":1543.78,"role":"ME"},
+  {"text":"It's a new requirement. So, it's not my requirement","near":1561.53,"role":"PM"}]}],
+"roles_in_answer":["PM","ME"],"note":"Three places."},
+
+{"type":"decision_reason","meeting":"TS3010d",
+"question":"Why did the team remove the joystick and the special colour from the final design?",
+"answer":"The Project Manager said the first set of parts was too expensive and that they had to change something, with a cost of fifteen Euros. The team kept the battery, advanced chip and double curve. With no joystick, push-buttons and no special colour, the Project Manager said twelve and a half Euros, then it's okay.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010d","label":"too expensive","quotes":[
+  {"text":"Uh, no. It's too expensive.","near":1091.06,"role":"PM"},
+  {"text":"So, we have to change something. Fifteen Euros.","near":1095.24,"role":"PM"}]},
+ {"meeting":"TS3010d","label":"final cost","quotes":[
+  {"text":"No joystick. Push-buttons. No special colour. Twelve and a half Euros. Then it's okay.","near":1377.03,"role":"PM"}]}],
+"roles_in_answer":["PM"],"note":"Fifteen Euros is the PM's figure."},
+
+{"type":"decision_reason","meeting":"TS3010c",
+"question":"Why did the team plan two remote concepts, one with an LCD screen and one without?",
+"answer":"The Industrial Designer said the budget is too low for an LCD, and that an LCD makes the cost much higher. The Project Manager said that without an LCD there is no menu, because the team does not know if the TV can handle it. Then the Project Manager said they make two concepts.",
+"self_contained":false,
+"places":[
+ {"meeting":"TS3010c","label":"budget","quotes":[{"text":"I think our budget is too low to use and an L_C_D_","near":568.71,"role":"ID"}]},
+ {"meeting":"TS3010c","label":"menu problem","quotes":[
+  {"text":"But if we don't have a L_C_D_ we don't have a menu","near":1180.58,"role":"PM"},
+  {"text":"How do we know the T_V_ can handle it","near":1188.10,"role":"PM"},
+  {"text":"if we put an L_C_D_ thing on it, then the costs will uh be much higher","near":1206.69,"role":"ID"},
+  {"text":"Okay, we make two concepts. One with L_C_D_. One without L_C_D_.","near":1213.05,"role":"PM"}]}],
+"roles_in_answer":["ID","PM"],"note":"Not distinctive across meetings."},
+
+{"type":"change_of_opinion","meeting":"TS3010c",
+"question":"The Industrial Designer first said an LCD is too expensive. Did he later say something different about the LCD?",
+"answer":"Yes. Early on he said the budget is too low for an LCD. Later he asked if the team should put the LCD on the pistol-shaped remote. The quoted words give no reason for the change.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010c","label":"LCD too expensive","quotes":[{"text":"I think our budget is too low to use and an L_C_D_","near":568.71,"role":"ID"}]},
+ {"meeting":"TS3010c","label":"LCD on pistol","quotes":[{"text":"Or shall we just put it on the pistol thing? And then just put also on L_C_D_ on it?","near":1844.17,"role":"ID"}]}],
+"roles_in_answer":["ID"],"note":"Weak: later line is a question, not a firm change."},
+
+{"type":"change_of_opinion","meeting":"TS3010b",
+"question":"The Industrial Designer first suggested a menu button that shows a menu on the TV. How did his plan for the menu button change?",
+"answer":"He first suggested a menu button, and then an option for only the company's own televisions. The Project Manager said it has to work on all televisions. Then he said the menu button will only work on the newer televisions. The quoted words do not say he dropped the button.",
+"self_contained":false,
+"places":[
+ {"meeting":"TS3010b","label":"menu button idea","quotes":[{"text":"We can also make uh a button uh with a menu uh button","near":539.41,"role":"ID"}]},
+ {"meeting":"TS3010b","label":"all televisions","quotes":[
+  {"text":"Maybe just a menu button to use it on our televisions","near":636.31,"role":"ID"},
+  {"text":"It has to work on o uh all televisions","near":656.12,"role":"PM"},
+  {"text":"Then I think uh the menu button uh will only work on the newer televisions","near":659.74,"role":"ID"}]}],
+"roles_in_answer":["ID","PM"],"note":"Weak: a narrowing, not a reversal."},
+
+{"type":"disagreement","meeting":"TS3010b",
+"question":"The Industrial Designer suggested covers that can change, like on Nokia phones. Did the team agree?",
+"answer":"No. The Project Manager said there are design costs and that too few people would change a cover for good profit, and did not think they had to do it. The User Interface Designer said it is an original idea but was not sure about profit. The Industrial Designer then said the Project Manager decides.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010b","label":"cover idea","quotes":[{"text":"make something like the Nokia um mobile phones","near":676.98,"role":"ID"}]},
+ {"meeting":"TS3010b","label":"objections","quotes":[
+  {"text":"Yeah but there are also design cost","near":754.88,"role":"PM"},
+  {"text":"I think that too less people would change it for good profit","near":776.97,"role":"PM"},
+  {"text":"I'm not sure if it will make profit enough","near":789.85,"role":"UI"},
+  {"text":"I don't think we have to do it","near":800.06,"role":"PM"},
+  {"text":"Okay. You're the Project Manager. Yes. That's it.","near":803.23,"role":"ID"}]}],
+"roles_in_answer":["ID","PM","UI"],"note":"Two speakers doubt it; ID accepts."},
+
+{"type":"disagreement","meeting":"TS3010d",
+"question":"Is yellow a special colour for the cost list of the remote? Did the team members agree?",
+"answer":"No. The Industrial Designer said he did not think yellow is a very special colour. The Marketing Expert said that for a remote control he thinks it is. Later the Industrial Designer said to call it a normal colour, and the Project Manager said it is normal colour.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010d","label":"special colour?","quotes":[
+  {"text":"I don't think it's a very special colour","near":1121.10,"role":"ID"},
+  {"text":"For a remote control, I think it is","near":1129.29,"role":"ME"}]},
+ {"meeting":"TS3010d","label":"normal colour","quotes":[
+  {"text":"if you say it's just a r uh normal colour it's a normal colour","near":1243.94,"role":"ID"},
+  {"text":"Yeah, it's normal colour","near":1286.55,"role":"PM"}]}],
+"roles_in_answer":["ID","ME","PM"],"note":"Disagreement then outcome."},
+
+{"type":"cross",
+"question":"A team member wanted a remote that beeps when you lose it between the couch cushions. Did the final remote have the beep?",
+"answer":"In the first meeting the Industrial Designer suggested that the remote makes a sound when you push a button on the TV. In the last meeting the Marketing Expert asked if they had built in the sound, and the Project Manager said no. The team said the pistol shape would not get lost between the pillows.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010a","label":"bleep idea","quotes":[{"text":"When you push a but a button on the T_V_, then you hear some uh some sort of bleep","near":775.25,"role":"ID"}]},
+ {"meeting":"TS3010d","label":"sound not built","quotes":[
+  {"text":"did we implement uh the sound","near":690.43,"role":"ME"},
+  {"text":"No, we did not. So, but can it get lost if it's such a thing","near":701.82,"role":"PM"},
+  {"text":"It won't get between uh the pillows uh on the couch","near":714.74,"role":"ID"}]}],
+"roles_in_answer":["ID","ME","PM"],"note":"Two meetings."},
+
+{"type":"cross",
+"question":"Who suggested a yellow case for the remote, and did the team like the yellow prototype?",
+"answer":"The User Interface Designer recommended a yellow case. The prototype was yellow. The Marketing Expert personally did not prefer a remote fully in yellow and gave a five. The Industrial Designer gave a one, the User Interface Designer said he likes it, and the Project Manager said three.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010c","label":"yellow case","quotes":[{"text":"I would uh recommend a yellow case","near":296.90,"role":"UI"}]},
+ {"meeting":"TS3010d","label":"prototype and rating","quotes":[
+  {"text":"It's uh it's uh it's yellow","near":44.40,"role":"UI"}]},
+ {"meeting":"TS3010d","label":"rating of looks","quotes":[
+  {"text":"I do not prefer a um remote control that's fully in yellow","near":570.03,"role":"ME"},
+  {"text":"I give it a one","near":585.33,"role":"ID"},
+  {"text":"Yes, a one. I like it.","near":592.21,"role":"UI"},
+  {"text":"Well, I say three","near":596.52,"role":"PM"}]}],
+"roles_in_answer":["UI","ME","ID","PM"],"note":"Ratings use a scale where one is true."},
+
+{"type":"cross",
+"question":"Young users liked an LCD screen and speech recognition. What did the team say about their cost?",
+"answer":"In the second meeting the Industrial Designer said such features make the cost much higher and not in the budget. The Project Manager said the LCD is cheaper than speech recognition. In the third meeting the Industrial Designer said the budget is too low for an LCD, the Marketing Expert said an LCD would sell better, and the Project Manager said to make two concepts.",
+"self_contained":true,
+"places":[
+ {"meeting":"TS3010b","label":"cost of features","quotes":[
+  {"text":"the cost will be a lot of h uh a lot higher","near":1356.32,"role":"ID"},
+  {"text":"the L_C_D_ is cheaper than speech recognition","near":1394.66,"role":"PM"}]},
+ {"meeting":"TS3010c","label":"LCD cost","quotes":[
+  {"text":"I think our budget is too low to use and an L_C_D_","near":568.71,"role":"ID"},
+  {"text":"I think if we have an L_C_D_, it will also sell a lot better","near":739.53,"role":"ME"}]},
+ {"meeting":"TS3010c","label":"two concepts","quotes":[
+  {"text":"Okay, we make two concepts. One with L_C_D_. One without L_C_D_.","near":1213.05,"role":"PM"}]}],
+"roles_in_answer":["ID","PM","ME"],"note":"Answer refers to meetings by order."},
+
+{"type":"unanswerable","meeting":"TS3010a","question":"How many grams should the remote control weigh?","answer":null,"self_contained":false,"places":[],"roles_in_answer":[],"absent":["grams","kilogram"],"related_meeting":"TS3010a","note":"Only 'not too heavy' is said."},
+{"type":"unanswerable","meeting":"TS3010b","question":"How long is the guarantee period for the remote control?","answer":null,"self_contained":false,"places":[],"roles_in_answer":[],"absent":["guarantee period","warranty"],"related_meeting":"TS3010b","note":"No guarantee talk."},
+{"type":"unanswerable","meeting":"TS3010c","question":"How many centimetres long is the hand-shaped remote?","answer":null,"self_contained":false,"places":[],"roles_in_answer":[],"absent":["centimetres","centimeters"],"related_meeting":"TS3010c","note":"No size numbers."},
+{"type":"unanswerable","meeting":"TS3010d","question":"How many remotes does the team plan to sell in the first year?","answer":null,"self_contained":false,"places":[],"roles_in_answer":[],"absent":["sales target","units sold"],"related_meeting":"TS3010d","note":"No sales numbers."},
+{"type":"cross_unanswerable","question":"Did the team talk about recycling old remotes or batteries?","answer":null,"self_contained":false,"places":[],"roles_in_answer":[],"absent":["recycling","recycle"],"related_meeting":"TS3010c","note":"Batteries are discussed; recycling is not."}
+]

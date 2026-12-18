@@ -1,0 +1,267 @@
+[
+{"type":"multi_turn","meeting":"ES2003a",
+ "question":"Which buttons did the Marketing Expert say a remote for games and interactive television needs?",
+ "answer":"The Marketing Expert said gaming is getting popular with television, and a normal remote is poor for games. He said a game remote needs big buttons for up, down, left, right and shoot. It also needs buttons to change the camera angle in interactive television.",
+ "self_contained":true,
+ "places":[{"meeting":"ES2003a","label":"Marketing Expert on game remote","quotes":[
+  {"text":"I've noticed that uh gaming c is becoming quite popular with television","near":879.52,"role":"ME"},
+  {"text":"you want some big buttons for up, down, left and right, shoot","near":933.87,"role":"ME"},
+  {"text":"you need buttons to change the television angle","near":944.45,"role":"ME"}]}],
+ "roles_in_answer":["ME"],
+ "note":"Three consecutive ME turns, about 65 s."},
+
+{"type":"multi_turn","meeting":"ES2003b",
+ "question":"The User Interface Designer said a remote could take ideas from the Playstation control. What did he suggest for the remote?",
+ "answer":"He said the team should go for a user focused design that the user can program. It should have few controls and a basic display that shows what each joystick direction and function button does. He said this takes ideas from game controllers.",
+ "self_contained":true,
+ "places":[{"meeting":"ES2003b","label":"UI designer on programmable minimal design","quotes":[
+  {"text":"we should definitely be going for a user focused design","near":690.26,"role":"UI"},
+  {"text":"you can then specify yourself what you're most likely to want","near":718.33,"role":"UI"},
+  {"text":"you then have some sort of basic display on it","near":730.62,"role":"UI"},
+  {"text":"slightly taking inspiration off of uh games controllers","near":760.37,"role":"UI"}]}],
+ "roles_in_answer":["UI"],
+ "note":"One UI presentation, 4 lines over about 70 s."},
+
+{"type":"multi_turn","meeting":"ES2003c",
+ "question":"One designer said the LCD should rest at the base of the wrist. How did he say the remote should sit in the hand?",
+ "answer":"The User Interface Designer said the joystick should rest over a finger joint, so the thumb can reach it. Two big buttons would cover the upper part, one for the forefinger and one for the middle finger. The LCD would be at the bottom, at the base of the wrist. In basic mode the top function button would be the on and off switch.",
+ "self_contained":true,
+ "places":[{"meeting":"ES2003c","label":"UI designer on hand layout","quotes":[
+  {"text":"the joystick unit should rest over the uh the joint of the f of the uh four finger","near":913.98,"role":"UI"},
+  {"text":"You just have big two big buttons that cover most of the area","near":950.71,"role":"UI"},
+  {"text":"And basically I'd want this to rest here, right at the base of the wrist","near":969.80,"role":"UI"},
+  {"text":"the top function button in basic mode would be the on off switch","near":1017.07,"role":"UI"}]}],
+ "roles_in_answer":["UI"],
+ "note":"'four finger' in the transcript is probably 'forefinger'; spot-check the wording."},
+
+{"type":"multi_turn","meeting":"ES2003d",
+ "question":"The Project Manager said the design was four Euros over budget. How did the team get back under budget?",
+ "answer":"The Project Manager said most of the extra cost came from the LCD, which was about half of the spending. The change was a plastic, solid unit with a single curve. This left about 0.2 of a Euro. He also said a USB connection was no longer viable.",
+ "self_contained":true,
+ "places":[{"meeting":"ES2003d","label":"PM on budget","quotes":[
+  {"text":"we have an amazing four Euros over budget for what we were hoping to do","near":616.92,"role":"PM"},
+  {"text":"changing it to plastic and a solid unit with a single curve design","near":652.08,"role":"PM"},
+  {"text":"the possibility of having a U_S_B_ connection is definitely not viable now","near":689.82,"role":"PM"}]}],
+ "roles_in_answer":["PM"],
+ "note":"Answer says 'about half' and '0.2 Euro left' as PM said."},
+
+{"type":"multi_place","meeting":"ES2003b",
+ "question":"A speaker said people use a remote to change channels about 98 percent of the time. What worries did people raise about voice control?",
+ "answer":"The Marketing Expert said that with voice control people may get tired of saying up, up, up, and may return the remote. He also worried about the time to train it, visitors, and regional accents. The Project Manager worried about the power and the cost for an embedded system.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003b","label":"ME: people may return it","quotes":[
+   {"text":"people might get a bit fed up with that and they may return it","near":318.31,"role":"ME"}]},
+  {"meeting":"ES2003b","label":"ME: training, visitors, accents","quotes":[
+   {"text":"will people be willing to wait for the the period that it'll take to train the remote","near":465.48,"role":"ME"},
+   {"text":"how do you account for regional accents and stuff like that","near":465.48,"role":"ME"}]},
+  {"meeting":"ES2003b","label":"PM: power and cost","quotes":[
+   {"text":"I've got a couple of worries about that. The power required","near":1051.14,"role":"PM"}]}],
+ "roles_in_answer":["ME","PM"],
+ "note":"Places 1 and 2 are 78 s apart."},
+
+{"type":"multi_place","meeting":"ES2003c",
+ "question":"The Industrial Designer said the case could be plastic, rubber, titanium or wood. Which material did the designers prefer, and what kind of rubber was it?",
+ "answer":"The User Interface Designer said he wanted to go for rubber, and the Marketing Expert also preferred rubber. Later the Industrial Designer said the rubber is the stress ball type, not normal rubber.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003c","label":"ID lists case materials","quotes":[
+   {"text":"it can be rubber as well, or titanium or even wood","near":146.31,"role":"ID"}]},
+  {"meeting":"ES2003c","label":"UI and ME prefer rubber","quotes":[
+   {"text":"I'm actually gonna be bold and go oo go straight for rubber","near":658.21,"role":"UI"},
+   {"text":"I also have a preference for rubber","near":666.85,"role":"ME"}]},
+  {"meeting":"ES2003c","label":"ID: stress ball rubber","quotes":[
+   {"text":"The uh rubber material is the type of stress ball material","near":1217.13,"role":"ID"}]}],
+ "roles_in_answer":["UI","ME","ID"],
+ "note":"Preference is of two speakers; the answer does not say the group decided."},
+
+{"type":"multi_place","meeting":"ES2003b",
+ "question":"The Project Manager talked about key rings that beep when you whistle. How did the team plan to use this idea to find a lost remote?",
+ "answer":"The Project Manager proposed a button attached to the TV that makes the remote beep. Later he said this needs a transmitter on the TV and a speaker on the remote. The Industrial Designer was to look at a speaker, an LED and a transmitter for locating the remote.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003b","label":"PM: key ring idea and TV button","quotes":[
+   {"text":"those odd little key rings where if you whistle, it will beep","near":1572.78,"role":"PM"},
+   {"text":"maybe it's a button that you attach to the T_V_","near":1605.97,"role":"PM"}]},
+  {"meeting":"ES2003b","label":"PM: transmitter on TV","quotes":[
+   {"text":"So that would require a um transmitter maybe attached to the T_V_","near":1830.46,"role":"PM"}]},
+  {"meeting":"ES2003b","label":"Speaker and LED for locating","quotes":[
+   {"text":"Speaker and L_E_D_ for locating","near":1980.78,"role":"PM"},
+   {"text":"So I should just look at um the speaker, the speaker and an L_E_D_","near":1975.74,"role":"ID"}]}],
+ "roles_in_answer":["PM","ID"],
+ "note":"Answer says 'to look at', not 'decided'."},
+
+{"type":"decision_reason","meeting":"ES2003c",
+ "question":"The Project Manager asked if a kinetic battery like in a watch could power the remote. Why did the team lean away from it, and what did they name instead?",
+ "answer":"The Project Manager worried that a watch battery needs little power and may not be enough. The Industrial Designer did not think kinetic would work and said to use conventional batteries. Later the Project Manager said they would use standard parts, for example a lithium ion battery.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003c","label":"Kinetic doubt, conventional batteries","quotes":[
+   {"text":"Is a kinetic one going to be able to supply enough power","near":212.27,"role":"PM"},
+   {"text":"We should probably just use conventional batteries","near":247.99,"role":"ID"}]},
+  {"meeting":"ES2003c","label":"ID: LCD feasible with conventional batteries","quotes":[
+   {"text":"I think we can do it if uh we use conventional batteries and not have solar cells or kinetic","near":607.54,"role":"ID"}]},
+  {"meeting":"ES2003c","label":"PM: lithium ion","quotes":[
+   {"text":"say something like um lithium ion battery, the kind that you find in most","near":1472.46,"role":"PM"}]}],
+ "roles_in_answer":["PM","ID"],
+ "note":"Proposal wording ('would use') comes from the PM summary, not a vote."},
+
+{"type":"decision_reason","meeting":"ES2003d",
+ "question":"The design was four Euros over budget. Why did the team say the feature that finds a lost remote might be removed?",
+ "answer":"The Project Manager said the design was over budget. The Marketing Expert noted that speakers and transmitters were not in the cost list. Then the Marketing Expert said it looks like they will remove the locator, and the Project Manager said yes unless it fits in about 0.2 Euro.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003d","label":"Over budget","quotes":[
+   {"text":"we have an amazing four Euros over budget for what we were hoping to do","near":616.92,"role":"PM"}]},
+  {"meeting":"ES2003d","label":"Speakers and transmitters not costed","quotes":[
+   {"text":"what about speakers and transmitters and stuff like that","near":899.62,"role":"ME"},
+   {"text":"Uh no, we haven't","near":908.73,"role":"PM"}]},
+  {"meeting":"ES2003d","label":"Locator likely removed","quotes":[
+   {"text":"it looks like we're gonna get rid of the whole loca locator thing","near":1250.86,"role":"ME"},
+   {"text":"unless we can manage to put it in under point two Euros","near":1254.96,"role":"PM"}]}],
+ "roles_in_answer":["PM","ME"],
+ "note":"Answer says 'looks like', as the speakers did; no final decision stated."},
+
+{"type":"change_of_opinion","meeting":"ES2003b",
+ "question":"A designer said his presentation was already out of date because it aimed at many devices. How did his view on the market change later in that meeting?",
+ "answer":"The User Interface Designer first said his presentation was obsolete because he had planned a remote for many devices. Later he worried that a remote for one TV only replaces one of the many remotes people have. Then he suggested the market could be TV makers instead of the public.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003b","label":"UI: presentation obsolete","quotes":[
+   {"text":"I had in mind something that would uh be i be aimed at controlling multiple devices","near":557.36,"role":"UI"}]},
+  {"meeting":"ES2003b","label":"UI: replacement remote concern","quotes":[
+   {"text":"if all you're replacing is one of the you know however many remotes you have in your living room","near":1427.17,"role":"UI"}]},
+  {"meeting":"ES2003b","label":"UI: sell to TV makers","quotes":[
+   {"text":"maybe then our market should be T_V_ manufacturers, rather than the public","near":1520.25,"role":"UI"}]}],
+ "roles_in_answer":["UI"],
+ "note":"The shift is caused by the PM's TV-only requirement; answer keeps to what UI said."},
+
+{"type":"change_of_opinion","meeting":"ES2003d",
+ "question":"The LCD took about half of the cost. What did the Project Manager first say about dropping it, and what did he say later about keeping it?",
+ "answer":"The Project Manager first said one way to cut the cost was to ditch the LCD. Later he said that removing it would save a fair amount. The User Interface Designer said that without the LCD there was no point to the meetings. The Project Manager then said the general opinion was to keep the LCD despite the cost.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003d","label":"PM: ditch the LCD option","quotes":[
+   {"text":"the only way to get this down was either to ditch the a L_C_D_","near":616.92,"role":"PM"}]},
+  {"meeting":"ES2003d","label":"Keep the LCD","quotes":[
+   {"text":"If we remove the L_C_ display, we could save ourselves","near":1001.46,"role":"PM"},
+   {"text":"then there was absolutely no point to any of these meetings","near":1011.54,"role":"UI"},
+   {"text":"we're gonna keep the L_C_ display 'cause it's about what really separates us","near":1062.90,"role":"PM"}]}],
+ "roles_in_answer":["PM","UI"],
+ "note":"Weak: PM raised dropping as an option, then reported the group view; not a firm reversal."},
+
+{"type":"disagreement","meeting":"ES2003c",
+ "question":"One designer said a remote needs a number keypad for many channels. Who disagreed, and what reasons were given?",
+ "answer":"The Industrial Designer said the remote needs a number keypad for the many channels. The User Interface Designer said it is not needed, because the LCD menu can scroll through channels. Later the Project Manager said the keypad could be in the menu system. The User Interface Designer said a keypad is annoying with many channels, and a menu can sub-group them.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2003c","label":"ID wants keypad","quotes":[
+   {"text":"I reckon you're gonna have to have uh key a number keypad anyway","near":409.65,"role":"ID"}]},
+  {"meeting":"ES2003c","label":"UI does not need keypad","quotes":[
+   {"text":"I don't actually think we need the um the numeric keypad","near":761.18,"role":"UI"}]},
+  {"meeting":"ES2003c","label":"PM and UI: menu instead","quotes":[
+   {"text":"I can see your point about the number keypad","near":1408.39,"role":"PM"},
+   {"text":"you can sub-group them","near":1440.49,"role":"UI"}]}],
+ "roles_in_answer":["ID","UI","PM"],
+ "note":"Quote 'you can sub-group them' has 4 words. No quoted reply from ID; answer does not say ID agreed. Not self-contained: keypad topic may occur in other meetings."},
+
+{"type":"disagreement","meeting":"ES2003d",
+ "question":"The Project Manager said a solid plastic case might put the LCD in a bad place for both hands. Later, someone asked to drop the curves. How did the two designers answer?",
+ "answer":"The Marketing Expert asked if they could drop the curves and focus on the menu. The Industrial Designer said the curve is needed for the joystick. The User Interface Designer said only the curve up near the joystick is really needed, and the LCD could be without curves.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003d","label":"PM: LCD place in solid case","quotes":[
+   {"text":"possibly meaning that the L_C_D_ wouldn't be in this perfect place","near":725.19,"role":"PM"}]},
+  {"meeting":"ES2003d","label":"Drop curves or not","quotes":[
+   {"text":"Could we could we not get rid of the curvy the curvous the curvaceousness","near":1121.42,"role":"ME"},
+   {"text":"That's what we need for the joystick I think though","near":1133.28,"role":"ID"},
+   {"text":"The curve that's really needed is up here","near":1146.09,"role":"UI"}]}],
+ "roles_in_answer":["ME","ID","UI"],
+ "note":"Two places only; place 1 is context for the question."},
+
+{"type":"cross",
+ "question":"A designer said a remote could have one macro, for example the DVD play button also turns on the TV. Did the team keep this idea later?",
+ "answer":"In the first meeting the User Interface Designer gave the DVD play example, and the Project Manager called it a good strong idea. In a later meeting the Project Manager said that with a TV-only remote the macro function may not be required and might not be worth pursuing. He said anyone could disagree.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003a","label":"UI: DVD play turns on TV","quotes":[
+   {"text":"say the play button for the D_V_D_ player and it turns the T_V_ on","near":853.68,"role":"UI"},
+   {"text":"that sounds like a a good strong idea","near":870.89,"role":"PM"}]},
+  {"meeting":"ES2003b","label":"PM: macro may not be needed","quotes":[
+   {"text":"I would have thought that only being used for a television the macro facility may now not be required","near":92.83,"role":"PM"},
+   {"text":"it might not be worth pursuing","near":92.83,"role":"PM"}]}],
+ "roles_in_answer":["UI","PM"],
+ "note":"PM gave it as his opinion; answer does not say a decision was made."},
+
+{"type":"cross",
+ "question":"The Project Manager gave a selling price at the start of the project. Later a designer doubted that price. Which price was it and why did he doubt it?",
+ "answer":"At the start the Project Manager said they hoped to sell the remote for twenty five Euros. In the last meeting the User Interface Designer asked if people would pay twenty five Euros for a product that only replaces one remote and is only marginally good.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003a","label":"PM: sell for 25","quotes":[
+   {"text":"we're hoping to sell them for twenty five","near":680.46,"role":"PM"}]},
+  {"meeting":"ES2003d","label":"UI doubts 25 Euro price","quotes":[
+   {"text":"only replaces a single remote control that you've already got","near":1798.66,"role":"UI"},
+   {"text":"are people really gonna shell out twenty five Euros for something that's only marginally good","near":1805.12,"role":"UI"}]}],
+ "roles_in_answer":["PM","UI"],
+ "note":"Quote 1 of the second place is on its own line (1798.66)."},
+
+{"type":"cross",
+ "question":"A designer said the remote could be bright yellow because it is harder to lose, and said he would buy another colour himself. Which colour, and where did the yellow idea start?",
+ "answer":"In the conceptual meeting the Project Manager asked to make the remote yellow, the colour of the logo, and the User Interface Designer said it would be harder to lose. In the last meeting the User Interface Designer said they used yellow for the prototype because they had yellow, and he would buy purple.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2003c","label":"PM yellow, UI harder to lose","quotes":[
+   {"text":"why don't we make the damn thing yellow to incorporate the des the colour of the logo","near":1573.49,"role":"PM"},
+   {"text":"Make it harder to lose, as well","near":1593.52,"role":"UI"}]},
+  {"meeting":"ES2003d","label":"UI: purple","quotes":[
+   {"text":"we went with yellow for the prototype 'cause we had yellow","near":1533.86,"role":"UI"},
+   {"text":"If I were buying one, I'd go for purple","near":1533.86,"role":"UI"}]}],
+ "roles_in_answer":["PM","UI"],
+ "note":"Question asks for colour and origin; both places needed."},
+
+{"type":"unanswerable","meeting":"ES2003a",
+ "question":"Which company did the User Interface Designer name as the maker of touch screen LCD remotes?",
+ "answer":null,
+ "self_contained":false,
+ "places":[],"roles_in_answer":[],
+ "absent":["Philips","Harmony","Samsung"],
+ "related_meeting":"ES2003a",
+ "note":"UI describes touch screen remotes without naming a maker."},
+
+{"type":"unanswerable","meeting":"ES2003b",
+ "question":"How many watts of power did the Industrial Designer say the LCD and chip would need?",
+ "answer":null,
+ "self_contained":false,
+ "places":[],"roles_in_answer":[],
+ "absent":["watts","milliamp","megahertz"],
+ "related_meeting":"ES2003b",
+ "note":"Power is discussed only in general terms."},
+
+{"type":"unanswerable","meeting":"ES2003c",
+ "question":"How long did the Industrial Designer say the rubber case would last before it wears out?",
+ "answer":null,
+ "self_contained":false,
+ "places":[],"roles_in_answer":[],
+ "absent":["lifespan","durability","wears out"],
+ "related_meeting":"ES2003c",
+ "note":"Rubber is discussed; no lifetime is given."},
+
+{"type":"unanswerable","meeting":"ES2003d",
+ "question":"Which TV company did the team name as the buyer for the remote?",
+ "answer":null,
+ "self_contained":false,
+ "places":[],"roles_in_answer":[],
+ "absent":["Toshiba","Philips","Samsung"],
+ "related_meeting":"ES2003d",
+ "note":"Selling to TV makers is mentioned only in general terms."},
+
+{"type":"cross_unanswerable",
+ "question":"Across the project, what warranty did the team plan to give for the remote?",
+ "answer":null,
+ "self_contained":false,
+ "places":[],"roles_in_answer":[],
+ "absent":["warranty","tooling","trademark"],
+ "related_meeting":"ES2003d",
+ "note":"Price and cost are discussed; no warranty."}
+]

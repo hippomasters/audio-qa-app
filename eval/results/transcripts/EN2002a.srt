@@ -1,0 +1,4027 @@
+1
+00:00:00,970 --> 00:00:01,180
+SPEAKER_00: I wonder
+
+2
+00:00:01,180 --> 00:00:01,620
+SPEAKER_01: how much of the
+
+3
+00:00:01,640 --> 00:00:03,600
+SPEAKER_00: meetings is talking about the stuff at the meetings.
+
+4
+00:00:03,620 --> 00:00:03,850
+SPEAKER_02: Yeah,
+
+5
+00:00:03,850 --> 00:00:04,480
+SPEAKER_01: exactly.
+
+6
+00:00:04,480 --> 00:00:04,730
+SPEAKER_03: Yeah,
+
+7
+00:00:04,750 --> 00:00:05,010
+SPEAKER_01: yeah,
+
+8
+00:00:05,030 --> 00:00:05,110
+SPEAKER_03: yeah.
+
+9
+00:00:05,440 --> 00:00:06,990
+SPEAKER_01: Look at all this stuff, man. Okay.
+
+10
+00:00:08,580 --> 00:00:09,200
+SPEAKER_03: Okay.
+
+11
+00:00:11,860 --> 00:00:12,130
+SPEAKER_01: Right.
+
+12
+00:00:12,280 --> 00:00:12,640
+SPEAKER_03: So,
+
+13
+00:00:13,180 --> 00:00:13,430
+SPEAKER_02: what do
+
+14
+00:00:13,430 --> 00:00:14,530
+SPEAKER_03: we need to talk about?
+
+15
+00:00:15,410 --> 00:00:18,960
+SPEAKER_02: Shall we just go around and everyone says what they what they've been doing?
+
+16
+00:00:19,100 --> 00:00:19,940
+SPEAKER_01: Has anybody done anything?
+
+17
+00:00:24,230 --> 00:00:25,030
+SPEAKER_02: Well, I hope so.
+
+18
+00:00:25,810 --> 00:00:26,000
+SPEAKER_03: Yeah.
+
+19
+00:00:26,450 --> 00:00:27,960
+SPEAKER_00: Okay. Sounds like you've done something.
+
+20
+00:00:29,860 --> 00:00:34,500
+SPEAKER_02: Okay. Well, I've got a browser now. Which whoops, already gone.
+
+21
+00:00:35,500 --> 00:00:35,980
+SPEAKER_03: Good stuff.
+
+22
+00:00:36,320 --> 00:00:36,570
+SPEAKER_02: Mm-hmm.
+
+23
+00:00:38,060 --> 00:00:39,080
+SPEAKER_03: Oh, I dropped mine as well.
+
+24
+00:00:42,950 --> 00:00:43,400
+SPEAKER_01: Good at this.
+
+25
+00:00:43,760 --> 00:00:45,030
+SPEAKER_03: This wasn't a good story.
+
+26
+00:00:48,310 --> 00:00:48,690
+SPEAKER_03: Okay.
+
+27
+00:00:48,740 --> 00:00:49,010
+SPEAKER_02: Okay.
+
+28
+00:00:49,320 --> 00:00:50,020
+SPEAKER_03: Sorry. Yeah.
+
+29
+00:00:50,370 --> 00:00:58,740
+SPEAKER_02: So yeah, we've got a browser with, um, which comes up automatically with the transcription box and the topics.
+
+30
+00:00:59,370 --> 00:01:06,680
+SPEAKER_02: And then when you go on the menu, you can select a summarisation box, which pops up and An audio player.
+
+31
+00:01:08,230 --> 00:01:08,520
+SPEAKER_01: Right.
+
+32
+00:01:08,800 --> 00:01:16,570
+SPEAKER_02: um, and I s I think the search works as well, so you can pop up a search and it loads up, um, just the background window, so empty.
+
+33
+00:01:16,680 --> 00:01:24,740
+SPEAKER_02: And, um, so when you start, you have to either open open a particular observation or do a search and open it through that.
+
+34
+00:01:26,410 --> 00:01:27,080
+SPEAKER_02: Does that make sense?
+
+35
+00:01:28,620 --> 00:01:35,210
+SPEAKER_02: um, the transcription box has got a summarize BOT button, which doesn't do anything yet.
+
+36
+00:01:36,050 --> 00:01:43,910
+SPEAKER_02: um, now I wonder how we wanna do, you know, we want a pop up window with the speaker characterization.
+
+37
+00:01:46,230 --> 00:01:49,560
+SPEAKER_02: um, either we could do that, you know, when does the pop up come?
+
+38
+00:01:49,560 --> 00:01:53,270
+SPEAKER_02: Either we can when you click on the the I. D. any sort of I.
+
+39
+00:01:53,270 --> 00:02:07,290
+SPEAKER_02: D. in the transcription box, or we can put an extra button, extra few buttons next to the summarize button so that you actually in the transcription box, but so that you click on a button and then it opens whatever that speaker characterisation is.
+
+40
+00:02:08,390 --> 00:02:14,790
+SPEAKER_02: The problem is the The left click is already used because it highlights that, um,
+
+41
+00:02:16,660 --> 00:02:18,820
+SPEAKER_02: that part of speech or whatever that what he's
+
+42
+00:02:18,820 --> 00:02:18,960
+SPEAKER_01: been
+
+43
+00:02:18,960 --> 00:02:19,400
+SPEAKER_02: saying. The
+
+44
+00:02:19,400 --> 00:02:20,550
+SPEAKER_01: left click or the right click.
+
+45
+00:02:20,640 --> 00:02:22,020
+SPEAKER_02: The left click highlights it.
+
+46
+00:02:22,140 --> 00:02:22,400
+SPEAKER_01: Right.
+
+47
+00:02:22,600 --> 00:02:23,970
+SPEAKER_02: So that you can or
+
+48
+00:02:25,190 --> 00:02:31,790
+SPEAKER_02: I don't know what happens when you double click, actually. But that'd be a bit annoying if you have left click for one thing and double click for something else.
+
+49
+00:02:32,940 --> 00:02:40,660
+SPEAKER_02: um, I think so, yeah, when you left click it, you can, for example, set set the marker there so that the the audio goes from there, I think.
+
+50
+00:02:42,710 --> 00:02:45,950
+SPEAKER_02: um, so we can't put it on left click. We could put it on right click.
+
+51
+00:02:46,400 --> 00:02:48,730
+SPEAKER_02: We could, for example, have a little menu that pops up.
+
+52
+00:02:49,470 --> 00:02:50,680
+SPEAKER_01: Yeah, that might be quite good, I suppose.
+
+53
+00:02:50,680 --> 00:02:56,600
+SPEAKER_02: So right click on it menu, you know, and you can click on speaker characterization up pops the window.
+
+54
+00:02:56,920 --> 00:02:57,900
+SPEAKER_01: What else could we have in the
+
+55
+00:02:59,430 --> 00:02:59,720
+SPEAKER_01: menu?
+
+56
+00:03:00,350 --> 00:03:02,120
+SPEAKER_02: That's a good point. I don't know.
+
+57
+00:03:03,280 --> 00:03:03,880
+SPEAKER_01: Otherwise we just
+
+58
+00:03:03,880 --> 00:03:04,060
+SPEAKER_00: have a
+
+59
+00:03:04,060 --> 00:03:04,870
+SPEAKER_01: right click or two.
+
+60
+00:03:05,160 --> 00:03:09,630
+SPEAKER_02: Yeah, yeah, but, um, I don't know about you, but usually in Windows, right click
+
+61
+00:03:10,100 --> 00:03:10,650
+SPEAKER_01: doesn't do
+
+62
+00:03:10,660 --> 00:03:12,310
+SPEAKER_02: anything, does it? It opens a menu.
+
+63
+00:03:12,340 --> 00:03:13,220
+SPEAKER_01: A menu, yeah,
+
+64
+00:03:13,260 --> 00:03:13,490
+SPEAKER_02: yeah, that's
+
+65
+00:03:13,490 --> 00:03:14,210
+SPEAKER_01: what everybody does, yeah,
+
+66
+00:03:14,280 --> 00:03:14,440
+SPEAKER_02: yeah,
+
+67
+00:03:14,490 --> 00:03:14,850
+SPEAKER_01: so it would
+
+68
+00:03:14,850 --> 00:03:15,030
+SPEAKER_00: maybe
+
+69
+00:03:15,080 --> 00:03:15,170
+SPEAKER_01: be
+
+70
+00:03:15,170 --> 00:03:16,210
+SPEAKER_02: a bit weird for it to
+
+71
+00:03:16,210 --> 00:03:16,470
+SPEAKER_01: just
+
+72
+00:03:16,650 --> 00:03:16,820
+SPEAKER_00: Start
+
+73
+00:03:16,820 --> 00:03:17,070
+SPEAKER_01: bringing
+
+74
+00:03:17,070 --> 00:03:17,210
+SPEAKER_02: up
+
+75
+00:03:17,220 --> 00:03:17,570
+SPEAKER_01: stuff
+
+76
+00:03:17,570 --> 00:03:17,670
+SPEAKER_02: with
+
+77
+00:03:17,670 --> 00:03:17,850
+SPEAKER_01: it.
+
+78
+00:03:18,020 --> 00:03:21,210
+SPEAKER_00: Yeah, to just have the sort of same sort of idiom throughout.
+
+79
+00:03:21,510 --> 00:03:21,730
+SPEAKER_00: Kinda.
+
+80
+00:03:22,130 --> 00:03:22,420
+SPEAKER_02: Yeah,
+
+81
+00:03:23,270 --> 00:03:23,520
+SPEAKER_01: yeah.
+
+82
+00:03:23,940 --> 00:03:24,230
+SPEAKER_00: Mm,
+
+83
+00:03:24,660 --> 00:03:26,510
+SPEAKER_02: um, or just, you know, or just a button.
+
+84
+00:03:27,790 --> 00:03:34,090
+SPEAKER_03: I guess a button button makes a bit more sense. 'Cause. Otherwise, you don't really know that.
+
+85
+00:03:34,560 --> 00:03:38,390
+SPEAKER_03: Oh, what if I right click now? What happens then? It's like,
+
+86
+00:03:38,400 --> 00:03:38,500
+SPEAKER_00: well,
+
+87
+00:03:38,500 --> 00:03:38,730
+SPEAKER_02: no,
+
+88
+00:03:38,730 --> 00:03:38,910
+SPEAKER_03: no,
+
+89
+00:03:39,050 --> 00:03:39,990
+SPEAKER_01: you still have the menu.
+
+90
+00:03:40,230 --> 00:03:40,420
+SPEAKER_03: Yeah,
+
+91
+00:03:40,520 --> 00:03:40,850
+SPEAKER_02: the menu
+
+92
+00:03:40,850 --> 00:03:41,320
+SPEAKER_01: pop up
+
+93
+00:03:41,320 --> 00:03:41,510
+SPEAKER_02: that.
+
+94
+00:03:43,060 --> 00:03:45,090
+SPEAKER_02: Well, oh, yeah, it's more obvious, isn't
+
+95
+00:03:45,090 --> 00:03:45,150
+SPEAKER_03: it?
+
+96
+00:03:45,150 --> 00:03:47,270
+SPEAKER_01: It's more idiot proof, isn't it? If it's got a button,
+
+97
+00:03:47,830 --> 00:03:48,180
+SPEAKER_02: yeah, that's
+
+98
+00:03:48,180 --> 00:03:48,330
+SPEAKER_03: yeah.
+
+99
+00:03:49,300 --> 00:03:50,580
+SPEAKER_02: That's true, yeah, it's more intuitive.
+
+100
+00:03:51,120 --> 00:03:51,390
+SPEAKER_00: But
+
+101
+00:03:51,400 --> 00:03:52,090
+SPEAKER_03: well, like if
+
+102
+00:03:52,090 --> 00:03:52,290
+SPEAKER_01: you want
+
+103
+00:03:52,290 --> 00:03:53,000
+SPEAKER_03: to add more things in the
+
+104
+00:03:53,000 --> 00:03:54,620
+SPEAKER_00: future, then we have to well new buttons.
+
+105
+00:03:54,640 --> 00:03:55,260
+SPEAKER_01: I don't know, whereas a
+
+106
+00:03:55,260 --> 00:03:55,540
+SPEAKER_00: menu
+
+107
+00:03:55,770 --> 00:03:55,910
+SPEAKER_02: type
+
+108
+00:03:55,910 --> 00:03:57,930
+SPEAKER_00: thing is more flexible that way.
+
+109
+00:03:58,950 --> 00:03:59,290
+SPEAKER_01: Yeah,
+
+110
+00:03:59,300 --> 00:04:00,150
+SPEAKER_00: well, in I, I
+
+111
+00:04:00,150 --> 00:04:03,180
+SPEAKER_01: guess in, in, in Meeting Browser 1.1,
+
+112
+00:04:03,380 --> 00:04:04,610
+SPEAKER_00: you can have a menu instead of a
+
+113
+00:04:04,610 --> 00:04:04,960
+SPEAKER_01: button.
+
+114
+00:04:10,340 --> 00:04:20,020
+SPEAKER_02: But actually, what we could do is on in that menu as well, we could have an option that pops up a window with all the all the meetings that that user has been in.
+
+115
+00:04:21,400 --> 00:04:23,200
+SPEAKER_02: Like a search for that user.
+
+116
+00:04:23,430 --> 00:04:23,700
+SPEAKER_01: Yeah.
+
+117
+00:04:24,390 --> 00:04:26,570
+SPEAKER_02: Is that gonna be useful or too much? Or
+
+118
+00:04:27,630 --> 00:04:32,710
+SPEAKER_01: I guess so. So what did you part of the M? The menu that comes down is says, Give me all your meetings or something.
+
+119
+00:04:32,710 --> 00:04:39,070
+SPEAKER_02: Yeah. So when you right click on it, one one option will be, Give me all your meetings, characterise the speaker.
+
+120
+00:04:40,100 --> 00:04:40,380
+SPEAKER_01: Yeah.
+
+121
+00:04:44,100 --> 00:04:45,010
+SPEAKER_02: Or is that too much? I
+
+122
+00:04:45,010 --> 00:04:46,060
+SPEAKER_03: mean, I don't
+
+123
+00:04:46,090 --> 00:04:46,880
+SPEAKER_01: know. I guess so.
+
+124
+00:04:46,880 --> 00:04:50,250
+SPEAKER_03: I mean, it's more like part of the
+
+125
+00:04:51,760 --> 00:04:57,730
+SPEAKER_03: Browsing sort of thing more than the speaker characterization, as Steve mentioned.
+
+126
+00:04:57,820 --> 00:04:58,520
+SPEAKER_02: Yeah, that's true. We don't really
+
+127
+00:04:58,520 --> 00:05:01,040
+SPEAKER_03: know how to involve the speaker characterization
+
+128
+00:05:01,490 --> 00:05:02,400
+SPEAKER_02: into the browser.
+
+129
+00:05:03,470 --> 00:05:06,310
+SPEAKER_00: Yeah, like maybe tie that in with dialogue acts or something as well.
+
+130
+00:05:06,310 --> 00:05:11,410
+SPEAKER_00: I mean, speaker characterization tied into, I don't know, just some way to sort of leverage that information.
+
+131
+00:05:11,420 --> 00:05:16,390
+SPEAKER_00: Like we have it, we're doing it, but what, how does it help the browsing, or what can it give us?
+
+132
+00:05:16,550 --> 00:05:16,680
+SPEAKER_00: Well,
+
+133
+00:05:16,680 --> 00:05:19,750
+SPEAKER_02: you mean the, the speaker characterization? Oh, well, yeah, I mean.
+
+134
+00:05:21,390 --> 00:05:25,080
+SPEAKER_02: I don't know about that. I mean, it's the speaker characterisation is a bit like you said.
+
+135
+00:05:25,080 --> 00:05:26,010
+SPEAKER_02: I mean, it's like
+
+136
+00:05:26,010 --> 00:05:26,070
+SPEAKER_00: a
+
+137
+00:05:26,070 --> 00:05:30,990
+SPEAKER_02: nice thing. We don't, we're not actually sure what the user wants with it, but it's interesting.
+
+138
+00:05:30,990 --> 00:05:32,270
+SPEAKER_02: So why not give it to him?
+
+139
+00:05:32,760 --> 00:05:33,160
+SPEAKER_01: Yeah, yeah,
+
+140
+00:05:33,310 --> 00:05:33,500
+SPEAKER_00: right.
+
+141
+00:05:34,080 --> 00:05:35,390
+SPEAKER_02: I I think we should do it. I mean,
+
+142
+00:05:35,400 --> 00:05:54,380
+SPEAKER_03: yeah, I mean, I guess maybe we could have that as another thing of like, well, if you get the speaker characterization that someone's talks a lot in a certain topic, and then if you, I don't know, click on that topic, you get Everything that's in that topic or whatever.
+
+143
+00:05:54,760 --> 00:05:54,960
+SPEAKER_02: Yeah, I
+
+144
+00:05:55,000 --> 00:05:56,010
+SPEAKER_03: mean, that's, that's still
+
+145
+00:05:56,010 --> 00:05:58,720
+SPEAKER_02: another level further. I mean, we're not even there yet, you know.
+
+146
+00:05:58,860 --> 00:05:59,450
+SPEAKER_03: No, no, no.
+
+147
+00:05:59,510 --> 00:05:59,830
+SPEAKER_01: It doesn't
+
+148
+00:05:59,830 --> 00:06:04,200
+SPEAKER_02: pop up the speaker characterization yet. Y we have to first define what, what happens when you click on a user.
+
+149
+00:06:04,450 --> 00:06:07,040
+SPEAKER_01: We have to have a speaker characterization first before we cross
+
+150
+00:06:07,040 --> 00:06:07,200
+SPEAKER_03: any
+
+151
+00:06:07,200 --> 00:06:07,380
+SPEAKER_01: of
+
+152
+00:06:07,380 --> 00:06:07,590
+SPEAKER_00: the other
+
+153
+00:06:07,590 --> 00:06:08,280
+SPEAKER_01: bridges.
+
+154
+00:06:09,340 --> 00:06:11,900
+SPEAKER_02: So should we try try to do a right click menu then?
+
+155
+00:06:14,740 --> 00:06:16,260
+SPEAKER_01: Yeah. Alright, why not?
+
+156
+00:06:16,300 --> 00:06:16,410
+SPEAKER_03: Is
+
+157
+00:06:16,410 --> 00:06:17,180
+SPEAKER_00: that just from the main?
+
+158
+00:06:18,130 --> 00:06:19,380
+SPEAKER_01: Even if any one thing comes in a
+
+159
+00:06:19,510 --> 00:06:25,710
+SPEAKER_00: particular window, like if we wanna sort of get Like if we're on the users versus like a topic or something, have a right
+
+160
+00:06:25,710 --> 00:06:25,940
+SPEAKER_02: click
+
+161
+00:06:25,950 --> 00:06:26,940
+SPEAKER_00: for, for these various things.
+
+162
+00:06:26,940 --> 00:06:31,190
+SPEAKER_02: Yes. Wait, yeah, there's a second thing about the topics. The topic window.
+
+163
+00:06:31,190 --> 00:06:37,600
+SPEAKER_02: We wanna somehow click be able to click on a topic and it pops up with all the meetings that contain that.
+
+164
+00:06:37,680 --> 00:06:37,850
+SPEAKER_00: Right.
+
+165
+00:06:38,120 --> 00:06:38,390
+SPEAKER_03: Yeah.
+
+166
+00:06:38,620 --> 00:06:38,820
+SPEAKER_02: Yeah.
+
+167
+00:06:39,050 --> 00:06:39,170
+SPEAKER_00: Yeah.
+
+168
+00:06:39,560 --> 00:06:40,100
+SPEAKER_02: So we could do
+
+169
+00:06:40,100 --> 00:06:40,370
+SPEAKER_00: that in a
+
+170
+00:06:40,370 --> 00:06:41,470
+SPEAKER_02: similar way. Do it right
+
+171
+00:06:41,470 --> 00:06:41,790
+SPEAKER_01: click as
+
+172
+00:06:41,790 --> 00:06:42,060
+SPEAKER_02: well.
+
+173
+00:06:42,300 --> 00:06:42,980
+SPEAKER_00: Okay. And
+
+174
+00:06:42,980 --> 00:06:43,570
+SPEAKER_01: so this slot
+
+175
+00:06:43,570 --> 00:06:44,290
+SPEAKER_02: is for,
+
+176
+00:06:44,290 --> 00:06:44,730
+SPEAKER_01: um,
+
+177
+00:06:44,730 --> 00:06:45,980
+SPEAKER_00: consistent throughout. So
+
+178
+00:06:46,170 --> 00:06:46,430
+SPEAKER_02: Yeah.
+
+179
+00:06:46,940 --> 00:06:48,060
+SPEAKER_01: On the speaker.
+
+180
+00:06:49,620 --> 00:07:04,090
+SPEAKER_02: So yeah. So we have basically two options of, of browsing the meetings is by either um, searching and opening individual observations, and when then we have the interlinking by right click, basically.
+
+181
+00:07:04,590 --> 00:07:04,760
+SPEAKER_00: Right.
+
+182
+00:07:06,130 --> 00:07:15,400
+SPEAKER_00: Actually, yeah, like, um, another common thing, like if we have it so it's set up that, um, if you double click and it goes to a default thing on the menu, I mean, that's kind of a typical kind of action.
+
+183
+00:07:15,530 --> 00:07:15,900
+SPEAKER_02: Double click.
+
+184
+00:07:16,240 --> 00:07:19,780
+SPEAKER_00: If you double click on a particular topic or something, then it goes to sort of a like a default
+
+185
+00:07:20,740 --> 00:07:21,060
+SPEAKER_02: view.
+
+186
+00:07:21,060 --> 00:07:30,140
+SPEAKER_00: So it'll be like all the, um, cases of that topic, either whatever we decide the default to be, whether it's in all meetings or just in one meeting, and just show up the, the particular.
+
+187
+00:07:30,520 --> 00:07:38,590
+SPEAKER_00: instances of that topic in the meeting. Like and just thinking to have the default there so if somebody knows exactly what they want to do and we know that that's the most common thing that's going to happen.
+
+188
+00:07:38,900 --> 00:07:39,060
+SPEAKER_00: So
+
+189
+00:07:39,060 --> 00:07:39,900
+SPEAKER_02: the double click will do
+
+190
+00:07:39,900 --> 00:07:42,710
+SPEAKER_00: that and just save them the trouble of right clicking and choosing the item on the menu.
+
+191
+00:07:42,810 --> 00:07:42,950
+SPEAKER_02: I
+
+192
+00:07:42,950 --> 00:07:43,110
+SPEAKER_03: don't
+
+193
+00:07:43,110 --> 00:07:45,870
+SPEAKER_02: see there's anything obvious that was that would be able,
+
+194
+00:07:46,130 --> 00:07:49,320
+SPEAKER_00: you know, that would be might come to us. Start playing with it.
+
+195
+00:07:49,530 --> 00:07:51,480
+SPEAKER_01: What was that? I didn't quite understand. Do you mean,
+
+196
+00:07:51,480 --> 00:07:51,660
+SPEAKER_00: um,
+
+197
+00:07:51,840 --> 00:07:52,380
+SPEAKER_03: like we have the,
+
+198
+00:07:52,380 --> 00:07:53,700
+SPEAKER_00: the right click menu, you
+
+199
+00:07:53,700 --> 00:07:53,900
+SPEAKER_01: know,
+
+200
+00:07:53,900 --> 00:07:58,090
+SPEAKER_00: menu right clicking. But instead of like have a default double click.
+
+201
+00:07:58,150 --> 00:07:58,450
+SPEAKER_00: So
+
+202
+00:07:58,450 --> 00:07:59,160
+SPEAKER_01: there's it'll
+
+203
+00:07:59,160 --> 00:08:00,390
+SPEAKER_00: be a choice for what's the
+
+204
+00:08:00,390 --> 00:08:02,840
+SPEAKER_01: most common use to double click.
+
+205
+00:08:03,690 --> 00:08:06,030
+SPEAKER_03: Like I don't know, show the speaker characterization.
+
+206
+00:08:06,100 --> 00:08:06,310
+SPEAKER_00: Yeah,
+
+207
+00:08:06,600 --> 00:08:06,700
+SPEAKER_02: but
+
+208
+00:08:06,700 --> 00:08:06,890
+SPEAKER_01: then,
+
+209
+00:08:07,200 --> 00:08:13,390
+SPEAKER_02: then there's the problem with a lot of windows popping up again, and they pop up without you even being quite sure what it is.
+
+210
+00:08:13,390 --> 00:08:13,820
+SPEAKER_02: You know what I mean?
+
+211
+00:08:14,730 --> 00:08:15,570
+SPEAKER_00: Yeah.
+
+212
+00:08:16,260 --> 00:08:16,800
+SPEAKER_03: But if you do
+
+213
+00:08:16,960 --> 00:08:17,190
+SPEAKER_00: double
+
+214
+00:08:17,190 --> 00:08:21,530
+SPEAKER_03: click on something, don't you expect something to happen?
+
+215
+00:08:21,730 --> 00:08:21,980
+SPEAKER_00: Then,
+
+216
+00:08:22,810 --> 00:08:23,320
+SPEAKER_02: yeah, maybe
+
+217
+00:08:23,340 --> 00:08:23,670
+SPEAKER_03: sort of.
+
+218
+00:08:24,610 --> 00:08:27,960
+SPEAKER_01: Sometimes you do it by accident. I'll go away. Stop coming up.
+
+219
+00:08:29,520 --> 00:08:29,770
+SPEAKER_03: Yeah,
+
+220
+00:08:29,890 --> 00:08:31,100
+SPEAKER_00: it's not. It's not the end of the world.
+
+221
+00:08:31,820 --> 00:08:33,120
+SPEAKER_02: Especially if you have a touchpad.
+
+222
+00:08:33,750 --> 00:08:34,340
+SPEAKER_01: Yeah, yeah,
+
+223
+00:08:34,580 --> 00:08:34,650
+SPEAKER_03: yeah.
+
+224
+00:08:37,660 --> 00:08:41,290
+SPEAKER_02: Well, I'll, I'll check what it does on on, um, double click at the moment.
+
+225
+00:08:41,640 --> 00:08:41,820
+SPEAKER_03: Yeah,
+
+226
+00:08:41,960 --> 00:08:42,130
+SPEAKER_00: 'Cause.
+
+227
+00:08:42,130 --> 00:08:42,890
+SPEAKER_02: I think it might
+
+228
+00:08:42,890 --> 00:08:43,090
+SPEAKER_03: do
+
+229
+00:08:43,090 --> 00:08:43,720
+SPEAKER_02: something, but
+
+230
+00:08:46,520 --> 00:08:46,900
+SPEAKER_02: but I
+
+231
+00:08:46,900 --> 00:08:47,180
+SPEAKER_01: don't,
+
+232
+00:08:47,180 --> 00:08:50,360
+SPEAKER_02: I don't, I d really don't see anything obvious that that would.
+
+233
+00:08:52,340 --> 00:08:53,590
+SPEAKER_02: I mean, if you can think of something, but
+
+234
+00:08:57,210 --> 00:08:57,580
+SPEAKER_03: I don't know.
+
+235
+00:09:02,340 --> 00:09:04,510
+SPEAKER_03: I guess it depends on the
+
+236
+00:09:06,290 --> 00:09:08,620
+SPEAKER_03: Yeah, what you're clicking on, obviously,
+
+237
+00:09:09,450 --> 00:09:11,820
+SPEAKER_02: um, Yeah, another thing.
+
+238
+00:09:13,690 --> 00:09:16,560
+SPEAKER_02: Single audio files. Do we wanna use them or not?
+
+239
+00:09:18,640 --> 00:09:21,540
+SPEAKER_01: We don't know yet, do we? I don't think. Do you mean single channel?
+
+240
+00:09:21,790 --> 00:09:21,980
+SPEAKER_02: Yeah,
+
+241
+00:09:21,990 --> 00:09:22,280
+SPEAKER_03: single
+
+242
+00:09:22,290 --> 00:09:22,540
+SPEAKER_02: channel.
+
+243
+00:09:22,640 --> 00:09:22,800
+SPEAKER_00: The
+
+244
+00:09:22,800 --> 00:09:25,210
+SPEAKER_02: single channel files. Do we want them? I mean,
+
+245
+00:09:25,820 --> 00:09:27,120
+SPEAKER_01: probably not, but we might need
+
+246
+00:09:27,120 --> 00:09:27,280
+SPEAKER_03: them
+
+247
+00:09:27,280 --> 00:09:29,340
+SPEAKER_01: for this fluency. If we
+
+248
+00:09:29,340 --> 00:09:29,640
+SPEAKER_00: try
+
+249
+00:09:29,640 --> 00:09:30,800
+SPEAKER_02: to do it in audio, yeah, yeah.
+
+250
+00:09:30,800 --> 00:09:30,880
+SPEAKER_00: I
+
+251
+00:09:30,880 --> 00:09:31,050
+SPEAKER_01: mean,
+
+252
+00:09:31,050 --> 00:09:31,170
+SPEAKER_00: we
+
+253
+00:09:31,170 --> 00:09:31,660
+SPEAKER_02: might use them
+
+254
+00:09:31,660 --> 00:09:32,780
+SPEAKER_01: at the moment, no, but
+
+255
+00:09:32,940 --> 00:09:34,440
+SPEAKER_02: to work with them. But do
+
+256
+00:09:34,440 --> 00:09:34,760
+SPEAKER_01: we wanna
+
+257
+00:09:34,760 --> 00:09:37,350
+SPEAKER_02: integrate them so that when you browse, you can?
+
+258
+00:09:37,940 --> 00:09:40,920
+SPEAKER_01: We might want to be able to say, Oh, just give me what that person's saying.
+
+259
+00:09:41,420 --> 00:09:41,960
+SPEAKER_02: Do you, though?
+
+260
+00:09:41,970 --> 00:09:42,540
+SPEAKER_03: I mean, it's not gonna
+
+261
+00:09:42,540 --> 00:09:44,450
+SPEAKER_02: make much sense if you listen to it on its own.
+
+262
+00:09:45,080 --> 00:09:49,380
+SPEAKER_01: Unless, um, you can't hear it properly or something, somebody's talking over somebody else or something.
+
+263
+00:09:49,390 --> 00:09:49,550
+SPEAKER_01: We'll
+
+264
+00:09:51,340 --> 00:09:53,060
+SPEAKER_01: just say no for now and put it in later
+
+265
+00:09:53,060 --> 00:09:53,130
+SPEAKER_02: or
+
+266
+00:09:53,350 --> 00:09:53,960
+SPEAKER_01: something. Yeah.
+
+267
+00:09:54,340 --> 00:09:54,570
+SPEAKER_02: Yeah.
+
+268
+00:09:55,990 --> 00:09:56,220
+SPEAKER_02: Yeah.
+
+269
+00:09:56,820 --> 00:10:01,180
+SPEAKER_01: Yeah, 'Cause. Otherwise it will the it will increase the amount of data we need by a lot, won't it?
+
+270
+00:10:01,550 --> 00:10:01,820
+SPEAKER_02: Yeah.
+
+271
+00:10:02,170 --> 00:10:03,290
+SPEAKER_01: The footprint will be bigger.
+
+272
+00:10:04,360 --> 00:10:04,610
+SPEAKER_00: Mm-hmm.
+
+273
+00:10:06,820 --> 00:10:07,310
+SPEAKER_02: Um.
+
+274
+00:10:10,060 --> 00:10:13,690
+SPEAKER_02: Yeah. What do people think in general about the Windows cluttering that you mentioned?
+
+275
+00:10:14,120 --> 00:10:14,510
+SPEAKER_02: Do you think?
+
+276
+00:10:15,610 --> 00:10:18,280
+SPEAKER_00: I think we probably need that though to have the the full flexibility.
+
+277
+00:10:18,400 --> 00:10:19,090
+SPEAKER_00: We need to have that.
+
+278
+00:10:19,220 --> 00:10:19,630
+SPEAKER_02: That's what I
+
+279
+00:10:19,630 --> 00:10:19,940
+SPEAKER_00: feel as
+
+280
+00:10:19,940 --> 00:10:24,870
+SPEAKER_02: well. I mean, I'm, I'm very much I, I want to have everything customizable.
+
+281
+00:10:25,690 --> 00:10:26,070
+SPEAKER_02: Um,
+
+282
+00:10:26,390 --> 00:10:29,730
+SPEAKER_00: although the thing is typically though, is someone gonna have five windows open at the same time?
+
+283
+00:10:29,780 --> 00:10:31,170
+SPEAKER_00: Probably not. Probably
+
+284
+00:10:31,200 --> 00:10:31,420
+SPEAKER_02: two,
+
+285
+00:10:31,800 --> 00:10:32,760
+SPEAKER_00: two or three of whatever,
+
+286
+00:10:32,910 --> 00:10:33,760
+SPEAKER_02: whatever they're looking at,
+
+287
+00:10:33,760 --> 00:10:35,220
+SPEAKER_00: like dialogue acts, whatever.
+
+288
+00:10:35,480 --> 00:10:35,640
+SPEAKER_02: But
+
+289
+00:10:35,800 --> 00:10:36,500
+SPEAKER_00: yeah, it depends.
+
+290
+00:10:36,500 --> 00:10:39,010
+SPEAKER_02: I mean, I, I really want to put the summary in somewhere, you know.
+
+291
+00:10:39,710 --> 00:10:45,840
+SPEAKER_02: And the summary, for example, is typical. You open the window, you read through it, you might click on, you know, close it again straight away.
+
+292
+00:10:46,230 --> 00:10:46,490
+SPEAKER_01: Yeah,
+
+293
+00:10:46,560 --> 00:10:46,770
+SPEAKER_00: but it'd
+
+294
+00:10:46,780 --> 00:10:47,030
+SPEAKER_02: be good
+
+295
+00:10:47,030 --> 00:10:47,190
+SPEAKER_03: to have
+
+296
+00:10:47,190 --> 00:10:48,340
+SPEAKER_01: it. I think it's fine.
+
+297
+00:10:48,340 --> 00:10:56,180
+SPEAKER_03: But, uh, well, couldn't we? I mean, you probably, I don't know if you wanna have like the the full transcription and the summary at the same time.
+
+298
+00:10:57,550 --> 00:11:03,370
+SPEAKER_03: So maybe you can just like choose the s same window for transcription and summary.
+
+299
+00:11:03,640 --> 00:11:05,060
+SPEAKER_00: So like have a tab there or something.
+
+300
+00:11:05,100 --> 00:11:05,360
+SPEAKER_02: I was just
+
+301
+00:11:05,510 --> 00:11:05,620
+SPEAKER_03: thinking
+
+302
+00:11:05,630 --> 00:11:06,130
+SPEAKER_02: of tabs.
+
+303
+00:11:06,520 --> 00:11:06,730
+SPEAKER_03: Yeah.
+
+304
+00:11:07,960 --> 00:11:08,640
+SPEAKER_03: Tabs are nice.
+
+305
+00:11:09,150 --> 00:11:09,540
+SPEAKER_01: Yeah, tabs
+
+306
+00:11:09,540 --> 00:11:10,340
+SPEAKER_03: are good. Mozilla
+
+307
+00:11:10,340 --> 00:11:10,720
+SPEAKER_01: style.
+
+308
+00:11:10,910 --> 00:11:11,040
+SPEAKER_03: Yeah,
+
+309
+00:11:11,230 --> 00:11:11,490
+SPEAKER_02: yeah,
+
+310
+00:11:11,490 --> 00:11:11,680
+SPEAKER_03: yeah.
+
+311
+00:11:13,000 --> 00:11:14,950
+SPEAKER_02: That's right. I'm not sure. Yeah. I
+
+312
+00:11:14,950 --> 00:11:15,240
+SPEAKER_03: don't know. Does
+
+313
+00:11:15,240 --> 00:11:16,360
+SPEAKER_01: anybody know how to do that? Can
+
+314
+00:11:16,360 --> 00:11:16,420
+SPEAKER_02: you
+
+315
+00:11:16,420 --> 00:11:17,020
+SPEAKER_01: do that in Java?
+
+316
+00:11:17,060 --> 00:11:17,530
+SPEAKER_03: I don't think
+
+317
+00:11:17,530 --> 00:11:17,800
+SPEAKER_02: Java
+
+318
+00:11:17,800 --> 00:11:18,880
+SPEAKER_00: knows how to do that, really.
+
+319
+00:11:19,030 --> 00:11:19,340
+SPEAKER_02: Maybe
+
+320
+00:11:19,340 --> 00:11:20,410
+SPEAKER_01: you probably can, but
+
+321
+00:11:20,420 --> 00:11:21,400
+SPEAKER_02: I'm sure.
+
+322
+00:11:21,480 --> 00:11:21,550
+SPEAKER_00: I'm
+
+323
+00:11:21,550 --> 00:11:22,580
+SPEAKER_02: sure you could do anything
+
+324
+00:11:22,980 --> 00:11:24,740
+SPEAKER_01: if you really knew what you were doing. But I don't know.
+
+325
+00:11:25,740 --> 00:11:30,520
+SPEAKER_01: It's a bit of a cripple, Java's windowing toolkit. The eight is sometimes it's a bit of a cripple.
+
+326
+00:11:30,990 --> 00:11:31,260
+SPEAKER_03: Yeah.
+
+327
+00:11:31,940 --> 00:11:32,750
+SPEAKER_02: I can have a look.
+
+328
+00:11:34,170 --> 00:11:34,380
+SPEAKER_01: Yeah.
+
+329
+00:11:34,860 --> 00:11:36,440
+SPEAKER_03: Yeah. Or just, I don't know.
+
+330
+00:11:36,950 --> 00:11:37,940
+SPEAKER_02: But yeah, that might be
+
+331
+00:11:37,940 --> 00:11:38,820
+SPEAKER_03: an idea. Change the
+
+332
+00:11:40,220 --> 00:11:43,260
+SPEAKER_03: contents of the same window, like from transcription to summary.
+
+333
+00:11:44,370 --> 00:11:44,530
+SPEAKER_01: Yeah.
+
+334
+00:11:47,790 --> 00:11:52,490
+SPEAKER_00: Yeah, or even just have buttons on it, toggle buttons or something on the toolbar for that window.
+
+335
+00:11:53,160 --> 00:11:53,470
+SPEAKER_02: Hmm.
+
+336
+00:11:54,450 --> 00:11:54,930
+SPEAKER_00: Just something.
+
+337
+00:11:56,000 --> 00:11:56,220
+SPEAKER_03: Yeah,
+
+338
+00:11:56,450 --> 00:11:58,830
+SPEAKER_00: yeah, that could be. It doesn't, doesn't have to be a tab or whatever.
+
+339
+00:11:59,050 --> 00:11:59,730
+SPEAKER_03: No, no, it
+
+340
+00:11:59,750 --> 00:11:59,920
+SPEAKER_00: could
+
+341
+00:11:59,920 --> 00:12:01,890
+SPEAKER_03: be like transcription summary,
+
+342
+00:12:02,140 --> 00:12:02,460
+SPEAKER_00: like two
+
+343
+00:12:02,460 --> 00:12:05,080
+SPEAKER_03: buttons, and you just press on whichever.
+
+344
+00:12:05,130 --> 00:12:06,170
+SPEAKER_00: Or check marks, even have
+
+345
+00:12:06,180 --> 00:12:07,200
+SPEAKER_01: two of them. Yeah, that would reduce
+
+346
+00:12:07,200 --> 00:12:07,300
+SPEAKER_03: the
+
+347
+00:12:07,300 --> 00:12:09,030
+SPEAKER_01: number of, um, windows
+
+348
+00:12:09,260 --> 00:12:09,360
+SPEAKER_00: we
+
+349
+00:12:09,360 --> 00:12:12,930
+SPEAKER_01: needed, wouldn't it? Which is quite good. Because otherwise, Photoshop has a lot of windows.
+
+350
+00:12:13,100 --> 00:12:16,640
+SPEAKER_01: If you ever use Photoshop, it's got loads, and you're always forever going, Oh, get out of the way.
+
+351
+00:12:16,640 --> 00:12:16,850
+SPEAKER_01: There's
+
+352
+00:12:16,850 --> 00:12:17,090
+SPEAKER_00: always
+
+353
+00:12:17,090 --> 00:12:18,140
+SPEAKER_01: stuff in the way, isn't there?
+
+354
+00:12:19,070 --> 00:12:20,520
+SPEAKER_03: Yeah. I don't like it.
+
+355
+00:12:20,520 --> 00:12:27,440
+SPEAKER_02: But I mean, people get used to it. I mean, when you use a Windows or Linux for that matter, you have a lot of windows open.
+
+356
+00:12:27,790 --> 00:12:27,860
+SPEAKER_01: You
+
+357
+00:12:27,860 --> 00:12:28,120
+SPEAKER_00: do.
+
+358
+00:12:28,120 --> 00:12:28,670
+SPEAKER_02: Manage them.
+
+359
+00:12:29,360 --> 00:12:29,650
+SPEAKER_01: Yeah.
+
+360
+00:12:31,790 --> 00:12:32,010
+SPEAKER_00: True.
+
+361
+00:12:32,070 --> 00:12:33,960
+SPEAKER_01: Yeah. Unless can
+
+362
+00:12:33,960 --> 00:12:34,780
+SPEAKER_03: you? I don't suppose you
+
+363
+00:12:34,780 --> 00:12:36,300
+SPEAKER_01: can minimize them and stuff like that.
+
+364
+00:12:36,390 --> 00:12:36,530
+SPEAKER_02: Yeah,
+
+365
+00:12:36,530 --> 00:12:36,600
+SPEAKER_00: you
+
+366
+00:12:36,600 --> 00:12:37,130
+SPEAKER_02: can minimize
+
+367
+00:12:37,130 --> 00:12:37,740
+SPEAKER_01: them. Can you do that?
+
+368
+00:12:37,790 --> 00:12:38,200
+SPEAKER_02: Yeah, yeah.
+
+369
+00:12:38,400 --> 00:12:38,640
+SPEAKER_00: Okay.
+
+370
+00:12:38,900 --> 00:12:41,960
+SPEAKER_01: Okay. Well, that's all right. Yeah. Of course you can actually. Yeah.
+
+371
+00:12:42,350 --> 00:12:42,760
+SPEAKER_01: Like a lot
+
+372
+00:12:42,760 --> 00:12:49,690
+SPEAKER_00: of these can be like once we get the disfluencies out, then we can, you know, have transcript without the disfluency, transcript with the disfluency.
+
+373
+00:12:49,710 --> 00:12:50,040
+SPEAKER_02: Yeah, that's
+
+374
+00:12:50,040 --> 00:12:53,250
+SPEAKER_00: true. Yeah. They have all these sort of. Using the same window, and so yeah,
+
+375
+00:12:53,250 --> 00:12:54,740
+SPEAKER_02: they're definitely going to be in the same window.
+
+376
+00:12:54,780 --> 00:12:56,430
+SPEAKER_00: Yeah, mutually, um,
+
+377
+00:12:57,820 --> 00:12:58,750
+SPEAKER_00: exclusive.
+
+378
+00:12:59,640 --> 00:13:02,580
+SPEAKER_02: Yeah, that, that was the plan for the disfluencies anyway. So,
+
+379
+00:13:04,050 --> 00:13:10,890
+SPEAKER_02: yeah, do you want to do that with summaries then? Put the summaries in, in the same window, mutually exclusive.
+
+380
+00:13:10,900 --> 00:13:23,870
+SPEAKER_03: Yeah, um, well, could I don't know with transcripts? It sounds reasonable to have like transcripts, like maybe three alternatives then, like full meeting, meeting without disfluencies, and summarize.
+
+381
+00:13:24,120 --> 00:13:24,280
+SPEAKER_02: Yeah,
+
+382
+00:13:24,490 --> 00:13:24,690
+SPEAKER_00: yeah,
+
+383
+00:13:24,750 --> 00:13:25,240
+SPEAKER_02: do you wanna do that?
+
+384
+00:13:25,240 --> 00:13:25,870
+SPEAKER_00: That kinda makes sense.
+
+385
+00:13:25,920 --> 00:13:26,080
+SPEAKER_03: Yeah,
+
+386
+00:13:26,380 --> 00:13:26,590
+SPEAKER_02: yeah,
+
+387
+00:13:26,880 --> 00:13:27,610
+SPEAKER_01: yeah, sounds good.
+
+388
+00:13:30,360 --> 00:13:31,430
+SPEAKER_01: Um, yeah.
+
+389
+00:13:36,560 --> 00:13:42,440
+SPEAKER_02: And finally, the prototype he spoke about. What kind of prototype could we produce?
+
+390
+00:13:43,100 --> 00:13:43,890
+SPEAKER_00: By the end of February?
+
+391
+00:13:44,320 --> 00:13:48,690
+SPEAKER_02: 'Cause I'm, I'm just, you know, I go into the lab and I say, Right, what am I gonna change today?
+
+392
+00:13:48,730 --> 00:13:54,390
+SPEAKER_02: You know? And it kind of just, it just develops. I'm not aiming for anything.
+
+393
+00:13:55,230 --> 00:13:56,430
+SPEAKER_02: Do we wanna aim for something?
+
+394
+00:13:57,800 --> 00:13:58,640
+SPEAKER_01: um,
+
+395
+00:14:01,530 --> 00:14:06,600
+SPEAKER_02: I'm I'm pretty much getting there anyway, to be honest. It's not, it's not gonna be a lot more work.
+
+396
+00:14:06,650 --> 00:14:14,430
+SPEAKER_03: I guess it is. I mean, just to try and, I mean, for us to to be able to do something that we can include with your thing.
+
+397
+00:14:14,610 --> 00:14:14,800
+SPEAKER_00: So
+
+398
+00:14:14,810 --> 00:14:16,040
+SPEAKER_01: yeah, that's what we need. Yeah,
+
+399
+00:14:16,080 --> 00:14:16,280
+SPEAKER_03: yeah,
+
+400
+00:14:16,560 --> 00:14:18,550
+SPEAKER_01: something just slightly more than just that on its
+
+401
+00:14:18,600 --> 00:14:18,820
+SPEAKER_00: own.
+
+402
+00:14:18,880 --> 00:14:19,080
+SPEAKER_03: Yeah,
+
+403
+00:14:19,670 --> 00:14:19,800
+SPEAKER_00: yeah,
+
+404
+00:14:20,110 --> 00:14:24,790
+SPEAKER_03: yeah, just so see the integration works sort of between the different components.
+
+405
+00:14:25,370 --> 00:14:26,340
+SPEAKER_01: Yeah, definitely.
+
+406
+00:14:28,880 --> 00:14:30,960
+SPEAKER_03: So I guess that's what we need to aim for.
+
+407
+00:14:30,970 --> 00:14:32,680
+SPEAKER_01: I think that's kind of what he meant as well, isn't it?
+
+408
+00:14:32,680 --> 00:14:36,100
+SPEAKER_01: Really seeing it, seeing it sort of start to do stuff rather than just be
+
+409
+00:14:38,030 --> 00:14:39,130
+SPEAKER_01: a prototype of the GUI.
+
+410
+00:14:39,340 --> 00:14:46,170
+SPEAKER_03: Yeah. Well, I guess, I mean, that was probably our intention, but we might not have written it down.
+
+411
+00:14:46,270 --> 00:14:46,410
+SPEAKER_03: So
+
+412
+00:14:46,420 --> 00:14:47,500
+SPEAKER_01: Yeah, yeah.
+
+413
+00:14:50,850 --> 00:14:51,160
+SPEAKER_03: Yeah.
+
+414
+00:14:51,980 --> 00:14:56,190
+SPEAKER_00: Actually, is the code accessible, like the the GUI stuff that you've done?
+
+415
+00:14:56,440 --> 00:14:58,600
+SPEAKER_00: Like, can we just like copy like the latest stuff out of?
+
+416
+00:14:59,140 --> 00:15:00,090
+SPEAKER_00: Your directory somewhere.
+
+417
+00:15:00,380 --> 00:15:00,870
+SPEAKER_02: Um,
+
+418
+00:15:00,890 --> 00:15:01,850
+SPEAKER_00: like if we're gonna just try
+
+419
+00:15:01,850 --> 00:15:02,360
+SPEAKER_02: and like take
+
+420
+00:15:02,360 --> 00:15:03,120
+SPEAKER_00: a look or something.
+
+421
+00:15:03,380 --> 00:15:03,740
+SPEAKER_02: I don't know.
+
+422
+00:15:03,740 --> 00:15:04,660
+SPEAKER_00: Can you access other
+
+423
+00:15:04,660 --> 00:15:05,120
+SPEAKER_02: people's?
+
+424
+00:15:05,120 --> 00:15:05,190
+SPEAKER_01: If
+
+425
+00:15:05,700 --> 00:15:06,020
+SPEAKER_00: you make
+
+426
+00:15:06,020 --> 00:15:07,460
+SPEAKER_01: it world readable, then anybody can
+
+427
+00:15:07,460 --> 00:15:12,010
+SPEAKER_00: access. If you just tell us the directory and just make the file readable, then we know the directory to get in then.
+
+428
+00:15:12,530 --> 00:15:13,610
+SPEAKER_02: Yeah, sure.
+
+429
+00:15:13,650 --> 00:15:14,120
+SPEAKER_00: That might be.
+
+430
+00:15:14,580 --> 00:15:16,380
+SPEAKER_02: I don't know if it's readable at the moment, but you can sure
+
+431
+00:15:16,380 --> 00:15:16,530
+SPEAKER_03: have.
+
+432
+00:15:16,820 --> 00:15:16,970
+SPEAKER_02: I
+
+433
+00:15:17,140 --> 00:15:18,130
+SPEAKER_00: think by default they are.
+
+434
+00:15:18,330 --> 00:15:18,540
+SPEAKER_03: No,
+
+435
+00:15:18,540 --> 00:15:19,520
+SPEAKER_01: they're not world readable. They're
+
+436
+00:15:19,520 --> 00:15:20,090
+SPEAKER_00: not. They're only
+
+437
+00:15:20,100 --> 00:15:23,650
+SPEAKER_01: default. They're only default. Then only you can read them. Oh,
+
+438
+00:15:24,020 --> 00:15:24,110
+SPEAKER_00: okay.
+
+439
+00:15:24,110 --> 00:15:25,390
+SPEAKER_01: You can see them, but you can't read them.
+
+440
+00:15:25,690 --> 00:15:26,510
+SPEAKER_00: Okay. Right.
+
+441
+00:15:26,510 --> 00:15:27,680
+SPEAKER_02: Well, I'll make that readable then.
+
+442
+00:15:28,020 --> 00:15:28,260
+SPEAKER_01: Yeah.
+
+443
+00:15:28,830 --> 00:15:32,350
+SPEAKER_02: Um. So the directory is my number.
+
+444
+00:15:32,590 --> 00:15:34,640
+SPEAKER_00: Or you could just email to us. Okay, yeah, yeah.
+
+445
+00:15:34,730 --> 00:15:35,670
+SPEAKER_02: Well, it's not difficult.
+
+446
+00:15:36,430 --> 00:15:37,040
+SPEAKER_01: What's your number?
+
+447
+00:15:37,380 --> 00:15:37,710
+SPEAKER_00: Okay.
+
+448
+00:15:37,820 --> 00:15:39,030
+SPEAKER_02: It's in all the emails.
+
+449
+00:15:39,200 --> 00:15:40,690
+SPEAKER_00: Yeah. Your
+
+450
+00:15:40,690 --> 00:15:41,050
+SPEAKER_01: number.
+
+451
+00:15:42,050 --> 00:15:43,280
+SPEAKER_02: No, oh four.
+
+452
+00:15:43,960 --> 00:15:44,300
+SPEAKER_01: Okay.
+
+453
+00:15:44,410 --> 00:15:46,720
+SPEAKER_02: Oh four. Five five five.
+
+454
+00:15:48,510 --> 00:15:49,010
+SPEAKER_02: Six oh.
+
+455
+00:15:49,800 --> 00:15:50,730
+SPEAKER_03: Say that again. Oh four.
+
+456
+00:15:50,770 --> 00:15:52,660
+SPEAKER_02: Oh four five five five six oh.
+
+457
+00:15:52,990 --> 00:15:53,810
+SPEAKER_01: And then it's.
+
+458
+00:15:54,970 --> 00:15:58,220
+SPEAKER_02: And then, um, there's a folder, um, N. L. S. S. D.
+
+459
+00:15:58,640 --> 00:15:59,310
+SPEAKER_01: N. L. S. S. D.
+
+460
+00:15:59,560 --> 00:16:01,730
+SPEAKER_02: And it's called the M. Browser.
+
+461
+00:16:02,530 --> 00:16:03,570
+SPEAKER_01: The M browser.
+
+462
+00:16:03,770 --> 00:16:05,460
+SPEAKER_02: Yes. M for meetings.
+
+463
+00:16:07,060 --> 00:16:10,090
+SPEAKER_01: Hope you never have to look in my directory. It's just pure chaos.
+
+464
+00:16:11,390 --> 00:16:11,870
+SPEAKER_02: No, I'm,
+
+465
+00:16:11,940 --> 00:16:12,200
+SPEAKER_01: I'm
+
+466
+00:16:12,200 --> 00:16:15,820
+SPEAKER_02: extremely organized. I've got folders for everything. I love folders.
+
+467
+00:16:16,150 --> 00:16:17,690
+SPEAKER_01: Mine is serious chaos.
+
+468
+00:16:20,070 --> 00:16:20,850
+SPEAKER_01: Files everywhere.
+
+469
+00:16:26,550 --> 00:16:29,280
+SPEAKER_02: Yep, so that's me done. Someone else wanna talk about their stuff?
+
+470
+00:16:31,950 --> 00:16:32,890
+SPEAKER_01: Don't all jump at once.
+
+471
+00:16:34,400 --> 00:16:36,220
+SPEAKER_03: I can tell you what I done in S. P. Two.
+
+472
+00:16:39,990 --> 00:16:49,690
+SPEAKER_03: Oh, um, I Dunno, I basically I s started like browsing a bit, just like trying to see if there's anything out there to use.
+
+473
+00:16:49,780 --> 00:16:50,000
+SPEAKER_03: Sort
+
+474
+00:16:50,000 --> 00:16:50,140
+SPEAKER_02: of,
+
+475
+00:16:50,650 --> 00:16:51,210
+SPEAKER_03: um,
+
+476
+00:16:51,220 --> 00:16:52,640
+SPEAKER_02: just what were you doing again?
+
+477
+00:16:53,420 --> 00:16:53,800
+SPEAKER_03: Yeah,
+
+478
+00:16:53,800 --> 00:16:54,540
+SPEAKER_00: searching.
+
+479
+00:16:54,540 --> 00:16:57,410
+SPEAKER_03: Yeah, yeah, searching. Yeah, yeah,
+
+480
+00:16:59,000 --> 00:16:59,270
+SPEAKER_02: okay,
+
+481
+00:16:59,420 --> 00:17:03,690
+SPEAKER_03: found a tutorial, but inverted search indexing, but I haven't
+
+482
+00:17:03,690 --> 00:17:06,950
+SPEAKER_00: tried it yet. Like that was behind the question she asked him earlier.
+
+483
+00:17:07,160 --> 00:17:07,390
+SPEAKER_03: Yeah.
+
+484
+00:17:08,190 --> 00:17:08,660
+SPEAKER_02: Oh,
+
+485
+00:17:08,710 --> 00:17:10,120
+SPEAKER_00: reusing code and stuff. It's just
+
+486
+00:17:10,120 --> 00:17:10,680
+SPEAKER_02: like, oh, right.
+
+487
+00:17:10,980 --> 00:17:12,110
+SPEAKER_01: I found some code for it.
+
+488
+00:17:12,940 --> 00:17:15,710
+SPEAKER_03: Yeah, well, I don't know if it's usable. I, I haven't looked
+
+489
+00:17:15,710 --> 00:17:15,860
+SPEAKER_00: at it.
+
+490
+00:17:16,130 --> 00:17:16,290
+SPEAKER_01: But,
+
+491
+00:17:16,350 --> 00:17:16,500
+SPEAKER_00: but
+
+492
+00:17:16,500 --> 00:17:18,070
+SPEAKER_03: I found some code for, like,
+
+493
+00:17:18,070 --> 00:17:18,580
+SPEAKER_02: from a
+
+494
+00:17:18,580 --> 00:17:20,600
+SPEAKER_03: tutorial about indexing.
+
+495
+00:17:20,710 --> 00:17:20,860
+SPEAKER_02: Oh,
+
+496
+00:17:21,000 --> 00:17:24,260
+SPEAKER_01: cool, cool. So even if it doesn't work, you can jiggery poker it around and make
+
+497
+00:17:24,260 --> 00:17:24,500
+SPEAKER_00: it work.
+
+498
+00:17:24,590 --> 00:17:25,250
+SPEAKER_03: Yeah, yeah.
+
+499
+00:17:25,260 --> 00:17:28,410
+SPEAKER_00: We'll probably still have to do some other file management, file creation,
+
+500
+00:17:28,730 --> 00:17:30,410
+SPEAKER_01: messing around. All sorts of nonsense, but yeah.
+
+501
+00:17:30,620 --> 00:17:30,820
+SPEAKER_03: The
+
+502
+00:17:30,820 --> 00:17:32,160
+SPEAKER_01: basics is there. Okay, that's good.
+
+503
+00:17:33,150 --> 00:17:33,840
+SPEAKER_02: Yeah, that's handy.
+
+504
+00:17:34,120 --> 00:17:34,230
+SPEAKER_00: Yeah.
+
+505
+00:17:35,780 --> 00:17:36,480
+SPEAKER_03: Yeah, I guess that's it.
+
+506
+00:17:36,480 --> 00:17:37,890
+SPEAKER_02: So you think it shouldn't be too difficult?
+
+507
+00:17:40,200 --> 00:17:48,520
+SPEAKER_03: I Dunno, I'm. I was a bit worried about when, well, when he talked about this with, um, file messing around with files.
+
+508
+00:17:48,580 --> 00:17:57,590
+SPEAKER_03: I mean, how much do we actually need to do, like extracting things from the XML files and stuff to be able to do the indexing?
+
+509
+00:17:57,980 --> 00:17:59,920
+SPEAKER_02: Oh, I see. Yeah,
+
+510
+00:17:59,920 --> 00:17:59,990
+SPEAKER_01: I
+
+511
+00:18:00,000 --> 00:18:02,470
+SPEAKER_02: have to convert it to some sort of format, I suppose.
+
+512
+00:18:02,660 --> 00:18:02,810
+SPEAKER_00: Yeah,
+
+513
+00:18:03,440 --> 00:18:11,690
+SPEAKER_01: I've been trying to write something to read the XML and get rid of it, and I can get rid of it, but I'm having trouble putting it anywhere else.
+
+514
+00:18:12,310 --> 00:18:12,500
+SPEAKER_01: So it'll
+
+515
+00:18:12,500 --> 00:18:12,640
+SPEAKER_02: come
+
+516
+00:18:12,640 --> 00:18:13,370
+SPEAKER_01: up on the screen.
+
+517
+00:18:16,440 --> 00:18:20,430
+SPEAKER_01: But at the moment, I haven't managed to put it into a vector or whatever in Java to play with it.
+
+518
+00:18:20,430 --> 00:18:20,580
+SPEAKER_01: But
+
+519
+00:18:21,210 --> 00:18:22,750
+SPEAKER_03: are you writing in Java or
+
+520
+00:18:23,020 --> 00:18:23,360
+SPEAKER_01: Java?
+
+521
+00:18:23,460 --> 00:18:23,740
+SPEAKER_03: Okay.
+
+522
+00:18:26,750 --> 00:18:34,180
+SPEAKER_02: I mean, you should have a look at the, the browser code then, because, um, you know, they already extract, for example, transcripts.
+
+523
+00:18:34,420 --> 00:18:35,250
+SPEAKER_01: Yeah, yeah, I'm
+
+524
+00:18:35,250 --> 00:18:35,770
+SPEAKER_02: sure they do.
+
+525
+00:18:36,640 --> 00:18:36,900
+SPEAKER_01: Yeah.
+
+526
+00:18:38,420 --> 00:18:39,000
+SPEAKER_00: That's a good idea.
+
+527
+00:18:39,410 --> 00:18:39,680
+SPEAKER_01: Yeah.
+
+528
+00:18:41,770 --> 00:18:42,680
+SPEAKER_01: Oh, yeah, I will.
+
+529
+00:18:44,070 --> 00:18:47,860
+SPEAKER_01: I'm sure it's not very difficult. I'm sure I'm making a meal of it at the moment, actually.
+
+530
+00:18:53,960 --> 00:19:03,470
+SPEAKER_03: Um, yeah, I guess, I mean, it was a good point you had that like collaborating with foul things.
+
+531
+00:19:03,470 --> 00:19:05,560
+SPEAKER_03: I mean, if you already started on on
+
+532
+00:19:05,720 --> 00:19:05,900
+SPEAKER_01: doing
+
+533
+00:19:06,210 --> 00:19:06,660
+SPEAKER_03: stuff, I
+
+534
+00:19:06,670 --> 00:19:07,190
+SPEAKER_01: guess
+
+535
+00:19:07,620 --> 00:19:08,320
+SPEAKER_03: we can
+
+536
+00:19:08,910 --> 00:19:10,200
+SPEAKER_01: should share as much as possible.
+
+537
+00:19:10,260 --> 00:19:10,590
+SPEAKER_03: Yeah.
+
+538
+00:19:10,790 --> 00:19:11,900
+SPEAKER_00: Mm-hmm. Libraries.
+
+539
+00:19:12,760 --> 00:19:12,960
+SPEAKER_01: Yeah.
+
+540
+00:19:13,410 --> 00:19:13,640
+SPEAKER_03: Yeah.
+
+541
+00:19:15,200 --> 00:19:16,340
+SPEAKER_03: Should we? I don't know.
+
+542
+00:19:18,310 --> 00:19:26,930
+SPEAKER_03: Meet up and see what we can do. I mean, I don't know, see what you've done and see what we need when we know more of what we need, maybe
+
+543
+00:19:27,320 --> 00:19:27,610
+SPEAKER_01: next
+
+544
+00:19:27,610 --> 00:19:27,820
+SPEAKER_03: week
+
+545
+00:19:27,830 --> 00:19:28,290
+SPEAKER_01: sometime.
+
+546
+00:19:28,310 --> 00:19:31,000
+SPEAKER_00: Yeah, exactly. So you're still
+
+547
+00:19:31,000 --> 00:19:33,510
+SPEAKER_01: actually haven't done anything this week because this week's been manic.
+
+548
+00:19:33,590 --> 00:19:34,450
+SPEAKER_00: Yes, exactly.
+
+549
+00:19:35,340 --> 00:19:37,330
+SPEAKER_02: I mean, this week's only two days old.
+
+550
+00:19:37,630 --> 00:19:37,940
+SPEAKER_01: Well,
+
+551
+00:19:38,050 --> 00:19:38,410
+SPEAKER_00: whatever it
+
+552
+00:19:38,410 --> 00:19:38,910
+SPEAKER_01: was last
+
+553
+00:19:38,920 --> 00:19:40,520
+SPEAKER_00: week, the,
+
+554
+00:19:40,590 --> 00:19:43,770
+SPEAKER_01: the, the week as, as is rather than the proper week, you know what I mean?
+
+555
+00:19:44,270 --> 00:19:44,360
+SPEAKER_00: It's
+
+556
+00:19:44,360 --> 00:19:46,520
+SPEAKER_01: been all a bit manic the last, last. Well,
+
+557
+00:19:46,520 --> 00:19:48,090
+SPEAKER_00: you're an SP and LP and SP two, right?
+
+558
+00:19:48,220 --> 00:19:48,830
+SPEAKER_01: That's right. Yeah,
+
+559
+00:19:49,390 --> 00:19:49,690
+SPEAKER_00: that's where I
+
+560
+00:19:49,720 --> 00:19:53,660
+SPEAKER_01: am. And then we had to do an IR. P whatever it was last week as well.
+
+561
+00:19:53,900 --> 00:19:54,050
+SPEAKER_01: Which
+
+562
+00:19:54,050 --> 00:19:54,110
+SPEAKER_00: is
+
+563
+00:19:54,110 --> 00:19:56,020
+SPEAKER_01: only a page long, but it's quite difficult to write a page.
+
+564
+00:19:56,530 --> 00:19:56,700
+SPEAKER_00: Yeah.
+
+565
+00:19:56,920 --> 00:19:57,360
+SPEAKER_02: Yeah.
+
+566
+00:19:57,370 --> 00:19:57,680
+SPEAKER_00: Oh yeah.
+
+567
+00:19:57,730 --> 00:19:57,960
+SPEAKER_02: It
+
+568
+00:19:57,970 --> 00:19:58,200
+SPEAKER_01: was.
+
+569
+00:19:59,250 --> 00:19:59,380
+SPEAKER_02: It
+
+570
+00:19:59,380 --> 00:20:03,920
+SPEAKER_01: wasn't fun, but it was I had to sit there and think about it for a bit, which is a bit irritating.
+
+571
+00:20:04,290 --> 00:20:05,190
+SPEAKER_01: Yeah, but S P N L P.
+
+572
+00:20:05,880 --> 00:20:06,750
+SPEAKER_00: Yeah. That's fun.
+
+573
+00:20:11,170 --> 00:20:11,340
+SPEAKER_00: Okay.
+
+574
+00:20:11,860 --> 00:20:12,260
+SPEAKER_03: Um,
+
+575
+00:20:12,270 --> 00:20:14,050
+SPEAKER_00: so yeah, I was thinking the weekend probably.
+
+576
+00:20:14,200 --> 00:20:14,390
+SPEAKER_03: Yeah,
+
+577
+00:20:14,540 --> 00:20:22,630
+SPEAKER_00: we'll start attacking this seriously. And then just, um, yeah, hopefully have something by next week that we can sort of try integrating into the GUI.
+
+578
+00:20:23,110 --> 00:20:23,810
+SPEAKER_02: Mm-hmm.
+
+579
+00:20:23,930 --> 00:20:24,080
+SPEAKER_03: Yeah.
+
+580
+00:20:25,190 --> 00:20:25,430
+SPEAKER_02: Well,
+
+581
+00:20:25,630 --> 00:20:26,000
+SPEAKER_00: um,
+
+582
+00:20:26,510 --> 00:20:31,630
+SPEAKER_02: the browser as I use it now, or as, uh, you know, it was there when I took it.
+
+583
+00:20:32,660 --> 00:20:37,040
+SPEAKER_02: um, uses the, um, the NXT search to get
+
+584
+00:20:37,040 --> 00:20:37,120
+SPEAKER_00: the
+
+585
+00:20:37,120 --> 00:20:42,800
+SPEAKER_02: data out of the out of the files, which I think is odd, but I'm not quite sure how it works yet.
+
+586
+00:20:42,810 --> 00:20:43,810
+SPEAKER_02: I don't quite understand it.
+
+587
+00:20:44,790 --> 00:20:46,290
+SPEAKER_01: So when it, when it
+
+588
+00:20:47,380 --> 00:20:53,200
+SPEAKER_02: to get the data, for example, to get the summarisation data, you have to search for, I think, the I.
+
+589
+00:20:53,200 --> 00:20:54,170
+SPEAKER_02: D. S or something.
+
+590
+00:20:55,460 --> 00:20:55,680
+SPEAKER_02: Yeah,
+
+591
+00:20:56,480 --> 00:20:57,510
+SPEAKER_01: that's pretty bizarre, isn't it?
+
+592
+00:20:57,700 --> 00:20:58,050
+SPEAKER_02: I guess
+
+593
+00:20:58,050 --> 00:20:59,500
+SPEAKER_01: that's how it works. We've got the
+
+594
+00:21:01,630 --> 00:21:02,420
+SPEAKER_01: That is pretty bizarre.
+
+595
+00:21:03,710 --> 00:21:07,190
+SPEAKER_02: So they don't, you know, they don't say, Look in that and that folder, but
+
+596
+00:21:07,190 --> 00:21:07,800
+SPEAKER_01: they say,
+
+597
+00:21:07,840 --> 00:21:09,010
+SPEAKER_02: Search everything.
+
+598
+00:21:10,490 --> 00:21:11,550
+SPEAKER_01: That is pretty bizarre, eh?
+
+599
+00:21:13,890 --> 00:21:14,660
+SPEAKER_00: Well, they did say it wasn't
+
+600
+00:21:14,660 --> 00:21:14,950
+SPEAKER_03: the most
+
+601
+00:21:14,950 --> 00:21:15,420
+SPEAKER_00: efficient.
+
+602
+00:21:17,550 --> 00:21:18,190
+SPEAKER_02: It does load
+
+603
+00:21:18,190 --> 00:21:18,670
+SPEAKER_00: up quite
+
+604
+00:21:18,670 --> 00:21:19,160
+SPEAKER_02: quickly, so
+
+605
+00:21:19,750 --> 00:21:19,840
+SPEAKER_03: it's
+
+606
+00:21:19,840 --> 00:21:20,340
+SPEAKER_02: not too bad.
+
+607
+00:21:20,440 --> 00:21:20,790
+SPEAKER_03: Okay,
+
+608
+00:21:20,910 --> 00:21:21,590
+SPEAKER_02: but you know,
+
+609
+00:21:21,730 --> 00:21:22,250
+SPEAKER_03: but what?
+
+610
+00:21:22,280 --> 00:21:23,040
+SPEAKER_02: What is it like
+
+611
+00:21:23,040 --> 00:21:27,840
+SPEAKER_03: a window where you have to R write a search query, or is it just what's behind it?
+
+612
+00:21:28,010 --> 00:21:28,790
+SPEAKER_03: So Or
+
+613
+00:21:29,170 --> 00:21:29,360
+SPEAKER_02: no,
+
+614
+00:21:29,360 --> 00:21:30,000
+SPEAKER_03: this is not the
+
+615
+00:21:30,000 --> 00:21:31,160
+SPEAKER_02: actual search. This
+
+616
+00:21:31,160 --> 00:21:31,240
+SPEAKER_03: is
+
+617
+00:21:31,250 --> 00:21:36,990
+SPEAKER_02: just when you open W, you know, to load the transcript, for example, to find the transcript for
+
+618
+00:21:36,990 --> 00:21:37,060
+SPEAKER_03: a
+
+619
+00:21:37,060 --> 00:21:46,090
+SPEAKER_02: certain meeting. It does does an NXT search for the string I don't know, transcript or text
+
+620
+00:21:46,090 --> 00:21:46,160
+SPEAKER_03: or
+
+621
+00:21:46,240 --> 00:21:46,710
+SPEAKER_02: whatever.
+
+622
+00:21:46,970 --> 00:21:53,280
+SPEAKER_01: For and it what it like, it just has an open variable transcript this, whatever find everything that's got that and
+
+623
+00:21:53,280 --> 00:21:53,450
+SPEAKER_02: then
+
+624
+00:21:53,450 --> 00:21:53,650
+SPEAKER_01: load.
+
+625
+00:21:53,870 --> 00:22:00,660
+SPEAKER_02: So I don't know if you've looked at the search query language, but it's like a dollar a text, say
+
+626
+00:22:00,860 --> 00:22:04,300
+SPEAKER_01: Yeah, yeah, 'Cause. That's the I the guy. C. declares a variable, doesn't it?
+
+627
+00:22:05,290 --> 00:22:10,030
+SPEAKER_02: And then, yeah, because every every of all of these, um,
+
+628
+00:22:11,490 --> 00:22:16,540
+SPEAKER_02: these files have got, um, the an I. D. and all the transcript files have got the string.
+
+629
+00:22:17,010 --> 00:22:19,260
+SPEAKER_02: I don't know what it is, words or text or something in it.
+
+630
+00:22:19,570 --> 00:22:21,580
+SPEAKER_02: So it just searches for those files.
+
+631
+00:22:22,390 --> 00:22:22,680
+SPEAKER_03: Okay,
+
+632
+00:22:23,230 --> 00:22:23,630
+SPEAKER_02: vaguely.
+
+633
+00:22:25,610 --> 00:22:30,990
+SPEAKER_03: When you like, is there a open thingy or what do you like?
+
+634
+00:22:31,340 --> 00:22:34,290
+SPEAKER_03: What, what did you do to like? How did you figure out that?
+
+635
+00:22:34,530 --> 00:22:36,830
+SPEAKER_03: It's uses NXT search like,
+
+636
+00:22:37,510 --> 00:22:37,800
+SPEAKER_02: um,
+
+637
+00:22:37,800 --> 00:22:38,190
+SPEAKER_03: is it?
+
+638
+00:22:38,910 --> 00:22:46,110
+SPEAKER_02: um, well, it's in the code just that it, you know, it, yeah, you define a search object and then you search that string.
+
+639
+00:22:46,490 --> 00:22:49,710
+SPEAKER_02: I had to figure out how to how to do the same thing for the summary.
+
+640
+00:22:49,710 --> 00:22:50,370
+SPEAKER_02: That's how I,
+
+641
+00:22:51,990 --> 00:22:52,090
+SPEAKER_02: I
+
+642
+00:22:52,100 --> 00:22:52,770
+SPEAKER_01: had to,
+
+643
+00:22:52,900 --> 00:22:56,520
+SPEAKER_02: I had to understand how to do the transcript, how they did the transcript to do the summary myself.
+
+644
+00:22:56,610 --> 00:22:58,710
+SPEAKER_01: So did you have to write it in the way that they wrote it?
+
+645
+00:22:58,710 --> 00:22:59,270
+SPEAKER_01: Is that what you did?
+
+646
+00:22:59,350 --> 00:23:02,990
+SPEAKER_02: Yeah, just search for a specific string.
+
+647
+00:23:05,290 --> 00:23:11,070
+SPEAKER_02: So you could just, you know, you could. Use that when you, if you wanna, um, take the data out.
+
+648
+00:23:11,270 --> 00:23:11,520
+SPEAKER_02: Fish
+
+649
+00:23:11,520 --> 00:23:12,150
+SPEAKER_01: the data out. I was
+
+650
+00:23:12,150 --> 00:23:12,270
+SPEAKER_02: just
+
+651
+00:23:12,270 --> 00:23:13,070
+SPEAKER_01: thinking that, yeah.
+
+652
+00:23:13,120 --> 00:23:13,380
+SPEAKER_03: Yeah.
+
+653
+00:23:16,690 --> 00:23:17,140
+SPEAKER_02: If you have
+
+654
+00:23:17,140 --> 00:23:17,340
+SPEAKER_03: a,
+
+655
+00:23:17,860 --> 00:23:25,510
+SPEAKER_02: a question about what the the code means or where to find the code that you wanna, you know, whatever you wanna do, then just send me an email.
+
+656
+00:23:26,840 --> 00:23:27,670
+SPEAKER_02: I can explain it.
+
+657
+00:23:28,310 --> 00:23:28,490
+SPEAKER_03: Yeah.
+
+658
+00:23:28,860 --> 00:23:30,020
+SPEAKER_01: Have you annotated your code?
+
+659
+00:23:30,720 --> 00:23:39,460
+SPEAKER_02: Oh yeah, actually, in the moment, it's got a load of rubbish because the the the browser that I used from this from, you know, that they gave us.
+
+660
+00:23:39,940 --> 00:23:44,220
+SPEAKER_02: I had a lot of extra stuff in and I haven't dared thrown out to throw out all the functions I have.
+
+661
+00:23:44,720 --> 00:23:44,940
+SPEAKER_02: You know,
+
+662
+00:23:44,990 --> 00:23:45,540
+SPEAKER_01: I don't need.
+
+663
+00:23:47,740 --> 00:23:55,970
+SPEAKER_02: Yes, so they're all in there yet. Still a lot of rubbish, but it will be get will be chucked out right at the end, I think.
+
+664
+00:23:56,960 --> 00:23:59,310
+SPEAKER_01: Coming, commenting it out one bit at a time and running it.
+
+665
+00:23:59,320 --> 00:23:59,480
+SPEAKER_02: Yeah,
+
+666
+00:23:59,480 --> 00:23:59,770
+SPEAKER_01: exactly.
+
+667
+00:23:59,780 --> 00:23:59,950
+SPEAKER_00: Yeah,
+
+668
+00:24:00,600 --> 00:24:02,410
+SPEAKER_02: yeah, yeah, yeah,
+
+669
+00:24:04,470 --> 00:24:04,980
+SPEAKER_02: yeah,
+
+670
+00:24:06,510 --> 00:24:07,030
+SPEAKER_01: yeah,
+
+671
+00:24:12,050 --> 00:24:12,290
+SPEAKER_03: So
+
+672
+00:24:12,290 --> 00:24:14,030
+SPEAKER_01: basically, we gotta go and do some work, really.
+
+673
+00:24:14,210 --> 00:24:14,360
+SPEAKER_00: Yeah,
+
+674
+00:24:14,410 --> 00:24:14,640
+SPEAKER_01: that's
+
+675
+00:24:16,170 --> 00:24:17,970
+SPEAKER_01: the answer to that, isn't it? The long and the short of it.
+
+676
+00:24:18,070 --> 00:24:20,170
+SPEAKER_02: The weekend? The weekend's still four days off.
+
+677
+00:24:21,200 --> 00:24:24,680
+SPEAKER_01: Yeah, four. I'm still at the bottom of the mountain.
+
+678
+00:24:26,130 --> 00:24:27,190
+SPEAKER_00: How many hours is this?
+
+679
+00:24:27,520 --> 00:24:29,420
+SPEAKER_02: I don't actually have that much to do at the moment.
+
+680
+00:24:29,940 --> 00:24:32,320
+SPEAKER_01: Well, should you finally want to explore any other?
+
+681
+00:24:35,540 --> 00:24:39,350
+SPEAKER_01: How's, how's your, how's your, um, uh, quantifier raising?
+
+682
+00:24:40,910 --> 00:24:41,190
+SPEAKER_00: Yeah.
+
+683
+00:24:43,140 --> 00:24:47,560
+SPEAKER_02: I can't remember what I'm supposed to do, by the way. Am I supposed to do the summarization thingy, Bob?
+
+684
+00:24:54,020 --> 00:24:54,340
+SPEAKER_02: No.
+
+685
+00:24:55,560 --> 00:24:56,100
+SPEAKER_00: Who was doing that?
+
+686
+00:24:59,340 --> 00:24:59,620
+SPEAKER_03: You do.
+
+687
+00:24:59,770 --> 00:25:00,050
+SPEAKER_00: Oh, really?
+
+688
+00:25:02,110 --> 00:25:02,890
+SPEAKER_02: Well, I'll do that then.
+
+689
+00:25:02,900 --> 00:25:04,580
+SPEAKER_00: These can be changed. Shall
+
+690
+00:25:04,580 --> 00:25:05,360
+SPEAKER_02: I do that then?
+
+691
+00:25:05,430 --> 00:25:07,020
+SPEAKER_00: Um, I don't know. It doesn't matter.
+
+692
+00:25:07,370 --> 00:25:07,830
+SPEAKER_02: If
+
+693
+00:25:07,830 --> 00:25:10,640
+SPEAKER_00: you want to, I mean, it's just, you know, play around with some extra stuff.
+
+694
+00:25:10,640 --> 00:25:12,150
+SPEAKER_00: You have some time. Why not?
+
+695
+00:25:12,390 --> 00:25:13,540
+SPEAKER_02: It shouldn't be too difficult, right?
+
+696
+00:25:16,890 --> 00:25:19,030
+SPEAKER_01: So what courses should I have picked to be not doing any work?
+
+697
+00:25:19,140 --> 00:25:19,500
+SPEAKER_03: Yeah.
+
+698
+00:25:21,160 --> 00:25:27,180
+SPEAKER_02: Well, I'm doing communications, which we had one exercise and I've done that like two weeks ago.
+
+699
+00:25:28,050 --> 00:25:29,740
+SPEAKER_02: And that's in, in two weeks.
+
+700
+00:25:30,240 --> 00:25:32,410
+SPEAKER_00: Was that an informatics course?
+
+701
+00:25:32,920 --> 00:25:33,290
+SPEAKER_02: Yeah,
+
+702
+00:25:33,290 --> 00:25:33,560
+SPEAKER_00: it's
+
+703
+00:25:33,560 --> 00:25:35,140
+SPEAKER_02: a nine
+
+704
+00:25:35,610 --> 00:25:35,900
+SPEAKER_00: nine
+
+705
+00:25:35,900 --> 00:25:36,260
+SPEAKER_02: courses
+
+706
+00:25:36,420 --> 00:25:36,510
+SPEAKER_00: or
+
+707
+00:25:36,510 --> 00:25:37,230
+SPEAKER_02: ten or something.
+
+708
+00:25:37,440 --> 00:25:37,670
+SPEAKER_00: Okay.
+
+709
+00:25:39,030 --> 00:25:47,800
+SPEAKER_02: And then, then I'm doing parallel programming languages and systems, which we had one exercise as well and that's in like Friday.
+
+710
+00:25:51,540 --> 00:25:53,200
+SPEAKER_02: Well, I'm not doing any background readings.
+
+711
+00:25:57,390 --> 00:25:59,290
+SPEAKER_03: Sorry, I'm just picking. Yeah.
+
+712
+00:26:02,460 --> 00:26:03,640
+SPEAKER_00: I'll be happy when this week is over.
+
+713
+00:26:05,370 --> 00:26:06,850
+SPEAKER_03: I'll be happy when this course is over.
+
+714
+00:26:07,160 --> 00:26:07,380
+SPEAKER_00: Yeah.
+
+715
+00:26:10,520 --> 00:26:11,450
+SPEAKER_00: I don't know. Is that about it then?
+
+716
+00:26:11,880 --> 00:26:12,040
+SPEAKER_03: No.
+
+717
+00:26:12,600 --> 00:26:14,480
+SPEAKER_00: Anything else we need to discuss?
+
+718
+00:26:16,520 --> 00:26:20,500
+SPEAKER_00: Did we want to meet before we talk to Steve next week?
+
+719
+00:26:22,990 --> 00:26:26,670
+SPEAKER_00: Well, I don't know. We'll probably get some work done over the weekend, so I don't
+
+720
+00:26:26,670 --> 00:26:27,050
+SPEAKER_03: know if
+
+721
+00:26:27,390 --> 00:26:31,000
+SPEAKER_00: after DNLG or something, maybe just have a little quick little update and just.
+
+722
+00:26:32,350 --> 00:26:33,080
+SPEAKER_02: Yeah, if you like.
+
+723
+00:26:33,870 --> 00:26:34,050
+SPEAKER_00: Yeah.
+
+724
+00:26:34,050 --> 00:26:35,030
+SPEAKER_02: We can always decide then.
+
+725
+00:26:35,120 --> 00:26:35,650
+SPEAKER_00: Yeah, exactly.
+
+726
+00:26:35,730 --> 00:26:35,930
+SPEAKER_03: Yeah.
+
+727
+00:26:36,680 --> 00:26:39,900
+SPEAKER_02: Yeah. Um, so what, what are you planning to do over the weekend then?
+
+728
+00:26:40,380 --> 00:26:40,770
+SPEAKER_00: Search.
+
+729
+00:26:42,070 --> 00:26:44,320
+SPEAKER_02: You're gonna do the search. The
+
+730
+00:26:44,320 --> 00:26:44,970
+SPEAKER_00: search.
+
+731
+00:26:45,000 --> 00:26:45,100
+SPEAKER_03: Yeah.
+
+732
+00:26:46,050 --> 00:26:54,250
+SPEAKER_00: Couldn't be that hard. Well, it'll be, you know, still a limited version of, you know, the next query search, but I don't know.
+
+733
+00:26:55,260 --> 00:26:59,360
+SPEAKER_00: Won't be the whole thing, but, um, like we can just decide sort of the things that we do want to do.
+
+734
+00:26:59,810 --> 00:27:03,910
+SPEAKER_00: Yeah. Well actually what was it? Just dialogue acts and what else was there?
+
+735
+00:27:11,080 --> 00:27:13,020
+SPEAKER_00: Summary topics.
+
+736
+00:27:18,270 --> 00:27:18,510
+SPEAKER_00: Yeah.
+
+737
+00:27:18,910 --> 00:27:21,530
+SPEAKER_02: It's just that I think we need to set ourselves some milestones.
+
+738
+00:27:21,950 --> 00:27:22,970
+SPEAKER_02: Because otherwise,
+
+739
+00:27:24,870 --> 00:27:25,310
+SPEAKER_02: you know
+
+740
+00:27:27,330 --> 00:27:27,850
+SPEAKER_00: Yeah, it'll get
+
+741
+00:27:28,220 --> 00:27:28,540
+SPEAKER_02: behind
+
+742
+00:27:28,540 --> 00:27:35,800
+SPEAKER_00: schedule, you know, pretty quick. Like you're saying, yeah. Well, actually, do we want to set a date for interim prototype?
+
+743
+00:27:36,990 --> 00:27:38,160
+SPEAKER_00: Specifically, a date?
+
+744
+00:27:40,850 --> 00:27:41,420
+SPEAKER_03: When was?
+
+745
+00:27:41,480 --> 00:27:45,630
+SPEAKER_02: Well, you decide I'm not doing much for that prototype.
+
+746
+00:27:47,790 --> 00:27:51,780
+SPEAKER_03: The progress report is June twenty third
+
+747
+00:27:52,990 --> 00:27:53,230
+SPEAKER_02: of
+
+748
+00:27:53,840 --> 00:27:54,270
+SPEAKER_03: February.
+
+749
+00:27:55,360 --> 00:27:57,070
+SPEAKER_01: So, so what's that? Two weeks?
+
+750
+00:27:57,420 --> 00:27:58,800
+SPEAKER_03: Um, yeah,
+
+751
+00:27:58,940 --> 00:28:01,810
+SPEAKER_02: well, How about we get it done by then? I mean,
+
+752
+00:28:04,450 --> 00:28:07,370
+SPEAKER_02: then we can write about it in the in the interim report.
+
+753
+00:28:07,820 --> 00:28:08,240
+SPEAKER_03: Yeah,
+
+754
+00:28:08,290 --> 00:28:09,050
+SPEAKER_02: you know, and then we've got
+
+755
+00:28:09,050 --> 00:28:09,390
+SPEAKER_01: something to
+
+756
+00:28:09,390 --> 00:28:09,710
+SPEAKER_02: show.
+
+757
+00:28:17,060 --> 00:28:17,380
+SPEAKER_03: Yeah,
+
+758
+00:28:19,230 --> 00:28:20,830
+SPEAKER_03: just looking at my own deadlines.
+
+759
+00:28:22,670 --> 00:28:23,100
+SPEAKER_03: See, yeah,
+
+760
+00:28:25,410 --> 00:28:28,200
+SPEAKER_02: um, oh, and the the search interface.
+
+761
+00:28:30,850 --> 00:28:36,820
+SPEAKER_02: Maybe you should decide pretty Pretty early, what kind of things you wanna be able to search for?
+
+762
+00:28:38,170 --> 00:28:43,950
+SPEAKER_02: And then if you want, you can give that to me and I'll I'll build you nice, you know, a few tick boxes and drop down menus.
+
+763
+00:28:44,970 --> 00:28:48,610
+SPEAKER_03: Wasn't like what you had now, wasn't that pretty much what we
+
+764
+00:28:48,610 --> 00:28:48,990
+SPEAKER_02: agreed
+
+765
+00:28:48,990 --> 00:28:50,470
+SPEAKER_03: on, or was it just
+
+766
+00:28:51,230 --> 00:28:51,510
+SPEAKER_02: like
+
+767
+00:28:51,510 --> 00:28:51,810
+SPEAKER_03: that one?
+
+768
+00:28:51,980 --> 00:28:52,860
+SPEAKER_02: That doesn't exist.
+
+769
+00:28:54,200 --> 00:28:55,840
+SPEAKER_02: That's completely cut and pasted.
+
+770
+00:28:57,720 --> 00:29:00,250
+SPEAKER_02: That does not exist. Nicely done, though,
+
+771
+00:29:00,780 --> 00:29:02,160
+SPEAKER_01: isn't it?
+
+772
+00:29:03,330 --> 00:29:04,530
+SPEAKER_02: It's actually all these, all
+
+773
+00:29:04,530 --> 00:29:05,830
+SPEAKER_03: these, um, things are are
+
+774
+00:29:05,830 --> 00:29:10,130
+SPEAKER_02: mixed from, um, You know, all these drop down menus and tick boxes, and it from Google online.
+
+775
+00:29:10,130 --> 00:29:10,270
+SPEAKER_02: A
+
+776
+00:29:13,790 --> 00:29:14,850
+SPEAKER_02: screenshot of Google.
+
+777
+00:29:16,970 --> 00:29:17,190
+SPEAKER_03: That's
+
+778
+00:29:17,190 --> 00:29:18,280
+SPEAKER_02: not. I'm
+
+779
+00:29:18,280 --> 00:29:18,780
+SPEAKER_03: impressed.
+
+780
+00:29:20,010 --> 00:29:21,590
+SPEAKER_03: Maybe you should make it exist then.
+
+781
+00:29:23,590 --> 00:29:30,310
+SPEAKER_02: It's gonna be a little difficult, more difficult. Yeah, I mean, I was going to, but, you know, the whole drop down menus and stuff.
+
+782
+00:29:30,710 --> 00:29:36,490
+SPEAKER_02: What we wanna search for is not quite agreed on. We never agreed on what we wanna be able to search for.
+
+783
+00:29:36,600 --> 00:29:37,090
+SPEAKER_01: No, it's not,
+
+784
+00:29:37,120 --> 00:29:37,260
+SPEAKER_00: is
+
+785
+00:29:37,260 --> 00:29:37,610
+SPEAKER_01: it? Yeah,
+
+786
+00:29:37,800 --> 00:29:38,350
+SPEAKER_02: so
+
+787
+00:29:38,350 --> 00:29:39,620
+SPEAKER_00: decide on that on over the weekend.
+
+788
+00:29:39,810 --> 00:29:41,090
+SPEAKER_02: Yeah, do you wanna? You know,
+
+789
+00:29:41,090 --> 00:29:41,270
+SPEAKER_00: just
+
+790
+00:29:41,270 --> 00:29:44,380
+SPEAKER_02: get together and think about the different types of search we could possibly do.
+
+791
+00:29:44,410 --> 00:29:49,290
+SPEAKER_02: And then, then we could discuss at next meeting which options we really wanna include.
+
+792
+00:29:51,380 --> 00:29:55,400
+SPEAKER_02: That would probably involve researching the query language a bit as well to see what
+
+793
+00:29:55,400 --> 00:29:55,610
+SPEAKER_00: that
+
+794
+00:29:55,620 --> 00:29:56,720
+SPEAKER_02: can do. Yeah.
+
+795
+00:29:58,730 --> 00:30:05,270
+SPEAKER_03: It would be nice to, I don't know, meet up and, uh, you can sort of show us a bit what you know already.
+
+796
+00:30:05,270 --> 00:30:09,860
+SPEAKER_03: So we don't sort of have to do all the work again of just like figuring out stuff.
+
+797
+00:30:10,290 --> 00:30:10,700
+SPEAKER_00: Oh, just
+
+798
+00:30:10,700 --> 00:30:10,950
+SPEAKER_02: like the
+
+799
+00:30:10,950 --> 00:30:11,900
+SPEAKER_00: basics or like
+
+800
+00:30:12,120 --> 00:30:12,980
+SPEAKER_02: know already what?
+
+801
+00:30:13,920 --> 00:30:16,320
+SPEAKER_03: Just like accessing the corpus and stuff.
+
+802
+00:30:16,320 --> 00:30:16,590
+SPEAKER_02: Oh.
+
+803
+00:30:17,450 --> 00:30:20,880
+SPEAKER_00: Just like all that and seeing the code and just sort of how just see the basics of what you've done.
+
+804
+00:30:21,090 --> 00:30:22,800
+SPEAKER_00: Like just get a, a quick look over and just
+
+805
+00:30:23,070 --> 00:30:23,530
+SPEAKER_01: can take
+
+806
+00:30:23,530 --> 00:30:23,640
+SPEAKER_02: us
+
+807
+00:30:23,640 --> 00:30:23,820
+SPEAKER_00: for a
+
+808
+00:30:23,820 --> 00:30:24,690
+SPEAKER_01: tutorial or something.
+
+809
+00:30:24,690 --> 00:30:24,940
+SPEAKER_03: Yeah.
+
+810
+00:30:24,990 --> 00:30:29,720
+SPEAKER_00: Or you know, the class paths, all that sort of thing. Like just to say, okay, well here's, you
+
+811
+00:30:29,730 --> 00:30:29,910
+SPEAKER_02: know,
+
+812
+00:30:29,960 --> 00:30:30,800
+SPEAKER_00: everything's basically
+
+813
+00:30:30,800 --> 00:30:31,280
+SPEAKER_02: set up and
+
+814
+00:30:31,280 --> 00:30:33,310
+SPEAKER_00: then just yeah, just jump right in.
+
+815
+00:30:33,980 --> 00:30:34,310
+SPEAKER_02: The code.
+
+816
+00:30:34,460 --> 00:30:34,590
+SPEAKER_00: Yeah.
+
+817
+00:30:35,960 --> 00:30:36,450
+SPEAKER_01: Next week
+
+818
+00:30:36,450 --> 00:30:37,820
+SPEAKER_00: sometime. Yeah.
+
+819
+00:30:39,770 --> 00:30:40,290
+SPEAKER_00: In the morning.
+
+820
+00:30:41,910 --> 00:30:42,110
+SPEAKER_02: Yeah.
+
+821
+00:30:44,100 --> 00:30:45,210
+SPEAKER_02: time I'm dictating
+
+822
+00:30:45,310 --> 00:30:45,710
+SPEAKER_00: the time.
+
+823
+00:30:46,180 --> 00:30:46,510
+SPEAKER_01: If I'm not
+
+824
+00:30:46,520 --> 00:30:46,910
+SPEAKER_00: there, you
+
+825
+00:30:46,910 --> 00:30:47,220
+SPEAKER_02: can't do
+
+826
+00:30:47,220 --> 00:30:47,380
+SPEAKER_00: anything.
+
+827
+00:30:48,630 --> 00:30:56,340
+SPEAKER_00: Well, the thing is, you know, if, you know, something like that could happen anytime, because, uh, yeah, like my schedule is like a class, break, class, break, class, you know,
+
+828
+00:30:56,340 --> 00:30:57,400
+SPEAKER_02: that sort of thing. Yeah, I'm not going to take
+
+829
+00:30:57,400 --> 00:30:58,540
+SPEAKER_00: an hour. Yeah, I know, exactly.
+
+830
+00:30:58,550 --> 00:30:59,270
+SPEAKER_03: Yeah, yeah, yeah. That's
+
+831
+00:30:59,270 --> 00:30:59,920
+SPEAKER_00: what I'm thinking. So
+
+832
+00:31:00,010 --> 00:31:00,330
+SPEAKER_02: something like
+
+833
+00:31:00,330 --> 00:31:02,610
+SPEAKER_00: that. And then if I have a class, I can run off and do whatever.
+
+834
+00:31:02,630 --> 00:31:02,740
+SPEAKER_03: Yeah,
+
+835
+00:31:02,740 --> 00:31:03,380
+SPEAKER_02: pick a time.
+
+836
+00:31:03,650 --> 00:31:03,770
+SPEAKER_00: Yeah.
+
+837
+00:31:04,490 --> 00:31:04,900
+SPEAKER_02: Okay.
+
+838
+00:31:05,160 --> 00:31:06,180
+SPEAKER_03: Um, yeah,
+
+839
+00:31:06,190 --> 00:31:06,310
+SPEAKER_02: let
+
+840
+00:31:06,340 --> 00:31:08,140
+SPEAKER_00: me know. Monday might be good. Um,
+
+841
+00:31:08,160 --> 00:31:08,390
+SPEAKER_03: yeah.
+
+842
+00:31:08,670 --> 00:31:09,280
+SPEAKER_02: What? Monday.
+
+843
+00:31:10,290 --> 00:31:10,440
+SPEAKER_00: What
+
+844
+00:31:10,440 --> 00:31:10,600
+SPEAKER_02: did you
+
+845
+00:31:10,600 --> 00:31:12,100
+SPEAKER_03: say? Yeah, this Monday. Just
+
+846
+00:31:12,390 --> 00:31:14,260
+SPEAKER_00: anytime. Um, Monday
+
+847
+00:31:14,260 --> 00:31:14,730
+SPEAKER_01: afternoon.
+
+848
+00:31:14,920 --> 00:31:16,250
+SPEAKER_00: Not at noon or two or four.
+
+849
+00:31:17,690 --> 00:31:20,380
+SPEAKER_00: No, in between those, yeah, like one or three.
+
+850
+00:31:20,950 --> 00:31:21,200
+SPEAKER_01: Three
+
+851
+00:31:21,200 --> 00:31:23,100
+SPEAKER_02: o'clock. Actually, th yeah.
+
+852
+00:31:24,290 --> 00:31:24,670
+SPEAKER_00: Possibly.
+
+853
+00:31:25,360 --> 00:31:28,060
+SPEAKER_01: Three's all right. What time's the NLG four, isn't it?
+
+854
+00:31:28,340 --> 00:31:28,860
+SPEAKER_03: It's four, yeah.
+
+855
+00:31:28,900 --> 00:31:29,160
+SPEAKER_02: Unless
+
+856
+00:31:29,160 --> 00:31:29,410
+SPEAKER_00: you want to
+
+857
+00:31:29,410 --> 00:31:31,070
+SPEAKER_02: do it after, um, after.
+
+858
+00:31:31,580 --> 00:31:31,940
+SPEAKER_00: Yeah, that's
+
+859
+00:31:31,940 --> 00:31:32,010
+SPEAKER_02: an
+
+860
+00:31:32,010 --> 00:31:33,050
+SPEAKER_00: option too. Yeah.
+
+861
+00:31:33,290 --> 00:31:33,580
+SPEAKER_02: After
+
+862
+00:31:33,580 --> 00:31:33,750
+SPEAKER_00: dinner.
+
+863
+00:31:35,290 --> 00:31:35,480
+SPEAKER_00: Sure.
+
+864
+00:31:35,910 --> 00:31:39,900
+SPEAKER_01: Three's good though, but we, yeah, whatever. What would you prefer?
+
+865
+00:31:40,160 --> 00:31:40,720
+SPEAKER_00: Or three thirty.
+
+866
+00:31:41,990 --> 00:31:42,910
+SPEAKER_00: I just, yeah.
+
+867
+00:31:43,430 --> 00:31:43,500
+SPEAKER_03: Well,
+
+868
+00:31:43,500 --> 00:31:43,950
+SPEAKER_00: it doesn't matter
+
+869
+00:31:43,950 --> 00:31:44,380
+SPEAKER_02: for me. I
+
+870
+00:31:44,380 --> 00:31:44,700
+SPEAKER_03: mean,
+
+871
+00:31:45,110 --> 00:31:45,270
+SPEAKER_01: three
+
+872
+00:31:45,280 --> 00:31:46,360
+SPEAKER_03: thirty in the, in the
+
+873
+00:31:46,360 --> 00:31:47,270
+SPEAKER_01: computer room in here,
+
+874
+00:31:47,270 --> 00:31:48,720
+SPEAKER_00: and then we can just go.
+
+875
+00:31:49,380 --> 00:31:50,540
+SPEAKER_01: Have you can't can you get in the
+
+876
+00:31:50,540 --> 00:31:51,010
+SPEAKER_03: front door?
+
+877
+00:31:51,360 --> 00:31:53,600
+SPEAKER_01: Oh, you haven't got a key, do you? Can none of you get in
+
+878
+00:31:53,600 --> 00:31:54,020
+SPEAKER_00: there? Well, we
+
+879
+00:31:54,030 --> 00:31:54,870
+SPEAKER_02: can get in through the,
+
+880
+00:31:55,270 --> 00:31:55,470
+SPEAKER_00: through
+
+881
+00:31:55,890 --> 00:31:55,980
+SPEAKER_01: the,
+
+882
+00:31:56,350 --> 00:31:57,010
+SPEAKER_03: the computer
+
+883
+00:31:57,010 --> 00:31:57,400
+SPEAKER_00: rooms in
+
+884
+00:31:57,400 --> 00:31:58,720
+SPEAKER_01: here, the MSC computer.
+
+885
+00:31:58,720 --> 00:31:59,480
+SPEAKER_02: I've not found that yet.
+
+886
+00:31:59,910 --> 00:32:00,130
+SPEAKER_01: It's in
+
+887
+00:32:00,150 --> 00:32:00,230
+SPEAKER_00: here.
+
+888
+00:32:00,970 --> 00:32:01,200
+SPEAKER_01: Well, if
+
+889
+00:32:01,200 --> 00:32:01,360
+SPEAKER_00: you
+
+890
+00:32:01,360 --> 00:32:02,290
+SPEAKER_01: find me, I'll show
+
+891
+00:32:02,290 --> 00:32:02,610
+SPEAKER_00: you where
+
+892
+00:32:02,630 --> 00:32:05,070
+SPEAKER_03: I'll, I'll let us all in there and we can look in there.
+
+893
+00:32:05,080 --> 00:32:06,800
+SPEAKER_03: We can look now afterwards.
+
+894
+00:32:07,030 --> 00:32:07,750
+SPEAKER_00: Yeah, yeah, exactly.
+
+895
+00:32:07,940 --> 00:32:09,690
+SPEAKER_01: You do need to have a key for it though, that's the thing.
+
+896
+00:32:09,690 --> 00:32:09,840
+SPEAKER_01: It's
+
+897
+00:32:09,840 --> 00:32:10,030
+SPEAKER_00: got
+
+898
+00:32:10,030 --> 00:32:10,090
+SPEAKER_03: a
+
+899
+00:32:10,090 --> 00:32:10,720
+SPEAKER_01: locked door, but
+
+900
+00:32:10,910 --> 00:32:11,780
+SPEAKER_00: just sort of bang on it.
+
+901
+00:32:12,230 --> 00:32:12,670
+SPEAKER_01: Yeah, somebody.
+
+902
+00:32:12,940 --> 00:32:17,540
+SPEAKER_00: I was asking Steve about that whether we can get in there, whether he was going to get us access into there.
+
+903
+00:32:18,070 --> 00:32:18,630
+SPEAKER_03: Into what?
+
+904
+00:32:18,700 --> 00:32:19,180
+SPEAKER_00: The computer room.
+
+905
+00:32:19,420 --> 00:32:19,700
+SPEAKER_03: Okay.
+
+906
+00:32:20,380 --> 00:32:25,750
+SPEAKER_01: Yeah, it's only got it's crap. It's only got about four or five computers in, but it would do quite good for our job because it can all sit around.
+
+907
+00:32:25,750 --> 00:32:27,900
+SPEAKER_01: It's not very, not many people in it very often.
+
+908
+00:32:28,730 --> 00:32:29,570
+SPEAKER_00: Is there a printer in there too?
+
+909
+00:32:29,780 --> 00:32:33,300
+SPEAKER_01: Yeah, there's a printer in there, and there's a photocopier with the code on it.
+
+910
+00:32:33,330 --> 00:32:33,730
+SPEAKER_01: Yeah, yeah.
+
+911
+00:32:37,720 --> 00:32:37,980
+SPEAKER_02: Well,
+
+912
+00:32:37,990 --> 00:32:39,750
+SPEAKER_03: I've just heard of it. I've heard of it.
+
+913
+00:32:39,850 --> 00:32:41,050
+SPEAKER_00: I've
+
+914
+00:32:42,580 --> 00:32:43,570
+SPEAKER_02: got it on my computer.
+
+915
+00:32:44,090 --> 00:32:44,210
+SPEAKER_00: Yeah,
+
+916
+00:32:44,260 --> 00:32:44,470
+SPEAKER_02: all
+
+917
+00:32:44,470 --> 00:32:44,550
+SPEAKER_03: the
+
+918
+00:32:44,550 --> 00:32:45,070
+SPEAKER_02: comments I'm
+
+919
+00:32:45,080 --> 00:32:45,320
+SPEAKER_00: thinking.
+
+920
+00:32:45,910 --> 00:32:47,630
+SPEAKER_03: So what time do we say?
+
+921
+00:32:48,090 --> 00:32:50,190
+SPEAKER_02: I just think it's better to do it afterwards than we have all the.
+
+922
+00:32:50,200 --> 00:32:50,620
+SPEAKER_02: Time we
+
+923
+00:32:50,620 --> 00:32:50,820
+SPEAKER_00: need
+
+924
+00:32:51,390 --> 00:32:51,560
+SPEAKER_03: to
+
+925
+00:32:51,750 --> 00:32:54,120
+SPEAKER_02: have half an hour and then we'll literally run out.
+
+926
+00:32:54,120 --> 00:32:55,480
+SPEAKER_03: Yeah, yeah.
+
+927
+00:32:57,110 --> 00:32:57,890
+SPEAKER_03: Okay.
+
+928
+00:32:58,770 --> 00:33:00,290
+SPEAKER_00: As long as DMLG doesn't go late.
+
+929
+00:33:01,810 --> 00:33:03,410
+SPEAKER_01: Hopefully it's not that man, so it won't matter.
+
+930
+00:33:06,270 --> 00:33:07,840
+SPEAKER_02: Actually, it's not even confirmed yet.
+
+931
+00:33:08,620 --> 00:33:08,960
+SPEAKER_03: What?
+
+932
+00:33:09,570 --> 00:33:11,000
+SPEAKER_02: She doesn't even know what she's talking about.
+
+933
+00:33:12,810 --> 00:33:12,990
+SPEAKER_02: Maybe
+
+934
+00:33:12,990 --> 00:33:13,050
+SPEAKER_00: it
+
+935
+00:33:13,050 --> 00:33:14,080
+SPEAKER_02: doesn't happen at all.
+
+936
+00:33:15,560 --> 00:33:16,230
+SPEAKER_00: It's reading week
+
+937
+00:33:16,230 --> 00:33:16,450
+SPEAKER_03: next
+
+938
+00:33:16,450 --> 00:33:16,690
+SPEAKER_00: week.
+
+939
+00:33:16,690 --> 00:33:17,260
+SPEAKER_03: It should be.
+
+940
+00:33:17,650 --> 00:33:18,190
+SPEAKER_02: Is it really?
+
+941
+00:33:19,120 --> 00:33:19,320
+SPEAKER_03: Well,
+
+942
+00:33:19,320 --> 00:33:19,400
+SPEAKER_00: it's
+
+943
+00:33:19,400 --> 00:33:19,950
+SPEAKER_03: supposed to
+
+944
+00:33:19,950 --> 00:33:20,190
+SPEAKER_00: be.
+
+945
+00:33:21,240 --> 00:33:22,550
+SPEAKER_03: Next week, it's week six
+
+946
+00:33:22,560 --> 00:33:22,840
+SPEAKER_02: next
+
+947
+00:33:22,850 --> 00:33:23,100
+SPEAKER_03: week.
+
+948
+00:33:24,130 --> 00:33:25,360
+SPEAKER_02: I don't think we have a reading week though.
+
+949
+00:33:25,550 --> 00:33:27,830
+SPEAKER_03: I don't know. We have one class at least when we
+
+950
+00:33:27,830 --> 00:33:28,340
+SPEAKER_00: like speech
+
+951
+00:33:28,340 --> 00:33:32,510
+SPEAKER_03: perception. We don't have any lectures, but I think we're having like all other classes.
+
+952
+00:33:32,510 --> 00:33:32,770
+SPEAKER_03: So
+
+953
+00:33:33,180 --> 00:33:33,810
+SPEAKER_02: there's
+
+954
+00:33:33,810 --> 00:33:34,780
+SPEAKER_03: not a point in.
+
+955
+00:33:34,830 --> 00:33:38,670
+SPEAKER_02: I don't think there was an official one last semester. I think it was just a bank holiday, wasn't it?
+
+956
+00:33:39,050 --> 00:33:40,140
+SPEAKER_00: Um, something like that.
+
+957
+00:33:40,300 --> 00:33:40,760
+SPEAKER_03: I think some
+
+958
+00:33:41,050 --> 00:33:41,970
+SPEAKER_00: classes
+
+959
+00:33:41,970 --> 00:33:43,250
+SPEAKER_01: did and some classes didn't.
+
+960
+00:33:43,480 --> 00:33:44,930
+SPEAKER_03: Yeah, which are bizarre
+
+961
+00:33:44,930 --> 00:33:45,360
+SPEAKER_01: really. They
+
+962
+00:33:45,360 --> 00:33:45,590
+SPEAKER_03: didn't
+
+963
+00:33:45,590 --> 00:33:46,240
+SPEAKER_01: really know what was going
+
+964
+00:33:46,240 --> 00:33:46,390
+SPEAKER_03: to happen.
+
+965
+00:33:46,390 --> 00:33:46,530
+SPEAKER_00: I think
+
+966
+00:33:46,530 --> 00:33:49,690
+SPEAKER_03: the undergraduates had, uh, were off totally.
+
+967
+00:33:49,700 --> 00:33:52,450
+SPEAKER_00: It was up to the professor whether they did it or not.
+
+968
+00:33:52,590 --> 00:33:53,950
+SPEAKER_00: Well, I don't feel like teaching. Yeah, okay
+
+969
+00:33:54,380 --> 00:33:54,790
+SPEAKER_01: No, make
+
+970
+00:33:54,790 --> 00:33:54,920
+SPEAKER_00: them
+
+971
+00:33:54,920 --> 00:33:55,240
+SPEAKER_01: work.
+
+972
+00:33:55,560 --> 00:33:59,890
+SPEAKER_00: Yeah, I think DIL will probably have one to make up for missing classes.
+
+973
+00:34:00,590 --> 00:34:00,770
+SPEAKER_03: What?
+
+974
+00:34:00,930 --> 00:34:02,090
+SPEAKER_00: DIL will probably.
+
+975
+00:34:02,260 --> 00:34:02,930
+SPEAKER_03: Yeah, we
+
+976
+00:34:02,930 --> 00:34:03,420
+SPEAKER_00: will probably
+
+977
+00:34:03,420 --> 00:34:06,470
+SPEAKER_03: have. Yeah, yeah, just been, uh, last week.
+
+978
+00:34:07,220 --> 00:34:07,550
+SPEAKER_02: Okay,
+
+979
+00:34:08,480 --> 00:34:08,780
+SPEAKER_03: let's
+
+980
+00:34:08,780 --> 00:34:09,240
+SPEAKER_02: meet Monday.
+
+981
+00:34:10,530 --> 00:34:20,410
+SPEAKER_03: Yeah, um, I guess that's it. Was there anything else? Do anyone of you want to like take care of this, or should I take care of it?
+
+982
+00:34:21,010 --> 00:34:21,770
+SPEAKER_01: Oh, we trust you.
+
+983
+00:34:22,290 --> 00:34:22,470
+SPEAKER_03: Yeah,
+
+984
+00:34:23,760 --> 00:34:27,290
+SPEAKER_03: I don't know if there was something. I think he basically said.
+
+985
+00:34:29,630 --> 00:34:34,900
+SPEAKER_03: Um, the same things as in the comments. If I could read it.
+
+986
+00:34:38,060 --> 00:34:38,210
+SPEAKER_03: Can
+
+987
+00:34:38,210 --> 00:34:38,310
+SPEAKER_00: you
+
+988
+00:34:38,310 --> 00:34:38,660
+SPEAKER_03: read that?
+
+989
+00:34:39,470 --> 00:34:40,040
+SPEAKER_00: On the top one.
+
+990
+00:34:41,460 --> 00:34:41,860
+SPEAKER_00: Um.
+
+991
+00:34:44,300 --> 00:34:47,060
+SPEAKER_00: Do you really want multiple windows from a single app?
+
+992
+00:34:48,790 --> 00:34:49,620
+SPEAKER_03: From a single app.
+
+993
+00:34:49,620 --> 00:34:52,420
+SPEAKER_00: But most will probably want to go with defaults.
+
+994
+00:34:54,410 --> 00:34:56,360
+SPEAKER_03: Yeah. Oh, that was what you said.
+
+995
+00:34:56,490 --> 00:34:58,650
+SPEAKER_01: Yeah, I think your comments are basically the same as what you said.
+
+996
+00:34:58,750 --> 00:35:04,880
+SPEAKER_00: Yeah, exactly. And just the other comment about. Whether you want to do both speaker characterization and topic segmentation.
+
+997
+00:35:06,230 --> 00:35:08,560
+SPEAKER_00: So yeah, that's about it. Terribly exciting.
+
+998
+00:35:08,700 --> 00:35:08,830
+SPEAKER_03: Yeah.
+
+999
+00:35:09,980 --> 00:35:10,200
+SPEAKER_00: And now
+
+1000
+00:35:10,200 --> 00:35:13,460
+SPEAKER_03: we have 7% of the course already done.
+
+1001
+00:35:17,150 --> 00:35:17,650
+SPEAKER_03: So you need
+
+1002
+00:35:17,650 --> 00:35:18,940
+SPEAKER_02: to tick the okay box, right?
+
+1003
+00:35:19,200 --> 00:35:21,150
+SPEAKER_03: If you're okay with, uh, having
+
+1004
+00:35:26,010 --> 00:35:26,840
+SPEAKER_01: signing off, and it
+
+1005
+00:35:31,490 --> 00:35:32,620
+SPEAKER_02: should we turn these off then or what?
+
+1006
+00:35:33,920 --> 00:35:34,830
+SPEAKER_03: We're done now.
+
+1007
+00:35:39,300 --> 00:35:42,020
+SPEAKER_03: Is she still here? Yes, you are, yeah,

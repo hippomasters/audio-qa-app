@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage 1 — Clean foundation: design for review</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--fg:#1b1f27;--mut:#5d6675;--bd:#dde1e7;--ac:#2563eb;--ok:#15803d;--warn:#b45309;--vi:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:0 32px}header{padding-top:28px}h1{margin:0 0 4px;font-size:24px}h2{font-size:19px;margin:0 0 12px}
+.sub{color:var(--mut)}section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin:18px 0}
+nav{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--bd);display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none;border:1px solid var(--bd);border-radius:16px;padding:4px 12px;font-size:13px;background:var(--card)}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600}.ok{background:#dcfce7;color:var(--ok)}.info{background:#dbeafe;color:var(--ac)}.warn{background:#fef3c7;color:var(--warn)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:left;vertical-align:top;font-size:13px}th{color:var(--mut);font-weight:600}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+code{background:#f1f3f6;padding:0 3px;border-radius:4px}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}@media(max-width:850px){.cols{grid-template-columns:1fr}}
+.tree{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;white-space:pre;line-height:1.6;overflow-x:auto}
+.tree .d{color:var(--ac);font-weight:600}.tree .c{color:var(--mut)}.tree .n{color:var(--ok);font-weight:600}
+.contract{border:1px solid var(--bd);border-radius:10px;margin:8px 0;overflow:hidden}
+.contract .h{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#f8fafc;border-bottom:1px solid var(--bd)}
+.contract .h b{color:var(--vi)}.contract pre{margin:0;padding:10px 12px;white-space:pre-wrap}
+.q{border-left:3px solid var(--ac);padding:10px 14px;margin:12px 0;background:#eff6ff;border-radius:0 10px 10px 0}
+.q table td,.q table th{background:transparent}
+.rec{color:var(--ok);font-weight:600}
+.step{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.step .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+</style></head><body>
+<header><h1>Stage 1 — Clean foundation</h1>
+<div class="sub">Design for your review. Nothing is built yet. Step 1 of our method: <b>logic first</b> — read the design, ask about anything, change anything. Then answer the questions at the end.</div></header>
+<main>
+<nav><a href="#goal">Goal</a><a href="#layout">Folder layout</a><a href="#contracts">Stage contracts</a><a href="#tools">Tools</a><a href="#build">Build steps</a><a href="#ask">Questions</a></nav>
+
+<section id="goal"><h2>Goal of Stage 1</h2>
+<p>An empty but correct project: it installs on Linux, Windows and macOS, with or without a GPU. It has one module for each pipeline stage, with a fixed <b>contract</b> (what goes in and what comes out). The modules do nothing yet. Stage 2 fills them with simple code.</p>
+<table><tr><th>Your answers so far</th><th>Effect</th></tr>
+<tr><td>Q1: plan agreed</td><td>Skeleton first, then improve one pipeline stage at a time</td></tr>
+<tr><td>Q2: keep old files, do not use them, start fresh</td><td>No old code is copied into the new app. Old files stay in the repository (where: question A below)</td></tr>
+<tr><td>Q3: keep test audio</td><td><code>Test.mp3</code> and <code>jfk.flac</code> stay in the repository</td></tr></table></section>
+
+<section id="layout"><h2>Folder layout</h2>
+<div class="cols"><div class="tree"><span class="d">audio-qa-app/</span>
+├─ <span class="n">pyproject.toml</span>     <span class="c"># project, dependencies, tools</span>
+├─ <span class="n">uv.lock</span>            <span class="c"># exact versions + hashes</span>
+├─ README.md
+├─ .gitignore
+├─ <span class="d">src/audioqa/</span>
+│  ├─ <span class="n">types.py</span>        <span class="c"># the data shapes (contracts)</span>
+│  ├─ <span class="n">config.py</span>       <span class="c"># models, paths, limits</span>
+│  ├─ <span class="n">pipeline.py</span>     <span class="c"># runs the stages in order</span>
+│  ├─ <span class="n">cli.py</span>          <span class="c"># command line</span>
+│  ├─ <span class="d">stages/</span>
+│  │  ├─ ingest.py     <span class="c"># file → 16 kHz mono WAV</span>
+│  │  ├─ transcribe.py <span class="c"># audio → words + times</span>
+│  │  ├─ diarize.py    <span class="c"># audio → speaker turns</span>
+│  │  ├─ align.py      <span class="c"># words + turns → segments</span>
+│  │  ├─ chunk.py      <span class="c"># segments → chunks</span>
+│  │  ├─ index.py      <span class="c"># store + search chunks</span>
+│  │  └─ answer.py     <span class="c"># question + chunks → answer</span>
+│  └─ <span class="d">web/</span>             <span class="c"># FastAPI + page (Stage 2)</span>
+├─ <span class="d">tests/</span>              <span class="c"># one test file per module</span>
+├─ <span class="d">eval/</span>               <span class="c"># Stage 3</span>
+├─ <span class="d">docs/</span>               <span class="c"># plans + docs/learn/</span>
+├─ <span class="d">.github/workflows/</span>  <span class="c"># tests on 3 OSes</span>
+├─ Test.mp3, jfk.flac  <span class="c"># test audio (kept)</span>
+└─ <span class="c">old files → see question A</span></div>
+<div><p><b>Why this shape</b></p>
+<ul>
+<li><b>One file per pipeline stage.</b> In the improve loop we change one file, and the rest stays the same.</li>
+<li><b><code>src/</code> layout.</b> Tests run against the installed package, not against loose files. This is the standard layout recommended by the Python Packaging Authority.</li>
+<li><b><code>types.py</code> holds all contracts.</b> All stages agree on the same data shapes. If a stage returns a wrong shape, a test fails.</li>
+<li><b><code>pipeline.py</code> is the only place that knows the order of stages.</b> The web app and the CLI both call it, so they always do the same thing.</li>
+<li><b>Heavy models are loaded only inside a stage</b>, and only one GPU model at a time (8 GB VRAM).</li>
+</ul></div></div></section>
+
+<section id="contracts"><h2>Stage contracts (what goes in → what comes out)</h2>
+<p class="sub">These are the interfaces. Stage 2 makes simple versions; Stages 4–8 make better versions with the <b>same</b> contract.</p>
+<div id="ct"></div></section>
+
+<section id="tools"><h2>Tools in Stage 1</h2>
+<table><tr><th>Need</th><th>Tool</th><th>Why</th></tr>
+<tr><td>Project + dependencies</td><td><code>uv</code> + <code>pyproject.toml</code> + <code>uv.lock</code></td><td>Current standard. One command installs Python and the exact locked versions. Question B.</td></tr>
+<tr><td>PyTorch CPU or GPU</td><td>uv selects the build: CPU, or CUDA when an NVIDIA GPU is present</td><td>One install command on every OS. I test it on your laptop (GPU) and in CI (CPU).</td></tr>
+<tr><td>Tests</td><td><code>pytest</code></td><td>Standard Python test tool.</td></tr>
+<tr><td>Code style and errors</td><td><code>ruff</code></td><td>Finds bugs and formats code. One tool, fast.</td></tr>
+<tr><td>Type checks</td><td><code>mypy</code> on <code>types.py</code> and stage contracts</td><td>Catches wrong data shapes before running.</td></tr>
+<tr><td>CI</td><td>GitHub Actions: Linux, Windows, macOS</td><td>Proves "works on any OS" for each commit.</td></tr>
+<tr><td>Python versions</td><td>3.10 – 3.12</td><td>Question C.</td></tr>
+</table></section>
+
+<section id="build"><h2>What I build in Stage 1 (after your OK)</h2>
+<div class="step"><span class="n">1</span><div>Put the old files in their place (question A). Update <code>.gitignore</code> allowlist for the new layout.</div></div>
+<div class="step"><span class="n">2</span><div><code>pyproject.toml</code> with only the packages Stage 2 needs; <code>uv.lock</code>.</div></div>
+<div class="step"><span class="n">3</span><div><code>types.py</code> with the 8 contracts above; empty stage modules that raise "not built yet".</div></div>
+<div class="step"><span class="n">4</span><div>Tests: contracts are valid; every stage has the correct function signature; the package installs.</div></div>
+<div class="step"><span class="n">5</span><div>GitHub Actions on 3 OSes; honest README ("Stage 1: skeleton only, nothing works yet").</div></div>
+<div class="step"><span class="n">6</span><div>Explainer <code>docs/learn/01-foundation.html</code> + interview questions for you.</div></div>
+<div class="step"><span class="n">7</span><div>You look at the diff, then I commit with your name and push.</div></div>
+</section>
+
+<section id="ask" style="border:2px solid var(--ac)"><h2>Questions for Stage 1</h2>
+<div class="q"><b>A. Where do the old files stay?</b>
+<table><tr><th></th><th>Option</th><th>Effect</th></tr>
+<tr><td class="rec">a</td><td>Move all old files into <code>legacy/</code>, unchanged</td><td>Clean top folder. Old code is easy to find. Nothing is deleted. <span class="pill ok">Recommended</span></td></tr>
+<tr><td>b</td><td>Leave them in the top folder</td><td>No move, but old and new files mix in the top folder</td></tr>
+<tr><td>c</td><td>Keep them only on the old branches (<code>main</code>, <code>feature/…</code>); the new branch starts without them</td><td>Cleanest. Old code is in Git, not in the folder</td></tr></table></div>
+<div class="q"><b>B. Dependency tool</b>
+<table><tr><th></th><th>Option</th><th>Effect</th></tr>
+<tr><td class="rec">a</td><td><code>uv</code> + <code>pyproject.toml</code> + lock file</td><td>Modern standard, fast, gets Python itself, exact versions. <span class="pill ok">Recommended</span></td></tr>
+<tr><td>b</td><td><code>pip</code> + <code>requirements.txt</code></td><td>Familiar, but no Python install and weaker locking</td></tr>
+<tr><td>c</td><td>Poetry</td><td>Popular, but slower and does not install Python</td></tr></table></div>
+<div class="q"><b>C. Python versions to support</b>
+<table><tr><th></th><th>Option</th><th>Effect</th></tr>
+<tr><td class="rec">a</td><td>3.10 – 3.12</td><td>Widest support for pyannote, torch and Whisper tools. <span class="pill ok">Recommended</span></td></tr>
+<tr><td>b</td><td>Only 3.12</td><td>Simpler testing; users with older Python get it through uv anyway</td></tr></table></div>
+<div class="q"><b>D. Name of the package and command</b>
+<p>Proposal: package <code>audioqa</code>, command <code>audioqa</code>. This name goes on your resume and in the import lines. (a) yes; (b) other name: tell me.</p></div>
+<p class="sub">Answer in chat, for example: "A a, B a, C a, D a". You can also ask about any part of the design first.</p></section>
+</main>
+<script>
+var C=[
+['ingest','ingest(path) → Recording','path: str  (any audio/video file from the user)','Recording {\n  id: str            # hash of the file content\n  source_name: str   # original file name\n  wav_path: str      # 16 kHz mono WAV made by ffmpeg\n  duration_s: float\n}'],
+['transcribe','transcribe(recording) → list[Word]','Recording','Word {\n  text: str          # one word\n  start: float       # seconds\n  end: float\n  confidence: float  # 0..1\n}'],
+['diarize','diarize(recording) → list[Turn]','Recording','Turn {\n  speaker: str       # "SPEAKER_00", ...\n  start: float\n  end: float\n}'],
+['align','align(words, turns) → list[Segment]','list[Word], list[Turn]','Segment {\n  id: str\n  recording_id: str\n  speaker: str\n  start: float\n  end: float\n  text: str          # words of one speaker in a row\n}'],
+['chunk','chunk(segments) → list[Chunk]','list[Segment]','Chunk {\n  id: str\n  recording_id: str\n  segment_ids: list[str]  # for exact citations\n  text: str\n  start: float\n  end: float\n}'],
+['index','index.add(chunks) / index.search(query, k) → list[Hit]','list[Chunk]; question text','Hit {\n  chunk: Chunk\n  score: float       # higher = more relevant\n}'],
+['answer','answer(question, hits) → Answer','question: str, list[Hit]','Answer {\n  found: bool        # false = "not in the recording"\n  text: str\n  citations: list[Citation]\n}\nCitation { segment_id, speaker, start, end, source_name }'],
+['pipeline','process(path) / ask(question)','calls the stages in order','process: Recording + segments + chunks saved\nask:     Answer']];
+var el=document.getElementById('ct');
+C.forEach(function(c,i){var d=document.createElement('div');d.className='contract';d.innerHTML='<div class="h"><span class="pill info">'+(i+1)+'</span><b>'+c[0]+'.py</b><code>'+c[1]+'</code></div><div style="display:grid;grid-template-columns:1fr 2fr"><pre style="border-right:1px solid #dde1e7;color:#5d6675">IN\n'+c[2]+'</pre><pre>OUT\n'+c[3]+'</pre></div>';el.appendChild(d)});
+</script></body></html>

@@ -1,0 +1,735 @@
+1
+00:00:13,800 --> 00:00:21,380
+SPEAKER_00: Good morning, I see you all find your places, is everybody sitting in the right place, yeah,
+
+2
+00:00:22,700 --> 00:00:45,360
+SPEAKER_00: I guess so, let's see, first I'll introduce myself, I don't know if everybody knows me, so, I'm Bart, hello, Bart, welcome.
+
+3
+00:00:51,380 --> 00:01:19,580
+SPEAKER_00: Let's see, let's start off with a little presentation, first I'll tell you a little bit about the setting, you can see a few cameras here, they'll record our actions, and you'll have wires and microphones, they will record your voice, there are also some microphones there.
+
+4
+00:01:21,380 --> 00:01:50,560
+SPEAKER_00: You don't have to pay a lot of attention on those, because they will disappear when you don't intend to do it, so, this is our project documents folder, there are some notes in it already, I see, some documents, I'll start with the presentation kickoff, it's being modified by the administrator, okay.
+
+5
+00:01:51,680 --> 00:02:13,960
+SPEAKER_00: Let's do it read -only, well, I don't know if you've noticed, but we're working for Real Reaction, it's a company in electronics, we put fashion in electronics, we make it work, we put a lot of effort in design and in the product itself.
+
+6
+00:02:14,420 --> 00:02:27,360
+SPEAKER_00: I'm Bart Beuth, I'm the project manager, so I'll direct you through the project, this is the agenda, we have our opening, acquaintance, tool training, project plan discussion closing,
+
+7
+00:02:29,720 --> 00:02:44,240
+SPEAKER_00: maybe I can sit down, and I can take some notes, or, let's see, maybe you can take the minutes, once in a while, I
+
+8
+00:02:44,240 --> 00:02:47,060
+SPEAKER_01: don't know, it's not a lot of work, but just, if
+
+9
+00:02:47,060 --> 00:02:49,960
+SPEAKER_00: you hear something, you can write down, just write
+
+10
+00:02:49,960 --> 00:02:50,080
+SPEAKER_02: it
+
+11
+00:02:50,080 --> 00:03:06,100
+SPEAKER_00: down. As you can see, it's the opening, acquaintance, tool training, acquaintance, this is a point we've done a bit, have you all seen the corporate website already, have you seen any flaws in it?
+
+12
+00:03:06,580 --> 00:03:07,880
+SPEAKER_00: I think I found one.
+
+13
+00:03:10,300 --> 00:03:12,540
+SPEAKER_03: I can't say I paid much attention to it, but,
+
+14
+00:03:12,600 --> 00:03:17,000
+SPEAKER_00: thank you, see if it works this
+
+15
+00:03:17,000 --> 00:03:18,860
+SPEAKER_02: way, no, it doesn't work here.
+
+16
+00:03:20,280 --> 00:03:21,120
+SPEAKER_02: Okay. Okay.
+
+17
+00:03:21,380 --> 00:03:31,320
+SPEAKER_00: No problem. But, on the corporate information side, there's, there was real remote, instead of real reaction.
+
+18
+00:03:32,100 --> 00:03:38,020
+SPEAKER_00: Real remote is not really the company we are, but, it's just a little, little fault.
+
+19
+00:03:39,440 --> 00:03:49,980
+SPEAKER_00: Okay. What are we going to do? Our project aim is, as you can see, a new remote control, it has to be original, trendy, and user friendly.
+
+20
+00:03:49,980 --> 00:04:07,700
+SPEAKER_00: So, these are the points why we also hired you. We've got the marketing experts for the trendy and user friendly look, and industrial designer,
+
+21
+00:04:09,420 --> 00:04:15,820
+SPEAKER_00: that's also user friendly and a bit original, and we've got our user interface designer,
+
+22
+00:04:17,120 --> 00:04:25,180
+SPEAKER_00: that's also, yeah. Yeah. So, that's about the new remote control. Our project method is,
+
+23
+00:04:26,480 --> 00:04:39,580
+SPEAKER_00: there are three phases we're going through. First is functional design, individual work, meetings, after the functional design, then the conceptual design, and the detail design.
+
+24
+00:04:40,800 --> 00:04:45,280
+SPEAKER_00: I had some rule indications on
+
+25
+00:04:45,280 --> 00:04:45,620
+SPEAKER_02: here.
+
+26
+00:04:47,680 --> 00:04:50,580
+SPEAKER_00: But, I think you know it already. Okay. So, I'm going to show you the design by yourself.
+
+27
+00:04:51,660 --> 00:04:59,660
+SPEAKER_00: The industrial designer is going to work on the working design, components design, and a bit of the look and feel design.
+
+28
+00:05:01,320 --> 00:05:09,400
+SPEAKER_00: The user interface designer is going to do the technical function design, user interface concept, and user interface design.
+
+29
+00:05:10,640 --> 00:05:19,840
+SPEAKER_00: And the marketing expert is doing a little bit of user requirements, specification, trend -watching, and product evaluation.
+
+30
+00:05:19,960 --> 00:05:44,540
+SPEAKER_00: so that's a bit what you're going to do but that will be all worked out in other meetings then we've got our first tool training we're going to work with a lot of high -tech tools here so it's it's handy if we have a little bit of training first as you can see we've got the smart boards
+
+31
+00:05:44,540 --> 00:06:12,440
+SPEAKER_00: here and here and the whiteboard in the whiteboard here there's a little toolbar on this side here are some functions you can save these functions we don't have anything to do with only undo you can undo a little piece of drawing a blank new document for each person select a pen razor capture we don't have to do
+
+32
+00:06:12,440 --> 00:06:12,960
+SPEAKER_00: anything with
+
+33
+00:06:15,180 --> 00:06:43,380
+SPEAKER_00: then we've got our pen this pen it's really funny because you can draw with it on this page in the I think it is format you can also select the current color and the line with but then first you have to select the pen function but we're going to work with it in a minute okay that's very
+
+34
+00:06:43,380 --> 00:07:11,280
+SPEAKER_00: simple and it's easy to draw your findings and drawings on there then a short thing about documents we've got our shared folder project project it was a project documents I think but all you all found that already because there are a lot of documents in it already so it will be okay and these are available on the
+
+35
+00:07:11,280 --> 00:07:37,760
+SPEAKER_00: smart boards as well so if you have a document you want to show just open it from the folder here here is a simple toolbar so they just said it's safe print move back or forward one page you can switch between the different drawings and then we're going to try out the white board so as you can
+
+36
+00:07:37,760 --> 00:07:45,240
+SPEAKER_00: see we're gonna cut to draw animal just to just to get a bit years early guys familiar with it.
+
+37
+00:07:47,460 --> 00:07:48,920
+SPEAKER_00: Mouse wasn't running away.
+
+38
+00:07:50,740 --> 00:07:52,940
+SPEAKER_00: Is anybody playing with
+
+39
+00:07:52,940 --> 00:07:54,060
+SPEAKER_02: the mouse? Okay.
+
+40
+00:07:54,840 --> 00:08:02,240
+SPEAKER_00: We're going to draw a animal and just sum up a few of its favorite characteristics.
+
+41
+00:08:04,980 --> 00:08:11,160
+SPEAKER_00: The only thing we have to look after is that we use different colors and different lines.
+
+42
+00:08:12,240 --> 00:08:15,240
+SPEAKER_00: I can start from now.
+
+43
+00:08:17,320 --> 00:08:27,880
+SPEAKER_00: You can use this pen by holding it like a little child, because if you hold it like this, the sensors will get blocked and the drawing won't get good.
+
+44
+00:08:28,900 --> 00:08:37,920
+SPEAKER_00: Another thing is you have to be a bit slow, because if you're going to draw really fast, then the pen won't hold up.
+
+45
+00:08:38,500 --> 00:08:43,980
+SPEAKER_00: So we choose format, current color, and we're going to start with the mouse.
+
+46
+00:08:44,000 --> 00:08:46,880
+SPEAKER_00: I think gray is appropriate.
+
+47
+00:08:48,520 --> 00:08:53,000
+SPEAKER_00: Then the line width. I think seven will be nice.
+
+48
+00:08:54,520 --> 00:08:56,820
+SPEAKER_00: Now you'll see my drawing capabilities.
+
+49
+00:08:58,100 --> 00:09:05,540
+SPEAKER_00: These are not very much, but here I have to do it real slow.
+
+50
+00:09:14,000 --> 00:09:14,720
+SPEAKER_03: How was it?
+
+51
+00:09:29,380 --> 00:09:29,860
+SPEAKER_02: Shark.
+
+52
+00:09:31,220 --> 00:09:37,500
+SPEAKER_00: I was trying to draw a dolphin, but I think his nose has to be a little bit, but it's close.
+
+53
+00:09:37,640 --> 00:09:38,780
+SPEAKER_03: I'm thinking about a swordfish.
+
+54
+00:09:39,520 --> 00:09:40,000
+SPEAKER_00: Yeah,
+
+55
+00:09:40,140 --> 00:09:40,560
+SPEAKER_03: it's a
+
+56
+00:09:40,560 --> 00:09:42,940
+SPEAKER_00: bit of a swordfish. He's got an eye.
+
+57
+00:09:44,480 --> 00:09:55,400
+SPEAKER_00: Whoa. Now we've got another function. We've got the eraser, and then you can undo this easily.
+
+58
+00:09:56,640 --> 00:09:57,300
+SPEAKER_00: It's okay.
+
+59
+00:09:58,820 --> 00:10:02,800
+SPEAKER_00: I've got to write down a few of his characteristics.
+
+60
+00:10:12,040 --> 00:10:13,460
+SPEAKER_00: We've got no text tool.
+
+61
+00:10:28,600 --> 00:10:29,520
+SPEAKER_00: I'm going to make a new one, and you can see that's the pencil.
+
+62
+00:10:30,280 --> 00:10:33,540
+SPEAKER_00: I don't know how many people see this. This is typically a do action, I think.
+
+63
+00:10:33,660 --> 00:10:34,120
+SPEAKER_00: Yeah.
+
+64
+00:10:36,380 --> 00:10:36,840
+SPEAKER_00: Pen.
+
+65
+00:10:39,560 --> 00:10:43,980
+SPEAKER_00: Maybe you have to hold it a bit upside down. Yeah, like this.
+
+66
+00:10:44,680 --> 00:10:49,900
+SPEAKER_00: I think that's it, because if you are going to do it like this, then it will be a stripe.
+
+67
+00:10:50,800 --> 00:10:52,420
+SPEAKER_00: I don't know, I'm just trying.
+
+68
+00:10:58,000 --> 00:11:00,500
+SPEAKER_00: This is not my work? Okay.
+
+69
+00:11:25,040 --> 00:11:29,600
+SPEAKER_00: I think it wants to draw another animal, I don't know.
+
+70
+00:11:31,220 --> 00:11:32,700
+SPEAKER_00: It lives for the fun.
+
+71
+00:11:39,840 --> 00:11:44,700
+SPEAKER_00: That's my characteristic about the dolphin, it lives for the fun. Okay.
+
+72
+00:11:44,780 --> 00:11:44,880
+SPEAKER_03: So
+
+73
+00:11:44,880 --> 00:11:51,280
+SPEAKER_00: now I'm going to hand over the pen on the new blank sheet to you.
+
+74
+00:11:51,720 --> 00:11:52,300
+SPEAKER_00: Thank you.
+
+75
+00:12:00,920 --> 00:12:05,900
+SPEAKER_03: I'm going to use a different line width, and I'm going to draw in black.
+
+76
+00:12:12,200 --> 00:12:15,660
+SPEAKER_03: Okay, I'm not much of an artist. But here we go.
+
+77
+00:12:23,260 --> 00:12:27,800
+SPEAKER_00: Maybe it's easier to draw with a smaller line width, I think.
+
+78
+00:12:28,060 --> 00:12:30,820
+SPEAKER_02: Because this is going a lot better than I
+
+79
+00:12:30,820 --> 00:12:31,120
+SPEAKER_00: did.
+
+80
+00:12:47,120 --> 00:12:48,280
+SPEAKER_00: Okay. Okay.
+
+81
+00:13:13,100 --> 00:13:13,540
+SPEAKER_00: I don't think I have a lot of time. I just want to be able to read the paper.
+
+82
+00:13:13,540 --> 00:13:13,920
+SPEAKER_00: Okay, it's probably the same color, but in this one. Okay, let me just go back to the first one.
+
+83
+00:13:13,920 --> 00:13:13,980
+SPEAKER_00: Let me see... Okay, I think it's a little better now.
+
+84
+00:13:24,460 --> 00:13:26,280
+SPEAKER_03: Okay, this is my, um...
+
+85
+00:13:31,940 --> 00:13:32,460
+SPEAKER_03: Sheep?
+
+86
+00:13:37,780 --> 00:13:38,560
+SPEAKER_00: That's nice.
+
+87
+00:13:40,100 --> 00:13:41,260
+SPEAKER_00: With, of course...
+
+88
+00:13:49,360 --> 00:13:53,040
+SPEAKER_03: A little blue dot, they always get sprayed on their butts.
+
+89
+00:13:54,520 --> 00:13:58,460
+SPEAKER_00: It's a real Dutch sheep. Yeah. For recognition. Yeah, I see.
+
+90
+00:14:02,680 --> 00:14:03,540
+SPEAKER_00: Maybe you can
+
+91
+00:14:03,540 --> 00:14:03,720
+SPEAKER_03: also
+
+92
+00:14:03,720 --> 00:14:04,620
+SPEAKER_00: write your name somewhere.
+
+93
+00:14:05,920 --> 00:14:06,960
+SPEAKER_03: They are...
+
+94
+00:14:08,860 --> 00:14:09,660
+SPEAKER_03: Come on.
+
+95
+00:14:18,340 --> 00:14:20,320
+SPEAKER_03: Let's go really slow when you're writing.
+
+96
+00:14:21,140 --> 00:14:21,700
+SPEAKER_00: Yeah.
+
+97
+00:14:38,940 --> 00:14:44,720
+SPEAKER_03: They're brilliant animals. And that's just a little me thing. So...
+
+98
+00:14:47,880 --> 00:14:48,480
+SPEAKER_03: I
+
+99
+00:14:48,480 --> 00:14:54,040
+SPEAKER_02: guess I'll pass the pen to our user interface designer. I'm just gonna draw its head.
+
+100
+00:14:57,000 --> 00:14:58,200
+SPEAKER_02: Let's see.
+
+101
+00:15:14,500 --> 00:15:16,020
+SPEAKER_02: Oh, there we go.
+
+102
+00:15:18,040 --> 00:15:18,840
+SPEAKER_02: There we go.
+
+103
+00:15:26,260 --> 00:15:27,060
+SPEAKER_02: So,
+
+104
+00:15:31,220 --> 00:15:31,221
+SPEAKER_02: we're gonna start up the pen.
+
+105
+00:15:35,340 --> 00:15:36,420
+SPEAKER_02: So... So, we're gonna write... So, that's half of the pen. So, that's half of the pen.
+
+106
+00:15:36,420 --> 00:15:39,160
+SPEAKER_02: That's exactly what I was saying. So, there's... Oh. Here we go.
+
+107
+00:15:39,160 --> 00:15:39,920
+SPEAKER_02: So, this is a lot. Yeah.
+
+108
+00:16:04,600 --> 00:16:06,000
+SPEAKER_02: Okay.
+
+109
+00:16:09,920 --> 00:16:10,160
+SPEAKER_00: Sweet.
+
+110
+00:16:11,060 --> 00:16:13,000
+SPEAKER_02: Yeah. You know what it is?
+
+111
+00:16:14,540 --> 00:16:15,240
+SPEAKER_02: Or who?
+
+112
+00:16:15,560 --> 00:16:17,240
+SPEAKER_00: Garfield. Garfield. Yeah.
+
+113
+00:16:18,080 --> 00:16:18,760
+SPEAKER_02: Just that.
+
+114
+00:16:23,440 --> 00:16:23,960
+SPEAKER_02: Okay.
+
+115
+00:16:26,080 --> 00:16:26,600
+SPEAKER_02: So.
+
+116
+00:16:29,740 --> 00:16:31,220
+SPEAKER_02: Yeah. That's enough.
+
+117
+00:16:33,620 --> 00:16:35,060
+SPEAKER_02: Use a blank? Yeah.
+
+118
+00:16:35,080 --> 00:16:35,860
+SPEAKER_00: Just a blank.
+
+119
+00:16:36,080 --> 00:16:37,840
+SPEAKER_02: Okay. Yeah.
+
+120
+00:16:39,380 --> 00:16:39,900
+SPEAKER_02: Yeah.
+
+121
+00:16:49,040 --> 00:17:00,380
+SPEAKER_01: Well, I was going to draw a cat, too, so I'll just try something else, something different than Garfield.
+
+122
+00:17:00,560 --> 00:17:00,900
+SPEAKER_01: Okay.
+
+123
+00:17:19,460 --> 00:17:21,700
+SPEAKER_01: Mine is a bit more skinny. Yeah.
+
+124
+00:17:21,760 --> 00:17:22,340
+SPEAKER_00: Yeah. Skinny
+
+125
+00:17:22,340 --> 00:17:22,420
+SPEAKER_01: cat.
+
+126
+00:17:24,120 --> 00:17:24,560
+SPEAKER_01: But.
+
+127
+00:17:25,240 --> 00:17:26,760
+SPEAKER_03: What a most interesting cat.
+
+128
+00:17:28,120 --> 00:17:30,440
+SPEAKER_00: Is it your cat, or did you find him on the street?
+
+129
+00:17:30,660 --> 00:17:31,000
+SPEAKER_00: Yeah. Yeah.
+
+130
+00:17:38,220 --> 00:17:45,040
+SPEAKER_01: It's supposed to be a cat, I like cats, because they are independent.
+
+131
+00:17:50,920 --> 00:17:53,020
+SPEAKER_03: Yeah. Yeah.
+
+132
+00:17:55,660 --> 00:17:57,360
+SPEAKER_03: Yeah. Yeah. Yeah.
+
+133
+00:18:00,280 --> 00:18:07,660
+SPEAKER_00: Yeah. Okay, that's pretty clear. So everybody knows how to work with the whiteboard now?
+
+134
+00:18:07,800 --> 00:18:13,800
+SPEAKER_00: So if you have any ideas or if you want to draw anything on the whiteboard, just ask and go ahead.
+
+135
+00:18:14,680 --> 00:18:16,060
+SPEAKER_00: It's pretty easy.
+
+136
+00:18:25,760 --> 00:18:29,920
+SPEAKER_00: So we've got the tool introduction. We
+
+137
+00:18:29,920 --> 00:18:31,440
+SPEAKER_02: move
+
+138
+00:18:31,440 --> 00:18:33,480
+SPEAKER_00: along to the project finance.
+
+139
+00:18:36,200 --> 00:18:44,960
+SPEAKER_00: As you can see, for a remote control, the selling price is 25 euros, our selling price.
+
+140
+00:18:46,040 --> 00:19:06,400
+SPEAKER_00: our profit aim is 50 million euros that's the least we have to get from our remote controls so we have to work together to reach our aims we can do it international so we have to focus on different kind of users different kind of cultures and different kind of trends as well
+
+141
+00:19:08,800 --> 00:19:38,180
+SPEAKER_00: but that's all in the later stadium our production cost can be maximal twelve and a half euros so that's also a point we have to keep in mind that we won't make remote controls with small televisions inside and stuff like that won't work so just try to remember these points selling price 25 profit aims 15 million but
+
+142
+00:19:38,180 --> 00:20:01,760
+SPEAKER_00: more important is the international market we're trying to focus on and production cost maximal twelve and a half euros so that leads us to our little discussion we've got about five or ten minutes left for discussion so I'm gonna sit down I think it's easier
+
+143
+00:20:01,760 --> 00:20:04,500
+SPEAKER_03: I've
+
+144
+00:20:04,500 --> 00:20:10,080
+SPEAKER_00: got a message five minutes okay that's good timing so
+
+145
+00:20:10,080 --> 00:20:15,600
+SPEAKER_03: just on a side note why is it my laptop is only giving me a black screen maybe
+
+146
+00:20:15,600 --> 00:20:17,240
+SPEAKER_00: you have to say the magic word
+
+147
+00:20:17,240 --> 00:20:19,920
+SPEAKER_03: does
+
+148
+00:20:19,920 --> 00:20:36,240
+SPEAKER_00: it do anything no maybe you have to just clap it down back up again it's
+
+149
+00:20:36,240 --> 00:20:36,320
+SPEAKER_03: okay
+
+150
+00:20:36,320 --> 00:21:07,580
+SPEAKER_00: but some you does everybody has experiences with remote controls and I mean not the ordinary mouse controls but also a little bit different ones like you can use for other kind
+
+151
+00:21:07,580 --> 00:21:16,720
+SPEAKER_03: of brought TV at home and the DVD player so we got like a lot of remote controls one for the TV one for the video
+
+152
+00:21:16,720 --> 00:21:17,040
+SPEAKER_02: recorder
+
+153
+00:21:17,040 --> 00:21:24,720
+SPEAKER_03: one for the DVD player yeah and I think it's it would be best to just make one remote control that can operate them all yeah
+
+154
+00:21:24,720 --> 00:21:49,580
+SPEAKER_00: yeah I've got one at home and you can program I think eight different devices in it and you can use it for your television anything else and it also operates on infrared so you have to got a little device inside your room and then you can operate it from the third or second floor so that's pretty handy
+
+155
+00:21:49,580 --> 00:22:17,220
+SPEAKER_00: when you have a video recorder or DVD player downstairs and you've got a link to your TV on the second floor yeah so that's a pretty handy thing but only the I think if you can put different kind of devices in one remote control it makes it a lot easier as well it's yeah it's good to remember
+
+156
+00:22:19,420 --> 00:22:20,020
+SPEAKER_03: yeah
+
+157
+00:22:20,020 --> 00:22:40,580
+SPEAKER_00: it's nice thank you so we we want different functions yeah and we can maybe see if we can do something with infrared but I don't know if it will exceed the production costs there's something we have to find out I think yeah
+
+158
+00:22:40,580 --> 00:22:43,480
+SPEAKER_03: but that would be really good we can do that
+
+159
+00:22:43,480 --> 00:22:51,120
+SPEAKER_00: and other functions for remote control maybe you can make
+
+160
+00:22:51,120 --> 00:22:51,121
+SPEAKER_03: a remote control for your TV or DVD player
+
+161
+00:22:53,480 --> 00:22:55,160
+SPEAKER_03: I think it has to be shockproof
+
+162
+00:22:57,460 --> 00:22:58,060
+SPEAKER_02: my
+
+163
+00:22:58,060 --> 00:22:59,960
+SPEAKER_03: remote control tends to fall
+
+164
+00:22:59,960 --> 00:23:04,040
+SPEAKER_02: a lot so I mean
+
+165
+00:23:05,380 --> 00:23:05,980
+SPEAKER_02: waterproof
+
+166
+00:23:09,260 --> 00:23:21,120
+SPEAKER_00: okay so these are a few things we can think of I will put the minutes from this meeting in our project folder and
+
+167
+00:23:21,120 --> 00:23:28,820
+SPEAKER_03: I'll put the minutes from this meeting in our project folder oh cream photo overnight be handy to put a battery status display on it so
+
+168
+00:23:28,820 --> 00:23:30,820
+SPEAKER_00: you can see battery status okay how
+
+169
+00:23:30,820 --> 00:23:31,020
+SPEAKER_03: much
+
+170
+00:23:31,020 --> 00:23:31,320
+SPEAKER_00: is left
+
+171
+00:23:31,320 --> 00:23:39,840
+SPEAKER_03: in the battery but they'll also really drag up the production cost so yeah we'll have to see about that too
+
+172
+00:23:39,840 --> 00:23:41,680
+SPEAKER_00: but
+
+173
+00:23:41,680 --> 00:23:45,780
+SPEAKER_03: maybe just a little lead that's
+
+174
+00:23:45,780 --> 00:23:50,460
+SPEAKER_00: an idea as well other ideas quick ideas no
+
+175
+00:23:50,460 --> 00:23:52,520
+SPEAKER_01: they were all mentioned okay
+
+176
+00:23:52,520 --> 00:23:57,540
+SPEAKER_00: any questions about this presentation kickoff presentation
+
+177
+00:23:57,540 --> 00:24:02,620
+SPEAKER_03: okay
+
+178
+00:24:03,740 --> 00:24:18,920
+SPEAKER_00: then I'll put the minutes from this meeting in the project folder and then we can all work finish meeting now okay we can all work on our own projects
+
+179
+00:24:27,680 --> 00:24:32,040
+SPEAKER_00: okay then I'll meet you in about half
+
+180
+00:24:32,040 --> 00:24:32,560
+SPEAKER_02: an
+
+181
+00:24:32,560 --> 00:24:34,140
+SPEAKER_00: hour I think okay
+
+182
+00:24:34,140 --> 00:24:34,620
+SPEAKER_02: so
+
+183
+00:24:34,620 --> 00:24:35,020
+SPEAKER_00: good luck
+
+184
+00:24:52,980 --> 00:24:53,840
+SPEAKER_00: you

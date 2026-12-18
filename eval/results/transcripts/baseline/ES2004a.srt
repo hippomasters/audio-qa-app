@@ -1,0 +1,795 @@
+1
+00:00:10,600 --> 00:00:14,320
+SPEAKER_00: Are we, we're not allowed to turn the lights so we can see that a little better?
+
+2
+00:00:17,600 --> 00:00:17,940
+SPEAKER_01: Yeah.
+
+3
+00:00:18,720 --> 00:00:19,060
+SPEAKER_00: Okay.
+
+4
+00:00:21,820 --> 00:00:23,540
+SPEAKER_00: Am I supposed to be standing up there?
+
+5
+00:00:24,820 --> 00:00:26,380
+SPEAKER_02: So we've got both of these clipped on.
+
+6
+00:00:28,760 --> 00:00:29,860
+SPEAKER_02: Is she going to answer me?
+
+7
+00:00:29,860 --> 00:00:31,240
+SPEAKER_00: Yeah. Right,
+
+8
+00:00:31,540 --> 00:00:32,520
+SPEAKER_02: both of them. Okay.
+
+9
+00:00:33,840 --> 00:00:34,320
+SPEAKER_00: Yeah.
+
+10
+00:00:42,980 --> 00:00:44,820
+SPEAKER_00: Oh, jeez. Oh, jeez.
+
+11
+00:00:49,780 --> 00:00:51,700
+SPEAKER_02: Is this going to fall off? It doesn't.
+
+12
+00:01:20,380 --> 00:01:29,640
+SPEAKER_00: Okay, hello everybody, I'm Sarah, project manager, and this is our first meeting.
+
+13
+00:01:31,340 --> 00:01:32,840
+SPEAKER_00: Okay, this is our agenda.
+
+14
+00:01:35,240 --> 00:01:55,440
+SPEAKER_00: We will do some stuff, get to know each other a bit better, feel more comfortable with each other, then we'll go do tool training, talk about the project plan, discuss our own ideas and everything, and we've got 25 minutes to do that, as far as I can understand.
+
+15
+00:01:57,620 --> 00:02:20,920
+SPEAKER_00: Now, we're developing a remote control system. We want it to be original, something that people haven't thought of, it's not out in the shops, trendy, appealing to a wide market, but not a hunk of metal, and user -friendly, grannies to kids, maybe even pooches should be able to use it.
+
+16
+00:02:23,440 --> 00:02:28,800
+SPEAKER_00: Okay, first is the functional design. This is where we all go off and do our individual work.
+
+17
+00:02:30,240 --> 00:02:38,420
+SPEAKER_00: What needs need to be fulfilled by the product, what effect the product has to have, and how it's actually going to do that.
+
+18
+00:02:39,720 --> 00:02:47,540
+SPEAKER_00: Conceptual design, what we're thinking, how it's going to go, and then the detailed design, how we're actually going to put it into practice and make it work.
+
+19
+00:02:50,420 --> 00:02:58,700
+SPEAKER_00: Okay, right, we're going to practice with the pens, and draw our favourite animal on the whiteboard, our girlfriend.
+
+20
+00:02:59,860 --> 00:03:11,020
+SPEAKER_00: And sum up the characteristics of that animal, so, okay, there's space for everyone else.
+
+21
+00:03:12,160 --> 00:03:12,680
+SPEAKER_00: Um...
+
+22
+00:03:43,520 --> 00:03:47,280
+SPEAKER_00: The design... I was just trying to think of a good, more detailed way to take into consideration the product parts.
+
+23
+00:03:47,280 --> 00:03:47,400
+SPEAKER_00: So, in a little first step, we start by creating something that if you drew a large leaf, you'd realise how flowers might color and in an event, they would trigger that.
+
+24
+00:03:47,400 --> 00:03:49,880
+SPEAKER_00: If you were to draw a tree for the project, it would generate a more The盓 your hand and spray it with water you're style.
+
+25
+00:03:50,320 --> 00:03:53,400
+SPEAKER_00: So, then you turn the lights up, and then for whatever reason, you must not cool it down.
+
+26
+00:03:53,400 --> 00:03:56,680
+SPEAKER_00: Let's try you're hand that goes behind theγ
+
+27
+00:04:07,420 --> 00:04:10,400
+SPEAKER_00: Okay, I'm not going to ask you to guess, I'm going to tell you that's supposed to be a tiger.
+
+28
+00:04:13,140 --> 00:04:28,800
+SPEAKER_00: And I see them as majestic, and independent, and proud.
+
+29
+00:04:31,360 --> 00:04:35,580
+SPEAKER_00: Now, who would like to go next? Okay?
+
+30
+00:04:37,240 --> 00:04:38,260
+SPEAKER_01: Got it.
+
+31
+00:04:44,680 --> 00:04:46,160
+SPEAKER_01: Thank you. Where did this come from?
+
+32
+00:04:47,260 --> 00:04:48,000
+SPEAKER_00: There you go.
+
+33
+00:04:50,000 --> 00:04:50,960
+SPEAKER_03: Thank you.
+
+34
+00:04:53,580 --> 00:04:55,880
+SPEAKER_03: Maybe you can guess what I'm trying to make.
+
+35
+00:05:05,880 --> 00:05:07,020
+SPEAKER_02: A kind of dog?
+
+36
+00:05:09,020 --> 00:05:09,900
+SPEAKER_03: Yep. Okay.
+
+37
+00:05:13,200 --> 00:05:16,060
+SPEAKER_03: It's actually sitting. So... Sorry?
+
+38
+00:05:16,360 --> 00:05:18,140
+SPEAKER_01: It's sitting. It's not standing.
+
+39
+00:05:18,840 --> 00:05:21,400
+SPEAKER_03: Okay, I see it as one thing. It's very supportive.
+
+40
+00:05:23,820 --> 00:05:26,920
+SPEAKER_03: It's your best friend in your... You can talk to a dog.
+
+41
+00:05:26,940 --> 00:05:30,420
+SPEAKER_03: It can be your best friend. It doesn't discriminate between you based on what you are.
+
+42
+00:05:31,140 --> 00:05:33,540
+SPEAKER_03: Second, it's loyal.
+
+43
+00:05:35,080 --> 00:05:45,320
+SPEAKER_03: And third thing, it's got intuition. Okay. Thank you. It means dogs can sometimes make out between a thief and a person.
+
+44
+00:05:45,460 --> 00:05:49,220
+SPEAKER_03: So, basically, these are the three unique features I think belong to a dog.
+
+45
+00:05:49,760 --> 00:05:51,200
+SPEAKER_00: Okay. Thank you. Thank
+
+46
+00:05:51,200 --> 00:05:51,380
+SPEAKER_03: you.
+
+47
+00:05:53,640 --> 00:05:54,340
+SPEAKER_03: Yeah. Okay.
+
+48
+00:05:56,000 --> 00:05:56,800
+SPEAKER_03: Sorry. Please
+
+49
+00:05:56,800 --> 00:05:59,180
+SPEAKER_02: leave me a space at the bottom. I'm a little... Oh,
+
+50
+00:05:59,280 --> 00:06:00,020
+SPEAKER_04: right. To get to the top.
+
+51
+00:06:00,120 --> 00:06:01,560
+SPEAKER_02: We're standing on a chair.
+
+52
+00:06:01,700 --> 00:06:04,620
+SPEAKER_04: Well, since you guys have chosen the ones I wanted to do...
+
+53
+00:06:04,620 --> 00:06:05,780
+SPEAKER_04: Okay. It
+
+54
+00:06:05,780 --> 00:06:06,980
+SPEAKER_03: has to be something a bit random.
+
+55
+00:06:07,620 --> 00:06:13,620
+SPEAKER_04: It doesn't look like a dog. Okay. Okay. Thank you. And also, my drawing skill isn't that great.
+
+56
+00:06:13,820 --> 00:06:16,460
+SPEAKER_00: Well, as you can see, the quality of the work today is...
+
+57
+00:06:16,460 --> 00:06:16,840
+SPEAKER_00: I
+
+58
+00:06:16,840 --> 00:06:18,400
+SPEAKER_02: think it's outstandingly good. Yeah.
+
+59
+00:06:19,300 --> 00:06:21,040
+SPEAKER_04: Okay. Now, I'm going to have to change what
+
+60
+00:06:21,040 --> 00:06:22,840
+SPEAKER_03: it was originally going to be because that
+
+61
+00:06:22,840 --> 00:06:23,880
+SPEAKER_04: looks like a beak now.
+
+62
+00:06:31,300 --> 00:06:31,660
+SPEAKER_02: Crocodile?
+
+63
+00:06:34,120 --> 00:06:36,680
+SPEAKER_04: Yeah, it can be a crocodile. It can be a crocodile.
+
+64
+00:06:37,640 --> 00:06:39,540
+SPEAKER_03: Well, it was... It was going to be a bird.
+
+65
+00:06:39,740 --> 00:06:45,300
+SPEAKER_04: Firstly, it was a bird. It was an attempt at a T -Rex, and then it sort of changed into a pelican, but it can be a crocodile.
+
+66
+00:06:45,860 --> 00:06:46,000
+SPEAKER_04: Okay.
+
+67
+00:06:59,960 --> 00:07:01,260
+SPEAKER_00: That's lovely. Yeah.
+
+68
+00:07:01,400 --> 00:07:05,120
+SPEAKER_04: Beautiful. And I'll have to think on the spot of things that it is.
+
+69
+00:07:08,920 --> 00:07:10,320
+SPEAKER_04: Scary. Scary. Scary.
+
+70
+00:07:14,140 --> 00:07:14,540
+SPEAKER_04: Yeah.
+
+71
+00:07:18,720 --> 00:07:19,820
+SPEAKER_04: That's about it, I think.
+
+72
+00:07:21,280 --> 00:07:21,680
+SPEAKER_04: Okay.
+
+73
+00:07:22,840 --> 00:07:26,380
+SPEAKER_02: I'm very impressed with your artistic skills. Mine's are dreadful.
+
+74
+00:07:27,640 --> 00:07:30,520
+SPEAKER_02: Oops. This is now coming apart. Let me just put the top in.
+
+75
+00:07:33,520 --> 00:07:36,560
+SPEAKER_02: I hope that clicks in. I'll just... I'll hold it on. Okay.
+
+76
+00:07:37,640 --> 00:07:38,600
+SPEAKER_02: Oops. Oh,
+
+77
+00:07:38,620 --> 00:07:38,840
+SPEAKER_00: dear.
+
+78
+00:07:39,480 --> 00:07:40,460
+SPEAKER_02: What happened? Oh, dear. The camera's not working there.
+
+79
+00:07:41,040 --> 00:07:41,760
+SPEAKER_00: Technical help.
+
+80
+00:07:45,300 --> 00:07:48,920
+SPEAKER_02: Hopefully, that'll stay on. Two -handed version. Okay. Okay.
+
+81
+00:07:54,140 --> 00:07:57,280
+SPEAKER_02: Again, this is off the top of my head. I was going to do a big cat, too.
+
+82
+00:07:58,760 --> 00:07:59,120
+SPEAKER_02: Oh, dear.
+
+83
+00:08:01,260 --> 00:08:03,100
+SPEAKER_02: It doesn't look like what I want it to be.
+
+84
+00:08:08,500 --> 00:08:10,320
+SPEAKER_02: It's not a vampire bat, honestly. It's a big cat.
+
+85
+00:08:12,580 --> 00:08:14,440
+SPEAKER_02: and somewhere there's a body behind
+
+86
+00:08:17,440 --> 00:08:17,920
+SPEAKER_04: that's
+
+87
+00:08:17,920 --> 00:08:18,040
+SPEAKER_02: my
+
+88
+00:08:18,040 --> 00:08:18,980
+SPEAKER_04: dreadful that's the
+
+89
+00:08:18,980 --> 00:08:19,300
+SPEAKER_02: worst
+
+90
+00:08:20,100 --> 00:08:20,680
+SPEAKER_04: it's meant
+
+91
+00:08:20,680 --> 00:08:22,040
+SPEAKER_02: to be an eagle you
+
+92
+00:08:22,040 --> 00:08:24,280
+SPEAKER_00: can tell it's a flying animal
+
+93
+00:08:25,220 --> 00:08:33,880
+SPEAKER_02: could have been a seagull I never thought of a seagull again I'm thinking on my feet I suppose they're also independent I'd put that one down again
+
+94
+00:08:39,340 --> 00:08:39,940
+SPEAKER_04: they're
+
+95
+00:08:39,940 --> 00:08:44,080
+SPEAKER_02: good at golf independent did you say they're good at golf?
+
+96
+00:08:44,300 --> 00:08:45,120
+SPEAKER_04: are they?
+
+97
+00:08:45,220 --> 00:08:45,720
+SPEAKER_00: eagle
+
+98
+00:08:47,160 --> 00:08:48,080
+SPEAKER_02: I'm not
+
+99
+00:08:48,080 --> 00:08:48,620
+SPEAKER_00: good at golf
+
+100
+00:08:48,620 --> 00:08:52,940
+SPEAKER_02: I'd say they're quite free spirited flying around everywhere
+
+101
+00:08:55,060 --> 00:08:56,420
+SPEAKER_02: doing their own thing
+
+102
+00:09:01,100 --> 00:09:02,640
+SPEAKER_02: and birds
+
+103
+00:09:03,880 --> 00:09:06,680
+SPEAKER_02: they're birds of prey aren't they? oh dear intrepid
+
+104
+00:09:07,980 --> 00:09:08,520
+SPEAKER_02: intrepid
+
+105
+00:09:12,800 --> 00:09:14,480
+SPEAKER_02: there we go I
+
+106
+00:09:14,480 --> 00:09:14,980
+SPEAKER_00: hope
+
+107
+00:09:14,980 --> 00:09:16,060
+SPEAKER_02: that pen's going to be ok
+
+108
+00:09:25,700 --> 00:09:35,080
+SPEAKER_00: finance wise we've got a selling price at 25 euros which I don't actually know what that is in pounds at all so any ideas?
+
+109
+00:09:35,140 --> 00:09:36,840
+SPEAKER_00: it's about 17
+
+110
+00:09:38,460 --> 00:09:41,060
+SPEAKER_03: 1 .4 euro would make about a pound or something yeah
+
+111
+00:09:41,060 --> 00:09:45,060
+SPEAKER_04: yeah about 17 17
+
+112
+00:09:45,060 --> 00:09:45,760
+SPEAKER_02: pounds
+
+113
+00:09:47,780 --> 00:09:48,180
+SPEAKER_04: should
+
+114
+00:09:48,180 --> 00:09:50,960
+SPEAKER_02: we be making notes of this? we can just refer to this later can't we?
+
+115
+00:09:51,020 --> 00:09:53,820
+SPEAKER_00: I think so I'd be able to put it up or
+
+116
+00:09:53,820 --> 00:09:54,120
+SPEAKER_02: put
+
+117
+00:09:54,120 --> 00:09:54,240
+SPEAKER_00: it
+
+118
+00:09:54,240 --> 00:10:01,740
+SPEAKER_04: in the shared folder having said that though if you want to get one of those the ones on the market at the moment they're about 20 pounds anyway
+
+119
+00:10:03,080 --> 00:10:03,480
+SPEAKER_04: right
+
+120
+00:10:07,200 --> 00:10:07,720
+SPEAKER_04: so
+
+121
+00:10:07,720 --> 00:10:13,520
+SPEAKER_02: I suppose later it depends if we want to undercut the price or is it going to make our product look a cheapy cheapy option?
+
+122
+00:10:13,680 --> 00:10:17,400
+SPEAKER_00: yeah production costs at 12 .50 so
+
+123
+00:10:19,020 --> 00:10:23,420
+SPEAKER_00: half of the selling price is taken up by building it
+
+124
+00:10:25,080 --> 00:10:29,180
+SPEAKER_00: and profit aim is 50 million euros which is a
+
+125
+00:10:29,880 --> 00:10:31,040
+SPEAKER_02: in our first year?
+
+126
+00:10:31,200 --> 00:10:35,140
+SPEAKER_00: yes yeah I presume so
+
+127
+00:10:37,620 --> 00:10:51,320
+SPEAKER_02: you've got market range international and you did say earlier it's got to be accessible and usable by sort of all age groups just we're not focusing on business market any particular thing it's everyone user friendly to everyone okay
+
+128
+00:10:52,840 --> 00:10:55,340
+SPEAKER_02: big target group yes I
+
+129
+00:10:55,340 --> 00:11:09,840
+SPEAKER_00: don't think we have to I don't think it's a case of worrying about different languages and things like that no making that a key point just that it's going to be in the international market like Australia, America, things like that okay
+
+130
+00:11:14,700 --> 00:11:37,000
+SPEAKER_00: what are your experiences with remote controls? I mean I've got we got we had three videos a TV and a sort of amp thing all set up so we got one of the universal remote controls yeah that you program each of your things on your phone and then you put things into but that kept losing the signals
+
+131
+00:11:37,000 --> 00:11:41,300
+SPEAKER_00: so we'd have to reprogram it every now and again I think it was quite cheapy as well so
+
+132
+00:11:41,300 --> 00:11:41,600
+SPEAKER_04: that
+
+133
+00:11:41,600 --> 00:11:44,400
+SPEAKER_00: might have had something to do with it but that was quite good the fact that you could
+
+134
+00:11:44,900 --> 00:11:45,340
+SPEAKER_04: use
+
+135
+00:11:45,340 --> 00:11:46,780
+SPEAKER_00: all the ones you didn't have six
+
+136
+00:11:46,780 --> 00:11:52,980
+SPEAKER_03: remote controls right you want to integrate everything into one like yeah okay my
+
+137
+00:11:52,980 --> 00:12:10,760
+SPEAKER_02: experience has only been being given the remote control with the object I buy not doing any tampering with it and programming using it to program TV videos and things but basically on all of them there's no volume up and down channel one two that basic function I don't think I could go any further with it than that
+
+138
+00:12:10,760 --> 00:12:15,140
+SPEAKER_02: so I suppose it's got to be something usable by someone like me as well yeah
+
+139
+00:12:15,140 --> 00:12:26,580
+SPEAKER_00: the main that's the main stuff anyway I mean and you don't want to I hate I hate looking at a control and seeing a million tiny little buttons with tiny little words saying
+
+140
+00:12:26,580 --> 00:12:26,740
+SPEAKER_02: what
+
+141
+00:12:26,740 --> 00:12:30,940
+SPEAKER_00: they all do and just sitting there searching for the teletext button or something
+
+142
+00:12:30,940 --> 00:12:35,180
+SPEAKER_02: like that and symbols that you don't necessarily understand yeah symbols you're meant to understand that you don't
+
+143
+00:12:38,360 --> 00:12:48,540
+SPEAKER_00: when you've got the main things on the front of it and a section opens up or something to the other functions when you can do sound or options
+
+144
+00:12:48,540 --> 00:12:48,840
+SPEAKER_02: kind
+
+145
+00:12:48,840 --> 00:12:59,900
+SPEAKER_00: of recording things like that inside it because it doesn't make when you pick it up it doesn't make it really complicated to look at it's obvious what you're doing actually
+
+146
+00:12:59,900 --> 00:13:12,320
+SPEAKER_02: that just raises a point I wonder what our design people think but you know on a mobile phone you can press a key and it gives you a menu it's got a menu display I wonder if incorporating that into the design of a remote control might be useful
+
+147
+00:13:12,320 --> 00:13:12,760
+SPEAKER_03: so you've got
+
+148
+00:13:12,760 --> 00:13:14,560
+SPEAKER_02: a little LCD display right
+
+149
+00:13:14,560 --> 00:13:23,860
+SPEAKER_03: I was thinking on the same lines you instead of having too many buttons and make it complicated for the user maybe have an LCD display or something like that like a mobile with
+
+150
+00:13:23,860 --> 00:13:24,720
+SPEAKER_02: menus and with
+
+151
+00:13:24,720 --> 00:13:32,360
+SPEAKER_03: menus yeah and if it's somewhat similar to what you have on a mobile phone people might find it easier to browse and navigate also yeah what
+
+152
+00:13:32,360 --> 00:13:34,660
+SPEAKER_00: about the older generation what about granny and grandad
+
+153
+00:13:37,060 --> 00:13:43,860
+SPEAKER_00: my grandad can answer his mobile phone but he couldn't even dream of texting or something like that can
+
+154
+00:13:43,860 --> 00:13:46,780
+SPEAKER_02: he program his remote control or is he basic with that too
+
+155
+00:13:47,640 --> 00:13:49,620
+SPEAKER_00: I don't think they teach that my
+
+156
+00:13:49,620 --> 00:13:53,820
+SPEAKER_04: grandad's actually better than me at using teletext right so
+
+157
+00:13:53,820 --> 00:14:03,920
+SPEAKER_02: that's a problem regardless of any design modifications you come up with that's going to be a problem anyway with the older generation perhaps and that's another issue how
+
+158
+00:14:03,920 --> 00:14:21,900
+SPEAKER_04: we tackle that well it just needs to be as long as it's sort of self intuitive and you can work out why everything's doing because I mean menus on sort of new phones now they've sort of got all these pictures and stuff which makes it fairly obvious what you're trying to do
+
+159
+00:14:23,780 --> 00:14:24,540
+SPEAKER_00: I don't know
+
+160
+00:14:24,540 --> 00:14:25,200
+SPEAKER_04: how
+
+161
+00:14:25,800 --> 00:14:30,240
+SPEAKER_00: I don't like the new phones that have kind of got a windows based oh
+
+162
+00:14:30,240 --> 00:14:30,480
+SPEAKER_04: yeah
+
+163
+00:14:30,480 --> 00:14:45,480
+SPEAKER_00: running system I find it really confusing I kept getting lost in the phone I've not got a new one but my friend got a new one and I was trying to do things with it and I just kept getting lost but that's just me I
+
+164
+00:14:45,480 --> 00:14:58,740
+SPEAKER_04: don't know how for 25 or 12 euros 50 how much of an excellent screen you could get you'd have to sort of keep it down to a black and white LCD thing anyway is
+
+165
+00:14:58,740 --> 00:15:05,800
+SPEAKER_02: it possible that for the older generation you could have like an extra button that you press for large print like you do in large print books obviously
+
+166
+00:15:05,800 --> 00:15:06,020
+SPEAKER_00: it
+
+167
+00:15:06,020 --> 00:15:11,940
+SPEAKER_02: displays less on the screen it displays less on the screen but as long as they can read it that's the main thing yeah
+
+168
+00:15:13,380 --> 00:15:35,180
+SPEAKER_00: or what about kind of a dual function in that you've got the basic buttons just for your play volume program things and also and then a menu to go into with obvious pictures obvious symbols and that's where you control recording and things like that the
+
+169
+00:15:35,180 --> 00:15:46,820
+SPEAKER_02: other thing is just tucking into mobile phone design features again could have a flip top remote control so that when you flip over the top your screen is you can have a bigger screen in the flip over
+
+170
+00:15:48,000 --> 00:15:49,960
+SPEAKER_00: I think that's a cost thing I
+
+171
+00:15:49,960 --> 00:15:50,180
+SPEAKER_03: don't
+
+172
+00:15:50,180 --> 00:15:50,980
+SPEAKER_00: know
+
+173
+00:15:50,980 --> 00:15:51,480
+SPEAKER_03: how
+
+174
+00:15:51,480 --> 00:15:51,920
+SPEAKER_00: much we're going
+
+175
+00:15:51,920 --> 00:15:52,040
+SPEAKER_03: to
+
+176
+00:15:52,040 --> 00:15:52,660
+SPEAKER_00: know about it
+
+177
+00:15:52,660 --> 00:15:55,060
+SPEAKER_03: might save a bit of space instead of
+
+178
+00:15:55,060 --> 00:15:55,900
+SPEAKER_00: looking bulky it might
+
+179
+00:15:55,900 --> 00:15:56,060
+SPEAKER_03: look
+
+180
+00:15:56,060 --> 00:15:56,340
+SPEAKER_00: small
+
+181
+00:15:56,340 --> 00:15:57,860
+SPEAKER_03: but it might
+
+182
+00:15:57,860 --> 00:15:58,860
+SPEAKER_02: have its cost implications
+
+183
+00:15:58,860 --> 00:15:59,640
+SPEAKER_03: and
+
+184
+00:15:59,640 --> 00:16:10,680
+SPEAKER_02: there's no reason we need to make it look as fashionable and stylish as a mobile phone it can still be lightweight plastic you know something that's easily molded and produced sorry I'm treading on your territory guys
+
+185
+00:16:12,820 --> 00:16:18,200
+SPEAKER_00: right right okay we've got half an hour for the next meeting so we're all going to go off and do our individual things
+
+186
+00:16:20,640 --> 00:16:28,840
+SPEAKER_00: I think that's probably about it and then we'll come back in the eight again and I get to do another fantastic PowerPoint class
+
+187
+00:16:28,840 --> 00:16:45,320
+SPEAKER_04: just a quick thing about the what you were saying about the doesn't need to be fashionable I had a quick look at the company website and it's like the we put the fashion into electronics so
+
+188
+00:16:45,320 --> 00:16:47,120
+SPEAKER_02: I think the whole
+
+189
+00:16:47,120 --> 00:16:49,780
+SPEAKER_04: design thing might be I mean
+
+190
+00:16:49,780 --> 00:16:50,460
+SPEAKER_02: you don't you
+
+191
+00:16:50,460 --> 00:16:54,820
+SPEAKER_04: can still have plastic and it look quite good yeah
+
+192
+00:16:54,820 --> 00:16:58,520
+SPEAKER_02: I mean it doesn't have to be but that was my main point
+
+193
+00:16:58,840 --> 00:16:58,860
+SPEAKER_04: I have
+
+194
+00:16:58,860 --> 00:17:02,200
+SPEAKER_02: to use metal I don't know if using plastic does make it cheaper I presume it would yeah
+
+195
+00:17:02,200 --> 00:17:04,540
+SPEAKER_01: I would yeah probably yeah I
+
+196
+00:17:04,540 --> 00:17:18,760
+SPEAKER_00: mean the Sky remote controls and everything they're kind of molded and look a bit different than the Tally West remote controls they're fillable plastic right which looks a bit smarter so yeah I guess that's it okay okay
+
+197
+00:17:19,960 --> 00:17:24,000
+SPEAKER_00: so let's break it up there okay okay so see you in half an hour
+
+198
+00:17:25,960 --> 00:17:28,120
+SPEAKER_02: do we go back to our room I think so
+
+199
+00:17:28,840 --> 00:17:29,320
+SPEAKER_00: I don't think I go back

@@ -1,0 +1,702 @@
+[
+ {
+  "type": "multi_turn",
+  "meeting": "EN2001b",
+  "question": "One speaker explained an entropy score for words. What does the score show, and which words get low scores?",
+  "answer": "The score shows how much one word tells you about the next word. Words that occur with everything everywhere get very low scores. These are function words or very general nouns, which carry less information.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2001b",
+    "label": "entropy score explained",
+    "quotes": [
+     {
+      "text": "a conditional entropy score which just checks how much information",
+      "near": 1681.67
+     },
+     {
+      "text": "words which are promiscuous and which occur with everything all over the place have very low",
+      "near": 1747.86
+     },
+     {
+      "text": "Well like function words and stuff",
+      "near": 1776.54
+     },
+     {
+      "text": "Yeah, function words or just very general nouns",
+      "near": 1777.92
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Entropy score explanation, ~1700-1790 s. Later (1850) the speaker corrects it to topic prediction; answer follows the first description."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "EN2001d",
+  "question": "The group talked about how long the summary should be. What options did speakers give, and what was said about when to decide?",
+  "answer": "One speaker asked if each segment should be shortened by a constant factor. Another said it should depend on the length of the segment. A speaker also described a fixed length, for example five minutes for a whole meeting. A different speaker said they could decide this at the end because it is easy to change.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2001d",
+    "label": "summary length options",
+    "quotes": [
+     {
+      "text": "Should it always compress a segment to a constant length though, by a constant factor of time",
+      "near": 439.37
+     },
+     {
+      "text": "Mm, I suppose it should depend on the length of the segment",
+      "near": 478.41
+     },
+     {
+      "text": "if the whole meeting is selected, it compresses the whole meeting to five minutes",
+      "near": 492.72
+     },
+     {
+      "text": "I think that to be honest is something we can worry about at the end",
+      "near": 519.3
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Summary length discussion 439-527 s."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "EN2003a",
+  "question": "The speakers talked about a separate poster session at the conference. What did they say about it and how long it should be?",
+  "answer": "One speaker asked for a morning or an afternoon only for posters. Another speaker agreed, because the people who show the posters are there, but said presenters may not see other posters. A speaker would make it a whole morning or a whole afternoon. So the plan became about thirty talks plus one morning or afternoon of posters.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2003a",
+    "label": "poster session length",
+    "quotes": [
+     {
+      "text": "wouldn't we want to actually just like dedicate an afternoon or a morning to being a poster session",
+      "near": 713.48
+     },
+     {
+      "text": "poster session is a good idea because just the people presenting the posters are there",
+      "near": 719.88
+     },
+     {
+      "text": "the people who are presenting the posters don't get around to go and look at others' posters",
+      "near": 733.97
+     },
+     {
+      "text": "I'd make it a whole morning or a whole afternoon",
+      "near": 762.54
+     },
+     {
+      "text": "So that means we could have thirty talks",
+      "near": 787.19
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Poster session discussion 713-790 s."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "EN2006a",
+  "question": "The two annotators argued about marking 'damped Lyman alpha absorbers'. What did each side say?",
+  "answer": "One speaker thought it is a spectral feature, because you see these absorbers by their spectral feature. Another speaker said they are physical things, not spectral features. This speaker said you cannot point at one of them in a spectrum, because they sit at different redshifts.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2006a",
+    "label": "damped Lyman alpha absorbers argument",
+    "quotes": [
+     {
+      "text": "Damped Lyman alpha absorbers, I think that's a spectral feature",
+      "near": 827.81
+     },
+     {
+      "text": "But damped Lyman alpha absorbers are th are physical things, not spectral features",
+      "near": 863.81
+     },
+     {
+      "text": "you observe them by their spectral feature",
+      "near": 867.7
+     },
+     {
+      "text": "you wouldn't be able to point at one of them and say ah",
+      "near": 951.65
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Argument 827-963 s; they only settle later (~1006-1050 s)."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "EN2001b",
+  "question": "The speakers looked at ways to add a new importance value to each segment in the data. Which ways did they mention, and what did they want to give to the prototype in the end?",
+  "answer": "They suggested a new file that links to the segment ID and adds the number. Another suggestion was a new attribute in the existing file. A different idea was to calculate values per time slot and use the average for each segment. In the end they wanted each person to give one attribute per segment, not merged before, so they can combine the values in the prototype.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2001b",
+    "label": "link by file or attribute",
+    "quotes": [
+     {
+      "text": "that we just create another file which links to the segment and then has an additional value which is the number",
+      "near": 962.21
+     },
+     {
+      "text": "Wouldn't it be easiest to just incorporate a new attribute in in this file",
+      "near": 1043.08
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001b",
+    "label": "time-slot array",
+    "quotes": [
+     {
+      "text": "take time as the standard unit for now",
+      "near": 2502.54
+     },
+     {
+      "text": "create the average and put it in as the value for the segment",
+      "near": 2565.22
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001b",
+    "label": "final form",
+    "quotes": [
+     {
+      "text": "I think it's really easy if we don't merge them before-hand",
+      "near": 3397.75
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Three places: new file/attribute, time array with averages, final one-attribute-each plan."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "EN2001d",
+  "question": "How did the speakers plan to show several meetings in the display? Why did one speaker want the numbers for utterances to run over the whole corpus?",
+  "answer": "They planned to treat several meetings as one meeting and mark the start and end of each meeting with hard boundaries, for example in red. One speaker wanted numbering over the whole corpus because the IDs would have gaps otherwise. The speaker also said you may not want the same series each time.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2001d",
+    "label": "series as one meeting",
+    "quotes": [
+     {
+      "text": "it's sort of a hack kind of way 'cause we can just treat it all as one meeting",
+      "near": 844.38
+     },
+     {
+      "text": "we'll just create like hard segments at the start and end of each meeting",
+      "near": 859.31
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001d",
+    "label": "corpus-wide ids",
+    "quotes": [
+     {
+      "text": "it makes more sense to go for the whole corpus because the meet the um the I_D_s gonna have gaps",
+      "near": 2065.83
+     },
+     {
+      "text": "But you may not be interested in the same series each time",
+      "near": 2198.62
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Two places 844-860 s and 2065-2224 s."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "EN2003a",
+  "question": "What deadlines did the group set for titles and abstracts? What must people say in the abstract, and where must they send it?",
+  "answer": "Titles are due on Monday the seventh. Abstracts are due on Monday the fourteenth. In the abstract, people must mention any technology they plan to use. The call goes out from the shared PGC account, so replies go to that account and any of them can open it.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2003a",
+    "label": "technology in abstract",
+    "quotes": [
+     {
+      "text": "you need to mention that any technology you intend to use",
+      "near": 1774.4
+     }
+    ]
+   },
+   {
+    "meeting": "EN2003a",
+    "label": "dates",
+    "quotes": [
+     {
+      "text": "So Monday the seventh is the title",
+      "near": 1980.56
+     },
+     {
+      "text": "And Monday the fourteenth for the abstract",
+      "near": 1988.52
+     }
+    ]
+   },
+   {
+    "meeting": "EN2003a",
+    "label": "reply account",
+    "quotes": [
+     {
+      "text": "I'll send it from P_G_C_, so if anyone replies, it would just go to that account",
+      "near": 2104.92
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Three places: tech note, dates, PGC account."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "EN2003a",
+  "question": "The speakers talked about people from other departments who send in talks. Did they limit which people may send? What did they decide and why?",
+  "answer": "They decided to set no limit and to send a general invitation. One speaker gave the reason that the department must not bias the event toward one kind of linguistics. The other speaker agreed that this was the most straightforward way.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2003a",
+    "label": "reason: no bias",
+    "quotes": [
+     {
+      "text": "we can't afford to bias it towards any particular kind of linguistics",
+      "near": 1236.74
+     },
+     {
+      "text": "we're supposed to sort of embrace all kinds",
+      "near": 1236.74
+     }
+    ]
+   },
+   {
+    "meeting": "EN2003a",
+    "label": "decision",
+    "quotes": [
+     {
+      "text": "Yeah, let's just do that. That's seems most straight-forward",
+      "near": 1340.58
+     },
+     {
+      "text": "just send them a general thing saying the Linguistics Department's having this conference",
+      "near": 1340.58
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Reason quotes both from the line at 1236 s; decision at 1333-1351 s."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "EN2006a",
+  "question": "The annotators decided to take out some phrases that modify words like 'nebulae'. What rule did they find, and what did they decide?",
+  "answer": "One speaker found a rule: do not include modifiers of regions or systems. That speaker had used the rule only some of the time. They decided to take those marks out.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2006a",
+    "label": "rule found",
+    "quotes": [
+     {
+      "text": "Don't include modifiers of regions or systems",
+      "near": 2380.08
+     },
+     {
+      "text": "region, systems. That's why I wasn't doing it",
+      "near": 2386.81
+     }
+    ]
+   },
+   {
+    "meeting": "EN2006a",
+    "label": "decision",
+    "quotes": [
+     {
+      "text": "I'm sure I've followed that rule sometimes and just forgotten. So let's take that out",
+      "near": 2453.59
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Rule found ~2380-2387 s; decision at 2453 s."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "EN2006a",
+  "question": "What did the two annotators say about marking 'nebula', and did their position change?",
+  "answer": "At first they said nebula counts. Later one speaker said nebula should not be marked, and the other said it was not written down that you cannot mark it. At the end they said they were now including nebula.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2006a",
+    "label": "early: counts",
+    "quotes": [
+     {
+      "text": "No, nebula counts, doesn't it",
+      "near": 746.45
+     },
+     {
+      "text": "I think it does. We weren't matching a H_ two regions",
+      "near": 750.99
+     }
+    ]
+   },
+   {
+    "meeting": "EN2006a",
+    "label": "later: not marked, not written",
+    "quotes": [
+     {
+      "text": "And nebula shouldn't be marked",
+      "near": 2921.32
+     },
+     {
+      "text": "I don't see yet where it's written down that you can't mark nebula",
+      "near": 2928.39
+     }
+    ]
+   },
+   {
+    "meeting": "EN2006a",
+    "label": "final: including",
+    "quotes": [
+     {
+      "text": "We're now including nebula, aren't we",
+      "near": 3432.79
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Three places across the meeting."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "EN2001d",
+  "question": "One speaker first said the group should drop the idea of showing a whole series of meetings in the display. Did this speaker's view change?",
+  "answer": "Yes. First the speaker said they were dropping the idea of the whole series because it gives more bureaucracy and complexity. Later, after another speaker proposed hard boundaries between meetings, the first speaker said they completely agreed.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2001d",
+    "label": "first: abandon",
+    "quotes": [
+     {
+      "text": "abandoning the concept of displaying the whole series of meetings",
+      "near": 801.22
+     },
+     {
+      "text": "more bureaucracy, more complexity",
+      "near": 801.22
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001d",
+    "label": "later: agree",
+    "quotes": [
+     {
+      "text": "Yeah, I completely agree",
+      "near": 885.29
+     },
+     {
+      "text": "the display gets information about where they are and displays them as hard boundaries",
+      "near": 885.29
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Same speaker at 801 and 885 s."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "EN2006a",
+  "question": "The annotators disagreed about marking 'damped Lyman alpha data' and also about 'neutral hydrogen Gunn-Petersen absorption'. What was the disagreement in each case?",
+  "answer": "For the 'data' phrase, one speaker did not think it counts, while another would mark it because the data is a spectrum. For the Gunn-Peterson phrase, one speaker said it marks a kind of spectral feature, and another said it is a process.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2006a",
+    "label": "data phrase",
+    "quotes": [
+     {
+      "text": "I really don't think that counts",
+      "near": 1517.25
+     },
+     {
+      "text": "But if it's a damped Lyman alpha spectrum, you'd mark damped Lyman alpha",
+      "near": 1520.04
+     },
+     {
+      "text": "I think I would mark it",
+      "near": 1562.03
+     }
+    ]
+   },
+   {
+    "meeting": "EN2006a",
+    "label": "Gunn-Peterson",
+    "quotes": [
+     {
+      "text": "Really? It's a process, isn't it",
+      "near": 1958.97
+     },
+     {
+      "text": "It's a marks the kind of spectral feature, doesn't it",
+      "near": 1965.03
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Two disagreements."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "EN2001b",
+  "question": "The speakers disagreed about whether a text classification tool would suit their task. What did each side say?",
+  "answer": "One speaker doubted that the tool measured what they wanted and said it seemed made for something different and relies on having several examples of the same category. Another speaker said it should work with only one document for each category, because it compares between the categories.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "EN2001b",
+    "label": "doubt",
+    "quotes": [
+     {
+      "text": "It appears to me that Rainbow was made for something quite different",
+      "near": 1524.43
+     },
+     {
+      "text": "are you actually sure that Rainbow is doing a measure",
+      "near": 1535.03
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001b",
+    "label": "it should work",
+    "quotes": [
+     {
+      "text": "quite rely on having different examples of the same category",
+      "near": 2171.21
+     },
+     {
+      "text": "I think it should work for just one document",
+      "near": 2182.67
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Doubt 1524-1548 s; reply 2171-2221 s."
+ },
+ {
+  "type": "cross",
+  "question": "Where did the speakers want to combine different importance measures: in the data files or in the program?",
+  "answer": "In the first meeting a speaker did not want to combine the two scores in the XML file but in the software, so they can try different weightings. In the later meeting speakers said it should be done in the program because they will want to change it, and that the summariser is the ideal place.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "EN2001b",
+    "label": "combine in software",
+    "quotes": [
+     {
+      "text": "I think an interesting thing is if we don't combine your two scores in the",
+      "near": 2816.03
+     },
+     {
+      "text": "but if we do that in the software, then we can probably make ways of playing with it",
+      "near": 2822.21
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001d",
+    "label": "combine in program",
+    "quotes": [
+     {
+      "text": "think it should be done in the program 'cause we're probably gonna want to change it",
+      "near": 2400.12
+     },
+     {
+      "text": "Yeah, in the summariser it'd be the uh ideal place to do that",
+      "near": 2401.63
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "EN2001b ~2816-2842; EN2001d ~2400-2405."
+ },
+ {
+  "type": "cross",
+  "question": "What did the speakers say about checking how good their importance measures are?",
+  "answer": "In one meeting a speaker said they have no useful way to evaluate automatically what is good or bad, so they must look at results with different settings. In the other meeting a speaker said they need an evaluation method, because without one they cannot improve the measure.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "EN2001b",
+    "label": "no auto evaluation",
+    "quotes": [
+     {
+      "text": "We don't have a way of usefully evaluating automatically what's good and what's bad",
+      "near": 2602.44
+     },
+     {
+      "text": "it's probably always gonna be a question of looking at it",
+      "near": 2602.44
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001d",
+    "label": "need evaluation method",
+    "quotes": [
+     {
+      "text": "unless I get some evaluation method",
+      "near": 1690.53
+     },
+     {
+      "text": "Because if I d if I can't evaluate, I can't do any better",
+      "near": 1705.43
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "EN2001b ~2602-2619; EN2001d ~1690-1709."
+ },
+ {
+  "type": "cross",
+  "question": "What did speakers say about being away or busy with other work when they planned their schedule?",
+  "answer": "In one meeting a speaker said they go away for two weeks on the fourth of April, and another would be away until Easter, so only the week after Easter was left to work together. In another meeting one speaker said most of their current work would be done by the week before the presentation, and another said they would only start other projects then.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "EN2003a",
+    "label": "away dates",
+    "quotes": [
+     {
+      "text": "I'm going away for two weeks on the fourth of April",
+      "near": 1620.26
+     },
+     {
+      "text": "probably until Easter. So this actually means we have the week directly after Easter",
+      "near": 1643.13
+     }
+    ]
+   },
+   {
+    "meeting": "EN2001d",
+    "label": "busy before presentation",
+    "quotes": [
+     {
+      "text": "the week just before the presentation, I have most of the stuff that I I'm doing now, I'm rid of it",
+      "near": 1831.01
+     },
+     {
+      "text": "See I'll probably just be starting stuff then",
+      "near": 1843.55
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "EN2003a ~1620-1650; EN2001d ~1831-1852."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "EN2001b",
+  "question": "What final F-measure score did the information density measure reach?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Related things discussed (evaluation, entropy score) but no scores.",
+  "absent": [
+   "f-measure",
+   "kappa"
+  ],
+  "related_meeting": "EN2001b"
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "EN2001d",
+  "question": "How much money did the project get as funding for the meeting browser?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Project work discussed, no funding.",
+  "absent": [
+   "funding",
+   "sponsor"
+  ],
+  "related_meeting": "EN2001d"
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "EN2003a",
+  "question": "How much was the registration fee for the conference?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Conference organisation discussed, no fee.",
+  "absent": [
+   "registration fee",
+   "sponsorship"
+  ],
+  "related_meeting": "EN2003a"
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "EN2006a",
+  "question": "What agreement score did the two annotators reach in the end?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Annotation comparison discussed, no agreement statistic.",
+  "absent": [
+   "kappa",
+   "cohen"
+  ],
+  "related_meeting": "EN2006a"
+ },
+ {
+  "type": "cross_unanswerable",
+  "question": "How many people took part in the user tests of the systems that the speakers talked about?",
+  "answer": null,
+  "self_contained": false,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Systems and plans discussed in several meetings, no user tests.",
+  "absent": [
+   "usability test",
+   "user study"
+  ]
+ }
+]

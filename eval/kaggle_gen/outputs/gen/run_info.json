@@ -1,0 +1,9 @@
+{
+ "digests": {
+  "ministral-3:8b": "1922accd5827",
+  "qwen3.5:9b": "56671c2ab938"
+ },
+ "ollama": "ollama version is 0.40.22",
+ "rows": 1037,
+ "secs": 9787
+}

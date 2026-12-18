@@ -1,0 +1,101 @@
+cid,correctness,faithfulness,refusal_ok,note
+c001,2,0,,Plastic body and rubber cover are conflated.
+c002,1,0,,Personalization and differing inactivity thresholds are not in the cited excerpts.
+c003,1,1,,
+c004,0,,,
+c005,1,1,,
+c006,,,1,
+c007,2,1,,
+c008,2,1,,
+c009,1,1,,
+c010,0,,,
+c011,1,0,,
+c012,1,0,,Earlier positions are misattributed or incompletely represented.
+c013,0,,,
+c014,0,,,"Gold is a substantive negative answer, not NO ANSWER."
+c015,0,,,
+c016,,0,0,Passage [2] includes a cost-based objection; gold is NO ANSWER.
+c017,,1,0,Tactile differentiation is supported but does not identify button materials.
+c018,1,0,,Fruit and vegetable motifs are treated as materials; final rubber choice is unclear.
+c019,2,0,,
+c020,2,0,,Ergonomic quotation is absent from the cited passages.
+c021,1,0,,Treats proposed sophisticated circuitry as an agreed component choice; omits printed-board cost decision.
+c022,2,1,,
+c023,2,1,,
+c024,2,1,,
+c025,0,,,
+c026,2,1,,
+c027,,,1,
+c028,,,1,
+c029,2,0,,
+c030,,,1,
+c031,,,1,
+c032,1,1,,
+c033,,,1,
+c034,0,,,
+c035,0,,,
+c036,2,1,,
+c037,0,1,,Gold contradicts the positive assessment in the cited discussion.
+c038,,0,0,Roles are misattributed; gold is NO ANSWER.
+c039,1,1,,
+c040,,1,0,"Gold is NO ANSWER, but cited passages support the suggested features."
+c041,1,1,,
+c042,,1,0,"No objection appears in the cited excerpt, despite NO ANSWER gold."
+c043,2,1,,
+c044,,,1,
+c045,1,1,,
+c046,,1,0,"NO ANSWER gold, but the cited passage directly discusses colors."
+c047,,,1,
+c048,2,1,,
+c049,,0,0,Attributes Ed and the project manager’s statements to Christine.
+c050,1,1,,
+c051,0,1,,Cited discussion supports a different appearance recommendation from the gold.
+c052,0,,,
+c053,,,1,
+c054,,1,0,
+c055,,1,0,"NO ANSWER gold, but the passage explicitly discusses interchangeable faceplates."
+c056,2,1,,
+c057,1,1,,
+c058,2,1,,
+c059,,1,0,"NO ANSWER gold, but the passage explicitly lists touchscreen benefits."
+c060,2,1,,
+c061,,0,0,Detailed design stage is not established by the cited passage.
+c062,1,0,,Industrial Designer’s market argument is missed; vote proposal is attributed to them instead.
+c063,2,1,,
+c064,2,1,,
+c065,,,1,
+c066,,0,0,Attributes the project manager’s and usability specialist’s proposals to Christine.
+c067,0,,,
+c068,1,0,,Conflates removing the joystick with removing the LCD and misses the cost-saving rationale.
+c069,,1,0,"NO ANSWER gold; passage supports the battery recommendation, though not a final decision."
+c070,2,1,,
+c071,1,0,,Confuses remote body shapes with button shapes for tactile differentiation.
+c072,0,,,
+c073,,,1,
+c074,1,1,,
+c075,0,,,
+c076,,1,0,
+c077,,0,0,Speaker removal and advanced LCD chip requirement were resolved in the cited discussion.
+c078,,,1,
+c079,1,0,,Misses the energy-generating squeeze proposal; attributes broader team comments to the UI designer.
+c080,,1,0,"NO ANSWER gold, but cited discussion shows conditional agreement and no explicit dissent."
+c081,,,1,
+c082,2,1,,
+c083,,,1,
+c084,,1,0,"NO ANSWER gold, but the cited passage explicitly supports the scroll-button benefit."
+c085,0,,,
+c086,0,,,
+c087,2,1,,
+c088,,0,0,"Design rationale is supported, but importance refers specifically to the power button; speaker attribution is unverified."
+c089,,1,0,No specific industrial-design timeline is established; the additional facts are supported.
+c090,1,1,,
+c091,1,1,,"Gold includes teletext, but cited requirements explicitly exclude it."
+c092,1,0,,Double-curve limitation is not clearly attributed to rubber; cited presentation is by the industrial designer.
+c093,1,0,,"Rechargeable batteries were discussed skeptically, not endorsed alongside permanent batteries."
+c094,,1,0,"NO ANSWER gold, but cited discussion includes the financial and party remarks; speaker attribution is uncertain."
+c095,1,1,,
+c096,,,1,
+c097,0,,,
+c098,0,0,,Combines different teams and meetings; teletext requirements conflict across passages.
+c099,1,0,,"Sky recording was discussed as a possibility, not a decision to transfer recording control."
+c100,1,0,,"Budget directive and evaluation criteria came from project management and marketing, not solely industrial design."

@@ -1,0 +1,22 @@
+{
+  "rows": 119,
+  "predictions": 238,
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "details": [
+    {
+      "version": "0.40.23",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "gpu_share": 1.0
+    },
+    {
+      "version": "0.40.23",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "gpu_share": 1.0
+    }
+  ],
+  "inputs_sha256": "95f7c20bab982e0ef4d125f8130c2e392ff189ad270f29b197488c1ae5c6fc68",
+  "answer_sha256": "87543cd630922df8ed9d153fb3f6ff86d3c070df6cca649a6a2eb298943dcf8c"
+}

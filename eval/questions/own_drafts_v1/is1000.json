@@ -1,0 +1,666 @@
+[
+ {
+  "type": "multi_turn",
+  "meeting": "IS1000a",
+  "question": "The team tested the white-board. They drew animals. Which animals did they draw?",
+  "answer": "The drawings included a dog, a horse and a blue and black zebra.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000a",
+    "label": "animal drawings",
+    "quotes": [
+     {
+      "text": "It's not a cat, it's a dog.",
+      "near": 688.96,
+      "role": "ME"
+     },
+     {
+      "text": "this is Yes definitely a horse",
+      "near": 757.81,
+      "role": "PM"
+     },
+     {
+      "text": "A blue and black zebra.",
+      "near": 782.56,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [],
+  "note": "Whiteboard tool training; dog, horse, zebra named in three lines."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "IS1000b",
+  "question": "A focus group of one hundred people was asked about remote controls. What did it say about how remote controls look, how much people pay, and losing the remote control?",
+  "answer": "The Marketing Expert said 75 percent of users find most remote controls ugly. 80 percent would spend more money if a remote control looked fancy. About 50 percent said the remote control gets lost in the room.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000b",
+    "label": "focus group results",
+    "quotes": [
+     {
+      "text": "seventy five percent of users find most remote controls ugly",
+      "near": 390.98,
+      "role": "ME"
+     },
+     {
+      "text": "Eighty percent of users would spend more money when a remote control would look fancy",
+      "near": 403.0,
+      "role": "ME"
+     },
+     {
+      "text": "percent of users report that the remote control gets lost a lot of the time in the room",
+      "near": 480.79,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME"
+  ],
+  "note": "Report read out by ME; audio says 'fifty fifty percent' (read as 50)."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "IS1000c",
+  "question": "In a talk about fashion trends, the speaker named fruit and vegetables, changeable covers on mobile phones, and the keypad of a mobile phone. What did the speaker say about each?",
+  "answer": "The Marketing Expert linked fruit and vegetables to bright colours and a spongy feel. The speaker said many mobile phones have changeable covers. The speaker also wanted to use the way mobile phones work and the way the keypad looks.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000c",
+    "label": "trends presentation",
+    "quotes": [
+     {
+      "text": "Drawing on the fashion trends at the moment, uh fruit and vegetables",
+      "near": 362.82,
+      "role": "ME"
+     },
+     {
+      "text": "they've all got those a lot of them have the changeable covers",
+      "near": 440.53,
+      "role": "ME"
+     },
+     {
+      "text": "the way the mobile phones work, the way the keypad looks",
+      "near": 477.35,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME"
+  ],
+  "note": "ME trends slides; three lines within 115 s."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "IS1000d",
+  "question": "The team costed a remote control with a display, a microphone and a cover. What did it cost, and what did speech recognition add?",
+  "answer": "The Industrial Designer said the cost was sixteen (he said Francs, later Euros). He said the speech recognition system would be about three Euros per item. The Marketing Expert said that takes it down to thirteen Euros without speech recognition.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000d",
+    "label": "cost of advanced model",
+    "quotes": [
+     {
+      "text": "you have a L_C_D_ display, here",
+      "near": 464.34,
+      "role": "UI"
+     },
+     {
+      "text": "the cost is actually a bit more, it's uh it's it's sixteen Francs",
+      "near": 629.3,
+      "role": "ID"
+     },
+     {
+      "text": "So that takes it down to thirteen Euros without the speech recognition",
+      "near": 662.2,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "ME"
+  ],
+  "note": "ID says 'Francs' then 'three Euros sorry'. The sixteen line starts 'So the cost is actually a bit more'."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "IS1000c",
+  "question": "The team talked about a blinking light on the remote control. What did they say it is for?",
+  "answer": "The User Interface Designer said a blinking light can show the battery level and can help to find the remote control in a dark room. The Marketing Expert liked a remote control that can be used in the dark, with buttons that feel different or light up.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000c",
+    "label": "lost remote",
+    "quotes": [
+     {
+      "text": "we talked about having a way of finding a remote control if it's been lost",
+      "near": 496.48,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000c",
+    "label": "blinking indicator",
+    "quotes": [
+     {
+      "text": "At the same time, if it's a dark room, it can be used to locate the remote also",
+      "near": 946.92,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000c",
+    "label": "use in the dark",
+    "quotes": [
+     {
+      "text": "I like the idea too of being able to use the remote in the dark",
+      "near": 1149.75,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "UI",
+   "ME"
+  ],
+  "note": "UI line 946.92 is a long line ending in 'locate the remote also'; battery indication is in the same line group (blinking...whether you have enough battery)."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "IS1000b",
+  "question": "Which age group said it would pay more for speech recognition? Did the Marketing Expert want a remote control with speech only?",
+  "answer": "The Marketing Expert said 90 percent of the fifteen to twenty five year olds would pay more. The Marketing Expert thought speech only would not work so well and wanted both options.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000b",
+    "label": "both options",
+    "quotes": [
+     {
+      "text": "I think that would not work so well. You wanna have both options.",
+      "near": 642.63,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000b",
+    "label": "who would pay more",
+    "quotes": [
+     {
+      "text": "Ninety percent of the fifteen to twenty five year old market said that they would pay more",
+      "near": 732.87,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME"
+  ],
+  "note": "Line 642.63 answers the ID question about speech only."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "IS1000d",
+  "question": "What did the Project Manager say about the superior and the cost limit at the start of the meeting, and at the end?",
+  "answer": "At the start the Project Manager said the superior wrote again that the team must stay within the twelve Euro fifty budget, with no negotiation. At the end the Project Manager said the superior would be glad that the cost is fifty cents lower than he expected.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000d",
+    "label": "start: no negotiation",
+    "quotes": [
+     {
+      "text": "There is no uh no negotiation uh possible in this matter.",
+      "near": 174.93,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000d",
+    "label": "end: supervisor glad",
+    "quotes": [
+     {
+      "text": "My m my supervisor will be glad that it's fifty cents cheaper than he expected.",
+      "near": 2539.65,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "Start: line 151.92 holds the superior email; the quoted line is the follow-up."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "IS1000b",
+  "question": "The team talked about a remote control that is more universal than a normal one but not a high-end product. Why did the Project Manager want this?",
+  "answer": "The Project Manager said universal remote controls tend to be quite expensive. The Project Manager said the team tries to offer a kind of universal control for less money. Later the Project Manager spoke of the team going for this universal type.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "IS1000b",
+    "label": "universal expensive",
+    "quotes": [
+     {
+      "text": "universal remote controls uh tend to be uh quite expensive",
+      "near": 2075.51,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000b",
+    "label": "universal for less",
+    "quotes": [
+     {
+      "text": "we are trying to offer the a kind of universal control for for less money",
+      "near": 2151.04,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000b",
+    "label": "going universal",
+    "quotes": [
+     {
+      "text": "universal type uh m maybe it is good when you try to find out which components you therefore need",
+      "near": 2245.01,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "Decision words at 2205.32 ('then we decide on going to this more universal kind') not used (too close to other place)."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "IS1000d",
+  "question": "At the end, why did the team go back to the first, simple remote control?",
+  "answer": "The Marketing Expert worked out the money left after the battery and a display, and said the team could not afford the display. The Project Manager then said the team would go for the first version at twelve Euros.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "IS1000d",
+    "label": "budget sum",
+    "quotes": [
+     {
+      "text": "So twelve Euro fifty, we got two off of the battery",
+      "near": 2312.21,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000d",
+    "label": "cannot afford display",
+    "quotes": [
+     {
+      "text": "it's looking like we can't afford the L_C_D_ display, there's no way we can get it in there",
+      "near": 2395.46,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000d",
+    "label": "choose first version",
+    "quotes": [
+     {
+      "text": "Yes. Yes. I th I th I think w we just go for this one",
+      "near": 2532.66,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM"
+  ],
+  "note": "'this one' is the first remote (ME line 2519.86 asks 'back to the original one'). 'seven fifty to use for the case and buttons' is line 2323.03."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "IS1000c",
+  "question": "One speaker doubted speech recognition at first. Later the speaker liked one use of it. What was that use?",
+  "answer": "The Marketing Expert first said LCD screens and speech recognition were not worth the extra expense and effort. Later the Marketing Expert said speech recognition for channel names such as BBC is a good idea.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000c",
+    "label": "first doubt",
+    "quotes": [
+     {
+      "text": "I don't think, in my personal opinion, gonna be worth the extra expense and the extra effort that will go into them.",
+      "near": 515.78,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000c",
+    "label": "later liking",
+    "quotes": [
+     {
+      "text": "I like the idea though of having speech recognition for like the n the name of a channel",
+      "near": 774.31,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME"
+  ],
+  "note": "First quote refers to 'LCD screens and speech recognition which weren't' (line 496.48). Check 'them' covers speech recognition."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "IS1000c",
+  "question": "The Project Manager worried about changeable covers for the remote control. Later the Project Manager spoke about them in a different way. What did the Project Manager say?",
+  "answer": "First the Project Manager said the superiors might not be glad, because a new line of supplies would be complicated. Later the Project Manager said the team could give the remote control a normal cheap plastic case with changeable covers to fancy it up.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000c",
+    "label": "worry",
+    "quotes": [
+     {
+      "text": "I don't know whether my superiors would be so glad with it",
+      "near": 577.46,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000c",
+    "label": "later proposal",
+    "quotes": [
+     {
+      "text": "a normal cheap plastic case which can be covered up in, for instance, a wooden case",
+      "near": 1403.44,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "Between the two, the PM also said covers could go for three to five Euro (line 609.80)."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "IS1000b",
+  "question": "Can a cheap remote control have more functions than a normal one? What did the Marketing Expert and the Industrial Designer say?",
+  "answer": "The Marketing Expert said the product is a cheap-end remote control and the team cannot beat modern functionality. The Industrial Designer said the price of a chip is very cheap and was okay with a kind of universal remote control. The two speakers gave different views.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "IS1000b",
+    "label": "ME: cannot beat functionality",
+    "quotes": [
+     {
+      "text": "it's a cheap-end remote control, we can't beat modern functionality",
+      "near": 1965.89,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000b",
+    "label": "ID: chips are cheap",
+    "quotes": [
+     {
+      "text": "the price of a chip is uh price of a chip is very cheap",
+      "near": 2171.87,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "ID"
+  ],
+  "note": "Different views; no direct 'I disagree' words. Weak: not self-contained."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "IS1000d",
+  "question": "Was the display on the remote control kept? What did the Industrial Designer and the Marketing Expert say about it near the end?",
+  "answer": "The Industrial Designer said the team really wants an LCD display, or they would not get the market. The Marketing Expert said that for the price the display looks too costly and there is no way to fit it in. They gave different views.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "IS1000d",
+    "label": "ID: want the display",
+    "quotes": [
+     {
+      "text": "We really want a L_C_D_ other otherwise we w wouldn not get the market.",
+      "near": 2296.48,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000d",
+    "label": "ME: cannot afford",
+    "quotes": [
+     {
+      "text": "it's looking like we can't afford the L_C_D_ display",
+      "near": 2395.46,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "ME"
+  ],
+  "note": "Role C=ID, A=ME in this meeting. Weak: not self-contained."
+ },
+ {
+  "type": "cross",
+  "question": "What cost limit did the Project Manager give for making the remote control? Did a later email from the superior change it?",
+  "answer": "At the first meeting the Project Manager said the production cost must be at most twelve Euro fifty. At the last meeting the Project Manager said the superior wrote again that the team must stay within twelve Euro fifty, with no negotiation.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000a",
+    "label": "cost limit",
+    "quotes": [
+     {
+      "text": "production cost must be maximal uh twelve uh twelve Euro and fifty cents",
+      "near": 1111.01,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000d",
+    "label": "superior email",
+    "quotes": [
+     {
+      "text": "we really should stay within the budget of the uh twelve Euro and fifty cents",
+      "near": 151.92,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "Answer says 'last meeting' = IS1000d, the last of this series; fine for a user who knows the series."
+ },
+ {
+  "type": "cross",
+  "question": "Who spoke about speech recognition for channel names, and which age group said it would pay more for speech recognition?",
+  "answer": "The Marketing Expert said 90 percent of the fifteen to twenty five year olds would pay more for speech recognition. In a later meeting the Marketing Expert liked speech recognition for a channel name such as BBC.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000b",
+    "label": "age groups pay more",
+    "quotes": [
+     {
+      "text": "Ninety percent of the fifteen to twenty five year old market said that they would pay more",
+      "near": 732.87,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000c",
+    "label": "channel names",
+    "quotes": [
+     {
+      "text": "I like the idea though of having speech recognition for like the n the name of a channel",
+      "near": 774.31,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME"
+  ],
+  "note": "Two meetings, same role."
+ },
+ {
+  "type": "cross",
+  "question": "Where did the idea of changeable covers come from, and why did one speaker later say covers are a good idea?",
+  "answer": "The Marketing Expert said many mobile phones have changeable covers. In a later meeting the Marketing Expert said covers fit the company idea of fashion in electronics, and people can put on a new cover when a trend goes out of fashion.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "IS1000c",
+    "label": "mobile phone covers",
+    "quotes": [
+     {
+      "text": "they've all got those a lot of them have the changeable covers",
+      "near": 440.53,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "IS1000d",
+    "label": "cover and fashion",
+    "quotes": [
+     {
+      "text": "it lets people have the latest fashion even next year when fruit and vegetables might be out",
+      "near": 1773.43,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME"
+  ],
+  "note": "Two meetings, same role."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "IS1000a",
+  "question": "How many years of warranty did the Project Manager promise for the new remote control?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "absent": [
+   "warranty",
+   "help line"
+  ],
+  "related_meeting": "IS1000a",
+  "note": "The kick-off covers price, profit and cost limits but no warranty."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "IS1000b",
+  "question": "Which brand of television did the focus group own?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "absent": [
+   "Samsung",
+   "Philips"
+  ],
+  "related_meeting": "IS1000b",
+  "note": "The focus group results contain ages and usage only."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "IS1000c",
+  "question": "What packaging did the team choose for the changeable covers?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "absent": [
+   "packaging",
+   "cardboard"
+  ],
+  "related_meeting": "IS1000c",
+  "note": "Covers and their price (three to five Euro) are discussed, not packaging."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "IS1000d",
+  "question": "What was the weight of the final remote control in kilograms?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "absent": [
+   "kilogram",
+   "carbon"
+  ],
+  "related_meeting": "IS1000d",
+  "note": "Only 'low weight' is said; no number."
+ },
+ {
+  "type": "cross_unanswerable",
+  "question": "Which television makers did the team name as partners for the remote control?",
+  "answer": null,
+  "self_contained": true,
+  "places": [],
+  "roles_in_answer": [],
+  "absent": [
+   "Samsung",
+   "Philips",
+   "partnership"
+  ],
+  "related_meeting": "IS1000b",
+  "note": "The series talks about TV manufacturers in general (one speaker suggests to hook up with a provider) but names none."
+ }
+]

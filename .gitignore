@@ -1,3 +1,30 @@
 venv/
 __pycache__/
 chroma_db/
+eval/data/audio/
+
+# Regenerable data and large artifacts (rebuild with the scripts in eval/)
+eval/data/raw/
+eval/data/*/
+!eval/data/LIBRARY.md
+eval/results/library/
+eval/results/retrieval/
+eval/results/transcripts_library/
+eval/kaggle_gen/data/
+bench/logs/
+*.sqlite
+*.npy
+*.parquet
+*.wav
+*.log
+.env
+*.pyc
+
+# Large cached inputs (>2 MB), regenerable
+eval/evidence_pilot/cloud_data/dev_inputs.jsonl
+eval/questions/audit/work/packets.jsonl
+eval/questions/audit/work/packets_gemma.jsonl
+eval/results/answer/judge/old_unrun/batches.jsonl
+eval/results/answer/retrieval.json
+eval/results/final/retrieval.json
+eval/turn_id_pilot/cloud_data/dev_inputs.jsonl

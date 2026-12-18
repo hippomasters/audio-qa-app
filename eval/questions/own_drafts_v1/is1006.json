@@ -1,0 +1,248 @@
+[
+{"type":"multi_turn","meeting":"IS1006a","self_contained":false,
+ "question":"How did the team talk about making the remote control colourful? Who liked the idea, who doubted it, and what other ideas came up?",
+ "answer":"The Marketing Expert said nobody has a colourful remote control because they are always black, and the Project Manager called it a good idea. The User Interface Designer said colourful is not practical. The Industrial Designer suggested changing colours like phones do, and later suggested changing the colour of at least the frame.",
+ "places":[{"meeting":"IS1006a","label":"colour debate","quotes":[
+  {"text":"Colourful? That's not practical.","near":398.50,"role":"UI"},
+  {"text":"colourful, because uh nobody has colourful remote control, they're always black","near":399.54,"role":"ME"},
+  {"text":"No, that's a good idea.","near":401.83,"role":"PM"},
+  {"text":"Yeah even we can change colours, no? Like the uh like the phones","near":418.10,"role":"ID"},
+  {"text":"maybe we can change the colours that at least the frame","near":504.15,"role":"ID"}]}],
+ "roles_in_answer":["ME","PM","UI","ID"],
+ "note":"Check four speakers' positions on colour and that the frame idea comes later (~504 s)."},
+
+{"type":"multi_turn","meeting":"IS1006b","self_contained":false,
+ "question":"How did the team discuss putting speech recognition in the remote control? What did each person say about it?",
+ "answer":"The Industrial Designer proposed a simple speech recogniser on the chip. The Marketing Expert said it would be very good to sell. The User Interface Designer pictured a user shouting 'volume up' into the remote. The Marketing Expert answered that speech would be used on top of the buttons, not instead of them, and the Project Manager said it is not only speech.",
+ "places":[{"meeting":"IS1006b","label":"speech recognition talk","quotes":[
+  {"text":"we can have another, like uh s simple speech recogniser on our D_S_B_ chip","near":1556.56,"role":"ID"},
+  {"text":"But uh very very good to sell.","near":1614.81,"role":"ME"},
+  {"text":"now I see th this the picture in front of my eyes like a user taking his remote control and shouting into it","near":1727.42,"role":"UI"},
+  {"text":"this is not uh functionality that it is going to be instead of using the buttons","near":1744.80,"role":"ME"},
+  {"text":"No, in no not only speech, yeah.","near":1750.03,"role":"PM"}]}],
+ "roles_in_answer":["ID","ME","UI","PM"],
+ "note":"Four speakers; check the ME reply 'on top of using the button' and the PM 'not only speech'."},
+
+{"type":"multi_turn","meeting":"IS1006c","self_contained":false,
+ "question":"How did the team discuss giving the remote control more colours? What did each person propose?",
+ "answer":"The Marketing Expert asked if it could come in several colours. The User Interface Designer would make the LCD backlight in different colours, and the Industrial Designer proposed that users who want more colours pay more. The Marketing Expert thought people would be ready to pay more for that, and the Project Manager said that if it is a selling point, maybe it should be in the base version.",
+ "places":[{"meeting":"IS1006c","label":"colour options","quotes":[
+  {"text":"Do you think it can come in several colours?","near":741.91,"role":"ME"},
+  {"text":"I would make a backlight of the L_C_D_ screen with different colours.","near":746.51,"role":"UI"},
+  {"text":"if users want more colours they can pay more money","near":794.14,"role":"ID"},
+  {"text":"I think they would be ready p ready to pay more for that.","near":910.30,"role":"ME"},
+  {"text":"maybe that's if that it's a selling point maybe it has to be the base","near":932.70,"role":"PM"}]}],
+ "roles_in_answer":["ME","UI","ID","PM"],
+ "note":"Ends with PM view that a selling point may belong in the base product."},
+
+{"type":"multi_turn","meeting":"IS1006d","self_contained":false,
+ "question":"How did the team judge its own teamwork at the end of the last meeting? Who raised which point?",
+ "answer":"The Marketing Expert said everyone was listened to and could say what they thought, then asked if there was a lack of leadership. The User Interface Designer said a good leader is somewhere in the shade. The Marketing Expert also said teamwork was very strong and that being on time was a very important point.",
+ "places":[{"meeting":"IS1006d","label":"team assessment","quotes":[
+  {"text":"I think we've listened to everybody. Everybody could say what they thought.","near":1630.77,"role":"ME"},
+  {"text":"there is no doubt there Maybe a lack of leadership","near":1644.17,"role":"ME"},
+  {"text":"Team-work, very strong, I would say.","near":1657.20,"role":"ME"},
+  {"text":"a good leader is somewhere in the shade","near":1695.00,"role":"UI"},
+  {"text":"one very important point. We're on time.","near":1699.39,"role":"ME"}]}],
+ "roles_in_answer":["ME","UI"],
+ "note":"Check order: listening, leadership question, teamwork strong, leader in shade, on time."},
+
+{"type":"multi_place","meeting":"IS1006d","self_contained":false,
+ "question":"In the last meeting, what was the cost limit, which parts were the most expensive, and how did the team get to the target?",
+ "answer":"The group talked about a limit of twelve, or twelve and a half. The Marketing Expert named the LCD and the speaker as the most expensive parts. The User Interface Designer proposed making electricity from pressing the button, like a hand dynamo, and the Marketing Expert accepted that. Later the Marketing Expert said the maximum is the maximum so one item must be removed, and the Project Manager said the target was reached.",
+ "places":[
+  {"meeting":"IS1006d","label":"cost limit","quotes":[
+   {"text":"Twelve bucks. Okay, now","near":1165.91,"role":"UI"},
+   {"text":"Twelve bucks. Twelve and a half, I think.","near":1170.00,"role":"ME"}]},
+  {"meeting":"IS1006d","label":"expensive parts and dynamo","quotes":[
+   {"text":"until we get twelve fifty","near":1383.48,"role":"ME"},
+   {"text":"it's the L_C_D_ and the speaker","near":1402.68,"role":"ME"},
+   {"text":"when you take device and push the button, you produce enough energy","near":1425.84,"role":"UI"},
+   {"text":"if we select the hand dynamo it's okay","near":1448.36,"role":"ME"}]},
+  {"meeting":"IS1006d","label":"target reached","quotes":[
+   {"text":"Maximum is maximum. So, remove one of them.","near":1536.41,"role":"ME"},
+   {"text":"Okay. Mm. So target reached.","near":1548.10,"role":"PM"}]}],
+ "roles_in_answer":["ME","UI","PM"],
+ "note":"Three places: limit ~1170 s, savings ideas ~1383-1448 s, end ~1536-1548 s."},
+
+{"type":"multi_place","meeting":"IS1006b","self_contained":false,
+ "question":"What was proposed about turning the remote control on and off by itself, and what did the team say about it later?",
+ "answer":"The User Interface Designer proposed that power on and off could be fully automatic, so the TV turns on when you point the remote at it. The Industrial Designer later said automatic on and off is a bit problematic because people differ. At the end the Project Manager said it is not possible, and maybe in a next step if it works.",
+ "places":[
+  {"meeting":"IS1006b","label":"proposal","quotes":[
+   {"text":"first, power on and off can be made fully automatic","near":977.49,"role":"UI"},
+   {"text":"take your control and point it to the T_V_","near":986.58,"role":"UI"}]},
+  {"meeting":"IS1006b","label":"objection","quotes":[
+   {"text":"what about the idea of automatic on off on the button","near":1814.88,"role":"PM"},
+   {"text":"even automatic on off is also a bit problematic, because it different criteria for different people","near":1819.84,"role":"ID"}]},
+  {"meeting":"IS1006b","label":"outcome","quotes":[
+   {"text":"I think automatic on off control uh it's not possible","near":1989.88,"role":"PM"},
+   {"text":"maybe in the next uh step if we make it work","near":2005.93,"role":"PM"}]}],
+ "roles_in_answer":["UI","ID","PM"],
+ "note":"Three places ~977 s, ~1815 s, ~1990 s."},
+
+{"type":"multi_place","meeting":"IS1006c","self_contained":false,
+ "question":"What did the Industrial Designer say about the LCD display at first, and where did the team end on the LCD?",
+ "answer":"At first the Industrial Designer wanted simple push buttons instead of an LCD, because an LCD needs an advanced chip and speech recognition would take at least five Euros. The User Interface Designer asked for a display only for information, and the Industrial Designer said that could be considered. At the end the Project Manager said they have an LCD with information, and the Marketing Expert said a small number of buttons needs an output.",
+ "places":[
+  {"meeting":"IS1006c","label":"first view","quotes":[
+   {"text":"we want to go for simple push buttons because it need a simple chip","near":309.19,"role":"ID"},
+   {"text":"the speech recognition technology will take at least five Euros","near":431.59,"role":"ID"},
+   {"text":"it's not gonna be a touch pad, uh just a display for giving you information","near":453.58,"role":"UI"},
+   {"text":"that can we we can consider, because like it won't take much money I guess","near":460.24,"role":"ID"}]},
+  {"meeting":"IS1006c","label":"end","quotes":[
+   {"text":"So still we want to keep L_C_D_","near":1851.57,"role":"ID"},
+   {"text":"that we have an uh an L_C_D_ with uh information","near":1854.91,"role":"PM"},
+   {"text":"if we want to have uh a small number of buttons we need to have a kind of output","near":1860.53,"role":"ME"}]}],
+ "roles_in_answer":["ID","UI","PM","ME"],
+ "note":"Compare first place ~309-460 s with end ~1851-1860 s."},
+
+{"type":"decision_reason","meeting":"IS1006c","self_contained":false,
+ "question":"Which energy source did the team keep for the remote control in the conceptual design meeting, and what reasons were given?",
+ "answer":"The team kept batteries and did not use solar cells. The Industrial Designer said solar cells would be problematic for enough energy. The Marketing Expert added that they stay classical, and that people change the TV more often than the batteries of the remote control.",
+ "places":[
+  {"meeting":"IS1006c","label":"proposal and first reason","quotes":[
+   {"text":"we would like to propose battery instead of solar cells and it would be problematic uh to have enough energy with the solar cells","near":266.10,"role":"ID"}]},
+  {"meeting":"IS1006c","label":"final choice and reason","quotes":[
+   {"text":"we just stick with two batteries so it's not any solar","near":1884.31,"role":"ID"},
+   {"text":"we stay classical in that we don't reinvent uh the wheel","near":1887.92,"role":"ME"},
+   {"text":"people uh change T_V_ more often than batteries of their remote control","near":1887.92,"role":"ME"}]}],
+ "roles_in_answer":["ID","ME"],
+ "note":"Two places 266 s and ~1884-1888 s; two quotes come from the same ME line (1887.92)."},
+
+{"type":"decision_reason","meeting":"IS1006b","self_contained":false,
+ "question":"Why was teletext likely to be left out of the remote control?",
+ "answer":"The Project Manager said they had been told not to consider teletext because it is out of date because of the internet. The Marketing Expert said they should aim at young people and that teletext is useless for them, although the survey gave it an average score. At the end the Project Manager raised saying only for TV, not teletext.",
+ "places":[
+  {"meeting":"IS1006b","label":"PM and survey","quotes":[
+   {"text":"we uh don't consider teletext, that it's out of date now because of internet","near":501.90,"role":"PM"},
+   {"text":"people scored a six on this","near":510.47,"role":"ME"}]},
+  {"meeting":"IS1006b","label":"young target","quotes":[
+   {"text":"I think we should aim at the young people.","near":636.71,"role":"ME"},
+   {"text":"Then teletext is useless for them I think","near":655.02,"role":"ME"},
+   {"text":"Okay. That's good point.","near":660.32,"role":"PM"}]},
+  {"meeting":"IS1006b","label":"end","quotes":[
+   {"text":"only for T_V_, not teletext","near":1989.88,"role":"PM"}]}],
+ "roles_in_answer":["PM","ME"],
+ "note":"Final place is a PM question ('we say only for TV, not teletext?'); answer says 'raised'."},
+
+{"type":"change_of_opinion","meeting":"IS1006c","self_contained":false,
+ "question":"How did the Project Manager's view on a titanium case change in the conceptual design meeting?",
+ "answer":"After the Marketing Expert talked about the spongy, fruit-and-vegetable trend, the Project Manager said maybe titanium is not a good idea. Later, when the User Interface Designer said the team can make it smell like fruit, the Project Manager said that is a good idea, and then listed titanium smelling like fruit as one option against a spongy one.",
+ "places":[
+  {"meeting":"IS1006c","label":"doubt","quotes":[
+   {"text":"So maybe titanium it's not a good idea.","near":1433.72,"role":"PM"},
+   {"text":"Seems not, seems not.","near":1436.31,"role":"ME"}]},
+  {"meeting":"IS1006c","label":"accepts fruit smell","quotes":[
+   {"text":"Well, we can make it smell like fruit.","near":1684.72,"role":"UI"},
+   {"text":"Okay, that's a good idea. So titanium smell like fruit.","near":1689.53,"role":"PM"},
+   {"text":"Do we take titanium smelling like fruit, or do we make spongy","near":1736.50,"role":"PM"}]}],
+ "roles_in_answer":["PM","ME","UI"],
+ "note":"PM moves from 'titanium not a good idea' to treating fruit-smelling titanium as an option."},
+
+{"type":"change_of_opinion","meeting":"IS1006d","self_contained":false,
+ "question":"During the evaluation in the last meeting, how did the Marketing Expert's view of the usefulness of the buttons change?",
+ "answer":"At first the Marketing Expert said the buttons were not clear and that you cannot go to channel twenty five directly on the LCD. Later the Project Manager said it looked useful, and the Marketing Expert proposed a score of two.",
+ "places":[
+  {"meeting":"IS1006d","label":"doubt","quotes":[
+   {"text":"So I don't know. These buttons are uh It not clear.","near":736.28,"role":"ME"},
+   {"text":"you cannot go to channel twenty five directly","near":764.45,"role":"ME"}]},
+  {"meeting":"IS1006d","label":"score","quotes":[
+   {"text":"Now it's looks us useful.","near":851.46,"role":"PM"},
+   {"text":"Two or three? Two or three? Two.","near":853.44,"role":"ME"}]}],
+ "roles_in_answer":["ME","PM"],
+ "note":"Doubt ~736-764 s, then score ~851-853 s."},
+
+{"type":"disagreement","meeting":"IS1006d","self_contained":true,
+ "question":"Who doubted the strawberries on top of the remote control, and what did the others say?",
+ "answer":"The Project Manager was not convinced by the strawberries and said they are not useful. The Marketing Expert answered that it is a fruit and vegetable year. Later the Project Manager asked if the fruit is a protection for the remote control, and the Marketing Expert said he suggested three because everybody did not seem convinced.",
+ "places":[
+  {"meeting":"IS1006d","label":"doubt","quotes":[
+   {"text":"what about the strawberries on the top? I'm not convince","near":927.64,"role":"PM"},
+   {"text":"it's this uh fruit and vegetable year","near":935.18,"role":"ME"},
+   {"text":"they're not useful. I I mean","near":938.93,"role":"PM"}]},
+  {"meeting":"IS1006d","label":"later","quotes":[
+   {"text":"you feel like it's something uh a protection for the remote control","near":1015.75,"role":"PM"},
+   {"text":"everybody s doesn't seem to be convince","near":1029.74,"role":"ME"}]}],
+ "roles_in_answer":["PM","ME"],
+ "note":"Doubt ~927-939 s; later PM 'protection' (1015 s) and ME 'suggested three' (1029 s)."},
+
+{"type":"disagreement","meeting":"IS1006b","self_contained":false,
+ "question":"Did the User Interface Designer and the Project Manager agree that the remote control should work for other devices, not only the TV?",
+ "answer":"No. The Project Manager said the team would concentrate on the TV for the moment. The User Interface Designer replied that the remote is quite universal and can be extended to any device. Later the Industrial Designer said that focusing on TV allows more functions, while a universal remote would need fewer functions per device.",
+ "places":[
+  {"meeting":"IS1006b","label":"PM vs UI","quotes":[
+   {"text":"I think we will only concentrate on T_V_ for the moment","near":1129.81,"role":"PM"},
+   {"text":"Okay, but it's quite universal you know.","near":1144.18,"role":"UI"},
+   {"text":"We can just extend it to any device.","near":1146.98,"role":"UI"}]},
+  {"meeting":"IS1006b","label":"ID view","quotes":[
+   {"text":"since we are focusing only on T_V_ remote controls so we can have more functions for T_V_","near":1258.08,"role":"ID"}]}],
+ "roles_in_answer":["PM","UI","ID"],
+ "note":"Disagreement ~1129-1147 s; ID supports TV focus at ~1258 s."},
+
+{"type":"cross","self_contained":false,
+ "question":"Across the team's meetings, how did the idea of using titanium for the remote control develop?",
+ "answer":"In the functional design meeting the User Interface Designer said a baby-proof remote should be titanium because it is unbreakable. In the conceptual meeting the Industrial Designer proposed titanium instead of rubber, with no double-curved shapes. In the last meeting the Industrial Designer said they wanted to stick to titanium.",
+ "places":[
+  {"meeting":"IS1006b","label":"UI proposes titanium","quotes":[
+   {"text":"to make a baby-proof remote control it got to be a titanium","near":889.48,"role":"UI"},
+   {"text":"It is unbreakable and it is very universal.","near":909.01,"role":"UI"}]},
+  {"meeting":"IS1006c","label":"ID over rubber","quotes":[
+   {"text":"we want to go for titanium design instead of rubber","near":266.10,"role":"ID"},
+   {"text":"we can't use double-curved shapes","near":266.10,"role":"ID"}]},
+  {"meeting":"IS1006d","label":"stick to titanium","quotes":[
+   {"text":"Material, we want to stick to titanium.","near":358.84,"role":"ID"},
+   {"text":"But we still didn't want to go far from our titanium idea","near":172.95,"role":"UI"}]}],
+ "roles_in_answer":["UI","ID"],
+ "note":"Three meetings: b ~889 s, c ~266 s, d ~359 s."},
+
+{"type":"cross","self_contained":false,
+ "question":"Across the team's meetings, what was said about speech recognition and its cost?",
+ "answer":"In the functional design meeting the Industrial Designer said a simple recogniser could cost about five Euros or less. In the conceptual meeting the Industrial Designer said speech recognition would take at least five Euros, so they wanted to reduce the cost of the display. In the last meeting the prototype had speech recognition with a microphone.",
+ "places":[
+  {"meeting":"IS1006b","label":"five Euros or less","quotes":[
+   {"text":"maybe we can make uh it in five Euros and even less than that","near":1638.79,"role":"ID"}]},
+  {"meeting":"IS1006c","label":"at least five Euros","quotes":[
+   {"text":"the speech recognition technology will take at least five Euros","near":431.59,"role":"ID"}]},
+  {"meeting":"IS1006d","label":"in prototype","quotes":[
+   {"text":"we have speech recognition. Here you have microphone","near":296.69,"role":"ID"}]}],
+ "roles_in_answer":["ID"],
+ "note":"Three meetings; check 'five Euros' wording in b and c."},
+
+{"type":"cross","self_contained":false,
+ "question":"Across the team's meetings, how did the ideas about the colour of the remote control change?",
+ "answer":"In the first meeting the Marketing Expert wanted a colourful remote, and the Industrial Designer suggested changing colours like phones. In the conceptual meeting the User Interface Designer wanted a backlight of the LCD screen in different colours, and the Industrial Designer proposed that users pay more for more colours. In the last meeting the Industrial Designer said the colours are on the LCD and the titanium is silver.",
+ "places":[
+  {"meeting":"IS1006a","label":"colourful idea","quotes":[
+   {"text":"colourful, because uh nobody has colourful remote control, they're always black","near":399.54,"role":"ME"},
+   {"text":"Yeah even we can change colours, no? Like the uh like the phones","near":418.10,"role":"ID"}]},
+  {"meeting":"IS1006c","label":"backlight and pay more","quotes":[
+   {"text":"I would make a backlight of the L_C_D_ screen with different colours.","near":746.51,"role":"UI"},
+   {"text":"if users want more colours they can pay more money","near":794.14,"role":"ID"}]},
+  {"meeting":"IS1006d","label":"LCD colours, silver case","quotes":[
+   {"text":"you can choose colours on your day for each day","near":375.65,"role":"ID"},
+   {"text":"With titanium it's it is silver.","near":402.93,"role":"ID"}]}],
+ "roles_in_answer":["ME","ID","UI"],
+ "note":"Three meetings: a ~399 s, c ~746 s, d ~376-403 s."},
+
+{"type":"unanswerable","meeting":"IS1006a","self_contained":false,
+ "question":"How many buttons did the team decide the remote control should have?",
+ "answer":null,"absent":["forty buttons","sixty buttons","seventy buttons"],"related_meeting":"IS1006a",
+ "note":"Team talks of 'not too much buttons' and a few actions but never gives a number of buttons."},
+{"type":"unanswerable","meeting":"IS1006b","self_contained":false,
+ "question":"How many hours of battery life did the team want for the remote control?",
+ "answer":null,"absent":["milliamp","milliamp hours","hours of battery"],"related_meeting":"IS1006b",
+ "note":"Energy source (battery) is mentioned in the ID talk but no battery life is given."},
+{"type":"unanswerable","meeting":"IS1006c","self_contained":false,
+ "question":"Which company did the team choose to make the titanium case?",
+ "answer":null,"absent":["contract manufacturer","assembly line","titanium supplier"],"related_meeting":"IS1006c",
+ "note":"Titanium and manufacturing are discussed, but no company is named."},
+{"type":"unanswerable","meeting":"IS1006d","self_contained":true,
+ "question":"Which supplier did the team name for the strawberry sensors on the prototype?",
+ "answer":null,"absent":["sensor vendor","purchase order","strawberry sensor price"],"related_meeting":"IS1006d",
+ "note":"Strawberries are said to be location sensors; no supplier or maker is named."},
+{"type":"cross_unanswerable","self_contained":false,
+ "question":"Across the team's meetings, which countries did the team pick for the first sales of the remote control?",
+ "answer":null,"absent":["first sales","launch country","sales region"],
+ "note":"Team talks of the international market and price only; no countries chosen."}
+]

@@ -1,0 +1,90 @@
+{
+ "meetings": {
+  "ES2004a": {
+   "qmsum_segments": 320,
+   "qmsum_segments_aligned": 298,
+   "qmsum_token_share_aligned": 1.0,
+   "qmsum_questions": 6,
+   "misd_dialogs": [
+    {
+     "dialog": "0300047c747a4c6bb8902346d84d422a",
+     "split": "test",
+     "segments": 298,
+     "segments_aligned": 298,
+     "token_share_aligned": 1.0
+    },
+    {
+     "dialog": "1eac14c4572d4688b1591616954d2166",
+     "split": "test",
+     "segments": 298,
+     "segments_aligned": 298,
+     "token_share_aligned": 1.0
+    }
+   ],
+   "misd_questions": 17,
+   "misd_answerable_aligned": 11,
+   "misd_unanswerable": 6,
+   "misd_skipped_context_dependent": 3
+  },
+  "IS1009a": {
+   "qmsum_segments": 240,
+   "qmsum_segments_aligned": 218,
+   "qmsum_token_share_aligned": 1.0,
+   "qmsum_questions": 7,
+   "misd_dialogs": [
+    {
+     "dialog": "8a167b3a06124f968d7673cec646dd3d",
+     "split": "train",
+     "segments": 218,
+     "segments_aligned": 217,
+     "token_share_aligned": 1.0
+    },
+    {
+     "dialog": "fc134819bbcb47dab2b16c1fc583ef16",
+     "split": "train",
+     "segments": 218,
+     "segments_aligned": 217,
+     "token_share_aligned": 1.0
+    }
+   ],
+   "misd_questions": 18,
+   "misd_answerable_aligned": 10,
+   "misd_unanswerable": 8,
+   "misd_skipped_context_dependent": 2
+  },
+  "TS3003a": {
+   "qmsum_segments": 284,
+   "qmsum_segments_aligned": 231,
+   "qmsum_token_share_aligned": 1.0,
+   "qmsum_questions": 6,
+   "misd_dialogs": [
+    {
+     "dialog": "13f9d7a5f4b64e15ace77a5f1d57c8ef",
+     "split": "train",
+     "segments": 232,
+     "segments_aligned": 231,
+     "token_share_aligned": 1.0
+    },
+    {
+     "dialog": "4d60ca377d154c6f99609e53588598a2",
+     "split": "train",
+     "segments": 232,
+     "segments_aligned": 231,
+     "token_share_aligned": 1.0
+    }
+   ],
+   "misd_questions": 17,
+   "misd_answerable_aligned": 13,
+   "misd_unanswerable": 4,
+   "misd_skipped_context_dependent": 3
+  }
+ },
+ "total_questions": 71,
+ "answerable_questions": 53,
+ "answerable_aligned": 53,
+ "share_answerable_aligned": 1.0,
+ "qmsum_answerable": 19,
+ "qmsum_aligned": 19,
+ "misd_answerable": 34,
+ "misd_aligned": 34
+}

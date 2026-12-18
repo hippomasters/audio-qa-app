@@ -1,0 +1,124 @@
+{
+ "own-multi_turn-037": {
+  "id": "own-multi_turn-037",
+  "verdicts": {
+   "a": {
+    "v": "pass",
+    "reason": "The question is clear and answerable from the transcript."
+   },
+   "b": {
+    "v": "pass",
+    "reason": "All claims are supported: ID mentioned a broken remote and small buttons, UI mentioned the LED, and ME mentioned having four remotes and wanting one for all."
+   },
+   "c": {
+    "v": "fail",
+    "reason": "The evidence spans are provided as a single range, but the actual evidence is spread across multiple distinct segments (TS3010a-0071, TS3010a-0076, TS3010a-0081, TS3010a-0088). The drafter's 'place' is a summary, not a list of segment IDs."
+   },
+   "d": {
+    "v": "pass",
+    "reason": "The roles ID, UI, and ME match the transcript labels."
+   },
+   "e": {
+    "v": "na",
+    "reason": "Item is answerable."
+   },
+   "f": {
+    "v": "na",
+    "reason": "Not a cross-meeting item."
+   }
+  },
+  "overall": "fixable",
+  "fix": {
+   "question": "Team members told about their own remote controls. One person has four remotes at home, for a TV, a video recorder, a DVD player and a satellite receiver. What did the team members say about their remotes?",
+   "answer": "The Industrial Designer said a remote they dropped broke, and that many small buttons are hard to use. The User Interface Designer said a LED on the remote that shows it works is convenient. The Marketing Expert had four remotes at home and said one for all would be nice.",
+   "add_quotes": [
+    {
+     "meeting": "TS3010a",
+     "segment_id": "TS3010a-0071",
+     "text": "when I dropped it, uh it broke"
+    },
+    {
+     "meeting": "TS3010a",
+     "segment_id": "TS3010a-0076",
+     "text": "All all small buttons like when you have uh like a hundred buttons on your remote control, you won't know what they're working for"
+    },
+    {
+     "meeting": "TS3010a",
+     "segment_id": "TS3010a-0081",
+     "text": "I think it's positive if there's a a LED"
+    },
+    {
+     "meeting": "TS3010a",
+     "segment_id": "TS3010a-0088",
+     "text": "We have uh four distinctive remote controls for that"
+    }
+   ],
+   "remove_segment_ids": []
+  },
+  "summary": "The evidence spans were not provided as specific segment IDs, but the content is fully supported by the transcript."
+ },
+ "own-multi_turn-013": {
+  "id": "own-multi_turn-013",
+  "verdicts": {
+   "a": {
+    "v": "pass",
+    "reason": "The question is clear and the answer is derived entirely from the transcript."
+   },
+   "b": {
+    "v": "pass",
+    "reason": "All claims are supported: ME drew fish, ID drew cat (independent), UI drew badger (grumpy/nocturnal), PM drew giraffe."
+   },
+   "c": {
+    "v": "pass",
+    "reason": "The listed segments cover all the necessary claims in the answer."
+   },
+   "d": {
+    "v": "pass",
+    "reason": "The roles (ME, ID, UI, PM) match the speaker labels provided in the transcript."
+   },
+   "e": {
+    "v": "na",
+    "reason": "Item is answerable."
+   },
+   "f": {
+    "v": "na",
+    "reason": "Item is not a cross-meeting item."
+   }
+  },
+  "overall": "accept",
+  "fix": null,
+  "summary": "The item is accurate and fully supported by the transcript."
+ },
+ "own-multi_turn-005": {
+  "id": "own-multi_turn-005",
+  "verdicts": {
+   "a": {
+    "v": "pass",
+    "reason": "The question is clear and answerable from the transcript."
+   },
+   "b": {
+    "v": "pass",
+    "reason": "The answer accurately reflects the Marketing Expert's statements regarding gaming and interactive television buttons."
+   },
+   "c": {
+    "v": "pass",
+    "reason": "The evidence segments cover the specific claims about gaming popularity, the required buttons (up, down, left, right, shoot), and camera angle buttons."
+   },
+   "d": {
+    "v": "pass",
+    "reason": "The role 'Marketing Expert' matches speaker C's role label (ME)."
+   },
+   "e": {
+    "v": "na",
+    "reason": "Item is answerable."
+   },
+   "f": {
+    "v": "na",
+    "reason": "Item is not a cross-meeting item."
+   }
+  },
+  "overall": "accept",
+  "fix": null,
+  "summary": "The item is accurate and fully supported by the transcript."
+ }
+}

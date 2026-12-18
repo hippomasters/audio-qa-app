@@ -1,0 +1,265 @@
+[
+{"type":"multi_turn","meeting":"ES2012a",
+ "question":"How did the team talk about changeable fronts for the remote, and how could the company sell more of them? Who said what?",
+ "answer":"The User Interface designer suggested face-plates that people can change, like on mobile phones. The Project Manager asked how to market them. The Marketing Expert said a second campaign for new fronts might go astray, because people generally get one remote and forget about it. The Industrial Designer proposed novelty covers with staggered releases, and the Marketing Expert called that a good idea.",
+ "self_contained":false,
+ "places":[{"meeting":"ES2012a","label":"changeable fronts and marketing","quotes":[
+  {"text":"the face-plates that you change so we could have maybe","near":934.86,"role":"UI"},
+  {"text":"how we might market interchangeable fronts on on the remote control","near":993.96,"role":"PM"},
+  {"text":"generally get one and then forget about it","near":1020.01,"role":"ME"},
+  {"text":"sorta stagger the release of them and get people like oh I want that cover on it now","near":1046.26,"role":"ID"},
+  {"text":"Oh it's that's a that's a good idea","near":1054.05,"role":"ME"}]}],
+ "roles_in_answer":["UI","PM","ME","ID"],
+ "note":"Check speaker order: UI idea, PM question, ME doubt, ID novelty covers, ME approval."},
+
+{"type":"multi_turn","meeting":"ES2012b",
+ "question":"Who raised problems with a remote that has no buttons and works by voice (for example, saying 'BBC one'), and how did the group answer them?",
+ "answer":"The Industrial Designer worried that many people do not want to learn a new remote. The Project Manager said the user could just lift it and say a channel. The Project Manager then saw a technical problem: someone on the television could say a channel name and change it. The Marketing Expert later suggested an activation word.",
+ "self_contained":true,
+ "places":[{"meeting":"ES2012b","label":"voice-only remote concerns","quotes":[
+  {"text":"the only problem I can think of with that is if you've got a lot of people that don't wanna be bothered learning","near":886.78,"role":"ID"},
+  {"text":"But if you just lift it up and say, channel one or B_B_C_","near":896.80,"role":"PM"},
+  {"text":"if somebody actually on the television says","near":915.63,"role":"PM"},
+  {"text":"we could maybe have like an activation","near":1030.52,"role":"ME"}]}],
+ "roles_in_answer":["ID","PM","ME"],
+ "note":"Check that the ME activation word answers the PM television-sound problem."},
+
+{"type":"multi_turn","meeting":"ES2012c",
+ "question":"How did the team argue about voice recognition when the chip was discussed? What did the User Interface designer and the Marketing Expert say in favour of it?",
+ "answer":"The Project Manager said phones have voice dialling. The User Interface designer replied that phones cost much more than the remote's price. The Project Manager then said the technology is not well developed and proposed to stay with buttons. Later the User Interface designer said that if voice is used for part of it, it should be used for the whole thing, and the Marketing Expert said users rank technological innovation as the second most important aspect.",
+ "self_contained":false,
+ "places":[{"meeting":"ES2012c","label":"voice versus buttons argument","quotes":[
+  {"text":"mobile phones incorporate voice activated dialling","near":604.67,"role":"PM"},
+  {"text":"mobile phones do tend to be more expensive","near":635.07,"role":"UI"},
+  {"text":"the technology is not well developed","near":669.84,"role":"PM"},
+  {"text":"perhaps we ought to uh stick to uh to buttons","near":680.78,"role":"PM"},
+  {"text":"maybe we should have it for the whole thing","near":851.17,"role":"UI"},
+  {"text":"second most important aspect to users that the device should be technologically innovative","near":863.90,"role":"ME"}]}],
+ "roles_in_answer":["PM","UI","ME"],
+ "note":"The PM only proposed buttons in this span; the voice decision is in the next lines (used in the change_of_opinion item)."},
+
+{"type":"multi_turn","meeting":"ES2012d",
+ "question":"When the team looked at the final prototype, how did they deal with the problem of where people put the remote down? Who said what?",
+ "answer":"The Industrial Designer described a moulded shape with a volume scroll on the left and channel buttons on the right. The User Interface designer said the covers would be a rubbery material. The Project Manager asked how people will put it down, and the Industrial Designer said they could broaden it so it would stand. The Project Manager then said the basic concept was absolutely right.",
+ "self_contained":false,
+ "places":[{"meeting":"ES2012d","label":"prototype and standing","quotes":[
+  {"text":"on the left we've got the scroll for the volume","near":65.79,"role":"ID"},
+  {"text":"the covers will be that sort of rubbery material","near":120.82,"role":"UI"},
+  {"text":"how will people put these down I wonder","near":171.09,"role":"PM"},
+  {"text":"we could broaden the broaden it out a bit so it would stand like that","near":187.05,"role":"ID"},
+  {"text":"the basic concept i i is is absolutely bang on","near":247.52,"role":"PM"}]}],
+ "roles_in_answer":["ID","UI","PM"],
+ "note":"Check the PM is calling the concept 'absolutely bang on' (answer says absolutely right)."},
+
+{"type":"multi_place","meeting":"ES2012b",
+ "question":"What ideas did the team discuss for the remote's power source, and what did the Industrial Designer suggest at the end of the discussion?",
+ "answer":"The Industrial Designer first suggested a big energy source, such as a rechargeable battery or a battery dock. The Project Manager then proposed having no battery compartment and giving a new remote to anyone who runs the battery down. Later the Industrial Designer suggested a battery together with light-powered cells, like a calculator, that use the light when there is enough of it.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012b","label":"rechargeable battery or dock","quotes":[
+   {"text":"perhaps some sort of rechargeable battery or a battery dock you could place it in","near":1741.01,"role":"ID"}]},
+  {"meeting":"ES2012b","label":"no battery compartment","quotes":[
+   {"text":"not even having a battery compartment","near":1842.05,"role":"PM"},
+   {"text":"if anybody manages to run it down, we'll we'll give 'em a new one","near":1850.88,"role":"PM"}]},
+  {"meeting":"ES2012b","label":"battery plus light","quotes":[
+   {"text":"when there is light, they'll work off the light","near":1968.58,"role":"ID"}]}],
+ "roles_in_answer":["ID","PM"],
+ "note":"Three places: dock idea, PM sealed-battery idea, ID battery+light idea. The PM idea is a proposal only."},
+
+{"type":"multi_place","meeting":"ES2012c",
+ "question":"What ideas came up about renewing or placing the battery, and what did the Project Manager say about the battery at the end of the meeting?",
+ "answer":"The Marketing Expert asked about a cheaper power source that is renewed each year. The User Interface designer asked about putting the batteries in the cover, and the Project Manager said that adds a connection and so a sort of unreliability. At the end the Project Manager said they would go for a long-term battery source and guarantee it for five years.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012c","label":"annual renewal and battery in cover","quotes":[
+   {"text":"a cheaper b cheaper power source and then just have it annually renewed","near":1341.93,"role":"ME"},
+   {"text":"What if we included the batteries in the cover?","near":1410.10,"role":"UI"},
+   {"text":"you've immediately got a sort of unreliability","near":1423.17,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"final battery summary","quotes":[
+   {"text":"we will go for a a long term battery source","near":1971.52,"role":"PM"},
+   {"text":"we will guarantee it for for five years","near":1971.52,"role":"PM"}]}],
+ "roles_in_answer":["ME","UI","PM"],
+ "note":"Both quotes in the second place are in one long PM line."},
+
+{"type":"multi_place","meeting":"ES2012d",
+ "question":"How did the Project Manager describe the cost of the final design, and what did he say about the budget at the end?",
+ "answer":"The Project Manager said the voice sensor is expensive but stays, and that the double-curved case is expensive. He said the costings come in exactly on target at twelve point five, and that any slight compromise on cost is offset by the fashion idea. Later he said the design meets the requirement of being within budget, and at the end that the costs are within budget.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012d","label":"cost details","quotes":[
+   {"text":"the voice sensor is is expensive but we we made a a basic decision","near":361.14,"role":"PM"},
+   {"text":"the double curves but on the other hand","near":396.47,"role":"PM"},
+   {"text":"come in at exactly on target at twelve point five","near":434.79,"role":"PM"},
+   {"text":"we can argue that we we have uh come in on on budget","near":470.67,"role":"PM"}]},
+  {"meeting":"ES2012d","label":"requirements check","quotes":[
+   {"text":"it's it's it's within budget","near":784.41,"role":"PM"}]},
+  {"meeting":"ES2012d","label":"closing","quotes":[
+   {"text":"Are the costs within budget? Yes.","near":916.48,"role":"PM"}]}],
+ "roles_in_answer":["PM"],
+ "note":"The unit of the twelve point five figure is not said in this meeting; the answer gives only the number."},
+
+{"type":"decision_reason","meeting":"ES2012c",
+ "question":"Why did the team want the remote to have an interchangeable cover?",
+ "answer":"The Marketing Expert said fashions do not last long, and the Industrial Designer said the changeable covers fit that. The Industrial Designer also said covers keep people spending money without feeling cheated by a whole new product. At the end the Project Manager said the interchangeable case seems important to the concept, and that people could buy covers in supermarkets.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012c","label":"fashion changes","quotes":[
+   {"text":"But fashions do don't last very long","near":1305.61,"role":"ME"},
+   {"text":"that can kinda tie into our changing uh face things","near":1315.20,"role":"ID"}]},
+  {"meeting":"ES2012c","label":"covers keep spending","quotes":[
+   {"text":"you're sort of tricking 'em into continuing to spend their money on our products","near":1503.33,"role":"ID"},
+   {"text":"up to our marketing people to to ma to ma turn it into a a fashion item","near":1513.51,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"final summary","quotes":[
+   {"text":"interchangeable case seems to be um um important to the concept","near":2049.33,"role":"PM"},
+   {"text":"they can get them in the supermarket","near":2075.09,"role":"PM"}]}],
+ "roles_in_answer":["ME","ID","PM"],
+ "note":"The PM says 'seems to be important', not a formal vote; answer keeps that wording."},
+
+{"type":"decision_reason","meeting":"ES2012b",
+ "question":"Which buttons did the Project Manager say the remote needs at the end of the second meeting, and what data and reasoning led to that?",
+ "answer":"The Project Manager said the only buttons needed are channel control, volume control and on/off. The Marketing Expert had reported that fifty percent of users only use ten percent of the buttons. The Project Manager reasoned that things people need depend on frequency and relevance, and that channel and volume would appear to be essential.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2012b","label":"usage data","quotes":[
+   {"text":"fifty percent users only use ten percent of the buttons","near":576.25,"role":"ME"}]},
+  {"meeting":"ES2012b","label":"frequency and relevance","quotes":[
+   {"text":"it's a function of frequency and relevance","near":971.76,"role":"PM"},
+   {"text":"would appear to be essential","near":998.02,"role":"PM"}]},
+  {"meeting":"ES2012b","label":"summary","quotes":[
+   {"text":"the only buttons that I think we need are channel control, volume control and on off","near":2134.74,"role":"PM"}]}],
+ "roles_in_answer":["PM","ME"],
+ "note":"The PM states it as his view in the summary; the answer does not claim a vote."},
+
+{"type":"change_of_opinion","meeting":"ES2012c",
+ "question":"Did the team change its mind about using voice recognition during the third meeting? Who pushed for it?",
+ "answer":"Yes. The Project Manager first said the technology is not well developed and that perhaps they should stick to buttons. Later the User Interface designer said that if voice is used for part of it, it should be used for the whole thing, the Marketing Expert said users want technological innovation, and the Project Manager then said it will have voice recognition.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012c","label":"PM doubts","quotes":[
+   {"text":"the technology is not well developed","near":669.84,"role":"PM"},
+   {"text":"perhaps we ought to uh stick to uh to buttons","near":680.78,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"PM accepts voice","quotes":[
+   {"text":"maybe we should have it for the whole thing","near":851.17,"role":"UI"},
+   {"text":"second most important aspect to users that the device should be technologically innovative","near":863.90,"role":"ME"},
+   {"text":"it will have voice recognition","near":879.03,"role":"PM"}]}],
+ "roles_in_answer":["PM","UI","ME"],
+ "note":"PM said 'perhaps we ought to stick to buttons' (a suggestion) then 'it will have voice recognition'."},
+
+{"type":"change_of_opinion","meeting":"ES2012b",
+ "question":"How did the Project Manager's view on buttons change during the second meeting?",
+ "answer":"The Project Manager first wondered whether the remote could have no buttons at all if it used voice recognition. Later he said it could be dual function: voice recognition and still buttons. At the end he said the only buttons needed are channel control, volume control and on/off.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012b","label":"no buttons","quotes":[
+   {"text":"I wonder whether we could get the remote control with no buttons at all if we went for voice recognition","near":821.90,"role":"PM"}]},
+  {"meeting":"ES2012b","label":"dual function","quotes":[
+   {"text":"we could make it dual function voice recognition and still have buttons on it","near":1149.03,"role":"PM"}]},
+  {"meeting":"ES2012b","label":"final buttons","quotes":[
+   {"text":"the only buttons that I think we need are channel control, volume control and on off","near":2134.74,"role":"PM"}]}],
+ "roles_in_answer":["PM"],
+ "note":"Single speaker across three places; the first is a question ('I wonder whether')."},
+
+{"type":"disagreement","meeting":"ES2012c",
+ "question":"The User Interface designer wanted a slide control for volume. Who questioned this, and what did each person say about sliders and buttons?",
+ "answer":"The Project Manager said everybody uses pushbuttons because they are simple, cheap and reliable. The Industrial Designer replied that sliders are about the same cost. Later the Project Manager summed up as sliders for both volume and channel change, and the User Interface designer said she was thinking of a slider just for the volume.",
+ "self_contained":true,
+ "places":[
+  {"meeting":"ES2012c","label":"pushbutton cost","quotes":[
+   {"text":"the reason everybody uses pushbuttons is that they're they're si simple, cheap and reliable","near":1026.37,"role":"PM"},
+   {"text":"they're about the same cost really","near":1038.66,"role":"ID"}]},
+  {"meeting":"ES2012c","label":"slider for volume only","quotes":[
+   {"text":"looking at sliders for both a uh volume and channel change","near":1121.94,"role":"PM"},
+   {"text":"I was thinking kind of just for the volume","near":1129.59,"role":"UI"}]}],
+ "roles_in_answer":["PM","ID","UI"],
+ "note":"Mild disagreement: PM claim vs ID cost reply; then PM summary corrected by UI."},
+
+{"type":"disagreement","meeting":"ES2012a",
+ "question":"What objections did the Project Manager make to the Marketing Expert's ideas for a remote that looks different and has flat buttons?",
+ "answer":"The Marketing Expert wanted a remote that does not look like a remote control. The Project Manager asked if people might then not see it as a remote. The Marketing Expert also suggested flat buttons that push in, like a mouse button. The Project Manager said that in a darkened room people need to find the buttons easily.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012a","label":"does not look like a remote","quotes":[
+   {"text":"Something that looks looks doesn't look like remote control","near":600.95,"role":"ME"},
+   {"text":"do you think there's a risk if it doesn't look like remote control","near":616.08,"role":"PM"}]},
+  {"meeting":"ES2012a","label":"flat buttons","quotes":[
+   {"text":"you push into device you see, like a mouse button","near":689.65,"role":"ME"},
+   {"text":"find the button buttons easily","near":719.28,"role":"PM"}]}],
+ "roles_in_answer":["PM","ME"],
+ "note":"PM raises concerns as questions; the ME does not accept or refuse in these quotes. Answer says only that the PM objected."},
+
+{"type":"cross",
+ "question":"Across the team's meetings, how did the idea of lighting up the remote develop, and what was said about it at the end?",
+ "answer":"In the first meeting the Project Manager said he could not think of any remote that lights up, and the User Interface designer said it could be like a mobile phone. In the last discussion the Project Manager said illumination of the buttons is not needed because there are so few buttons, and that it would clobber the battery life.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012a","label":"lighting first raised","quotes":[
+   {"text":"I can't think of any re remote controls that I know of that actually light up at all","near":729.96,"role":"PM"},
+   {"text":"Like a like a mobile phone","near":752.71,"role":"UI"}]},
+  {"meeting":"ES2012c","label":"no illumination","quotes":[
+   {"text":"we've got so few buttons that it that actually makes that redundant","near":2107.72,"role":"PM"},
+   {"text":"that would clobber the battery life","near":2120.07,"role":"PM"}]}],
+ "roles_in_answer":["PM","UI"],
+ "note":"Quote in ES2012c is in a PM line at 2107.72; 'that would clobber the battery life' is in the PM line at 2120.07."},
+
+{"type":"cross",
+ "question":"Across the team's meetings, what did the Project Manager say about how long the battery lasts and what happens if it runs down?",
+ "answer":"In the second meeting the Project Manager suggested a battery that lasts five to ten years and a new remote for anyone who runs it down. In the third meeting he recalled a battery sealed for life and guaranteed for life, and at the end said they would guarantee a long-term battery for five years.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012b","label":"five to ten years","quotes":[
+   {"text":"know, five, ten years","near":1829.64,"role":"PM"},
+   {"text":"if anybody manages to run it down, we'll we'll give 'em a new one","near":1850.88,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"guaranteed for life","quotes":[
+   {"text":"if anybody does manage to run one down, we'll we'll give them another one","near":149.29,"role":"PM"},
+   {"text":"you know, for life, guaranteed for life","near":149.29,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"five year guarantee","quotes":[
+   {"text":"we will guarantee it for for five years","near":1971.52,"role":"PM"}]}],
+ "roles_in_answer":["PM"],
+ "note":"Note change from 'for life' to 'five years' within meeting three; PM only."},
+
+{"type":"cross",
+ "question":"Across the team's meetings, how did the Project Manager's position on voice recognition develop, up to its cost in the final design?",
+ "answer":"In the second meeting the Project Manager said he saw no reason not to go for voice recognition. In the third meeting he first suggested staying with buttons, then said it will have voice recognition. In the last meeting he said the voice sensor is expensive but was a basic decision seen as fundamental, so it stays.",
+ "self_contained":false,
+ "places":[
+  {"meeting":"ES2012b","label":"go for voice","quotes":[
+   {"text":"I don't see why we shouldn't go for voice recognition","near":2134.74,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"doubt","quotes":[
+   {"text":"perhaps we ought to uh stick to uh to buttons","near":680.78,"role":"PM"}]},
+  {"meeting":"ES2012c","label":"accepts","quotes":[
+   {"text":"it will have voice recognition","near":879.03,"role":"PM"}]},
+  {"meeting":"ES2012d","label":"cost","quotes":[
+   {"text":"the voice sensor is is expensive but we we made a a basic decision","near":361.14,"role":"PM"}]}],
+ "roles_in_answer":["PM"],
+ "note":"Four places across three meetings; PM only."},
+
+{"type":"unanswerable","meeting":"ES2012a","related_meeting":"ES2012a",
+ "question":"Which exact colours did the User Interface designer name for the changeable face-plates?",
+ "answer":null,"self_contained":false,
+ "absent":["turquoise","magenta","lavender"],
+ "note":"Face-plates and 'different colours' are discussed, but no colour is named."},
+
+{"type":"unanswerable","meeting":"ES2012b","related_meeting":"ES2012b",
+ "question":"What did the research report say about the price people would pay for a remote with speech recognition?",
+ "answer":null,"self_contained":true,
+ "absent":["rupees","yen","pence"],
+ "note":"Speech recognition and willingness to pay (younger people say they would) are discussed, but no price is given."},
+
+{"type":"unanswerable","meeting":"ES2012c","related_meeting":"ES2012c",
+ "question":"Which supermarket chain did the Project Manager say would sell the covers?",
+ "answer":null,"self_contained":true,
+ "absent":["Tesco","Walmart","Carrefour"],
+ "note":"The PM says supermarkets but 'I won't mention any names'."},
+
+{"type":"unanswerable","meeting":"ES2012d","related_meeting":"ES2012d",
+ "question":"What weight in grams did the Industrial Designer give for the prototype?",
+ "answer":null,"self_contained":false,
+ "absent":["grams","gram","kilogram"],
+ "note":"Prototype shape, material and cover are discussed but no weight."},
+
+{"type":"cross_unanswerable",
+ "question":"Across the team's meetings, which television brands did the team test the remote with?",
+ "answer":null,"self_contained":false,
+ "absent":["Samsung","Hitachi","Grundig"],
+ "note":"Televisions are discussed in general; no brand is named."}
+]

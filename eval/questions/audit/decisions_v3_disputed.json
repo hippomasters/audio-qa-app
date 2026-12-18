@@ -1,0 +1,1429 @@
+{
+ "own-multi_turn-001": {
+  "id": "own-multi_turn-001",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "One speaker explained an entropy score for words. What does the score show, and which words get low scores?",
+   "answer": "The score shows how much one word tells you about the next word. Words that occur with everything everywhere get very low scores. These are function words or very general nouns, which carry less information."
+  },
+  "new": {
+   "question": "In the initial explanation of the conditional entropy score, before the speaker corrected it for the current project, what did the score measure, and which words received very low scores?",
+   "answer": "The score measured how much one word tells you about the next word. Words that occur with many different words in many contexts received very low scores. Examples included function words and very general nouns, which tend to carry less information."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-001": {
+  "id": "own-multi_place-001",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_place EN2001b 'What file structures did the speakers suggest for '] needs 2-3 places (has 5)"
+  ]
+ },
+ "own-multi_place-002": {
+  "id": "own-multi_place-002",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the speakers plan to show several meetings in the display? Why did one speaker want the numbers for utterances to run over the whole corpus?",
+   "answer": "They planned to treat several meetings as one meeting and mark the start and end of each meeting with hard boundaries, for example in red. One speaker wanted numbering over the whole corpus because the IDs would have gaps otherwise. The speaker also said you may not want the same series each time."
+  },
+  "new": {
+   "question": "How did the speakers plan to show several meetings in the display? Why did one speaker want the numbers for utterances to run over the whole corpus?",
+   "answer": "They planned to treat several meetings as one meeting and mark the start and end of each with hard boundaries, possibly in red. One speaker favored corpus-wide utterance numbering to avoid gaps in the IDs and repeated scans of the utterance list. Unique IDs would also let users select different combinations of meetings without ID conflicts."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-003": {
+  "id": "own-multi_place-003",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What deadlines did the group set for titles and abstracts? What must people say in the abstract, and where must they send it?",
+   "answer": "Titles are due on Monday the seventh. Abstracts are due on Monday the fourteenth. In the abstract, people must mention any technology they plan to use. The call goes out from the shared PGC account, so replies go to that account and any of them can open it."
+  },
+  "new": {
+   "question": "What deadlines did the group set for titles and abstracts? What must people say in the abstract, and where must they send it?",
+   "answer": "Titles are due on Monday the seventh, and abstracts are due on Monday the fourteenth. People must mention any technology they intend to use in their abstracts. Submissions should go to the shared PGC at ling email account. The call will be sent from PGC so that replies reach the account and any of the organisers can access them."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-001": {
+  "id": "own-decision_reason-001",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[decision_reason EN2003a 'Did the speakers decide to restrict the invitation'] places closer than 60 s ([1236.74, 1279.24] and [1324.18, 1351.36])"
+  ]
+ },
+ "own-decision_reason-002": {
+  "id": "own-decision_reason-002",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The annotators decided to take out some phrases that modify words like 'nebulae'. What rule did they find, and what did they decide?",
+   "answer": "One speaker found a rule: do not include modifiers of regions or systems. That speaker had used the rule only some of the time. They decided to take those marks out."
+  },
+  "new": {
+   "question": "What annotation rule was found about modifiers of regions or systems, and what was decided about spectral features modifying words like 'nebulae'?",
+   "answer": "The rule was not to include modifiers of regions or systems. It had been applied inconsistently. The decision was to remove annotations of spectral features modifying nebulae."
+  },
+  "wording_changed": true
+ },
+ "own-change_of_opinion-001": {
+  "id": "own-change_of_opinion-001",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[change_of_opinion EN2006a \"How did the discussion about whether to mark 'nebu\"] needs 2-3 places (has 5)"
+  ]
+ },
+ "own-change_of_opinion-002": {
+  "id": "own-change_of_opinion-002",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[change_of_opinion EN2001d 'One speaker initially considered dropping the idea'] places closer than 60 s ([801.22, 821.04] and [844.38, 897.41])"
+  ]
+ },
+ "own-disagreement-001": {
+  "id": "own-disagreement-001",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The annotators disagreed about marking 'damped Lyman alpha data' and also about 'neutral hydrogen Gunn-Petersen absorption'. What was the disagreement in each case?",
+   "answer": "For the 'data' phrase, one speaker did not think it counts, while another would mark it because the data is a spectrum. For the Gunn-Peterson phrase, one speaker said it marks a kind of spectral feature, and another said it is a process."
+  },
+  "new": {
+   "question": "What were the opposing views about marking 'damped Lyman alpha data' and 'neutral hydrogen Gunn-Petersen absorption' as spectral features?",
+   "answer": "For 'damped Lyman alpha data', one speaker thought 'damped Lyman alpha' was merely a modifier of 'data' and should not count. Another tentatively favored marking it because a region of the spectrum was being used as data. For 'neutral hydrogen Gunn-Petersen absorption', one speaker argued that it described a kind of spectral feature, while another regarded it as a process."
+  },
+  "wording_changed": true
+ },
+ "own-cross-001": {
+  "id": "own-cross-001",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Where did the speakers want to combine different importance measures: in the data files or in the program?",
+   "answer": "In the first meeting a speaker did not want to combine the two scores in the XML file but in the software, so they can try different weightings. In the later meeting speakers said it should be done in the program because they will want to change it, and that the summariser is the ideal place."
+  },
+  "new": {
+   "question": "In EN2001b and EN2001d, where did speakers propose combining the importance measures, and why?",
+   "answer": "In EN2001b, a speaker proposed combining the two scores in software rather than in the XML file so they could experiment with different weightings. In EN2001d, one speaker recommended doing it in the program because they would probably want to change the combination, and another identified the summariser as the ideal place."
+  },
+  "wording_changed": true
+ },
+ "own-cross-002": {
+  "id": "own-cross-002",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did the speakers say about checking how good their importance measures are?",
+   "answer": "In one meeting a speaker said they have no useful way to evaluate automatically what is good or bad, so they must look at results with different settings. In the other meeting a speaker said they need an evaluation method, because without one they cannot improve the measure."
+  },
+  "new": {
+   "question": "What difficulties did speakers describe in evaluating their importance measures, and how did they suggest checking and improving them?",
+   "answer": "In one meeting, a speaker said there was no useful automatic way to judge results and suggested trying different weightings and inspecting the results. In the other meeting, a speaker said they could not improve their measure without evaluation and might have to tag some data. Speakers also discussed displaying the measures separately so they could compare results and fine-tune the measures."
+  },
+  "wording_changed": true
+ },
+ "own-cross-003": {
+  "id": "own-cross-003",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did speakers say about being away or busy with other work when they planned their schedule?",
+   "answer": "In one meeting a speaker said they go away for two weeks on the fourth of April, and another would be away until Easter, so only the week after Easter was left to work together. In another meeting one speaker said most of their current work would be done by the week before the presentation, and another said they would only start other projects then."
+  },
+  "new": {
+   "question": "In EN2003a, how did the speakers' travel plans affect when they could organise the conference together, and in EN2001d, what contrasting workloads did speakers expect in the week before the presentation?",
+   "answer": "In EN2003a, one speaker was leaving for two weeks on April 4, and another expected to be away probably until Easter. The latter identified the week directly after Easter as the window between their return and the other's departure for getting work done together. In EN2001d, one speaker expected to be finished with most current work, including the dissertation and DIL, by the week before the presentation. Another expected to be just starting the SNLP and DM projects then."
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-004": {
+  "id": "own-unanswerable-004",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What agreement score did the two annotators reach in the end?",
+   "answer": null
+  },
+  "new": {
+   "question": "What was the final agreement score between the two sets of annotations?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-005": {
+  "id": "own-multi_turn-005",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Which buttons did the Marketing Expert say a remote for games and interactive television needs?",
+   "answer": "The Marketing Expert said gaming is getting popular with television, and a normal remote is poor for games. They said a game remote needs big buttons for up, down, left, right and shoot. It also needs buttons to change the camera angle in interactive television."
+  },
+  "new": {
+   "question": "Which buttons did the Marketing Expert say a remote for games and interactive television needs?",
+   "answer": "The Marketing Expert said gaming was becoming popular with television and recalled that the cable remote they had used was not good for playing games. The Marketing Expert suggested big buttons for up, down, left, right and shoot, plus buttons to change camera angles in interactive television."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-007": {
+  "id": "own-multi_turn-007",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "kept_r1"
+ },
+ "own-multi_place-004": {
+  "id": "own-multi_place-004",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "kept_r1"
+ },
+ "own-multi_place-005": {
+  "id": "own-multi_place-005",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Industrial Designer said the case could be plastic, rubber, titanium or wood. Which material did the designers prefer, and what kind of rubber was it?",
+   "answer": "The User Interface Designer said they wanted to go for rubber, and the Marketing Expert also preferred rubber. Later the Industrial Designer said the rubber is the stress ball type, not normal rubber."
+  },
+  "new": {
+   "question": "The Industrial Designer said the case could be plastic, rubber, titanium or wood. Which material did the User Interface Designer and the Marketing Expert prefer, and how did the Industrial Designer later describe that material?",
+   "answer": "The User Interface Designer and the Marketing Expert both preferred rubber. The Industrial Designer later described it as the kind of material used in stress balls, not just normal rubber."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-003": {
+  "id": "own-decision_reason-003",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Project Manager asked if a kinetic battery like in a watch could power the remote. Why did the team lean away from it, and what did they name instead?",
+   "answer": "The Project Manager worried that a watch battery needs little power and may not be enough. The Industrial Designer did not think kinetic would work and said to use conventional batteries. Later the Project Manager said they would use standard parts, for example a lithium ion battery."
+  },
+  "new": {
+   "question": "The Project Manager asked if a kinetic battery like in a watch could power the remote. Why did the team lean away from it, and what did they name instead?",
+   "answer": "The Project Manager questioned whether a kinetic battery could supply enough power, since a watch needs little power. The User Interface Designer also pointed out that a watch moves around much more. The Industrial Designer doubted kinetic power would suffice and suggested conventional batteries instead. The Project Manager later mentioned a lithium ion battery as an example of a standard component they expected to use."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-004": {
+  "id": "own-decision_reason-004",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[decision_reason ES2003d 'The design was four Euros over budget. Why did the'] needs 2-3 places (has 4)"
+  ]
+ },
+ "own-change_of_opinion-003": {
+  "id": "own-change_of_opinion-003",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[change_of_opinion ES2003b 'A designer said their presentation was already sli'] places closer than 60 s ([1418.54, 1457.91] and [1489.5, 1525.83])"
+  ]
+ },
+ "own-change_of_opinion-004": {
+  "id": "own-change_of_opinion-004",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The LCD took about half of the cost. What did the Project Manager first say about dropping it, and what did they say later about keeping it?",
+   "answer": "The Project Manager first said one way to cut the cost was to ditch the LCD. Later they said that removing it would save a fair amount. The User Interface Designer said that without the LCD there was no point to the meetings. The Project Manager then said the general opinion was to keep the LCD despite the cost."
+  },
+  "new": {
+   "question": "The LCD took about half of the cost. What did the Project Manager first say about dropping it, and what did they say later about keeping it?",
+   "answer": "The Project Manager first said that dropping the LCD was one way to cut costs. Later, the Project Manager again mentioned the possibility of saving money by removing it. The User Interface Designer said that without the LCD there was no point to the meetings. The Project Manager then said the general opinion seemed to be to keep the LCD despite its cost because it distinguished their remote from others."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-004": {
+  "id": "own-disagreement-004",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Project Manager said a solid plastic case might put the LCD in a bad place for both hands. Later, someone asked to drop the curves. How did the two designers answer?",
+   "answer": "The Marketing Expert asked if they could drop the curves and focus on the menu. The Industrial Designer said the curve is needed for the joystick. The User Interface Designer said only the curve up near the joystick is really needed, and the LCD could be without curves."
+  },
+  "new": {
+   "question": "The Project Manager said a solid plastic case might mean compromising between the ideal LCD positions for left- and right-handed users. Later, someone suggested dropping the curves. How did the two designers respond?",
+   "answer": "The Marketing Expert asked if they could drop the curves and focus on the menu. The Industrial Designer said the curve was needed for the joystick. The User Interface Designer said only the curve near the joystick was really needed and the LCD could be made without curves."
+  },
+  "wording_changed": true
+ },
+ "own-cross-004": {
+  "id": "own-cross-004",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "A designer said a remote could have one macro, for example the DVD play button also turns on the TV. Did the team keep this idea later?",
+   "answer": "In the first meeting the User Interface Designer gave the DVD play example, and the Project Manager called it a good strong idea. In a later meeting the Project Manager said that with a TV-only remote the macro function may not be required and might not be worth pursuing. They said anyone could disagree."
+  },
+  "new": {
+   "question": "The User Interface Designer suggested a macro that would turn on the TV when someone pressed DVD play. How did the Project Manager respond initially, and what happened to that idea in the next meeting?",
+   "answer": "The Project Manager initially called the User Interface Designer's DVD play example a good strong idea. In the next meeting, the Project Manager said macros might not be worth pursuing for a TV-only remote and invited disagreement. The Project Manager later confirmed that the design had to remain TV-only for now, ruling out that particular cross-device example without explicitly rejecting all macros."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-009": {
+  "id": "own-multi_turn-009",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the team move from the idea of one remote for many devices to a simple TV remote, and what worry did the Marketing Expert raise?",
+   "answer": "The Project Manager proposed a back-up plan: a really good remote for the TV only, because it must be cheap to make. The User Interface Designer agreed to focus on a good TV remote. The Marketing Expert then asked what would make people want to buy it, and the User Interface Designer suggested finding a niche market."
+  },
+  "new": {
+   "question": "How did the team move from the idea of one remote for many devices to a simple TV remote, and what worry did the Marketing Expert raise?",
+   "answer": "The User Interface Designer initially wanted the remote to control the TV and connected devices such as DVD players. The Project Manager proposed a good TV-only remote as a backup because the multi-device design might be expensive and production costs had to stay low. The User Interface Designer suggested concentrating on a comfortable, simple-to-use TV remote. The Marketing Expert questioned what would make people want to buy it, and the User Interface Designer suggested targeting a niche market."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-010": {
+  "id": "own-multi_turn-010",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_turn ES2007b 'Who suggested Bluetooth instead of infra-red for t'] multi_turn needs exactly 1 place"
+  ]
+ },
+ "own-multi_turn-011": {
+  "id": "own-multi_turn-011",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the team get from the Marketing Expert's Bluetooth idea to the kinetic energy idea, and what did each person say?",
+   "answer": "The Marketing Expert said a Bluetooth remote would sell because it is new. The Project Manager said the remote is only for a television and no television has Bluetooth. The Industrial Designer then suggested kinetic energy, which is used in watches but not in remotes. The Project Manager said this fits well with the rubber case."
+  },
+  "new": {
+   "question": "How did the team move from the Marketing Expert's Bluetooth proposal to kinetic power, and how did the four participants contribute to that discussion?",
+   "answer": "The Marketing Expert thought Bluetooth would attract buyers because it was fashionable, but the Project Manager said the remote was only for a television and that no television supported Bluetooth. The Marketing Expert clarified that any new feature, even something involving the battery, could work. The Industrial Designer suggested kinetic power, noting that it was used in watches but that the Industrial Designer had not seen it in remotes. The Project Manager suggested that throwing the rubber remote could charge it, and the User Interface Designer proposed generating energy by squeezing it."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-012": {
+  "id": "own-multi_turn-012",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_turn ES2007d 'How did the team talk about left-handed and right-'] multi_turn needs exactly 1 place"
+  ]
+ },
+ "own-multi_place-008": {
+  "id": "own-multi_place-008",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did the Marketing Expert say about repetitive strain injury from the remote, and how did the Project Manager sum up the plan for the remote afterwards?",
+   "answer": "The Marketing Expert said people who change channels too often may hurt their wrist with repetitive strain injury. Later the Project Manager said the team had decided on a basic TV remote that must be safe to use, look cool and be cheap."
+  },
+  "new": {
+   "question": "What did the Marketing Expert say about repetitive strain injury from the remote, and how did the Project Manager sum up the plan for the remote afterwards?",
+   "answer": "The Marketing Expert raised the possibility that repeatedly changing channels could cause wrist pain from repetitive strain injury, but then expressed doubt about it. The Project Manager later said the team had decided on a basic TV remote that must be safe to use, look cool and be cheap."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-005": {
+  "id": "own-decision_reason-005",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Why did the team decide to use a rubber case?",
+   "answer": "The Industrial Designer said rubber does not break as easily. The Project Manager said the team had decided on a rubber case, and later said it could be sold as anti-RSI."
+  },
+  "new": {
+   "question": "Why did the team decide to use a rubber case?",
+   "answer": "The Project Manager suggested rubber in response to concerns about repetitive strain injury (RSI). The Industrial Designer suggested that rubber might also be less likely to break. The Project Manager said the team had decided on a rubber case and later suggested marketing the remote as anti-RSI."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-006": {
+  "id": "own-decision_reason-006",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[decision_reason ES2007c 'Did the team choose the advanced chip on print, an'] places closer than 60 s ([603.77, 639.34] and [692.34, 732.86])"
+  ]
+ },
+ "own-disagreement-006": {
+  "id": "own-disagreement-006",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What worries did team members have about fruit shapes and a very colourful remote, and how did the Marketing Expert answer?",
+   "answer": "The Project Manager was not sure about buttons shaped like fruit, and the User Interface Designer said the team does not have to follow every trend. Later the User Interface Designer worried about a gimmicky remote next to normal ones. The Marketing Expert said many people want something funky and cool, and that kids and parents would like it."
+  },
+  "new": {
+   "question": "What worries did team members have about fruit shapes and a very colourful remote, and how did the Marketing Expert answer?",
+   "answer": "The Project Manager was unsure about fruit-shaped buttons, and the User Interface Designer said they did not have to follow every trend. The Marketing Expert suggested fruity colours instead. Later, the User Interface Designer worried that a colourful, gimmicky remote might lose out to ordinary ones in shops. The Marketing Expert said many people wanted something funky and cool, children would ask for it, and parents would appreciate its durability."
+  },
+  "wording_changed": true
+ },
+ "own-cross-008": {
+  "id": "own-cross-008",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, how did the idea of a lock on the remote develop up to the prototype?",
+   "answer": "In the first meeting the Marketing Expert suggested a lid or a lock so buttons are not pressed by accident. In the second meeting the User Interface Designer said a lock was a new idea. In the third meeting the User Interface Designer said a rubber case means the lock must be a button. In the last meeting the prototype had a big blue lock button."
+  },
+  "new": {
+   "question": "Across the team's meetings, how did the idea of a lock on the remote develop up to the prototype?",
+   "answer": "In the first meeting, the Marketing Expert suggested a lid to prevent accidental presses, the Project Manager suggested a phone-style lock, and the User Interface Designer said a lock could replace the lid. In the second meeting, the User Interface Designer said a lock seemed novel for remotes, and the Project Manager supported it if simple to implement. In the third meeting, the User Interface Designer said the rubber case ruled out a cover, so a lock would need a button, but the Project Manager still considered its feasibility uncertain. The final prototype had a big blue lock button marked L."
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-009": {
+  "id": "own-unanswerable-009",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Which TV brands did the team say the new remote must work with?",
+   "answer": null
+  },
+  "new": {
+   "question": "Which specific TV brands did the team explicitly name as ones the new remote must work with?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-010": {
+  "id": "own-unanswerable-010",
+  "type": "unanswerable",
+  "reviewer_1": "accept",
+  "reviewer_2": "reject",
+  "decision": "kept_r1"
+ },
+ "own-multi_turn-013": {
+  "id": "own-multi_turn-013",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "In the exercise where each person drew a favourite animal, which animal did each person draw, and why?",
+   "answer": "The Marketing Expert drew a fish. The Industrial Designer drew a cat, because cats are independent. The User Interface designer drew a badger, because badgers are grumpy and nocturnal. The Project Manager drew a giraffe."
+  },
+  "new": {
+   "question": "In the exercise where each person drew a favourite animal, which animal did each person draw, and why?",
+   "answer": "The Marketing Expert drew fish, liking their water-vascular system, habitat and sometimes pretty appearance. The Industrial Designer drew a cat because cats are independent and know what they want. The User Interface Designer drew a badger because badgers are grumpy and nocturnal. The Project Manager drew a giraffe because of its unusual, distinctive appearance."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-014": {
+  "id": "own-multi_turn-014",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What new product requirements did the Project Manager give, and how did the Project Manager explain teletext?",
+   "answer": "The Project Manager said the team tries not to over-complicate the remote and that it is not multi-functional. The remote must show the company colour and slogan. The Project Manager said teletext is becoming out-dated because of the Internet. The company colour is part of the logo."
+  },
+  "new": {
+   "question": "What new product requirements did the Project Manager give, and how did the Project Manager explain teletext?",
+   "answer": "The Project Manager said the remote must be TV-only, with no DVD, TiVo or stereo functions, to avoid overcomplicating it. It must include the company colour and slogan, and the colour is part of the logo. The Project Manager described teletext as a channel displaying news, weather and sports in plain text across the whole screen. It was becoming outdated because of the Internet and the availability of 24-hour news channels."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-010": {
+  "id": "own-multi_place-010",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What ideas did the team have for finding a lost remote control, for example under a couch?",
+   "answer": "The Project Manager remembered a rival remote that beeps when a button on the television is pressed, and said it could be included if it fits the price. The Industrial Designer suggested a charger base with a button that makes the remote beep. The Project Manager said speech recognition could be part of the lost and found device, for example with a phrase like find remote. These are ideas, not decisions."
+  },
+  "new": {
+   "question": "What ideas did the team have for finding a lost remote control, for example under a couch?",
+   "answer": "The Project Manager recalled a rival remote that beeps when a button on the television is pressed and said they could include that feature if it fit their price. The Industrial Designer suggested a charging base with a button that makes the remote beep. The User Interface Designer suggested saying \u201cwhere are you\u201d to make it beep, and the Project Manager suggested speech recognition with phrases like \u201cfind remote\u201d or \u201clocate remote.\u201d These were proposals, not final decisions."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-012": {
+  "id": "own-multi_place-012",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did the team say about the whiteboard, the digital pens and the microphones they wore during the project?",
+   "answer": "The User Interface designer said they had no whiteboard. The Marketing Expert said the digital pens were pretty cool. The Industrial Designer liked the use of laptops and made a joke about the dual microphones everyone wears."
+  },
+  "new": {
+   "question": "What did the team say about the whiteboard, the digital pens and the microphones they wore during the project?",
+   "answer": "The User Interface Designer said they had no whiteboard, and the Industrial Designer said it didn't work. The Marketing Expert thought the digital pens were cool and fun but was unsure what to do with them. The Project Manager said the pens were fine, and the Industrial Designer appreciated them. The Industrial Designer jokingly described the dual microphones everyone wore as \u201csexy.\u201d"
+  },
+  "wording_changed": true
+ },
+ "own-change_of_opinion-007": {
+  "id": "own-change_of_opinion-007",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Marketing Expert first said voice recognition might be too hard. What did the Marketing Expert say later, after the story about a key finder that needs a whistle?",
+   "answer": "At first the Marketing Expert said voice recognition would be too hard but could be done, and called higher technology a growing trend. Later the Marketing Expert said a voice phrase was strangely attractive as high-tech. After the story of the irritating whistle key finder, the Marketing Expert said voice activation might not be good."
+  },
+  "new": {
+   "question": "The Marketing Expert first said voice recognition might be too hard. What did the Marketing Expert say later, after the story about a key finder that needs a whistle?",
+   "answer": "The Marketing Expert initially thought voice recognition might be too hard but said it was possible and described more advanced technology as a growing trend. When the Industrial Designer suggested the code phrase 'remote missing,' the Marketing Expert found the idea strangely attractive because it seemed so high-tech. After the key-finder story, the Marketing Expert said that maybe voice activation would not be a good idea."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-007": {
+  "id": "own-disagreement-007",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[disagreement ES2010d 'Did the team agree about whether people would buy '] needs 2-3 places (has 1)"
+  ]
+ },
+ "own-cross-012": {
+  "id": "own-cross-012",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the team plan to use the company colour on the remote, and what did the prototype show?",
+   "answer": "The Project Manager said the team could have the logo in yellow, or a yellow light for the keys. In the prototype, the whole remote lights up yellow if any button is pressed, and a bright yellow logo is at the bottom."
+  },
+  "new": {
+   "question": "How did the team's ideas for incorporating the company colour into the remote develop, and what design was described during the prototype presentation?",
+   "answer": "The Project Manager suggested a yellow logo or yellow key lighting. The User Interface Designer proposed a yellow strip at the bottom with the R_R_ logo, while the Project Manager also suggested putting the logo on a button. The Marketing Expert proposed blue buttons that would illuminate yellow, an idea the Project Manager liked. At the prototype presentation, the User Interface Designer described a bright yellow R_R_ logo at the bottom and yellow lighting that would illuminate the whole remote when any button was pressed."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-018": {
+  "id": "own-multi_turn-018",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Who raised problems with a remote that has no buttons and works by voice (for example, saying 'BBC one'), and how did the group answer them?",
+   "answer": "The Industrial Designer worried that many people do not want to learn a new remote. The Project Manager said the user could just lift it and say a channel. The Project Manager then saw a technical problem: someone on the television could say a channel name and change it. The Marketing Expert later suggested an activation word."
+  },
+  "new": {
+   "question": "Who raised concerns about learning to use a buttonless voice-controlled remote and about television sound triggering it, and what responses were suggested?",
+   "answer": "The Industrial Designer worried that removing familiar controls would be a big change for people reluctant to learn a new remote. The Project Manager replied that users could simply lift it and say a channel name. The Project Manager then warned that television speech might change the channel accidentally and suggested an activation button or detecting when the remote was lifted. The Marketing Expert later suggested addressing the remote before giving a command."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-020": {
+  "id": "own-multi_turn-020",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "When the team looked at the final prototype, how did they deal with the problem of where people put the remote down? Who said what?",
+   "answer": "The Industrial Designer described a moulded shape with a volume scroll on the left and channel buttons on the right. The User Interface designer said the covers would be a rubbery material. The Project Manager asked how people will put it down, and the Industrial Designer said they could broaden it so it would stand. The Project Manager then said the basic concept was absolutely right."
+  },
+  "new": {
+   "question": "When reviewing the prototype, what did the Project Manager and Industrial Designer say about how people would put the remote down and how it could stand upright?",
+   "answer": "The Project Manager asked how people would put the remote down and said they had imagined people placing it vertically. The Industrial Designer suggested broadening it so it could stand, and the Project Manager said the base could be made a little bigger. The Industrial Designer also suggested lengthening it and flattening the end, and later said the final product would stand up. The Project Manager regarded these as minor details and praised the basic concept."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-013": {
+  "id": "own-multi_place-013",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_place ES2012b \"What ideas did the team discuss for the remote's p\"] places closer than 60 s ([1741.01, 1781.69] and [1810.16, 1883.84])"
+  ]
+ },
+ "own-change_of_opinion-009": {
+  "id": "own-change_of_opinion-009",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "fix quote is not inside the named segment"
+  ]
+ },
+ "own-disagreement-009": {
+  "id": "own-disagreement-009",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[disagreement ES2012c 'When the User Interface Designer proposed a slider'] places closer than 60 s ([1004.81, 1086.79] and [1088.64, 1135.6])"
+  ]
+ },
+ "own-disagreement-010": {
+  "id": "own-disagreement-010",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What objections did the Project Manager make to the Marketing Expert's ideas for a remote that looks different and has flat buttons?",
+   "answer": "The Marketing Expert wanted a remote that does not look like a remote control. The Project Manager asked if people might then not see it as a remote. The Marketing Expert also suggested flat buttons that push in, like a mouse button. The Project Manager said that in a darkened room people need to find the buttons easily."
+  },
+  "new": {
+   "question": "What objections did the Project Manager make to the Marketing Expert's ideas for a remote that looks different and has flat buttons?",
+   "answer": "The Marketing Expert wanted a remote that does not look like a remote control. The Project Manager asked if people might then not see it as a remote. The Marketing Expert also suggested flat buttons that push in, like a mouse button. The Project Manager said that in a darkened room people need to find the buttons easily."
+  },
+  "wording_changed": false
+ },
+ "own-cross-014": {
+  "id": "own-cross-014",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, what did the Project Manager say about how long the battery lasts and what happens if it runs down?",
+   "answer": "In the second meeting the Project Manager suggested a battery that lasts five to ten years and a new remote for anyone who runs it down. In the third meeting they recalled a battery sealed for life and guaranteed for life, and at the end said they would guarantee a long-term battery for five years."
+  },
+  "new": {
+   "question": "Across the team's meetings, what did the Project Manager say about how long the battery lasts and what happens if it runs down?",
+   "answer": "In the second meeting, the Project Manager suggested a disposable remote with a battery lasting five to ten years under typical use and offered a replacement if it ran down. In the third meeting, the Project Manager recalled the idea of a battery sealed and guaranteed for the life of the product, with a replacement if it ran down. Near the end, the Project Manager described a target of roughly five to ten years for most users but a guarantee of five years."
+  },
+  "wording_changed": true
+ },
+ "own-cross-015": {
+  "id": "own-cross-015",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, how did the Project Manager's position on voice recognition develop, up to its cost in the final design?",
+   "answer": "In the second meeting the Project Manager said they saw no reason not to go for voice recognition. In the third meeting they first suggested staying with buttons, then said it will have voice recognition. In the last meeting they said the voice sensor is expensive but was a basic decision seen as fundamental, so it stays."
+  },
+  "new": {
+   "question": "Across the ES2012 team's second, third and final meetings, how did the Project Manager's position on including voice recognition evolve, and how did the Project Manager respond to the voice sensor's expense in the final design?",
+   "answer": "In the second meeting the Project Manager said they saw no reason not to go for voice recognition. In the third meeting they first suggested staying with buttons, then said it will have voice recognition. In the last meeting they said the voice sensor is expensive but was a basic decision seen as fundamental, so it stays."
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-018": {
+  "id": "own-unanswerable-018",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did the research report say about the price people would pay for a remote with speech recognition?",
+   "answer": null
+  },
+  "new": {
+   "question": "According to the research report, exactly how much extra money were younger people willing to pay for a remote with speech recognition?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-022": {
+  "id": "own-multi_turn-022",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "A focus group of one hundred people was asked about remote controls. What did it say about how remote controls look, how much people pay, and losing the remote control?",
+   "answer": "The Marketing Expert said 75 percent of users find most remote controls ugly. 80 percent would spend more money if a remote control looked fancy. About 50 percent said the remote control gets lost in the room."
+  },
+  "new": {
+   "question": "A focus group of one hundred people was asked about remote controls. What percentages of users found most remote controls ugly, would pay more for a fancy-looking remote control, and reported frequently losing the remote control in the room?",
+   "answer": "The Marketing Expert reported that 75 percent of users found most remote controls ugly. Eighty percent would spend more money on a fancy-looking remote control. Fifty percent reported that the remote control often got lost in the room."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-023": {
+  "id": "own-multi_turn-023",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "kept_r1"
+ },
+ "own-multi_place-017": {
+  "id": "own-multi_place-017",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Which age group said it would pay more for speech recognition? Did the Marketing Expert want a remote control with speech only?",
+   "answer": "The Marketing Expert said 90 percent of the fifteen to twenty five year olds would pay more. The Marketing Expert thought speech only would not work so well and wanted both options."
+  },
+  "new": {
+   "question": "Which age group had the highest percentage of people who said they would pay more for speech recognition in a remote control, and what was that percentage? Did the Marketing Expert want a remote control operated by speech alone?",
+   "answer": "The Marketing Expert reported that 90 percent of 15- to 25-year-olds said they would pay more, the highest percentage among the age groups. The Marketing Expert thought speech alone would not work so well and preferred both speech and buttons."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-011": {
+  "id": "own-decision_reason-011",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[decision_reason IS1000b 'The team talked about a remote control that is mor'] places closer than 60 s ([2075.51, 2106.62] and [2151.04, 2159.2])"
+  ]
+ },
+ "own-change_of_opinion-011": {
+  "id": "own-change_of_opinion-011",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "One speaker doubted speech recognition at first. Later the speaker liked one use of it. What was that use?",
+   "answer": "The Marketing Expert first said LCD screens and speech recognition were not worth the extra expense and effort. Later the Marketing Expert said speech recognition for channel names such as BBC is a good idea."
+  },
+  "new": {
+   "question": "One speaker doubted speech recognition at first. Later the speaker liked one use of it. What was that use?",
+   "answer": "The Marketing Expert first said LCD screens and speech recognition were not worth the extra expense and effort. Later the Marketing Expert said speech recognition for channel names such as BBC is a good idea."
+  },
+  "wording_changed": false
+ },
+ "own-change_of_opinion-012": {
+  "id": "own-change_of_opinion-012",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Project Manager worried about changeable covers for the remote control. Later the Project Manager spoke about them in a different way. What did the Project Manager say?",
+   "answer": "First the Project Manager said the superiors might not be glad, because a new line of supplies would be complicated. Later the Project Manager said the team could give the remote control a normal cheap plastic case with changeable covers to fancy it up."
+  },
+  "new": {
+   "question": "What concern did the Project Manager initially raise about changeable covers for the remote control, and what design did the Project Manager later suggest for the case and covers?",
+   "answer": "The Project Manager initially worried that the superiors might not welcome changeable covers because introducing a new line of supplies would be organisationally complicated. Later, the Project Manager suggested using a normal, cheap plastic case with changeable covers to fancy it up."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-011": {
+  "id": "own-disagreement-011",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Can a cheap remote control have more functions than a normal one? What did the Marketing Expert and the Industrial Designer say?",
+   "answer": "The Marketing Expert said the product is a cheap-end remote control and the team cannot beat modern functionality. The Industrial Designer said the price of a chip is very cheap and was okay with a kind of universal remote control. The two speakers gave different views."
+  },
+  "new": {
+   "question": "How did the Marketing Expert and the Industrial Designer initially differ on whether their low-cost remote could offer extra functions?",
+   "answer": "The Marketing Expert said their low-cost remote could not beat modern functionality and that a universal remote was beyond their price range. The Industrial Designer thought inexpensive chips would allow them to add new features within the \u20ac12.50 budget and was willing to design a kind of universal remote."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-012": {
+  "id": "own-disagreement-012",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Was the display on the remote control kept? What did the Industrial Designer and the Marketing Expert say about it near the end?",
+   "answer": "The Industrial Designer said the team really wants an LCD display, or they would not get the market. The Marketing Expert said that for the price the display looks too costly and there is no way to fit it in. They gave different views."
+  },
+  "new": {
+   "question": "Was the display on the remote control kept? What did the Industrial Designer and the Marketing Expert say about it near the end?",
+   "answer": "No, the LCD display was dropped. The Industrial Designer argued that the display was needed to win the market. The Marketing Expert also wanted the display but said it appeared unaffordable within the budget."
+  },
+  "wording_changed": true
+ },
+ "own-cross-018": {
+  "id": "own-cross-018",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Where did the idea of changeable covers come from, and why did one speaker later say covers are a good idea?",
+   "answer": "The Marketing Expert said many mobile phones have changeable covers. In a later meeting the Marketing Expert said covers fit the company idea of fashion in electronics, and people can put on a new cover when a trend goes out of fashion."
+  },
+  "new": {
+   "question": "In IS1000c, what inspired the Marketing Expert's suggestion of changeable covers for the remote, and in IS1000d, how did the Marketing Expert explain their connection to the company's fashion philosophy?",
+   "answer": "The Marketing Expert drew inspiration from the changeable covers available on many mobile phones. In the later meeting, the Marketing Expert said that interchangeable covers fit the company's philosophy of bringing fashion into electronics because people could put on a new cover when a trend went out of fashion."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-027": {
+  "id": "own-multi_turn-027",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the team discuss giving the remote control more colours? What did each person propose?",
+   "answer": "The Marketing Expert asked if it could come in several colours. The User Interface Designer would make the LCD backlight in different colours, and the Industrial Designer proposed that users who want more colours pay more. The Marketing Expert thought people would be ready to pay more for that, and the Project Manager said that if it is a selling point, maybe it should be in the base version."
+  },
+  "new": {
+   "question": "During the interface presentation, what did each team member suggest about offering different colours for the remote control and whether customers should pay extra?",
+   "answer": "The Marketing Expert asked about offering several colours and thought customers who wanted a pink remote would pay extra. The User Interface Designer suggested different LCD backlight colours and paint that changes colour with the surroundings or temperature. The Industrial Designer suggested charging an extra two euros for more colour options. The Project Manager thought the paint might be too expensive except as an upgrade, but suggested that colour options might belong in the base version if they were a selling point."
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-028": {
+  "id": "own-multi_turn-028",
+  "type": "multi_turn",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "kept_r1"
+ },
+ "own-multi_place-019": {
+  "id": "own-multi_place-019",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_place IS1006d 'In the last meeting, what was the cost limit, whic'] places closer than 60 s ([1383.48, 1502.5] and [1519.24, 1555.21])"
+  ]
+ },
+ "own-multi_place-021": {
+  "id": "own-multi_place-021",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "kept_r1"
+ },
+ "own-decision_reason-014": {
+  "id": "own-decision_reason-014",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Why was teletext likely to be left out of the remote control?",
+   "answer": "The Project Manager said they had been told not to consider teletext because it is out of date because of the internet. The Marketing Expert said they should aim at young people and that teletext is useless for them, although the survey gave it an average score. At the end the Project Manager raised saying only for TV, not teletext."
+  },
+  "new": {
+   "question": "Why was teletext likely to be left out of the remote control?",
+   "answer": "The Project Manager said they had been told not to consider teletext because the internet had made it outdated. The Marketing Expert recommended targeting young people and thought teletext would be useless to them because they had other ways to find information, although survey respondents rated its relevance six out of ten. Near the end, the Project Manager tentatively suggested limiting the remote to TV functions without teletext."
+  },
+  "wording_changed": true
+ },
+ "own-change_of_opinion-013": {
+  "id": "own-change_of_opinion-013",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the Project Manager's view on a titanium case change in the conceptual design meeting?",
+   "answer": "After the Marketing Expert talked about the spongy, fruit-and-vegetable trend, the Project Manager said maybe titanium is not a good idea. Later, when the User Interface Designer said the team can make it smell like fruit, the Project Manager said that is a good idea, and then listed titanium smelling like fruit as one option against a spongy one."
+  },
+  "new": {
+   "question": "How did the Project Manager's view on a titanium case change in the conceptual design meeting?",
+   "answer": "After the Marketing Expert talked about the spongy, fruit-and-vegetable trend, the Project Manager said maybe titanium is not a good idea. Later, when the User Interface Designer said the team can make it smell like fruit, the Project Manager said that is a good idea, and then listed titanium smelling like fruit as one option against a spongy one."
+  },
+  "wording_changed": false
+ },
+ "own-change_of_opinion-014": {
+  "id": "own-change_of_opinion-014",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[change_of_opinion IS1006d 'During the evaluation in the last meeting, how did'] places closer than 60 s ([736.28, 821.78] and [853.44, 856.38])"
+  ]
+ },
+ "own-disagreement-014": {
+  "id": "own-disagreement-014",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Did the User Interface Designer and the Project Manager agree that the remote control should work for other devices, not only the TV?",
+   "answer": "No. The Project Manager said the team would concentrate on the TV for the moment. The User Interface Designer replied that the remote is quite universal and can be extended to any device. Later the Industrial Designer said that focusing on TV allows more functions, while a universal remote would need fewer functions per device."
+  },
+  "new": {
+   "question": "How did the User Interface Designer's proposal for a universal remote compare with the Project Manager's preferred initial scope, and what trade-off did the Industrial Designer identify?",
+   "answer": "The User Interface Designer proposed a universal remote and said it could be extended to any device. The Project Manager favoured concentrating on TV for the moment because of the approaching release date, while leaving open the possibility of broader support later. The Industrial Designer said a TV-only remote could offer more TV functions, whereas a universal remote would need fewer functions per device."
+  },
+  "wording_changed": true
+ },
+ "own-cross-019": {
+  "id": "own-cross-019",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, how did the idea of using titanium for the remote control develop?",
+   "answer": "In the functional design meeting the User Interface Designer said a baby-proof remote should be titanium because it is unbreakable. In the conceptual meeting the Industrial Designer proposed titanium instead of rubber, with no double-curved shapes. In the last meeting the Industrial Designer said they wanted to stick to titanium."
+  },
+  "new": {
+   "question": "Across the IS1006 team's functional, conceptual and detailed design meetings, how did the idea of using titanium for the remote control develop?",
+   "answer": "The User Interface Designer initially proposed titanium for a baby-proof remote, describing it as unbreakable. The Industrial Designer then proposed titanium over rubber, noting that double-curved shapes were not possible. The trend toward spongy designs prompted the Project Manager to question titanium, and the Industrial Designer proposed exploring both options. In the final meeting, the User Interface Designer and the Industrial Designer still favored titanium, with the Industrial Designer describing a silver titanium case and suggesting rubber or sponge for the decorative strawberries."
+  },
+  "wording_changed": true
+ },
+ "own-cross-021": {
+  "id": "own-cross-021",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, how did the ideas about the colour of the remote control change?",
+   "answer": "In the first meeting the Marketing Expert wanted a colourful remote, and the Industrial Designer suggested changing colours like phones. In the conceptual meeting the User Interface Designer wanted a backlight of the LCD screen in different colours, and the Industrial Designer proposed that users pay more for more colours. In the last meeting the Industrial Designer said the colours are on the LCD and the titanium is silver."
+  },
+  "new": {
+   "question": "Across the IS1006 team's meetings, how did the ideas about the colour of the remote control change?",
+   "answer": "Initially, the Marketing Expert suggested a colourful remote instead of black, and the Industrial Designer suggested changeable colours like those on phones. In the next meeting, the User Interface Designer proposed titanium and a screen with a colour-changing backlight. At the conceptual meeting, the User Interface Designer reiterated the LCD backlight idea, the Industrial Designer proposed charging extra for more colours, and the Marketing Expert suggested fruit and vegetable colours. In the final meeting, the Industrial Designer described selectable LCD colours and a silver titanium case, and also suggested rubber fruit decorations in different colours."
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-026": {
+  "id": "own-unanswerable-026",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How many hours of battery life did the team want for the remote control?",
+   "answer": null
+  },
+  "new": {
+   "question": "In meeting IS1006b, how many hours of battery life did the team want for the remote control?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-029": {
+  "id": "own-multi_turn-029",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "One team member first thought the project was about a new seven inch monitor. What did this person say about work done so far and about the time needed to give a design plan?",
+   "answer": "The Industrial Designer had not begun the design and had thought the team was designing a new monitor. The Industrial Designer said the design could take a month, or six months if other projects had problems. When the Project Manager asked for a written plan, the Industrial Designer asked if two weeks was close enough, and the Project Manager said that would be good."
+  },
+  "new": {
+   "question": "One team member first thought the project was about a new seven inch monitor. What did this person say about work done so far and about the time needed to give a design plan?",
+   "answer": "The Industrial Designer had not begun the design and had thought the team was designing a new monitor. The Industrial Designer said the design could take a month, or six months if other projects had problems. When the Project Manager asked for a written plan, the Industrial Designer asked if two weeks was close enough, and the Project Manager said that would be good."
+  },
+  "wording_changed": false
+ },
+ "own-multi_turn-031": {
+  "id": "own-multi_turn-031",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the team react when the Industrial Designer proposed a remote control made of wood?",
+   "answer": "The Industrial Designer recommended making the remote control out of wood. The User Interface Designer said wood would have the same problems, because it chips if dropped. The Marketing Expert said they were ready to sell it."
+  },
+  "new": {
+   "question": "How did the User Interface Designer and the Marketing Expert react when the Industrial Designer proposed a wooden remote control?",
+   "answer": "The User Interface Designer worried that wood might chip if dropped but thought good-quality wood might work. The Marketing Expert said they were ready to sell it but specified that the wood would have to be extremely hard."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-023": {
+  "id": "own-multi_place-023",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "A speaker said the cost of one remote control came to nine point nine five Euro. What happened to this cost when the LCD display was added, and what did the Project Manager plan to do?",
+   "answer": "The Project Manager said the budget was twelve point five Euro and the cost came to nine point nine five Euro. The Marketing Expert said that adding about two to three Euro per remote for the display brings the cost to about twelve or twelve and a half. The Project Manager said they would try to negotiate with the vendors to get the production cost lower."
+  },
+  "new": {
+   "question": "A speaker said the cost of one remote control came to nine point nine five Euro. What was the estimated cost with the LCD display included, and what did the Project Manager plan to do to reduce production costs?",
+   "answer": "The Project Manager reported an initial cost of \u20ac9.95 against a budget of \u20ac12.50. The Marketing Expert estimated that adding \u20ac2\u2013\u20ac3 per remote for the display would bring the cost to approximately \u20ac12\u2013\u20ac12.50. The Project Manager planned to try to negotiate lower production costs with the vendors."
+  },
+  "wording_changed": true
+ },
+ "own-decision_reason-016": {
+  "id": "own-decision_reason-016",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Why did the Industrial Designer want to sell the remote control online, for example through Amazon or eBay, and what did another speaker add?",
+   "answer": "The Industrial Designer suggested internet promotion and ordering with drop-shipping, so there is no storage and no transport to a shop. The Marketing Expert said online selling might sell more than two million units in one year. This was a suggestion, not a decision."
+  },
+  "new": {
+   "question": "Why did the Industrial Designer suggest selling the remote control online through channels such as Amazon or eBay, and what did the Marketing Expert suggest about potential annual sales?",
+   "answer": "The Industrial Designer suggested online promotion and ordering with direct shipping to customers to avoid storage and transport to shops. The Marketing Expert suggested that online sales might exceed two million units in one year. This was a proposal, not a decision."
+  },
+  "wording_changed": true
+ },
+ "own-change_of_opinion-015": {
+  "id": "own-change_of_opinion-015",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "A speaker told about a friend who says \"call Mom\" to a phone. How did this speaker's statements about speech recognition in the remote control change during the meeting?",
+   "answer": "The Marketing Expert first said that speech recognition is requested by young buyers and could make the product first on the market. Then the Marketing Expert said it would not be possible within the cost the management wants. Later the Marketing Expert said they were not that good at the idea, but that single-word recognition like the phone example could be designed."
+  },
+  "new": {
+   "question": "A speaker told about a friend who says \"call Mom\" to a phone. How did this speaker's statements about speech recognition in the remote control develop during the meeting?",
+   "answer": "The Marketing Expert initially reported demand among 15-to-35-year-olds and suggested simple voice commands as a possible way to be first on the market. After proposing a one-word command to make a misplaced remote beep, the Marketing Expert said that would not be possible at management's target cost. Later, despite expressing uncertainty about speech recognition, the Marketing Expert returned to the possibility of designing single-word recognition, citing the phone example."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-015": {
+  "id": "own-disagreement-015",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Marketing Expert spoke about taking a risk with a higher price. Later the Marketing Expert asked the Project Manager to go back to the management for a clear answer. How did the Project Manager respond?",
+   "answer": "The Marketing Expert said a higher price with added features could sell, but too expensive means people will not buy. Later the Marketing Expert said the Project Manager must ask the management to be more precise. The Project Manager answered that the Marketing Expert is the sales person who must give the sales projection, and that they did not mind convincing the management to spend more money. The quotes do not show full agreement."
+  },
+  "new": {
+   "question": "The Marketing Expert spoke about taking a risk with a higher price. Later the Marketing Expert asked the Project Manager to go back to the management for a clear answer. How did the Project Manager respond?",
+   "answer": "The Marketing Expert said added features might justify a higher price, but customers would not buy if it was too expensive. When asked to clarify management's position, the Project Manager said the Marketing Expert was responsible for providing the sales projection and that management should be told the costs and expected benefits. The Project Manager was willing to persuade management to spend more if the project could make money. The Marketing Expert described that condition as a positive bottom line."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-016": {
+  "id": "own-disagreement-016",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[disagreement IS1008d 'When the User Interface Designer warned that there'] needs 2-3 places (has 1)"
+  ]
+ },
+ "own-cross-022": {
+  "id": "own-cross-022",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "One person worried that a movie could say \"off\" and switch off the television. Later, what design feature did that person show to stop a voice-controlled remote control from changing things by accident?",
+   "answer": "In the first meeting the User Interface Designer said a person in a movie saying \"off\" could turn off the television. Later the User Interface Designer drew a remote control with a way to turn off the voice control, so the remote control does not change things by accident."
+  },
+  "new": {
+   "question": "One person worried that a movie could say \"off\" and switch off the television. Later, what design feature did that person show to stop a voice-controlled remote control from changing things by accident?",
+   "answer": "In the earlier meeting, the User Interface Designer warned that someone in a movie saying \"off\" could trigger the remote and turn off the television. Later, the User Interface Designer proposed a way to disable voice control so the remote would not make accidental changes."
+  },
+  "wording_changed": true
+ },
+ "own-cross_unanswerable-008": {
+  "id": "own-cross_unanswerable-008",
+  "type": "cross_unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What was the weight in grams of the wooden prototype of the remote control?",
+   "answer": null
+  },
+  "new": {
+   "question": "What was the weight in grams of the plasticene prototype of the remote control presented in IS1008d?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-035": {
+  "id": "own-multi_turn-035",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How did the group decide what the case of the remote should be made of, and what worries came up?",
+   "answer": "The User Interface Designer proposed titanium or another metal for the whole remote except the front. The Industrial Designer said the non-removable part could be titanium with a plastic front. The Marketing Expert said plastic does not feel strong, then asked if they go for a titanium back and a plastic front. The Marketing Expert worried that a titanium back cannot be switched to match a new front colour, and the User Interface Designer said titanium is neutral."
+  },
+  "new": {
+   "question": "How did the group settle on materials for the remote's back and interchangeable front, and how did they address the Marketing Expert's concerns about feel and colour matching?",
+   "answer": "The User Interface Designer suggested titanium or another metal except for the front, and the Industrial Designer proposed a removable plastic front. When the Marketing Expert said plastic did not feel strong, the User Interface Designer explained that users would feel the titanium in their hands. The group settled on a titanium back and a hard plastic front. The Marketing Expert worried that the fixed back might clash with replacement front colours, but the User Interface Designer said titanium was neutral."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-025": {
+  "id": "own-multi_place-025",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_place TS3009b 'What did the team say about adding an L_C_D_ scree'] place 2: quote too short (< 4 words): 'Yeah, right. Okay.'"
+  ]
+ },
+ "own-multi_place-026": {
+  "id": "own-multi_place-026",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What price, profit and cost aims did the Project Manager give at the start, and what did they say later about reaching the profit aim?",
+   "answer": "The Project Manager said they want to sell the remote at twenty five Euros, with a worldwide profit aim of fifty million Euros and costs of twelve and a half Euros. Later they said the fifty million does not sell itself, so the team must make extra effort, such as fronts."
+  },
+  "new": {
+   "question": "What price, profit and cost aims did the Project Manager give when introducing the financial targets, and what did they say later about reaching the profit aim?",
+   "answer": "The Project Manager said they want to sell the remote at twenty five Euros, with a worldwide profit aim of fifty million Euros and costs of twelve and a half Euros. Later they said the fifty million does not sell itself, so the team must make extra effort, such as fronts."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-027": {
+  "id": "own-multi_place-027",
+  "type": "multi_place",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[multi_place TS3009c 'What did the team say about putting the company lo'] place 1: quote too short (< 4 words): \"Alright, that's decided.\""
+  ]
+ },
+ "own-decision_reason-018": {
+  "id": "own-decision_reason-018",
+  "type": "decision_reason",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Why did the team drop the titanium for the back of the remote, and what did they choose instead?",
+   "answer": "The cost was too high: the Industrial Designer said they could never get below twelve and a half. The Marketing Expert said it is better to change the titanium to a hard plastic that looks like titanium than to lose the L_C_D_ screen. The Industrial Designer agreed and said they have to ditch the titanium, so the back became titanium-coloured plastic."
+  },
+  "new": {
+   "question": "Why did the team drop the titanium for the back of the remote, and what did they choose instead?",
+   "answer": "The cost was too high: the Industrial Designer said they could never get below twelve and a half. The Marketing Expert said it is better to change the titanium to a hard plastic that looks like titanium than to lose the L_C_D_ screen. The Industrial Designer agreed and said they have to ditch the titanium, so the back became titanium-coloured plastic."
+  },
+  "wording_changed": false
+ },
+ "own-change_of_opinion-018": {
+  "id": "own-change_of_opinion-018",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did the Project Manager think of the side view of the prototype, and did their view change during the talk?",
+   "answer": "At first the Project Manager said that with that side view in their hand it is terrible, and they wanted the ends thicker so it falls over the hand. Later they said that if the three others agree, that is it, and that it is not totally unusable, but they would not buy it themselves. They then agreed to leave it as it is for now."
+  },
+  "new": {
+   "question": "What did the Project Manager think of the side view of the prototype, and did their view change during the talk?",
+   "answer": "At first the Project Manager said that with that side view in their hand it is terrible, and they wanted the ends thicker so it falls over the hand. Later they said that if the three others agree, that is it, and that it is not totally unusable, but they would not buy it themselves. They then agreed to leave it as it is for now."
+  },
+  "wording_changed": false
+ },
+ "own-disagreement-017": {
+  "id": "own-disagreement-017",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[disagreement TS3009a 'Who disagreed about a long box shape for the remot'] places closer than 60 s ([1028.97, 1112.2] and [1137.31, 1152.14])"
+  ]
+ },
+ "own-disagreement-018": {
+  "id": "own-disagreement-018",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Who disagreed about where to put the most used buttons, and why?",
+   "answer": "The Marketing Expert wanted the power, channel and volume buttons near the thumb. The Project Manager said that keeping the most used buttons in one place means the same moves, which is a cause of R_S_I_. Later the User Interface Designer wanted them in one big circle in the middle. The Marketing Expert then said the R_S_I_ point was true and the Project Manager said people should move their hand. The User Interface Designer said people need buttons centred."
+  },
+  "new": {
+   "question": "Who disagreed about where to put the most used buttons, and why?",
+   "answer": "The Marketing Expert initially wanted power, channel and volume near the thumb to avoid RSI, and the Industrial Designer supported putting basic functions within thumb reach. The Project Manager suggested spacing the buttons apart to encourage hand movement and reduce RSI complaints. The User Interface Designer proposed a central circle because people dislike scattered buttons, but the Marketing Expert acknowledged the RSI concern and suggested some separation. The Industrial Designer also favoured hand movement and suggested keeping channel up and down together while separating channel and volume controls."
+  },
+  "wording_changed": true
+ },
+ "own-cross-025": {
+  "id": "own-cross-025",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, what happened to the plan to use titanium in the remote?",
+   "answer": "In the second design meeting the group went for a titanium back and a plastic front, and the Industrial Designer called it a nice trade-off. In the last meeting, because of cost, the Industrial Designer said titanium-coloured plastic for the back, and the Project Manager said they had to dump the titanium."
+  },
+  "new": {
+   "question": "Across the team's meetings, what happened to the plan to use titanium in the remote?",
+   "answer": "The team initially chose a titanium back and a plastic front, which the Industrial Designer called a nice trade-off. The prototype design also used titanium on the lower front and at the upper logo corner. To cut costs, the team dropped titanium in favour of plastic, with the Industrial Designer specifying titanium-coloured plastic for the back. The Project Manager confirmed that they had to drop titanium."
+  },
+  "wording_changed": true
+ },
+ "own-cross-026": {
+  "id": "own-cross-026",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, how did the idea of an L_C_D_ screen develop?",
+   "answer": "In the functional design meeting the Marketing Expert said the young audience wants an L_C_D_ screen, and the Project Manager first said they could not afford it. In the next meeting the User Interface Designer said the screen will be implemented. In the last meeting, with the cost problem, the Industrial Designer said they could better dump the screen, but the Marketing Expert said not to dump it."
+  },
+  "new": {
+   "question": "Across the team's meetings, how did the idea of an L_C_D_ screen develop?",
+   "answer": "The Marketing Expert advocated an L_C_D_ screen because younger customers liked it, and despite the Project Manager's initial cost objection, the team agreed to include it. In the next meeting, the User Interface Designer confirmed the plan and proposed placing the screen at the bottom and using it for menu functions. The prototype included the screen at the bottom, but financial pressure led the Industrial Designer to suggest dropping it. The Marketing Expert argued for replacing titanium with plastic instead, and the team ultimately dropped titanium rather than the screen."
+  },
+  "wording_changed": true
+ },
+ "own-cross-027": {
+  "id": "own-cross-027",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Across the team's meetings, what did people say about using the company slogan?",
+   "answer": "In the functional design meeting the Project Manager noted the slogan 'we put the fashion in electronics' and said it could go on the remote. In the next meeting the Industrial Designer said the slogan could go on the back next to the logo. In the last meeting the prototype had the slogan in an arc above the logo, and the Project Manager joked that the title of the end document would say they could not put the fashion in electronics because of the costs."
+  },
+  "new": {
+   "question": "Across the TS3009 team's meetings, how did the discussion about using the company slogan develop, and how was the slogan adapted at the end?",
+   "answer": "The Project Manager suggested putting 'We put the fashion in electronics' on the remote to make the company recognisable. The User Interface Designer initially preferred the logo alone because of visual clutter, but the team settled on a small, readable slogan beside the logo on the back, not the front. During the prototype presentation, the Industrial Designer described an intended arc above the rear logo. The Project Manager later proposed 'We put the fashion in electronics, but we couldn't because of the costs' as the final document's title, and the Industrial Designer called it their new slogan."
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-036": {
+  "id": "own-unanswerable-036",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "On which date did the managers say the remote would go on sale?",
+   "answer": null
+  },
+  "new": {
+   "question": "On which date was the remote scheduled to go on sale?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-multi_turn-039": {
+  "id": "own-multi_turn-039",
+  "type": "multi_turn",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "What did the Industrial Designer say young people want in materials and colours? What mouse-like part did they suggest?",
+   "answer": "They said young people want soft materials and primary colours. They suggested hard plastic and also rubber, because young people like it. They also suggested a scroll push button like a mouse."
+  },
+  "new": {
+   "question": "What did the Industrial Designer say young people want in materials and colours? What mouse-like part did they suggest?",
+   "answer": "The Industrial Designer said young people wanted soft materials and primary colours. The Industrial Designer suggested hard plastic to resist breaking and rubber because younger people liked it. The proposed mouse-like control was a scroll-and-push button."
+  },
+  "wording_changed": true
+ },
+ "own-multi_place-029": {
+  "id": "own-multi_place-029",
+  "type": "multi_place",
+  "reviewer_1": "accept",
+  "reviewer_2": "fixable",
+  "decision": "kept_r1"
+ },
+ "own-change_of_opinion-019": {
+  "id": "own-change_of_opinion-019",
+  "type": "change_of_opinion",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "The Industrial Designer first said an LCD is too expensive. Did they later say something different about the LCD?",
+   "answer": "Yes. Early on they said the budget is too low for an LCD. Later they asked if the team should put the LCD on the pistol-shaped remote. The quoted words give no reason for the change."
+  },
+  "new": {
+   "question": "After expressing concern about the LCD's cost, what did the Industrial Designer later suggest about its placement? Did they withdraw the cost concern?",
+   "answer": "The Industrial Designer initially thought the budget was too low for an LCD and its more expensive chip. Later, the Industrial Designer asked whether an LCD could be added to the pistol-shaped remote. That suggestion did not explicitly withdraw the earlier cost concern."
+  },
+  "wording_changed": true
+ },
+ "own-disagreement-019": {
+  "id": "own-disagreement-019",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "removed",
+  "why": [
+   "[disagreement TS3010b 'The Industrial Designer suggested covers that can '] place 0: quote too short (< 4 words): 'Yeah. Good idea.'"
+  ]
+ },
+ "own-disagreement-020": {
+  "id": "own-disagreement-020",
+  "type": "disagreement",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Is yellow a special colour for the cost list of the remote? Did the team members agree?",
+   "answer": "No. The Industrial Designer said they did not think yellow is a very special colour. The Marketing Expert said that for a remote control they think it is. Later the Industrial Designer said to call it a normal colour, and the Project Manager said it is normal colour."
+  },
+  "new": {
+   "question": "Is yellow a special colour for the cost list of the remote? Did the team members agree?",
+   "answer": "They initially disagreed. The Industrial Designer did not think yellow was particularly special, while the Marketing Expert thought it was special for a remote control. Later, the Industrial Designer suggested calling it a normal colour, and the Project Manager described it as normal."
+  },
+  "wording_changed": true
+ },
+ "own-cross-028": {
+  "id": "own-cross-028",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "A team member wanted a remote that beeps when you lose it between the couch cushions. Did the final remote have the beep?",
+   "answer": "In the first meeting the Industrial Designer suggested that the remote makes a sound when you push a button on the TV. In the last meeting the Marketing Expert asked if they had built in the sound, and the Project Manager said no. The team said the pistol shape would not get lost between the pillows."
+  },
+  "new": {
+   "question": "A team member wanted a remote that beeps when you lose it between the couch cushions. Did the final remote have the beep?",
+   "answer": "The Industrial Designer proposed a locator beep triggered by a television button and repeated the idea in the second meeting. In the final meeting, the Marketing Expert asked whether the sound had been implemented, and the Project Manager said it had not. The Industrial Designer described the yellow, pistol-shaped remote as unlikely to slip between couch pillows."
+  },
+  "wording_changed": true
+ },
+ "own-cross-029": {
+  "id": "own-cross-029",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Who suggested a yellow case for the remote, and did the team like the yellow prototype?",
+   "answer": "The User Interface Designer recommended a yellow case. The prototype was yellow. The Marketing Expert personally did not prefer a remote fully in yellow and gave a five. The Industrial Designer gave a one, the User Interface Designer said they like it, and the Project Manager said three."
+  },
+  "new": {
+   "question": "Who suggested a yellow case for the remote, and did the team like the yellow prototype?",
+   "answer": "The User Interface Designer recommended a yellow case, and the prototype was yellow. On a scale where one meant true, the Industrial Designer and User Interface Designer rated its good looks one, while the Project Manager gave three. The Marketing Expert disliked an entirely yellow remote and gave five. The team settled on two for appearance."
+  },
+  "wording_changed": true
+ },
+ "own-cross-030": {
+  "id": "own-cross-030",
+  "type": "cross",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Young users liked an LCD screen and speech recognition. What did the team say about their cost?",
+   "answer": "In the second meeting the Industrial Designer said such features make the cost much higher and not in the budget. The Project Manager said the LCD is cheaper than speech recognition. In the third meeting the Industrial Designer said the budget is too low for an LCD, the Marketing Expert said an LCD would sell better, and the Project Manager said to make two concepts."
+  },
+  "new": {
+   "question": "Young users liked an LCD screen and speech recognition. What did the team say about their cost?",
+   "answer": "The Industrial Designer warned that LCD and speech recognition could exceed the budget, while the Project Manager thought LCD was cheaper than speech recognition. The Industrial Designer later said the LCD required a more expensive advanced chip but did not know the price difference. The Marketing Expert expected better sales with an LCD, and the Project Manager proposed concepts with and without it. In the final cost review, the Project Manager favoured keeping the LCD and confirmed a \u20ac12.50 design without the joystick or special colour."
+  },
+  "wording_changed": true
+ },
+ "own-unanswerable-038": {
+  "id": "own-unanswerable-038",
+  "type": "unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "How long is the guarantee period for the remote control?",
+   "answer": null
+  },
+  "new": {
+   "question": "What guarantee period did the TS3010 team specify for the entire remote control, rather than just its battery?",
+   "answer": null
+  },
+  "wording_changed": true
+ },
+ "own-cross_unanswerable-010": {
+  "id": "own-cross_unanswerable-010",
+  "type": "cross_unanswerable",
+  "reviewer_1": "fixable",
+  "reviewer_2": "accept",
+  "decision": "fixed_r1",
+  "old": {
+   "question": "Did the team talk about recycling old remotes or batteries?",
+   "answer": null
+  },
+  "new": {
+   "question": "Across the team's meetings, what recycling arrangements did the team specify for old remote controls or used batteries?",
+   "answer": null
+  },
+  "wording_changed": true
+ }
+}

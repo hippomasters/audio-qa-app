@@ -1,0 +1,760 @@
+[00:00:00.970] SPEAKER_00: I wonder how much of the meetings is talking about the stuff at the meetings.
+[00:00:03.620] SPEAKER_00: Yeah,
+[00:00:03.850] SPEAKER_01: exactly. Yeah, yeah, yeah. Look at all this stuff, man. Okay.
+[00:00:08.580] SPEAKER_01: Okay.
+[00:00:11.860] SPEAKER_01: Right.
+[00:00:12.280] SPEAKER_02: So,
+[00:00:13.180] SPEAKER_03: what do we
+[00:00:13.530] SPEAKER_02: need to talk about? Shall we just go around and everyone says what they what they've been doing?
+[00:00:19.100] SPEAKER_01: Has anybody done anything?
+[00:00:24.230] SPEAKER_02: Well, I hope so. Yeah.
+[00:00:26.450] SPEAKER_00: Okay. Sounds like you've done something.
+[00:00:29.860] SPEAKER_02: Okay. Well, I've got a browser now. Which whoops, already gone. Good stuff.
+[00:00:36.320] SPEAKER_02: Mm-hmm.
+[00:00:38.060] SPEAKER_03: Oh, I dropped mine as well.
+[00:00:42.950] SPEAKER_01: Good at this.
+[00:00:43.760] SPEAKER_03: This wasn't a good story.
+[00:00:48.310] SPEAKER_03: Okay. Okay. Sorry.
+[00:00:49.800] SPEAKER_02: Yeah. So yeah, we've got a browser with, um, which comes up automatically with the transcription box and the topics.
+[00:00:59.370] SPEAKER_02: And then when you go on the menu, you can select a summarisation box, which pops up and An audio player.
+[00:01:08.230] SPEAKER_00: Right.
+[00:01:08.800] SPEAKER_02: um, and I s I think the search works as well, so you can pop up a search and it loads up, um, just the background window, so empty.
+[00:01:16.680] SPEAKER_02: And, um, so when you start, you have to either open open a particular observation or do a search and open it through that.
+[00:01:26.410] SPEAKER_02: Does that make sense?
+[00:01:28.620] SPEAKER_02: um, the transcription box has got a summarize BOT button, which doesn't do anything yet.
+[00:01:36.050] SPEAKER_02: um, now I wonder how we wanna do, you know, we want a pop up window with the speaker characterization.
+[00:01:46.230] SPEAKER_02: um, either we could do that, you know, when does the pop up come?
+[00:01:49.560] SPEAKER_02: Either we can when you click on the the I. D. any sort of I.
+[00:01:53.270] SPEAKER_02: D. in the transcription box, or we can put an extra button, extra few buttons next to the summarize button so that you actually in the transcription box, but so that you click on a button and then it opens whatever that speaker characterisation is.
+[00:02:08.390] SPEAKER_02: The problem is the The left click is already used because it highlights that, um,
+[00:02:16.660] SPEAKER_02: that part of speech or whatever that what he's
+[00:02:18.820] SPEAKER_01: been saying.
+[00:02:19.290] SPEAKER_02: The
+[00:02:19.400] SPEAKER_00: left click or the right click.
+[00:02:20.640] SPEAKER_02: The left click highlights it. Right. So that you can
+[00:02:23.770] SPEAKER_03: or
+[00:02:25.190] SPEAKER_02: I don't know what happens when you double click, actually. But that'd be a bit annoying if you have left click for one thing and double click for something else.
+[00:02:32.940] SPEAKER_02: um, I think so, yeah, when you left click it, you can, for example, set set the marker there so that the the audio goes from there, I think.
+[00:02:42.710] SPEAKER_02: um, so we can't put it on left click. We could put it on right click.
+[00:02:46.400] SPEAKER_02: We could, for example, have a little menu that pops up.
+[00:02:49.470] SPEAKER_01: Yeah, that might be quite good, I suppose.
+[00:02:50.680] SPEAKER_02: So right click on it menu, you know, and you can click on speaker characterization up pops the window.
+[00:02:56.920] SPEAKER_01: What else could we have in the
+[00:02:59.430] SPEAKER_01: menu?
+[00:03:00.350] SPEAKER_02: That's a good point. I don't know. Otherwise we just have a right click or two.
+[00:03:05.160] SPEAKER_02: Yeah, yeah, but, um, I don't know about you, but usually in Windows, right click
+[00:03:10.100] SPEAKER_01: doesn't do
+[00:03:10.660] SPEAKER_02: anything, does it? It opens a menu.
+[00:03:12.340] SPEAKER_01: A menu, yeah, yeah, that's what everybody does, yeah, yeah, so it would maybe be a bit weird for it to just Start bringing up stuff with it.
+[00:03:18.020] SPEAKER_00: Yeah, to just have the sort of same sort of idiom throughout.
+[00:03:21.510] SPEAKER_00: Kinda.
+[00:03:22.130] SPEAKER_02: Yeah,
+[00:03:23.270] SPEAKER_01: yeah. Mm,
+[00:03:24.660] SPEAKER_02: um, or just, you know, or just a button.
+[00:03:27.790] SPEAKER_03: I guess a button button makes a bit more sense. 'Cause. Otherwise, you don't really know that.
+[00:03:34.560] SPEAKER_03: Oh, what if I right click now? What happens then? It's like,
+[00:03:38.400] SPEAKER_02: well, no, no, you still have the menu. Yeah, the menu pop up that.
+[00:03:43.060] SPEAKER_02: Well, oh, yeah, it's more obvious, isn't
+[00:03:45.090] SPEAKER_01: it? It's more idiot proof, isn't it? If it's got a button,
+[00:03:47.830] SPEAKER_03: yeah, that's yeah. That's true, yeah, it's
+[00:03:50.010] SPEAKER_02: more intuitive.
+[00:03:51.120] SPEAKER_01: But well, like
+[00:03:52.030] SPEAKER_00: if you want to add more things in the future, then we have to well new buttons.
+[00:03:54.640] SPEAKER_01: I don't know, whereas a
+[00:03:55.260] SPEAKER_00: menu
+[00:03:55.770] SPEAKER_02: type thing is
+[00:03:56.950] SPEAKER_00: more flexible that way.
+[00:03:58.950] SPEAKER_01: Yeah,
+[00:03:59.300] SPEAKER_00: well, in I,
+[00:04:00.060] SPEAKER_01: I guess in, in, in Meeting Browser 1.1,
+[00:04:03.380] SPEAKER_00: you can have a
+[00:04:03.800] SPEAKER_01: menu instead of a button.
+[00:04:10.340] SPEAKER_02: But actually, what we could do is on in that menu as well, we could have an option that pops up a window with all the all the meetings that that user has been in.
+[00:04:21.400] SPEAKER_02: Like a search for that user.
+[00:04:23.430] SPEAKER_01: Yeah.
+[00:04:24.390] SPEAKER_02: Is that gonna be useful or too much? Or
+[00:04:27.630] SPEAKER_01: I guess so. So what did you part of the M? The menu that comes down is says, Give me all your meetings or something.
+[00:04:32.710] SPEAKER_02: Yeah. So when you right click on it, one one option will be, Give me all your meetings, characterise the speaker.
+[00:04:40.100] SPEAKER_01: Yeah.
+[00:04:44.100] SPEAKER_02: Or is that too much? I mean, I don't
+[00:04:46.090] SPEAKER_01: know.
+[00:04:46.200] SPEAKER_02: I guess
+[00:04:46.750] SPEAKER_03: so.
+[00:04:46.880] SPEAKER_01: I mean,
+[00:04:47.760] SPEAKER_02: it's more
+[00:04:48.530] SPEAKER_03: like part of the
+[00:04:51.760] SPEAKER_03: Browsing sort of thing more than the speaker characterization, as
+[00:04:57.000] SPEAKER_02: Steve mentioned. Yeah, that's true. We don't really know how to involve the speaker characterization
+[00:05:01.490] SPEAKER_03: into the browser.
+[00:05:03.470] SPEAKER_00: Yeah, like maybe tie that in with dialogue acts or something as well.
+[00:05:06.310] SPEAKER_00: I mean, speaker characterization tied into, I don't know, just some way to sort of leverage that information.
+[00:05:11.420] SPEAKER_00: Like we have it, we're doing it, but what, how does it help the browsing, or what can it give us?
+[00:05:16.550] SPEAKER_00: Well,
+[00:05:16.680] SPEAKER_02: you mean the, the speaker characterization? Oh, well, yeah, I mean.
+[00:05:21.390] SPEAKER_02: I don't know about that. I mean, it's the speaker characterisation is a bit like you said.
+[00:05:25.080] SPEAKER_02: I mean, it's like a nice thing. We don't, we're not actually sure what the user wants with it, but it's interesting.
+[00:05:30.990] SPEAKER_02: So why not give it to him?
+[00:05:32.760] SPEAKER_01: Yeah, yeah, right.
+[00:05:34.080] SPEAKER_02: I I think we should do it. I mean, yeah,
+[00:05:36.530] SPEAKER_03: I mean, I guess maybe we could have that as another thing of like, well, if you get the speaker characterization that someone's talks a lot in a certain topic, and then if you, I don't know, click on that topic, you get Everything that's in that topic or whatever.
+[00:05:54.760] SPEAKER_02: Yeah, I mean, that's, that's still another level further. I mean, we're not even there yet, you know.
+[00:05:58.860] SPEAKER_03: No, no, no. It doesn't
+[00:05:59.830] SPEAKER_02: pop up the speaker characterization yet. Y we have to first define what, what happens when you click on a user.
+[00:06:04.450] SPEAKER_01: We have to have a speaker characterization first before we cross
+[00:06:07.040] SPEAKER_02: any of the other bridges. So should we try try to do a right click menu then?
+[00:06:14.740] SPEAKER_01: Yeah. Alright, why not? Is that just from the main?
+[00:06:18.130] SPEAKER_00: Even if any one thing comes in a particular window, like if we wanna sort of get Like if we're on the users versus like a topic or something, have a right
+[00:06:25.710] SPEAKER_02: click for, for these various things. Yes. Wait, yeah, there's a second thing about the topics.
+[00:06:30.240] SPEAKER_02: The topic window. We wanna somehow click be able to click on a topic and it pops up with all the meetings that contain that.
+[00:06:37.680] SPEAKER_03: Right.
+[00:06:38.120] SPEAKER_02: Yeah. Yeah.
+[00:06:39.050] SPEAKER_00: Yeah.
+[00:06:39.560] SPEAKER_02: So we could do
+[00:06:40.100] SPEAKER_00: that in
+[00:06:40.310] SPEAKER_02: a similar way. Do it right click
+[00:06:41.700] SPEAKER_00: as well. Okay. And so this slot is for, um, consistent throughout.
+[00:06:45.800] SPEAKER_00: So
+[00:06:46.170] SPEAKER_02: Yeah.
+[00:06:46.940] SPEAKER_00: On the speaker.
+[00:06:49.620] SPEAKER_02: So yeah.
+[00:06:51.380] SPEAKER_01: So we
+[00:06:51.640] SPEAKER_02: have basically two options of, of browsing the meetings is by either um, searching and opening individual observations, and when then we have the interlinking by right click, basically.
+[00:07:04.590] SPEAKER_00: Right.
+[00:07:06.130] SPEAKER_00: Actually, yeah, like, um, another common thing, like if we have it so it's set up that, um, if you double click and it goes to a default thing on the menu, I mean, that's kind of a typical kind of action.
+[00:07:15.530] SPEAKER_02: Double click.
+[00:07:16.240] SPEAKER_00: If you double click on a particular topic or something, then it goes to sort of a like a default
+[00:07:20.740] SPEAKER_02: view.
+[00:07:21.060] SPEAKER_00: So it'll be like all the, um, cases of that topic, either whatever we decide the default to be, whether it's in all meetings or just in one meeting, and just show up the, the particular.
+[00:07:30.520] SPEAKER_00: instances of that topic in the meeting.
+[00:07:32.950] SPEAKER_02: Like and just thinking to have the
+[00:07:33.960] SPEAKER_00: default there so if somebody knows exactly what they want to do and we know that that's the most common thing that's going to happen.
+[00:07:38.900] SPEAKER_00: So
+[00:07:39.060] SPEAKER_02: the double click will
+[00:07:39.790] SPEAKER_00: do that and just save them the trouble of right clicking and choosing the item on the menu.
+[00:07:42.810] SPEAKER_02: I don't see there's anything obvious that was that would be able, you
+[00:07:46.240] SPEAKER_00: know,
+[00:07:46.340] SPEAKER_02: that would
+[00:07:46.590] SPEAKER_00: be might come to us. Start playing with it.
+[00:07:49.530] SPEAKER_01: What was that? I didn't quite understand. Do you mean,
+[00:07:51.480] SPEAKER_00: um, like we have the, the right click menu, you
+[00:07:53.700] SPEAKER_01: know,
+[00:07:53.900] SPEAKER_00: menu right clicking. But instead of like have a default double click.
+[00:07:58.150] SPEAKER_00: So
+[00:07:58.450] SPEAKER_01: there's it'll be a choice for what's the most common
+[00:08:01.840] SPEAKER_03: use to double click. Like I don't know, show the speaker characterization.
+[00:08:06.100] SPEAKER_00: Yeah,
+[00:08:06.600] SPEAKER_02: but then, then there's the problem with a lot of windows popping up again, and they pop up without you even being quite sure what it is.
+[00:08:13.390] SPEAKER_02: You know what I mean?
+[00:08:14.730] SPEAKER_00: Yeah.
+[00:08:16.260] SPEAKER_03: But if you do double click on something, don't you expect something to happen?
+[00:08:21.730] SPEAKER_03: Then, yeah, maybe sort of.
+[00:08:24.610] SPEAKER_01: Sometimes you do it by accident. I'll go
+[00:08:26.340] SPEAKER_02: away.
+[00:08:27.300] SPEAKER_01: Stop coming
+[00:08:27.800] SPEAKER_02: up.
+[00:08:29.520] SPEAKER_02: Yeah, it's not. It's not the end of the world. Especially if you have a touchpad.
+[00:08:33.750] SPEAKER_02: Yeah, yeah, yeah.
+[00:08:37.660] SPEAKER_02: Well, I'll, I'll check what it does on on, um, double click at the moment.
+[00:08:41.640] SPEAKER_03: Yeah, 'Cause. I think it might do
+[00:08:43.090] SPEAKER_02: something, but
+[00:08:46.520] SPEAKER_03: but I don't, I
+[00:08:47.300] SPEAKER_02: don't, I d really don't see anything obvious that that would.
+[00:08:52.340] SPEAKER_02: I mean, if you can think of something, but
+[00:08:57.210] SPEAKER_03: I don't know.
+[00:09:02.340] SPEAKER_03: I guess it depends on the
+[00:09:06.290] SPEAKER_03: Yeah, what you're clicking on, obviously,
+[00:09:09.450] SPEAKER_02: um, Yeah, another thing.
+[00:09:13.690] SPEAKER_02: Single audio files. Do we wanna use them or not?
+[00:09:18.640] SPEAKER_01: We don't know yet, do we? I don't think. Do you mean single channel?
+[00:09:21.790] SPEAKER_02: Yeah, single channel. The single channel files. Do we want them? I mean,
+[00:09:25.820] SPEAKER_01: probably not, but we might need them for this fluency. If we try
+[00:09:29.640] SPEAKER_02: to do it in audio, yeah, yeah. I mean, we might use them at the moment, no, but to work with them.
+[00:09:33.670] SPEAKER_02: But do we wanna integrate them so that when you browse, you can?
+[00:09:37.940] SPEAKER_01: We might want to be able to say, Oh, just give me what that person's saying.
+[00:09:41.420] SPEAKER_02: Do you, though?
+[00:09:41.970] SPEAKER_03: I mean, it's not gonna make
+[00:09:42.720] SPEAKER_02: much sense if you listen to it on its own.
+[00:09:45.080] SPEAKER_01: Unless, um, you can't hear it properly or something, somebody's talking over somebody else or something.
+[00:09:49.390] SPEAKER_01: We'll
+[00:09:51.340] SPEAKER_01: just say no for now and put it in later or
+[00:09:53.350] SPEAKER_02: something.
+[00:09:53.810] SPEAKER_01: Yeah.
+[00:09:54.340] SPEAKER_02: Yeah.
+[00:09:55.990] SPEAKER_02: Yeah.
+[00:09:56.820] SPEAKER_01: Yeah, 'Cause. Otherwise it will the it will increase the amount of data we need by a lot, won't it?
+[00:10:01.550] SPEAKER_02: Yeah.
+[00:10:02.170] SPEAKER_01: The footprint will be bigger. Mm-hmm.
+[00:10:06.820] SPEAKER_02: Um.
+[00:10:10.060] SPEAKER_02: Yeah. What do people think in general about the Windows cluttering that you mentioned?
+[00:10:14.120] SPEAKER_02: Do you think?
+[00:10:15.610] SPEAKER_00: I think we probably need that though to have the the full flexibility.
+[00:10:18.400] SPEAKER_00: We need to have that.
+[00:10:19.220] SPEAKER_02: That's what I feel as well. I mean, I'm, I'm very much I, I want to have everything customizable.
+[00:10:25.690] SPEAKER_02: Um,
+[00:10:26.390] SPEAKER_00: although the thing is typically though, is someone gonna have five windows open at the same time?
+[00:10:29.780] SPEAKER_00: Probably not. Probably
+[00:10:31.200] SPEAKER_02: two, two or three of whatever, whatever they're looking at, like dialogue acts, whatever.
+[00:10:35.480] SPEAKER_02: But yeah, it depends. I mean, I, I really want to put the summary in somewhere, you know.
+[00:10:39.710] SPEAKER_02: And the summary, for example, is typical. You open the window, you read through it, you might click on, you know, close it again straight away.
+[00:10:46.230] SPEAKER_01: Yeah,
+[00:10:46.560] SPEAKER_02: but
+[00:10:46.670] SPEAKER_03: it'd
+[00:10:46.780] SPEAKER_02: be
+[00:10:46.870] SPEAKER_01: good to have it.
+[00:10:47.280] SPEAKER_03: I think it's
+[00:10:47.820] SPEAKER_01: fine.
+[00:10:48.340] SPEAKER_03: But, uh, well, couldn't we? I mean, you probably, I don't know if you wanna have like the the full transcription and the summary at the same time.
+[00:10:57.550] SPEAKER_03: So maybe you can just like choose the s same window for transcription and summary.
+[00:11:03.640] SPEAKER_00: So like have a tab there or something.
+[00:11:05.100] SPEAKER_03: I was just thinking of tabs. Yeah.
+[00:11:07.960] SPEAKER_03: Tabs are nice.
+[00:11:09.150] SPEAKER_01: Yeah, tabs are good. Mozilla style. Yeah,
+[00:11:11.230] SPEAKER_03: yeah,
+[00:11:11.490] SPEAKER_02: yeah.
+[00:11:13.000] SPEAKER_03: That's right. I'm not
+[00:11:13.960] SPEAKER_02: sure. Yeah. I don't know.
+[00:11:15.180] SPEAKER_01: Does anybody know how to do that? Can you do that in Java?
+[00:11:17.060] SPEAKER_01: I don't think Java knows how to do that, really. Maybe you probably can, but I'm sure.
+[00:11:21.480] SPEAKER_02: I'm sure you could do anything
+[00:11:22.980] SPEAKER_01: if you really knew what you were doing. But I don't know.
+[00:11:25.740] SPEAKER_01: It's a bit of a cripple, Java's windowing toolkit. The eight is sometimes
+[00:11:29.750] SPEAKER_02: it's a bit of a
+[00:11:30.140] SPEAKER_01: cripple.
+[00:11:30.990] SPEAKER_02: Yeah.
+[00:11:31.940] SPEAKER_03: I can have a look.
+[00:11:34.170] SPEAKER_03: Yeah. Yeah. Or just, I don't know. But
+[00:11:37.130] SPEAKER_02: yeah, that might be an idea. Change
+[00:11:38.430] SPEAKER_03: the
+[00:11:40.220] SPEAKER_03: contents of the same window, like from transcription to summary.
+[00:11:44.370] SPEAKER_00: Yeah.
+[00:11:47.790] SPEAKER_00: Yeah, or even just have buttons on it, toggle buttons or something on the toolbar for that window.
+[00:11:53.160] SPEAKER_02: Hmm.
+[00:11:54.450] SPEAKER_00: Just something.
+[00:11:56.000] SPEAKER_03: Yeah, yeah, that could be. It
+[00:11:57.140] SPEAKER_00: doesn't, doesn't have to be a tab or whatever.
+[00:11:59.050] SPEAKER_03: No, no, it could be like transcription summary,
+[00:12:02.140] SPEAKER_00: like
+[00:12:02.340] SPEAKER_03: two buttons, and you just press on whichever.
+[00:12:05.130] SPEAKER_00: Or check marks, even have
+[00:12:06.180] SPEAKER_01: two of them. Yeah, that would reduce the number of, um, windows we needed, wouldn't it?
+[00:12:10.120] SPEAKER_01: Which is quite good. Because otherwise, Photoshop has a lot of windows.
+[00:12:13.100] SPEAKER_01: If you ever use Photoshop, it's got loads, and you're always forever going, Oh, get out of the way.
+[00:12:16.640] SPEAKER_01: There's
+[00:12:16.850] SPEAKER_03: always
+[00:12:17.090] SPEAKER_01: stuff in the way, isn't there?
+[00:12:19.070] SPEAKER_03: Yeah. I don't like
+[00:12:20.440] SPEAKER_02: it. But I mean, people get used to it. I mean, when you use a Windows or Linux for that matter, you have a lot of windows open.
+[00:12:27.790] SPEAKER_02: You
+[00:12:27.860] SPEAKER_01: do. Manage
+[00:12:28.460] SPEAKER_02: them.
+[00:12:29.360] SPEAKER_01: Yeah.
+[00:12:31.790] SPEAKER_01: True. Yeah. Unless can
+[00:12:33.960] SPEAKER_02: you? I don't
+[00:12:34.450] SPEAKER_01: suppose you can minimize them and stuff like that.
+[00:12:36.390] SPEAKER_02: Yeah, you can minimize them. Can you do that? Yeah, yeah. Okay.
+[00:12:38.900] SPEAKER_01: Okay. Well, that's all right. Yeah. Of course you can actually. Yeah.
+[00:12:42.350] SPEAKER_00: Like a lot of these can be like once we get the disfluencies out, then we can, you know, have transcript without the disfluency, transcript with the disfluency.
+[00:12:49.710] SPEAKER_02: Yeah, that's true. Yeah. They have all these sort of.
+[00:12:51.950] SPEAKER_00: Using the same window, and so
+[00:12:53.060] SPEAKER_02: yeah, they're definitely going to be in the same window. Yeah,
+[00:12:55.260] SPEAKER_00: mutually, um,
+[00:12:57.820] SPEAKER_00: exclusive.
+[00:12:59.640] SPEAKER_02: Yeah, that, that was the plan for the disfluencies anyway. So,
+[00:13:04.050] SPEAKER_02: yeah, do you want to do that with summaries then? Put the summaries in, in the same window, mutually exclusive.
+[00:13:10.900] SPEAKER_03: Yeah, um, well, could I don't know with transcripts? It sounds reasonable to have like transcripts, like maybe three alternatives then, like full meeting, meeting without disfluencies, and summarize.
+[00:13:24.120] SPEAKER_03: Yeah,
+[00:13:24.490] SPEAKER_01: yeah,
+[00:13:24.750] SPEAKER_02: do you wanna do that? That
+[00:13:25.300] SPEAKER_01: kinda
+[00:13:25.430] SPEAKER_03: makes
+[00:13:25.590] SPEAKER_01: sense.
+[00:13:25.920] SPEAKER_03: Yeah, yeah,
+[00:13:26.880] SPEAKER_01: yeah, sounds good.
+[00:13:30.360] SPEAKER_03: Um, yeah.
+[00:13:36.560] SPEAKER_02: And finally, the prototype he spoke about. What kind of prototype could we produce?
+[00:13:43.100] SPEAKER_00: By the end of February?
+[00:13:44.320] SPEAKER_02: 'Cause I'm, I'm just, you know, I go into the lab and I say, Right, what am I gonna change today?
+[00:13:48.730] SPEAKER_02: You know?
+[00:13:49.690] SPEAKER_03: And it kind of just, it
+[00:13:51.040] SPEAKER_02: just develops. I'm not aiming for anything. Do we wanna aim for something?
+[00:13:57.800] SPEAKER_01: um,
+[00:14:01.530] SPEAKER_02: I'm I'm pretty much getting there anyway, to be honest. It's not, it's not gonna be a lot more work.
+[00:14:06.650] SPEAKER_03: I guess it is. I mean, just to try and, I mean, for us to to be able to do something that we can include with your thing.
+[00:14:14.610] SPEAKER_03: So
+[00:14:14.810] SPEAKER_01: yeah, that's what we need. Yeah, yeah, something just slightly more than just that on its own.
+[00:14:18.880] SPEAKER_03: Yeah,
+[00:14:19.670] SPEAKER_01: yeah,
+[00:14:20.110] SPEAKER_03: yeah, just so see the integration works sort of between the different components.
+[00:14:25.370] SPEAKER_01: Yeah, definitely.
+[00:14:28.880] SPEAKER_03: So I guess that's what we need to aim for.
+[00:14:30.970] SPEAKER_01: I think that's kind of what he meant as well, isn't it?
+[00:14:32.680] SPEAKER_01: Really seeing it, seeing it sort of start to do stuff rather than just be
+[00:14:38.030] SPEAKER_01: a prototype of the GUI.
+[00:14:39.340] SPEAKER_03: Yeah. Well, I guess, I mean, that was probably our intention, but we might not have written it down.
+[00:14:46.270] SPEAKER_03: So
+[00:14:46.420] SPEAKER_01: Yeah, yeah.
+[00:14:50.850] SPEAKER_03: Yeah.
+[00:14:51.980] SPEAKER_00: Actually, is the code accessible, like the the GUI stuff that you've done?
+[00:14:56.440] SPEAKER_00: Like, can we just like copy like the latest stuff out of?
+[00:14:59.140] SPEAKER_00: Your directory somewhere.
+[00:15:00.380] SPEAKER_02: Um, like if we're gonna just try and
+[00:15:02.070] SPEAKER_00: like
+[00:15:02.180] SPEAKER_02: take
+[00:15:02.360] SPEAKER_00: a look or something.
+[00:15:03.380] SPEAKER_02: I don't
+[00:15:03.590] SPEAKER_01: know.
+[00:15:03.740] SPEAKER_02: Can
+[00:15:03.890] SPEAKER_01: you access other people's? If
+[00:15:05.700] SPEAKER_00: you make
+[00:15:06.020] SPEAKER_01: it world readable, then anybody can
+[00:15:07.460] SPEAKER_00: access. If you just tell us the directory and just make the file readable, then we know the directory to get in then.
+[00:15:12.530] SPEAKER_02: Yeah, sure.
+[00:15:13.650] SPEAKER_00: That might be.
+[00:15:14.580] SPEAKER_02: I don't know if it's readable at the moment, but you can sure have.
+[00:15:16.820] SPEAKER_02: I
+[00:15:17.140] SPEAKER_00: think
+[00:15:17.270] SPEAKER_02: by
+[00:15:17.400] SPEAKER_00: default
+[00:15:17.760] SPEAKER_01: they
+[00:15:17.930] SPEAKER_00: are.
+[00:15:18.330] SPEAKER_01: No, they're not world readable. They're not. They're only default. They're only default.
+[00:15:21.810] SPEAKER_01: Then only you can read them. Oh,
+[00:15:24.020] SPEAKER_02: okay. You
+[00:15:24.180] SPEAKER_01: can see them, but you can't read them.
+[00:15:25.690] SPEAKER_02: Okay. Right. Well, I'll make that readable then.
+[00:15:28.020] SPEAKER_01: Yeah.
+[00:15:28.830] SPEAKER_02: Um. So the directory is my number.
+[00:15:32.590] SPEAKER_00: Or you could just email to us. Okay, yeah, yeah.
+[00:15:34.730] SPEAKER_02: Well, it's not difficult. What's your number? Okay. It's in all the emails.
+[00:15:39.200] SPEAKER_02: Yeah.
+[00:15:40.480] SPEAKER_00: Your
+[00:15:40.690] SPEAKER_02: number. No, oh four.
+[00:15:43.960] SPEAKER_01: Okay.
+[00:15:44.410] SPEAKER_02: Oh four. Five five five.
+[00:15:48.510] SPEAKER_02: Six oh. Say that again. Oh four.
+[00:15:50.770] SPEAKER_01: Oh four
+[00:15:51.240] SPEAKER_02: five five five six oh.
+[00:15:52.990] SPEAKER_01: And then it's.
+[00:15:54.970] SPEAKER_02: And then, um, there's a folder, um, N. L. S. S. D.
+[00:15:58.640] SPEAKER_01: N. L. S. S. D.
+[00:15:59.560] SPEAKER_02: And it's called the M. Browser.
+[00:16:02.530] SPEAKER_01: The M browser. Yes.
+[00:16:04.490] SPEAKER_02: M for meetings.
+[00:16:07.060] SPEAKER_01: Hope you never have to look in my directory. It's just pure chaos.
+[00:16:11.390] SPEAKER_02: No, I'm,
+[00:16:11.940] SPEAKER_03: I'm extremely
+[00:16:12.770] SPEAKER_02: organized.
+[00:16:14.100] SPEAKER_03: I've got
+[00:16:14.420] SPEAKER_02: folders for everything. I love folders.
+[00:16:16.150] SPEAKER_01: Mine is serious chaos.
+[00:16:20.070] SPEAKER_01: Files everywhere.
+[00:16:26.550] SPEAKER_02: Yep, so that's me done. Someone else wanna talk about their stuff?
+[00:16:31.950] SPEAKER_01: Don't all jump at once.
+[00:16:34.400] SPEAKER_03: I can tell you what I done in S. P. Two.
+[00:16:39.990] SPEAKER_03: Oh, um, I Dunno, I basically I s started like browsing a bit, just like trying to see if there's anything out there to use.
+[00:16:49.780] SPEAKER_03: Sort of, um, just what were you doing again?
+[00:16:53.420] SPEAKER_02: Yeah, searching. Yeah, yeah, searching.
+[00:16:56.860] SPEAKER_03: Yeah,
+[00:16:57.200] SPEAKER_00: yeah,
+[00:16:59.000] SPEAKER_00: okay,
+[00:16:59.420] SPEAKER_03: found a tutorial, but inverted search indexing, but I haven't
+[00:17:03.690] SPEAKER_00: tried it yet. Like that was behind the question she asked him earlier.
+[00:17:07.160] SPEAKER_00: Yeah.
+[00:17:08.190] SPEAKER_03: Oh,
+[00:17:08.710] SPEAKER_00: reusing code and stuff. It's
+[00:17:09.970] SPEAKER_03: just like, oh, right. I found some code for it. Yeah, well, I don't know if it's usable.
+[00:17:14.720] SPEAKER_03: I, I haven't looked
+[00:17:15.710] SPEAKER_01: at it. But,
+[00:17:16.350] SPEAKER_03: but I found some code for, like,
+[00:17:18.070] SPEAKER_02: from a
+[00:17:18.580] SPEAKER_03: tutorial about
+[00:17:20.040] SPEAKER_01: indexing. Oh, cool, cool. So even if it doesn't work, you can jiggery poker it around and make it
+[00:17:24.330] SPEAKER_03: work. Yeah,
+[00:17:25.120] SPEAKER_00: yeah. We'll probably still have to do some other file management, file creation,
+[00:17:28.730] SPEAKER_01: messing around. All sorts of nonsense, but yeah.
+[00:17:30.620] SPEAKER_02: The
+[00:17:30.820] SPEAKER_01: basics is there. Okay, that's good.
+[00:17:33.150] SPEAKER_02: Yeah, that's handy.
+[00:17:34.120] SPEAKER_01: Yeah.
+[00:17:35.780] SPEAKER_02: Yeah, I guess that's it. So you think it shouldn't be too difficult?
+[00:17:40.200] SPEAKER_03: I Dunno, I'm. I was a bit worried about when, well, when he talked about this with, um, file messing around with files.
+[00:17:48.580] SPEAKER_03: I mean, how much do we actually need to do, like extracting things from the XML files and stuff to be able to do the indexing?
+[00:17:57.980] SPEAKER_03: Oh, I see.
+[00:17:59.310] SPEAKER_02: Yeah,
+[00:17:59.920] SPEAKER_01: I
+[00:18:00.000] SPEAKER_02: have to convert it to some sort of format, I suppose.
+[00:18:02.660] SPEAKER_00: Yeah,
+[00:18:03.440] SPEAKER_01: I've been trying to write something to read the XML and get rid of it, and I can get rid of it, but I'm having trouble putting it anywhere else.
+[00:18:12.310] SPEAKER_01: So it'll come up on the screen.
+[00:18:16.440] SPEAKER_01: But at the moment, I haven't managed to put it into a vector or whatever in Java to play with it.
+[00:18:20.430] SPEAKER_01: But
+[00:18:21.210] SPEAKER_03: are you writing in Java or Java? Okay.
+[00:18:26.750] SPEAKER_02: I mean, you should have a look at the, the browser code then, because, um, you know, they already extract, for example, transcripts.
+[00:18:34.420] SPEAKER_01: Yeah, yeah, I'm sure they do. Yeah.
+[00:18:38.420] SPEAKER_00: That's a good idea.
+[00:18:39.410] SPEAKER_01: Yeah.
+[00:18:41.770] SPEAKER_01: Oh, yeah, I will.
+[00:18:44.070] SPEAKER_01: I'm sure it's not very difficult. I'm sure I'm making a meal of it at the moment, actually.
+[00:18:53.960] SPEAKER_03: Um,
+[00:18:55.600] SPEAKER_03: yeah, I guess, I mean, it was a good point you had that like collaborating with foul things.
+[00:19:03.470] SPEAKER_03: I mean, if you already started on on
+[00:19:05.720] SPEAKER_01: doing stuff, I guess
+[00:19:07.620] SPEAKER_03: we can
+[00:19:08.910] SPEAKER_01: should share as much as possible.
+[00:19:10.260] SPEAKER_03: Yeah.
+[00:19:10.790] SPEAKER_01: Mm-hmm.
+[00:19:11.360] SPEAKER_00: Libraries.
+[00:19:12.760] SPEAKER_01: Yeah.
+[00:19:13.410] SPEAKER_03: Yeah.
+[00:19:15.200] SPEAKER_03: Should we? I don't know.
+[00:19:18.310] SPEAKER_03: Meet up and see what we can do. I mean, I don't know, see what you've done and see what we need
+[00:19:24.860] SPEAKER_01: when
+[00:19:24.970] SPEAKER_03: we know more of
+[00:19:25.950] SPEAKER_01: what we need,
+[00:19:26.460] SPEAKER_03: maybe
+[00:19:27.320] SPEAKER_01: next week sometime. Yeah, exactly. So you're still actually haven't done anything this week because this week's been manic.
+[00:19:33.590] SPEAKER_00: Yes, exactly.
+[00:19:35.340] SPEAKER_02: I mean, this week's only two days old.
+[00:19:37.630] SPEAKER_01: Well, whatever it was last week, the, the, the week as, as is rather than the proper week, you know what I mean?
+[00:19:44.270] SPEAKER_00: It's
+[00:19:44.360] SPEAKER_01: been all a bit manic the last, last.
+[00:19:46.420] SPEAKER_00: Well, you're an SP and LP and SP two, right?
+[00:19:48.220] SPEAKER_01: That's right. Yeah, that's where I am. And then we had to do an IR.
+[00:19:51.690] SPEAKER_01: P whatever it was last week as well. Which is only a page long, but it's quite difficult to write a page.
+[00:19:56.530] SPEAKER_00: Yeah.
+[00:19:56.920] SPEAKER_01: Yeah.
+[00:19:57.370] SPEAKER_02: Oh yeah. It was. It wasn't fun, but it was I had
+[00:20:01.530] SPEAKER_01: to sit there and think about it for a bit, which is a bit irritating.
+[00:20:04.290] SPEAKER_01: Yeah, but S P N L P. Yeah. That's fun.
+[00:20:11.170] SPEAKER_00: Okay.
+[00:20:11.860] SPEAKER_03: Um,
+[00:20:12.270] SPEAKER_00: so yeah, I was thinking the weekend probably.
+[00:20:14.200] SPEAKER_03: Yeah, we'll start attacking
+[00:20:15.500] SPEAKER_00: this seriously. And then just, um, yeah, hopefully have something by next week that we can sort of try integrating into the GUI.
+[00:20:23.110] SPEAKER_00: Mm-hmm.
+[00:20:23.930] SPEAKER_02: Yeah. Well, um, the browser as I use it now, or as, uh, you know, it was there when I took it.
+[00:20:32.660] SPEAKER_02: um, uses the, um, the NXT search to get the data out of the out of the files, which I think is odd, but I'm not quite sure how it works yet.
+[00:20:42.810] SPEAKER_02: I don't quite understand it.
+[00:20:44.790] SPEAKER_01: So when it, when it
+[00:20:47.380] SPEAKER_02: to get the data, for example, to get the summarisation data, you have to search for, I think, the I.
+[00:20:53.200] SPEAKER_02: D. S or something.
+[00:20:55.460] SPEAKER_02: Yeah,
+[00:20:56.480] SPEAKER_01: that's pretty bizarre, isn't it?
+[00:20:57.700] SPEAKER_02: I guess
+[00:20:58.050] SPEAKER_01: that's how it works. We've got the
+[00:21:01.630] SPEAKER_01: That is pretty bizarre.
+[00:21:03.710] SPEAKER_02: So they don't, you know, they don't say, Look in that and that folder, but
+[00:21:07.190] SPEAKER_01: they say,
+[00:21:07.840] SPEAKER_02: Search everything.
+[00:21:10.490] SPEAKER_01: That is pretty
+[00:21:10.980] SPEAKER_00: bizarre, eh?
+[00:21:13.890] SPEAKER_00: Well, they did say it wasn't the most efficient.
+[00:21:17.550] SPEAKER_00: It
+[00:21:17.720] SPEAKER_02: does load up quite quickly,
+[00:21:19.100] SPEAKER_03: so
+[00:21:19.750] SPEAKER_02: it's not too bad. Okay, but you know, but what? What is it
+[00:21:22.840] SPEAKER_03: like a window where you have to R write a search query, or is it just what's behind it?
+[00:21:28.010] SPEAKER_03: So Or no,
+[00:21:29.360] SPEAKER_02: this is not the actual search. This is just when you open W, you know, to load the transcript, for example, to find the transcript for
+[00:21:36.990] SPEAKER_03: a
+[00:21:37.060] SPEAKER_02: certain meeting. It does does an NXT search for the string I don't know, transcript or text or whatever.
+[00:21:46.970] SPEAKER_01: For and it what it like, it just has an open variable transcript this, whatever find everything that's got that and
+[00:21:53.280] SPEAKER_02: then load. So I don't know if you've looked at the search query language, but it's like a dollar a
+[00:22:00.000] SPEAKER_01: text, say Yeah, yeah, 'Cause. That's the I the guy. C. declares a variable, doesn't
+[00:22:04.030] SPEAKER_02: it? And then, yeah, because every every of all of these, um,
+[00:22:11.490] SPEAKER_02: these files have got, um, the an I. D. and all the transcript files have got the string.
+[00:22:17.010] SPEAKER_02: I don't know what it is, words or text or something in it.
+[00:22:19.570] SPEAKER_02: So it just searches for those files. Okay,
+[00:22:23.230] SPEAKER_01: vaguely.
+[00:22:25.610] SPEAKER_03: When you like, is there a open thingy or what do you like?
+[00:22:31.340] SPEAKER_03: What, what did you do to like? How did you figure out that?
+[00:22:34.530] SPEAKER_03: It's uses NXT search like,
+[00:22:37.510] SPEAKER_02: um, is it? um, well, it's in the code just
+[00:22:41.430] SPEAKER_03: that
+[00:22:41.750] SPEAKER_02: it, you know, it, yeah, you define a search object and then
+[00:22:44.930] SPEAKER_03: you
+[00:22:45.130] SPEAKER_02: search that string. I had to figure out how to how to do the same thing for the summary.
+[00:22:49.710] SPEAKER_02: That's how I,
+[00:22:51.990] SPEAKER_02: I
+[00:22:52.100] SPEAKER_01: had to, I had
+[00:22:53.080] SPEAKER_02: to understand how to do the transcript, how they did the transcript to do the summary myself.
+[00:22:56.610] SPEAKER_01: So did you have to write it in the way that they wrote it?
+[00:22:58.710] SPEAKER_01: Is that what you did?
+[00:22:59.350] SPEAKER_02: Yeah, just search for a specific string.
+[00:23:05.290] SPEAKER_01: So
+[00:23:06.170] SPEAKER_02: you could just, you know, you could. Use that when you, if you wanna, um, take the data out.
+[00:23:11.270] SPEAKER_01: Fish the data out. I was just thinking that, yeah.
+[00:23:13.120] SPEAKER_02: Yeah.
+[00:23:16.690] SPEAKER_02: If you have a, a question about what the the code means or where to find the code that you wanna, you know, whatever you wanna do, then just send me an email.
+[00:23:26.840] SPEAKER_02: I can explain it.
+[00:23:28.310] SPEAKER_01: Yeah. Have you annotated your code?
+[00:23:30.720] SPEAKER_02: Oh yeah, actually, in the moment, it's got a load of rubbish because the the the browser that I used from this from, you know, that they gave us.
+[00:23:39.940] SPEAKER_02: I had a lot of extra stuff in and I haven't dared thrown out to throw out all the functions I have.
+[00:23:44.720] SPEAKER_02: You
+[00:23:44.830] SPEAKER_01: know, I don't need.
+[00:23:47.740] SPEAKER_01: Yes, so they're all
+[00:23:49.670] SPEAKER_02: in there yet. Still a lot of rubbish, but it will be get will be chucked out right at the end, I think.
+[00:23:56.960] SPEAKER_01: Coming, commenting it out one bit at a time and running it.
+[00:23:59.320] SPEAKER_02: Yeah, exactly. Yeah, yeah, yeah, yeah,
+[00:24:04.470] SPEAKER_02: yeah,
+[00:24:06.510] SPEAKER_01: yeah,
+[00:24:12.050] SPEAKER_02: So
+[00:24:12.290] SPEAKER_01: basically, we gotta go and do some work, really. Yeah, that's
+[00:24:16.170] SPEAKER_01: the answer to that, isn't it? The long and the short of it.
+[00:24:18.070] SPEAKER_02: The weekend? The weekend's still four days off.
+[00:24:21.200] SPEAKER_01: Yeah, four. I'm still at the bottom of the mountain.
+[00:24:26.130] SPEAKER_02: How
+[00:24:26.200] SPEAKER_01: many
+[00:24:26.450] SPEAKER_00: hours is this?
+[00:24:27.520] SPEAKER_02: I don't actually have that much to do at the moment.
+[00:24:29.940] SPEAKER_01: Well, should you finally
+[00:24:31.010] SPEAKER_02: want to explore any other?
+[00:24:35.540] SPEAKER_01: How's, how's your, how's your, um, uh, quantifier raising?
+[00:24:40.910] SPEAKER_01: Yeah.
+[00:24:43.140] SPEAKER_02: I can't remember what I'm supposed to do, by the way. Am I supposed to do the summarization thingy, Bob?
+[00:24:54.020] SPEAKER_02: No.
+[00:24:55.560] SPEAKER_00: Who was doing that?
+[00:24:59.340] SPEAKER_02: You do.
+[00:24:59.770] SPEAKER_00: Oh, really?
+[00:25:02.110] SPEAKER_00: Well, I'll do that then. These can be changed. Shall I do that then?
+[00:25:05.430] SPEAKER_00: Um, I don't know. It doesn't matter.
+[00:25:07.370] SPEAKER_02: If you
+[00:25:07.890] SPEAKER_00: want to, I mean, it's just, you know, play around with some extra stuff.
+[00:25:10.640] SPEAKER_00: You have some time. Why not?
+[00:25:12.390] SPEAKER_02: It shouldn't be too difficult, right?
+[00:25:16.890] SPEAKER_01: So what courses should I have picked to be not doing any work?
+[00:25:19.140] SPEAKER_01: Yeah.
+[00:25:21.160] SPEAKER_02: Well, I'm doing communications, which we had one exercise and I've done that like two weeks ago.
+[00:25:28.050] SPEAKER_02: And that's in, in two weeks. Was
+[00:25:30.360] SPEAKER_00: that an informatics course?
+[00:25:32.920] SPEAKER_02: Yeah, it's a nine nine courses or ten or something. Okay.
+[00:25:39.030] SPEAKER_02: And then, then I'm doing parallel programming languages and systems, which we had one exercise as well and that's in like Friday.
+[00:25:51.540] SPEAKER_02: Well, I'm not doing any background readings.
+[00:25:57.390] SPEAKER_02: Sorry,
+[00:25:57.960] SPEAKER_03: I'm just picking. Yeah.
+[00:26:02.460] SPEAKER_00: I'll be happy when this week is over.
+[00:26:05.370] SPEAKER_03: I'll be happy when this course is over. Yeah.
+[00:26:10.520] SPEAKER_00: I don't know. Is that about it then? No. Anything else we need to discuss?
+[00:26:16.520] SPEAKER_00: Did we want to meet before we talk to Steve next week?
+[00:26:22.990] SPEAKER_00: Well, I don't know. We'll probably get some work done over the weekend, so I don't
+[00:26:26.670] SPEAKER_03: know if
+[00:26:27.390] SPEAKER_00: after DNLG or something, maybe just have a little quick little update and just.
+[00:26:32.350] SPEAKER_02: Yeah, if you like.
+[00:26:33.870] SPEAKER_00: Yeah. We can always decide then. Yeah, exactly. Yeah.
+[00:26:36.680] SPEAKER_02: Yeah. Um, so what, what are you planning to do over the weekend then?
+[00:26:40.380] SPEAKER_00: Search.
+[00:26:42.070] SPEAKER_02: You're gonna do the search.
+[00:26:44.200] SPEAKER_00: The search. Yeah. Couldn't be that hard. Well, it'll be, you know, still a limited version of, you know, the next query search, but I don't know.
+[00:26:55.260] SPEAKER_00: Won't be the whole thing, but, um, like we can just decide sort of the things that we do want to do.
+[00:26:59.810] SPEAKER_00: Yeah. Well actually what was it? Just dialogue acts and what else was there?
+[00:27:11.080] SPEAKER_00: Summary topics.
+[00:27:18.270] SPEAKER_00: Yeah.
+[00:27:18.910] SPEAKER_02: It's just
+[00:27:19.170] SPEAKER_03: that I
+[00:27:19.400] SPEAKER_02: think we need to set ourselves some milestones. Because otherwise,
+[00:27:24.870] SPEAKER_02: you know
+[00:27:27.330] SPEAKER_00: Yeah, it'll get
+[00:27:28.220] SPEAKER_02: behind schedule,
+[00:27:29.270] SPEAKER_00: you know, pretty quick. Like you're saying, yeah. Well, actually, do we want to set a date for interim prototype?
+[00:27:36.990] SPEAKER_00: Specifically, a date?
+[00:27:40.850] SPEAKER_02: When was? Well, you decide I'm not doing much for that prototype.
+[00:27:47.790] SPEAKER_03: The progress report is June twenty third
+[00:27:52.990] SPEAKER_03: of February.
+[00:27:55.360] SPEAKER_01: So, so what's that? Two weeks?
+[00:27:57.420] SPEAKER_02: Um, yeah, well, How about we get it done by then? I mean,
+[00:28:04.450] SPEAKER_02: then we can write about it in the in the interim report.
+[00:28:07.820] SPEAKER_02: Yeah,
+[00:28:08.290] SPEAKER_01: you know, and then we've got something to show.
+[00:28:17.060] SPEAKER_03: Yeah,
+[00:28:19.230] SPEAKER_03: just looking at my own deadlines.
+[00:28:22.670] SPEAKER_03: See, yeah,
+[00:28:25.410] SPEAKER_03: um,
+[00:28:26.130] SPEAKER_02: oh, and the the search interface.
+[00:28:30.850] SPEAKER_02: Maybe you should decide pretty Pretty early, what kind of things you wanna be able to search for?
+[00:28:38.170] SPEAKER_02: And then if you want, you can give that to me and I'll I'll build you nice, you know, a few tick boxes and drop down menus.
+[00:28:44.970] SPEAKER_03: Wasn't like what you had now, wasn't that pretty much what we
+[00:28:48.610] SPEAKER_02: agreed
+[00:28:48.990] SPEAKER_03: on, or was it just
+[00:28:51.230] SPEAKER_02: like
+[00:28:51.510] SPEAKER_03: that
+[00:28:51.620] SPEAKER_02: one? That doesn't
+[00:28:52.320] SPEAKER_03: exist.
+[00:28:54.200] SPEAKER_02: That's completely cut and pasted.
+[00:28:57.720] SPEAKER_02: That does not exist. Nicely done, though,
+[00:29:00.780] SPEAKER_01: isn't it? It's
+[00:29:03.450] SPEAKER_02: actually all these, all
+[00:29:04.530] SPEAKER_03: these, um,
+[00:29:05.110] SPEAKER_02: things are are mixed from, um, You know, all these drop down menus and tick boxes, and it from Google online.
+[00:29:10.130] SPEAKER_02: A
+[00:29:13.790] SPEAKER_02: screenshot of Google.
+[00:29:16.970] SPEAKER_02: That's
+[00:29:17.190] SPEAKER_03: not. I'm impressed.
+[00:29:20.010] SPEAKER_03: Maybe you should make it exist then.
+[00:29:23.590] SPEAKER_02: It's gonna be a little difficult, more difficult. Yeah, I mean, I was going to, but, you know, the whole drop down menus and stuff.
+[00:29:30.710] SPEAKER_02: What we wanna search for is not quite agreed on. We never agreed on what we wanna be able to search for.
+[00:29:36.600] SPEAKER_00: No, it's not, is it? Yeah, so decide on that on over the weekend.
+[00:29:39.810] SPEAKER_02: Yeah, do you wanna? You know,
+[00:29:41.090] SPEAKER_00: just
+[00:29:41.270] SPEAKER_02: get together and think about the different types of search we could possibly do.
+[00:29:44.410] SPEAKER_02: And then, then we could discuss at next meeting which options we really wanna include.
+[00:29:51.380] SPEAKER_02: That would probably involve researching the query language a bit as well to see what that can do.
+[00:29:56.480] SPEAKER_03: Yeah.
+[00:29:58.730] SPEAKER_03: It would be nice to, I don't know, meet up and, uh, you can sort of show us a bit what you know already.
+[00:30:05.270] SPEAKER_03: So we don't sort of have to do all the work again of just like figuring out stuff.
+[00:30:10.290] SPEAKER_00: Oh, just like the basics or like
+[00:30:12.120] SPEAKER_03: know already what? Just like accessing the corpus and stuff. Oh.
+[00:30:17.450] SPEAKER_00: Just like all that and seeing the code and just sort of how just see the basics of what you've done.
+[00:30:21.090] SPEAKER_00: Like just get a, a quick look over and just
+[00:30:23.070] SPEAKER_01: can
+[00:30:23.330] SPEAKER_00: take us for a tutorial or something. Yeah. Or you know, the class paths, all that
+[00:30:27.260] SPEAKER_01: sort of
+[00:30:27.490] SPEAKER_00: thing. Like just to say, okay, well here's, you
+[00:30:29.730] SPEAKER_02: know, everything's basically set up and then just yeah, just jump right in.
+[00:30:33.980] SPEAKER_02: The code.
+[00:30:34.460] SPEAKER_00: Yeah.
+[00:30:35.960] SPEAKER_01: Next
+[00:30:36.220] SPEAKER_02: week
+[00:30:36.450] SPEAKER_01: sometime.
+[00:30:37.510] SPEAKER_00: Yeah.
+[00:30:39.770] SPEAKER_00: In the morning.
+[00:30:41.910] SPEAKER_02: Yeah.
+[00:30:44.100] SPEAKER_02: time I'm dictating
+[00:30:45.310] SPEAKER_00: the time. If I'm not there, you can't do anything.
+[00:30:48.630] SPEAKER_00: Well, the thing is, you know, if, you know, something like that could happen anytime, because, uh, yeah, like my schedule is like a class, break, class, break, class, you know,
+[00:30:56.340] SPEAKER_02: that sort of thing. Yeah, I'm not going to take an hour.
+[00:30:57.750] SPEAKER_02: Yeah, I know, exactly. Yeah, yeah, yeah. That's what I'm thinking. So something
+[00:31:00.180] SPEAKER_00: like that. And then if I have a class, I can run off and do whatever.
+[00:31:02.630] SPEAKER_02: Yeah, pick a time.
+[00:31:03.650] SPEAKER_00: Yeah.
+[00:31:04.490] SPEAKER_02: Okay. Um, yeah,
+[00:31:06.190] SPEAKER_00: let me know. Monday might be good. Um,
+[00:31:08.160] SPEAKER_02: yeah. What? Monday.
+[00:31:10.290] SPEAKER_00: What did you
+[00:31:10.600] SPEAKER_02: say?
+[00:31:10.970] SPEAKER_00: Yeah,
+[00:31:11.220] SPEAKER_02: this Monday. Just
+[00:31:12.390] SPEAKER_00: anytime. Um,
+[00:31:13.960] SPEAKER_01: Monday
+[00:31:14.260] SPEAKER_00: afternoon. Not at noon or two or four.
+[00:31:17.690] SPEAKER_00: No, in between those, yeah, like one or three.
+[00:31:20.950] SPEAKER_02: Three o'clock. Actually, th yeah.
+[00:31:24.290] SPEAKER_01: Possibly. Three's all right. What time's
+[00:31:26.960] SPEAKER_02: the
+[00:31:27.160] SPEAKER_01: NLG four, isn't it?
+[00:31:28.340] SPEAKER_02: It's four,
+[00:31:28.760] SPEAKER_01: yeah. Unless you
+[00:31:29.220] SPEAKER_02: want to do it after, um, after.
+[00:31:31.580] SPEAKER_00: Yeah, that's an option too. Yeah.
+[00:31:33.290] SPEAKER_02: After dinner.
+[00:31:35.290] SPEAKER_01: Sure. Three's good though, but we, yeah, whatever. What would you prefer?
+[00:31:40.160] SPEAKER_00: Or three thirty.
+[00:31:41.990] SPEAKER_00: I just, yeah. Well, it doesn't matter for me. I mean,
+[00:31:45.110] SPEAKER_01: three
+[00:31:45.280] SPEAKER_03: thirty in the, in the
+[00:31:46.360] SPEAKER_01: computer
+[00:31:46.750] SPEAKER_03: room in
+[00:31:46.990] SPEAKER_01: here,
+[00:31:47.270] SPEAKER_00: and then we can just
+[00:31:48.510] SPEAKER_01: go. Have you can't can you get in the
+[00:31:50.540] SPEAKER_02: front door?
+[00:31:51.360] SPEAKER_01: Oh, you haven't got a key, do you? Can none of you get in there?
+[00:31:53.780] SPEAKER_00: Well, we can get in through
+[00:31:54.780] SPEAKER_02: the,
+[00:31:55.270] SPEAKER_00: through
+[00:31:55.890] SPEAKER_01: the,
+[00:31:56.350] SPEAKER_02: the computer
+[00:31:57.010] SPEAKER_01: rooms in here, the MSC computer.
+[00:31:58.720] SPEAKER_02: I've not found that yet.
+[00:31:59.910] SPEAKER_01: It's in
+[00:32:00.150] SPEAKER_00: here.
+[00:32:00.970] SPEAKER_01: Well, if you find me, I'll show you where I'll,
+[00:32:02.920] SPEAKER_03: I'll let us all in there and we can look in there.
+[00:32:05.080] SPEAKER_03: We can look now afterwards. Yeah, yeah, exactly. You
+[00:32:08.050] SPEAKER_01: do need to have a key for it though, that's the thing.
+[00:32:09.690] SPEAKER_01: It's got a locked door, but just sort of bang on it.
+[00:32:12.230] SPEAKER_01: Yeah, somebody.
+[00:32:12.940] SPEAKER_00: I was asking Steve about that whether we can get in there, whether he was going to get us access into there.
+[00:32:18.070] SPEAKER_03: Into what? The computer room. Okay.
+[00:32:20.380] SPEAKER_01: Yeah, it's only got it's crap. It's only got about four or five computers in, but it would do quite good for our job because it can all sit around.
+[00:32:25.750] SPEAKER_01: It's not very, not many people in it very often.
+[00:32:28.730] SPEAKER_00: Is there a printer in there too? Yeah, there's a printer in there,
+[00:32:30.720] SPEAKER_01: and there's a photocopier with the code on it. Yeah, yeah.
+[00:32:37.720] SPEAKER_03: Well, I've just heard of it. I've
+[00:32:39.380] SPEAKER_00: heard of it.
+[00:32:39.850] SPEAKER_03: I've
+[00:32:42.580] SPEAKER_02: got it on my
+[00:32:43.080] SPEAKER_03: computer.
+[00:32:44.090] SPEAKER_00: Yeah, all the comments I'm thinking.
+[00:32:45.910] SPEAKER_03: So what time do we say?
+[00:32:48.090] SPEAKER_02: I just think it's better to do it afterwards than we have all the.
+[00:32:50.200] SPEAKER_02: Time we need
+[00:32:51.390] SPEAKER_01: to have half
+[00:32:52.330] SPEAKER_02: an
+[00:32:52.400] SPEAKER_00: hour and then we'll
+[00:32:53.370] SPEAKER_02: literally run out. Yeah, yeah.
+[00:32:57.110] SPEAKER_02: Okay.
+[00:32:58.770] SPEAKER_00: As
+[00:32:58.900] SPEAKER_03: long
+[00:32:59.070] SPEAKER_00: as DMLG doesn't go late.
+[00:33:01.810] SPEAKER_01: Hopefully it's not that man, so it won't matter.
+[00:33:06.270] SPEAKER_02: Actually, it's not even confirmed yet. What? She doesn't even know what she's talking about.
+[00:33:12.810] SPEAKER_01: Maybe it
+[00:33:13.050] SPEAKER_02: doesn't happen at all.
+[00:33:15.560] SPEAKER_02: It's reading
+[00:33:16.040] SPEAKER_03: week next week. It should be.
+[00:33:17.650] SPEAKER_02: Is it really?
+[00:33:19.120] SPEAKER_03: Well, it's supposed to be. Next week, it's week six
+[00:33:22.560] SPEAKER_02: next
+[00:33:22.850] SPEAKER_03: week.
+[00:33:24.130] SPEAKER_02: I don't think we have a reading week though.
+[00:33:25.550] SPEAKER_03: I don't know. We have one class at least when we like speech perception.
+[00:33:28.810] SPEAKER_03: We don't have any lectures, but I think we're having like all other classes.
+[00:33:32.510] SPEAKER_03: So
+[00:33:33.180] SPEAKER_02: there's not a point in. I don't think there was an official one last semester.
+[00:33:36.960] SPEAKER_02: I think it was just a bank holiday, wasn't it?
+[00:33:39.050] SPEAKER_00: Um, something like that.
+[00:33:40.300] SPEAKER_03: I
+[00:33:40.360] SPEAKER_01: think some classes did and some classes didn't.
+[00:33:43.480] SPEAKER_03: Yeah, which are
+[00:33:44.470] SPEAKER_01: bizarre
+[00:33:44.930] SPEAKER_03: really. They didn't really know what was going to happen. I think the undergraduates had, uh, were off
+[00:33:49.500] SPEAKER_00: totally.
+[00:33:49.700] SPEAKER_03: It
+[00:33:49.830] SPEAKER_00: was up to the professor whether they did it or not. Well, I don't feel like teaching.
+[00:33:53.470] SPEAKER_00: Yeah, okay No,
+[00:33:54.580] SPEAKER_01: make
+[00:33:54.790] SPEAKER_00: them work. Yeah, I think DIL will probably have one to make up for missing classes.
+[00:34:00.590] SPEAKER_03: What?
+[00:34:00.930] SPEAKER_00: DIL will probably.
+[00:34:02.260] SPEAKER_03: Yeah, we will probably have. Yeah, yeah, just been, uh, last week.
+[00:34:07.220] SPEAKER_03: Okay, let's meet
+[00:34:08.890] SPEAKER_02: Monday.
+[00:34:10.530] SPEAKER_03: Yeah, um, I guess that's it. Was there anything else? Do anyone of you want to like take care of this, or should I take care of it?
+[00:34:21.010] SPEAKER_01: Oh, we trust you.
+[00:34:22.290] SPEAKER_03: Yeah,
+[00:34:23.760] SPEAKER_03: I don't know if there was something. I think he basically said.
+[00:34:29.630] SPEAKER_03: Um, the same things as in the comments. If I could read it.
+[00:34:38.060] SPEAKER_00: Can you
+[00:34:38.310] SPEAKER_03: read that? On
+[00:34:39.610] SPEAKER_00: the top one.
+[00:34:41.460] SPEAKER_00: Um.
+[00:34:44.300] SPEAKER_00: Do you really want multiple windows from a single app?
+[00:34:48.790] SPEAKER_03: From a single app.
+[00:34:49.620] SPEAKER_00: But most will probably want to go with defaults.
+[00:34:54.410] SPEAKER_03: Yeah. Oh, that
+[00:34:55.560] SPEAKER_01: was
+[00:34:55.960] SPEAKER_03: what you said. Yeah,
+[00:34:56.670] SPEAKER_01: I think your comments are basically the same as what you said.
+[00:34:58.750] SPEAKER_00: Yeah, exactly. And just the other comment about. Whether you want to do both speaker characterization and topic segmentation.
+[00:35:06.230] SPEAKER_00: So
+[00:35:06.460] SPEAKER_02: yeah, that's
+[00:35:06.680] SPEAKER_00: about it. Terribly exciting.
+[00:35:08.700] SPEAKER_03: Yeah. And now we have 7% of the course already done.
+[00:35:17.150] SPEAKER_02: So you need to tick the okay box, right? If
+[00:35:19.360] SPEAKER_03: you're okay with, uh, having
+[00:35:26.010] SPEAKER_01: signing off, and it
+[00:35:31.490] SPEAKER_02: should we turn these off then or what?
+[00:35:33.920] SPEAKER_02: We're done now.
+[00:35:39.300] SPEAKER_03: Is
+[00:35:39.440] SPEAKER_02: she
+[00:35:39.600] SPEAKER_03: still here? Yes, you are, yeah,

@@ -1,0 +1,1 @@
+{"model": "google/gemma-4-31B-it", "quant": "bitsandbytes nf4 double-quant, compute fp16", "gpus": "2x Tesla T4", "shard": 0, "done": 4, "failed": [], "not_run": [], "prompt_tokens": 12657, "new_tokens": 1526, "secs": 979, "torch": "2.11.0+cu130", "transformers": "5.27.1"}

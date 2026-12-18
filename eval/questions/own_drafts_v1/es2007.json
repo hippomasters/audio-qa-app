@@ -1,0 +1,834 @@
+[
+ {
+  "type": "multi_turn",
+  "meeting": "ES2007a",
+  "question": "How did the team move from the idea of one remote for many devices to a simple TV remote, and what worry did the Marketing Expert raise?",
+  "answer": "The Project Manager proposed a back-up plan: a really good remote for the TV only, because it must be cheap to make. The User Interface Designer agreed to focus on a good TV remote. The Marketing Expert then asked what would make people want to buy it, and the User Interface Designer suggested finding a niche market.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007a",
+    "label": "back-up plan for a TV-only remote",
+    "quotes": [
+     {
+      "text": "We should have a back-up plan of just a really good television remote control",
+      "near": 930.71,
+      "role": "PM"
+     },
+     {
+      "text": "maybe we should just concentrate on having a a good T_V_ remote",
+      "near": 961.3,
+      "role": "UI"
+     },
+     {
+      "text": "But what'll make it what'll make it interesting for people to buy though?",
+      "near": 975.56,
+      "role": "ME"
+     },
+     {
+      "text": "Sorta find a niche for our remote, like market it to a certain kind of p kind of people",
+      "near": 988.93,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "UI",
+   "ME"
+  ],
+  "note": "Check 4 lines: PM back-up plan, UI agrees, ME worry, UI niche."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "ES2007b",
+  "question": "When the group talked about Bluetooth for the remote, who suggested it, what was the objection, and how did the talk end?",
+  "answer": "The Marketing Expert suggested Bluetooth instead of infra-red. The Industrial Designer said it would cost more and she was not sure people would use it. The Project Manager said they should not overcomplicate things and they design a TV remote. The Industrial Designer then said they could keep the idea for a later stage.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007b",
+    "label": "Bluetooth vs infra-red",
+    "quotes": [
+     {
+      "text": "Instead of using infra-red",
+      "near": 562.77,
+      "role": "ME"
+     },
+     {
+      "text": "it's gonna cost more and I'm I'm not sure it's you're gonna use it",
+      "near": 569.28,
+      "role": "ID"
+     },
+     {
+      "text": "don't wanna overcomplicate things",
+      "near": 572.15,
+      "role": "PM"
+     },
+     {
+      "text": "we're designing and marketing a television remote control unit",
+      "near": 585.12,
+      "role": "PM"
+     },
+     {
+      "text": "we can keep the idea",
+      "near": 603.07,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "ID",
+   "PM"
+  ],
+  "note": "Four speakers' turns over about 45 s."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "ES2007c",
+  "question": "How did the team get from the Marketing Expert's Bluetooth idea to the kinetic energy idea, and what did each person say?",
+  "answer": "The Marketing Expert said a Bluetooth remote would sell because it is new. The Project Manager said the remote is only for a television and no television has Bluetooth. The Industrial Designer then suggested kinetic energy, which is used in watches but not in remotes. The Project Manager said this fits well with the rubber case.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007c",
+    "label": "Bluetooth to kinetic",
+    "quotes": [
+     {
+      "text": "That's why I was thinking, Bluetooth",
+      "near": 1428.96,
+      "role": "ME"
+     },
+     {
+      "text": "this is just gonna all this is being used for is your television",
+      "near": 1477.0,
+      "role": "PM"
+     },
+     {
+      "text": "Maybe the kinetic mo provision of energy then",
+      "near": 1570.23,
+      "role": "ID"
+     },
+     {
+      "text": "this is all tying in very nicely",
+      "near": 1584.29,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM",
+   "ID"
+  ],
+  "note": "Spans about 155 s; kinetic idea comes from the ID after the Bluetooth argument."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "ES2007d",
+  "question": "How did the team talk about left-handed and right-handed users of the prototype remote?",
+  "answer": "The Project Manager said the team would need a right-handed and a left-handed remote. The Marketing Expert asked if a family with both would need two remotes. The Industrial Designer said families share one right-handed mouse, and the Marketing Expert said everyone can press a button with either hand. The Industrial Designer then said they could have both versions.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007d",
+    "label": "left vs right-handed remote",
+    "quotes": [
+     {
+      "text": "we'd have to make a right-handed one and a left-handed one",
+      "near": 168.5,
+      "role": "PM"
+     },
+     {
+      "text": "if there's left-handers and right-handers in the family, what, they have two remotes?",
+      "near": 197.32,
+      "role": "ME"
+     },
+     {
+      "text": "everybody is using right-handed mouse",
+      "near": 205.64,
+      "role": "ID"
+     },
+     {
+      "text": "I think everybody can press a button with their left and right hand",
+      "near": 221.2,
+      "role": "ME"
+     },
+     {
+      "text": "But we can have both",
+      "near": 238.16,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ME",
+   "ID"
+  ],
+  "note": "Five turns over about 70 s."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "ES2007c",
+  "question": "Which energy sources did the Industrial Designer list, which one did the team first choose, and what did they choose later?",
+  "answer": "The Industrial Designer listed a basic battery, a hand dynamo, kinetic energy and solar cells. The team first chose the basic battery because it is cheapest. Later, after the Marketing Expert asked for something new, the Industrial Designer suggested kinetic energy and the Project Manager liked it.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007c",
+    "label": "list of energy sources",
+    "quotes": [
+     {
+      "text": "we can have a basic battery, a hand dynamo",
+      "near": 284.96,
+      "role": "ID"
+     },
+     {
+      "text": "what would cost the less would be the basic battery, really",
+      "near": 347.93,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "battery chosen",
+    "quotes": [
+     {
+      "text": "Basic battery. It's cheap, it's cheerful",
+      "near": 844.39,
+      "role": "PM"
+     },
+     {
+      "text": "So we'll go for the battery",
+      "near": 850.25,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "kinetic later",
+    "quotes": [
+     {
+      "text": "Maybe the kinetic mo provision of energy then",
+      "near": 1570.23,
+      "role": "ID"
+     },
+     {
+      "text": "this that's that's very good",
+      "near": 1578.3,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "PM"
+  ],
+  "note": "Three places: options, battery choice, switch to kinetic."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "ES2007b",
+  "question": "What did the Marketing Expert say about repetitive strain injury from the remote, and how did the Project Manager sum up the plan for the remote afterwards?",
+  "answer": "The Marketing Expert said people who change channels too often may hurt their wrist with repetitive strain injury. Later the Project Manager said the team had decided on a basic TV remote that must be safe to use, look cool and be cheap.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007b",
+    "label": "RSI raised",
+    "quotes": [
+     {
+      "text": "a thing called R_S_I_, so wrist sense",
+      "near": 1290.96,
+      "role": "ME"
+     },
+     {
+      "text": "keep changing channel hurts their wrist",
+      "near": 1303.49,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007b",
+    "label": "PM summary",
+    "quotes": [
+     {
+      "text": "we're going for a basic television remote",
+      "near": 1385.86,
+      "role": "PM"
+     },
+     {
+      "text": "It's gotta be safe to use, it's gotta look cool",
+      "near": 1385.86,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM"
+  ],
+  "note": "RSI raised by ME at ~1291-1316 s; PM summary at 1385 s."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "ES2007d",
+  "question": "What was the production cost of the final prototype, and how did the team rate cost in the evaluation?",
+  "answer": "The Project Manager said the prototype would cost ten Euro seventy cents a unit, under the target of twelve fifty. The User Interface Designer said they were making a better profit than expected. In the evaluation the Project Manager said cost came in under budget, so it was a definite one.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007d",
+    "label": "unit cost",
+    "quotes": [
+     {
+      "text": "That's gonna cost ten ten Euro seventy cents a unit to make",
+      "near": 419.34,
+      "role": "PM"
+     },
+     {
+      "text": "we're actua actually making a better profit than we expected",
+      "near": 441.51,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007d",
+    "label": "evaluation of cost",
+    "quotes": [
+     {
+      "text": "It's come in under budget. So that's a definite one.",
+      "near": 682.08,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "UI"
+  ],
+  "note": "Cost figure early; evaluation rating about 260 s later."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "ES2007c",
+  "question": "Why did the team decide to use a rubber case?",
+  "answer": "The Industrial Designer said rubber does not break as easily. The Project Manager said the team had decided on a rubber case, and later said it could be sold as anti-RSI.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007c",
+    "label": "rubber idea and break reason",
+    "quotes": [
+     {
+      "text": "So that might be an idea of using the rubber",
+      "near": 443.46,
+      "role": "PM"
+     },
+     {
+      "text": "And also it doesn't break as easily maybe",
+      "near": 450.02,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "decision",
+    "quotes": [
+     {
+      "text": "we've decided that it's gonna be a rubber case",
+      "near": 522.92,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "RSI reason",
+    "quotes": [
+     {
+      "text": "we can also market it as",
+      "near": 881.38,
+      "role": "PM"
+     },
+     {
+      "text": "this is anti-R_S_I_",
+      "near": 881.38,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "PM"
+  ],
+  "note": "Decision at ~523 s; reasons at 450 s and 881 s."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "ES2007c",
+  "question": "Did the team choose the advanced chip on print, and what were the reasons?",
+  "answer": "No. The Industrial Designer said an advanced chip is more expensive, and that parts without chip on print are not as advanced but do the job. The Project Manager said the customer does not care about what is inside, so they did not bother with chip on print. Later the Project Manager said this keeps the costs down.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007c",
+    "label": "chip is expensive",
+    "quotes": [
+     {
+      "text": "then that's even more expensive",
+      "near": 603.77,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "decision not to use",
+    "quotes": [
+     {
+      "text": "it's not as advanced, but it does the job, too",
+      "near": 705.16,
+      "role": "ID"
+     },
+     {
+      "text": "let's not let's uh not bother with the chip on print",
+      "near": 728.29,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "recap",
+    "quotes": [
+     {
+      "text": "we're not gonna be going for the new technological chip on print expensive things",
+      "near": 2106.8,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "PM"
+  ],
+  "note": "Check the three places; quote 2 uses ID's 'less expensive'."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "ES2007c",
+  "question": "How did the User Interface Designer's view of the rubber remote change during the marketing discussion?",
+  "answer": "First he said a rubber remote is not fancy or technologically new, and that the team might be going in the wrong direction. Later he suggested that squeezing the rubber could generate the energy.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007c",
+    "label": "doubt",
+    "quotes": [
+     {
+      "text": "I wouldn't say like a rubber remote is fancy",
+      "near": 1410.44,
+      "role": "UI"
+     },
+     {
+      "text": "we're going in the wrong direction",
+      "near": 1410.44,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "later positive",
+    "quotes": [
+     {
+      "text": "we can make the squeezing of the rubber be the be the generating like the energy generator",
+      "near": 1603.8,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "UI"
+  ],
+  "note": "Same speaker, two views 190 s apart."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "ES2007a",
+  "question": "How did the Project Manager's view about a remote that controls many devices change?",
+  "answer": "At first the Project Manager liked a remote that controls many different things and thought of a display with pages for devices. Later the Project Manager said the team should have a back-up plan of a good TV-only remote, because the remote must be cheap to make.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007a",
+    "label": "many devices",
+    "quotes": [
+     {
+      "text": "different pages for different devices",
+      "near": 741.84,
+      "role": "PM"
+     },
+     {
+      "text": "would be nice to have something that that controls lots of different things",
+      "near": 773.8,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007a",
+    "label": "TV only",
+    "quotes": [
+     {
+      "text": "We should have a back-up plan of just a really good television remote control",
+      "near": 930.71,
+      "role": "PM"
+     },
+     {
+      "text": "we have to have something that's cheap to make",
+      "near": 956.3,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "PM proposes a back-up plan, not a final choice; answer says 'back-up plan'."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "ES2007b",
+  "question": "Who disagreed about using batteries for the remote, and what reasons did they give?",
+  "answer": "The Marketing Expert thought changing batteries is annoying and suggested solar charging. The Industrial Designer said changing batteries every six months is not a pain, and the Project Manager said batteries have worked for fifty years. Later the Project Manager said to go with batteries.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007b",
+    "label": "battery argument",
+    "quotes": [
+     {
+      "text": "always changing um um batteries can get like annoying",
+      "near": 490.99,
+      "role": "ME"
+     },
+     {
+      "text": "changing your batteries once every six months is not really a pain",
+      "near": 500.31,
+      "role": "ID"
+     },
+     {
+      "text": "it's worked for the last fifty years you know",
+      "near": 506.4,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007b",
+    "label": "PM sums up",
+    "quotes": [
+     {
+      "text": "energy source, that would be batteries",
+      "near": 1403.7,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "ID",
+   "PM"
+  ],
+  "note": "ME vs ID/PM; PM later says batteries."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "ES2007c",
+  "question": "What worries did team members have about fruit shapes and a very colourful remote, and how did the Marketing Expert answer?",
+  "answer": "The Project Manager was not sure about buttons shaped like fruit, and the User Interface Designer said the team does not have to follow every trend. Later the User Interface Designer worried about a gimmicky remote next to normal ones. The Marketing Expert said many people want something funky and cool, and that kids and parents would like it.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007c",
+    "label": "fruit buttons doubt",
+    "quotes": [
+     {
+      "text": "I'm not sure about the buttons being in the shape of fruit though",
+      "near": 1687.08,
+      "role": "PM"
+     },
+     {
+      "text": "We don't have to follow every trend, I guess.",
+      "near": 1720.1,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "gimmicky worry and reply",
+    "quotes": [
+     {
+      "text": "I hope that we're not going like too much down a gimmicky road",
+      "near": 1843.84,
+      "role": "UI"
+     },
+     {
+      "text": "lots of people wanting something really funky and cool",
+      "near": 1863.78,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "UI",
+   "ME"
+  ],
+  "note": "PM/UI doubt vs ME optimism."
+ },
+ {
+  "type": "cross",
+  "question": "Across the team's meetings, what limit was set for the production cost of the remote, and what cost did the final design have?",
+  "answer": "In the first meeting the cost limit was given as twelve fifty per unit. In the last meeting the Project Manager said the final design would cost ten Euro seventy cents a unit, under the target.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007a",
+    "label": "cost limit",
+    "quotes": [
+     {
+      "text": "It g can't be more than twelve fifty per unit.",
+      "near": 765.6,
+      "role": "UI"
+     },
+     {
+      "text": "can't cost any more than twelve fifty to make",
+      "near": 595.26,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007d",
+    "label": "final cost",
+    "quotes": [
+     {
+      "text": "That's gonna cost ten ten Euro seventy cents a unit to make",
+      "near": 419.34,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "UI"
+  ],
+  "note": "Limit in ES2007a, result in ES2007d."
+ },
+ {
+  "type": "cross",
+  "question": "Across the team's meetings, how did the idea of a lock on the remote develop up to the prototype?",
+  "answer": "In the first meeting the Marketing Expert suggested a lid or a lock so buttons are not pressed by accident. In the second meeting the User Interface Designer said a lock was a new idea. In the third meeting the User Interface Designer said a rubber case means the lock must be a button. In the last meeting the prototype had a big blue lock button.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007a",
+    "label": "lid or lock idea",
+    "quotes": [
+     {
+      "text": "does have a lid or closes, so you don't accidentally press a button or record button for something",
+      "near": 1055.92,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007b",
+    "label": "lock is novel",
+    "quotes": [
+     {
+      "text": "that seemed like a novel idea as f as far as I know",
+      "near": 878.0,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "lock must be a button",
+    "quotes": [
+     {
+      "text": "so if we wanna have a lock of some sort it would have to be a button",
+      "near": 1285.12,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007d",
+    "label": "lock button on prototype",
+    "quotes": [
+     {
+      "text": "That's the lock button, has a L_ L_ on it",
+      "near": 110.36,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "UI"
+  ],
+  "note": "Four meetings; check each place."
+ },
+ {
+  "type": "cross",
+  "question": "Across the team's meetings, what did the team think about voice or speech features for the remote?",
+  "answer": "In the second meeting the Marketing Expert reported that younger people wanted voice activation, but the Project Manager said to scrap it straight away. In the third meeting the User Interface Designer said the speech recognition option did not look promising and the team vetoed it.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2007b",
+    "label": "voice activation scrapped",
+    "quotes": [
+     {
+      "text": "do want a voice act speech recognition in a remote",
+      "near": 1201.13,
+      "role": "ME"
+     },
+     {
+      "text": "I'd say scrap that straight off",
+      "near": 1286.55,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2007c",
+    "label": "speech vetoed",
+    "quotes": [
+     {
+      "text": "the speech recognition um option is it doesn't seem really very promising for us",
+      "near": 766.28,
+      "role": "UI"
+     },
+     {
+      "text": "we basically vetoed that idea",
+      "near": 1034.65,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM",
+   "UI"
+  ],
+  "note": "Two meetings."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2007a",
+  "question": "Which TV brands did the team say the new remote must work with?",
+  "answer": null,
+  "self_contained": false,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Meeting discusses TV remote generally; no brands named.",
+  "absent": [
+   "Samsung",
+   "Toshiba",
+   "Philips"
+  ],
+  "related_meeting": "ES2007a"
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2007b",
+  "question": "Which battery size did the Industrial Designer choose for the remote?",
+  "answer": null,
+  "self_contained": false,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Batteries discussed but no size/type.",
+  "absent": [
+   "AAA",
+   "button cell",
+   "coin cell"
+  ],
+  "related_meeting": "ES2007b"
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2007c",
+  "question": "Which company will supply the rubber for the remote case?",
+  "answer": null,
+  "self_contained": false,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Rubber case discussed, no supplier.",
+  "absent": [
+   "raw material",
+   "vendor",
+   "subcontract"
+  ],
+  "related_meeting": "ES2007c"
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2007d",
+  "question": "How many remotes did the team plan to sell in the first year?",
+  "answer": null,
+  "self_contained": false,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Cost and profit discussed; no sales volume.",
+  "absent": [
+   "annual sales",
+   "sales forecast",
+   "units sold"
+  ],
+  "related_meeting": "ES2007d"
+ },
+ {
+  "type": "cross_unanswerable",
+  "question": "Across the team's meetings, how much money did the team plan to spend on advertising the remote?",
+  "answer": null,
+  "self_contained": false,
+  "places": [],
+  "roles_in_answer": [],
+  "note": "Marketing is discussed, but no advertising budget.",
+  "absent": [
+   "advertising budget",
+   "billboard",
+   "television advert"
+  ]
+ }
+]

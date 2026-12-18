@@ -1,0 +1,820 @@
+[
+ {
+  "type": "multi_turn",
+  "meeting": "ES2010a",
+  "question": "In the exercise where each person drew a favourite animal, which animal did each person draw, and why?",
+  "answer": "The Marketing Expert drew a fish. The Industrial Designer drew a cat, because cats are independent. The User Interface designer drew a badger, because badgers are grumpy and nocturnal. The Project Manager drew a giraffe.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010a",
+    "label": "animal drawings",
+    "quotes": [
+     {
+      "text": "I drew fish I like fish, because uh, you know, their whole",
+      "near": 249.41,
+      "role": "ME"
+     },
+     {
+      "text": "pretty much impossible to tell that's a cat",
+      "near": 276.76,
+      "role": "ID"
+     },
+     {
+      "text": "I love cats because they're independent",
+      "near": 285.36,
+      "role": "ID"
+     },
+     {
+      "text": "I drew a badger",
+      "near": 316.29,
+      "role": "UI"
+     },
+     {
+      "text": "they're grumpy and nocturnal and",
+      "near": 323.02,
+      "role": "UI"
+     },
+     {
+      "text": "Look at my sad sad giraffe",
+      "near": 347.08,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "ID",
+   "UI",
+   "PM"
+  ],
+  "note": "Four people, four animals; reasons only where quoted."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "ES2010b",
+  "question": "What new product requirements did the Project Manager give, and how did the Project Manager explain teletext?",
+  "answer": "The Project Manager said the team tries not to over-complicate the remote and that it is not multi-functional. The remote must show the company colour and slogan. The Project Manager said teletext is becoming out-dated because of the Internet. The company colour is part of the logo.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010b",
+    "label": "new requirements",
+    "quotes": [
+     {
+      "text": "We're trying not to over-complicate things",
+      "near": 957.47,
+      "role": "PM"
+     },
+     {
+      "text": "It's not gonna be multi-functional",
+      "near": 957.47,
+      "role": "PM"
+     },
+     {
+      "text": "need to promote our company more",
+      "near": 977.29,
+      "role": "PM"
+     },
+     {
+      "text": "it's becoming out-dated now, because of the Internet",
+      "near": 1028.46,
+      "role": "PM"
+     },
+     {
+      "text": "It's part of the logo",
+      "near": 1045.97,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "Teletext is explained, not a requirement itself."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "ES2010c",
+  "question": "The Industrial Designer talked about a cherry cover for the remote. What did the Industrial Designer suggest, and how would people get other covers?",
+  "answer": "The Industrial Designer suggested a soft latex cover, for example a cherry cover for this year. Customers could come back and buy an extra case. The Industrial Designer suggested a hard base plastic with two latex covers to start.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010c",
+    "label": "cherry latex covers",
+    "quotes": [
+     {
+      "text": "a cherry cover for this year and then",
+      "near": 1167.11,
+      "role": "ID"
+     },
+     {
+      "text": "the soft latex definitely is squishy",
+      "near": 1225.63,
+      "role": "ME"
+     },
+     {
+      "text": "when it leaves our salesroom then it's all gonna be",
+      "near": 1198.95,
+      "role": "UI"
+     },
+     {
+      "text": "They could buy cases, maybe",
+      "near": 1206.87,
+      "role": "PM"
+     },
+     {
+      "text": "we could give two latex covers to start",
+      "near": 1207.11,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID"
+  ],
+  "note": "Proposal only; not a final decision."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "ES2010d",
+  "question": "How did the team check the cost of the remote on the spreadsheet? Which battery did they put in, and what was the result?",
+  "answer": "The Project Manager said they would fill in a spreadsheet to see if the cost is under twelve fifty Euro. They chose a lithium battery. The Project Manager then said twelve point five is the limit and they had eleven point two.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010d",
+    "label": "cost spreadsheet",
+    "quotes": [
+     {
+      "text": "see if it's under twelve fifty Euro",
+      "near": 487.44,
+      "role": "PM"
+     },
+     {
+      "text": "let's just go for a lithium",
+      "near": 526.56,
+      "role": "PM"
+     },
+     {
+      "text": "let's do a lithium",
+      "near": 537.59,
+      "role": "ME"
+     },
+     {
+      "text": "Twelve point five is our limit",
+      "near": 647.85,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ME"
+  ],
+  "note": "Lithium: PM proposes, ME agrees."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "ES2010b",
+  "question": "What ideas did the team have for finding a lost remote control, for example under a couch?",
+  "answer": "The Project Manager remembered a rival remote that beeps when a button on the television is pressed, and said it could be included if it fits the price. The Industrial Designer suggested a charger base with a button that makes the remote beep. The Project Manager said speech recognition could be part of the lost and found device, for example with a phrase like find remote. These are ideas, not decisions.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010b",
+    "label": "rival remote beeps",
+    "quotes": [
+     {
+      "text": "our rival companies manufacture a remote that you would press the button on the",
+      "near": 666.82,
+      "role": "PM"
+     },
+     {
+      "text": "We could definitely include that if we wanted to",
+      "near": 677.27,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010b",
+    "label": "charger base finder",
+    "quotes": [
+     {
+      "text": "if this is gonna get lost underneath the coach",
+      "near": 1256.4,
+      "role": "ID"
+     },
+     {
+      "text": "What if we gave it a charger",
+      "near": 1272.43,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010b",
+    "label": "speech phrase finder",
+    "quotes": [
+     {
+      "text": "the speech recognition could be part of the lost and found device",
+      "near": 1397.39,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ID"
+  ],
+  "note": "Ideas only."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "ES2010b",
+  "question": "What did the team say about how few buttons people use, and how did this affect the plan for the buttons?",
+  "answer": "The Marketing Expert said people only use ten percent of the buttons. The Industrial Designer said that if the buttons are reduced to the most used ones and a few more, the remote can have fairly decent sized buttons. The Project Manager noted that the team wants to keep the number of buttons down.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2010b",
+    "label": "ten percent",
+    "quotes": [
+     {
+      "text": "they only use ten percent of the buttons really",
+      "near": 478.2,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010b",
+    "label": "decent sized buttons",
+    "quotes": [
+     {
+      "text": "they're saying they only use ten per cent of them",
+      "near": 1106.93,
+      "role": "ID"
+     },
+     {
+      "text": "we should be able to accommodate fairly decent sized buttons",
+      "near": 1106.93,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010b",
+    "label": "keep buttons down",
+    "quotes": [
+     {
+      "text": "we wanna keep the number of buttons down",
+      "near": 1220.52,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "ID",
+   "PM"
+  ],
+  "note": "Generic topic; not self-contained."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "ES2010d",
+  "question": "What did the team say about the whiteboard, the digital pens and the microphones they wore during the project?",
+  "answer": "The User Interface designer said they had no whiteboard. The Marketing Expert said the digital pens were pretty cool. The Industrial Designer liked the use of laptops and made a joke about the dual microphones everyone wears.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010d",
+    "label": "missing whiteboard",
+    "quotes": [
+     {
+      "text": "We didn't have a whiteboard",
+      "near": 708.57,
+      "role": "UI"
+     },
+     {
+      "text": "stifled for cri creativity by the company itself",
+      "near": 708.43,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010d",
+    "label": "tools praised",
+    "quotes": [
+     {
+      "text": "the digital pens were they were pretty cool",
+      "near": 792.94,
+      "role": "ME"
+     },
+     {
+      "text": "The use of the laptops for receiving everything",
+      "near": 804.32,
+      "role": "ID"
+     },
+     {
+      "text": "sexy dual microphones everyone gets to wear",
+      "near": 814.36,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "UI",
+   "ME",
+   "ID"
+  ],
+  "note": "Microphone remark is a joke; answer says so."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "ES2010c",
+  "question": "Why did people in the meeting lean away from a charging base for the remote?",
+  "answer": "The User Interface designer said a base is hard to imagine for a very small remote. The Industrial Designer said customers could be irritated by a base on a small compact remote. The Project Manager said a bigger remote with a base seems clunky. The Marketing Expert said smaller is trendier, as with cellphones. No vote result is quoted.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2010c",
+    "label": "size and base",
+    "quotes": [
+     {
+      "text": "it's sort of harder to imagine a base for it",
+      "near": 971.94,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010c",
+    "label": "base seems clunky",
+    "quotes": [
+     {
+      "text": "the customer would be kind of irritated by the fact that it has a base",
+      "near": 1049.91,
+      "role": "ID"
+     },
+     {
+      "text": "That just seems so clunky",
+      "near": 1076.92,
+      "role": "PM"
+     },
+     {
+      "text": "the smaller the hotter it is",
+      "near": 1080.04,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "UI",
+   "ID",
+   "PM",
+   "ME"
+  ],
+  "note": "Final vote not quoted; answer says so."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "ES2010c",
+  "question": "Why did the Industrial Designer recommend a soft latex cover, for example a cherry cover?",
+  "answer": "The Industrial Designer said latex cannot be used with solar power, but the team was going with batteries. The Industrial Designer said covers could change with the trends of the year, like cellphone overlays that change the colour.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010c",
+    "label": "latex and solar",
+    "quotes": [
+     {
+      "text": "you can't do solar power with a latex one",
+      "near": 719.57,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010c",
+    "label": "recommend latex",
+    "quotes": [
+     {
+      "text": "since we're going with batteries instead of solar power",
+      "near": 1167.11,
+      "role": "ID"
+     },
+     {
+      "text": "cellphones have those overlays that you can change the colour",
+      "near": 1167.11,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID"
+  ],
+  "note": "Recommendation, not final decision."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "ES2010c",
+  "question": "The Marketing Expert first said voice recognition might be too hard. What did the Marketing Expert say later, after the story about a key finder that needs a whistle?",
+  "answer": "At first the Marketing Expert said voice recognition would be too hard but could be done, and called higher technology a growing trend. Later the Marketing Expert said a voice phrase was strangely attractive as high-tech. After the story of the irritating whistle key finder, the Marketing Expert said voice activation might not be good.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010c",
+    "label": "voice too hard",
+    "quotes": [
+     {
+      "text": "it would be too hard to really I mean we could do it",
+      "near": 902.36,
+      "role": "ME"
+     },
+     {
+      "text": "it is a growing trend, the higher technological",
+      "near": 924.72,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010c",
+    "label": "key finder story",
+    "quotes": [
+     {
+      "text": "I'm strangely attracted to it, because I know",
+      "near": 1266.58,
+      "role": "ME"
+     },
+     {
+      "text": "you have to whistle in a certain frequency for it to work",
+      "near": 1275.33,
+      "role": "UI"
+     },
+     {
+      "text": "maybe voice activation won't be good",
+      "near": 1291.96,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "UI"
+  ],
+  "note": "Opinion shift in the Marketing Expert's words."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "ES2010b",
+  "question": "How did the talk about the target age group of the remote change, from the first remark about older people to the later talk about children?",
+  "answer": "The Industrial Designer first said the market is moving towards an older generation, so a large on-off button would be good. Later the Project Manager asked about all age ranges, not kids. The Marketing Expert said kids need to use a remote, and the Project Manager then said they would go from kids to adults.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2010b",
+    "label": "older generation",
+    "quotes": [
+     {
+      "text": "we're moving towards an older generation of people",
+      "near": 770.32,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010b",
+    "label": "kids to adult",
+    "quotes": [
+     {
+      "text": "all age ranges, all um, not kids obviously, right",
+      "near": 1123.08,
+      "role": "PM"
+     },
+     {
+      "text": "No, kids need to know how to use a remote",
+      "near": 1135.13,
+      "role": "ME"
+     },
+     {
+      "text": "we're going to go anywhere from kids to adult in the age range",
+      "near": 1141.29,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "PM",
+   "ME"
+  ],
+  "note": "Group view shift; weak as a personal change of opinion."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "ES2010d",
+  "question": "The remote works only for the television. Did the team agree about this? One person asked who would buy it unless they had lost theirs.",
+  "answer": "The Marketing Expert gave a lower score because it covers only the television. The User Interface designer asked who would buy a remote just for the television. The Project Manager said fashionable chic people will, and the User Interface designer said marketing must create the desire.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010d",
+    "label": "innovation score",
+    "quotes": [
+     {
+      "text": "so I'd probably give it a three",
+      "near": 408.48,
+      "role": "ME"
+     },
+     {
+      "text": "it's uh very advanced",
+      "near": 414.52,
+      "role": "ME"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010d",
+    "label": "who would buy",
+    "quotes": [
+     {
+      "text": "But the my but my one issue is just like the whole it's for",
+      "near": 900.15,
+      "role": "UI"
+     },
+     {
+      "text": "Fashionable chic people will",
+      "near": 909.9,
+      "role": "PM"
+     },
+     {
+      "text": "marketing has to actually create the desire for it",
+      "near": 913.7,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "UI",
+   "PM"
+  ],
+  "note": "Doubt vs. reply; no formal agreement stated."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "ES2010c",
+  "question": "Did everyone agree about putting the company logo on a button of the remote?",
+  "answer": "The Project Manager suggested putting the logo on a button. The User Interface designer did not agree and said that in the examples the logo is always on the casing, not on a button.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2010c",
+    "label": "logo on a button",
+    "quotes": [
+     {
+      "text": "I think maybe we should do it on a b button itself though",
+      "near": 1527.17,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010c",
+    "label": "wary of button",
+    "quotes": [
+     {
+      "text": "you just don't ever see the logo on a button",
+      "near": 1606.02,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "UI"
+  ],
+  "note": "Clear split."
+ },
+ {
+  "type": "cross",
+  "question": "A whiteboard had a problem with its ink. What did the team do about it at the start, and what did they say about it at the end?",
+  "answer": "At the start the Project Manager asked whether to try the whiteboard although the ink was not working. The Industrial Designer said to forgo it because they could not see what they were writing. At the end the Industrial Designer said the whiteboard did not work, and the User Interface designer said they had no whiteboard.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010a",
+    "label": "start whiteboard",
+    "quotes": [
+     {
+      "text": "do you guys wanna give that a try even though the ink wasn't working",
+      "near": 84.53,
+      "role": "PM"
+     },
+     {
+      "text": "I think we should forgo the whiteboard since we can't actually see what we're writing",
+      "near": 134.9,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010d",
+    "label": "end whiteboard",
+    "quotes": [
+     {
+      "text": "We didn't have a whiteboard",
+      "near": 708.57,
+      "role": "UI"
+     },
+     {
+      "text": "The means, the whiteboard didn't work",
+      "near": 783.06,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ID",
+   "UI"
+  ],
+  "note": "Two meetings."
+ },
+ {
+  "type": "cross",
+  "question": "The remote could find itself when a key phrase is said. What was the plan, and was it shown on the final model?",
+  "answer": "The Project Manager said the team should not do voice commands, only recognition for when the remote is lost. The Industrial Designer suggested a specific code like remote missing. At the last meeting the Industrial Designer said they could do it with the chip but the prototype does not show it, because it has only two dimensions.",
+  "self_contained": true,
+  "places": [
+   {
+    "meeting": "ES2010c",
+    "label": "phrase finder plan",
+    "quotes": [
+     {
+      "text": "I don't think we should do voice",
+      "near": 1239.81,
+      "role": "PM"
+     },
+     {
+      "text": "we could give it a specific code, you know, remote missing",
+      "near": 1261.41,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010d",
+    "label": "phrase on prototype",
+    "quotes": [
+     {
+      "text": "I mean the phrase recognition on it",
+      "near": 373.4,
+      "role": "ME"
+     },
+     {
+      "text": "We could do it with the chip, yes",
+      "near": 388.22,
+      "role": "ID"
+     },
+     {
+      "text": "we have no reflection of it on the prototype",
+      "near": 388.22,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ID"
+  ],
+  "note": "Two meetings."
+ },
+ {
+  "type": "cross",
+  "question": "How did the team plan to use the company colour on the remote, and what did the prototype show?",
+  "answer": "The Project Manager said the team could have the logo in yellow, or a yellow light for the keys. In the prototype, the whole remote lights up yellow if any button is pressed, and a bright yellow logo is at the bottom.",
+  "self_contained": false,
+  "places": [
+   {
+    "meeting": "ES2010b",
+    "label": "yellow plan",
+    "quotes": [
+     {
+      "text": "We could just have the logo in yellow, or maybe a yellow light for the keys",
+      "near": 1511.6,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "ES2010d",
+    "label": "yellow prototype",
+    "quotes": [
+     {
+      "text": "The whole thing lights up if you press any button",
+      "near": 56.09,
+      "role": "UI"
+     },
+     {
+      "text": "Um and then at the bottom we have our logo",
+      "near": 93.25,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "UI"
+  ],
+  "note": "Two meetings."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2010a",
+  "question": "What is the name of the Project Manager's cat?",
+  "answer": null,
+  "self_contained": false,
+  "absent": [
+   "Tabby",
+   "Felix",
+   "Siamese"
+  ],
+  "related_meeting": "ES2010a",
+  "note": "PM says she loves cats; no name."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2010b",
+  "question": "How long is the warranty on the remote?",
+  "answer": null,
+  "self_contained": false,
+  "absent": [
+   "warranty",
+   "extended warranty"
+  ],
+  "related_meeting": "ES2010b",
+  "note": "No talk of warranty."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2010c",
+  "question": "Which factory will make the titanium cases?",
+  "answer": null,
+  "self_contained": false,
+  "absent": [
+   "foundry",
+   "Shenzhen"
+  ],
+  "related_meeting": "ES2010c",
+  "note": "Titanium only discussed as option."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "ES2010d",
+  "question": "In which country will the remote be produced?",
+  "answer": null,
+  "self_contained": false,
+  "absent": [
+   "Shenzhen",
+   "Taiwan"
+  ],
+  "related_meeting": "ES2010d",
+  "note": "No production country named."
+ },
+ {
+  "type": "cross_unanswerable",
+  "question": "Which shop chain did the team choose to sell the remote in?",
+  "answer": null,
+  "self_contained": false,
+  "absent": [
+   "Tesco",
+   "Walmart",
+   "Best Buy"
+  ],
+  "related_meeting": "ES2010a",
+  "note": "Only 'salesroom' appears."
+ }
+]

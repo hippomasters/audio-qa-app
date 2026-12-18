@@ -1,0 +1,106 @@
+{
+  "refusal": {
+    "answerable": {
+      "n": 91,
+      "small_sample": false,
+      "baseline_refused": 3,
+      "evidence_first_refused": 52,
+      "newly_refused": 49,
+      "no_longer_refused": 0,
+      "paired_refusal_rate_delta_ci95": [
+        0.43956043956043955,
+        0.6373626373626373
+      ]
+    },
+    "unanswerable": {
+      "n": 28,
+      "small_sample": true,
+      "baseline_refused": 18,
+      "evidence_first_refused": 21,
+      "newly_refused": 3,
+      "no_longer_refused": 0,
+      "paired_refusal_rate_delta_ci95": [
+        0.0,
+        0.25
+      ]
+    }
+  },
+  "laptop_latency": {
+    "ttft_s": {
+      "0.5": {
+        "n": 60,
+        "baseline": 1.5347759485002825,
+        "evidence_first": 1.5442882484999245,
+        "baseline_ci95": [
+          1.4936222149999594,
+          1.5475325679999514
+        ],
+        "evidence_first_ci95": [
+          1.4875452505002613,
+          1.5618704819999039
+        ],
+        "paired_delta_ci95": [
+          -0.01544683436230798,
+          0.03089080502493284
+        ]
+      },
+      "0.95": {
+        "n": 60,
+        "baseline": 1.6816169799999443,
+        "evidence_first": 1.7556758437007827,
+        "baseline_ci95": [
+          1.6233381252498476,
+          1.748342199650687
+        ],
+        "evidence_first_ci95": [
+          1.6290159000502624,
+          1.9998595714505358
+        ],
+        "paired_delta_ci95": [
+          -0.09793414135311547,
+          0.3676912709468057
+        ]
+      }
+    },
+    "gen_s": {
+      "0.5": {
+        "n": 60,
+        "baseline": 3.4594051134999972,
+        "evidence_first": 6.071702557000208,
+        "baseline_ci95": [
+          3.233314573500138,
+          3.72918771500008
+        ],
+        "evidence_first_ci95": [
+          5.185429204000684,
+          6.907197256999552
+        ],
+        "paired_delta_ci95": [
+          1.8328456535000441,
+          3.3279648179991455
+        ]
+      },
+      "0.95": {
+        "n": 60,
+        "baseline": 5.493636194249665,
+        "evidence_first": 13.924447581800042,
+        "baseline_ci95": [
+          4.951129384048594,
+          6.074011471100172
+        ],
+        "evidence_first_ci95": [
+          10.720852045800205,
+          14.044456825599719
+        ],
+        "paired_delta_ci95": [
+          5.627307859350595,
+          8.789934983891174
+        ]
+      }
+    }
+  },
+  "invalid_json": {
+    "baseline": 0,
+    "evidence_first": 9
+  }
+}

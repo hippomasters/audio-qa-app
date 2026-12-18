@@ -1,0 +1,16 @@
+{
+ "id": "adityaeh/audioqa-stage5-gen-k8",
+ "title": "audioqa stage5 gen k8",
+ "code_file": "run.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "adityaeh/audioqa-stage5-gen-inputs"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

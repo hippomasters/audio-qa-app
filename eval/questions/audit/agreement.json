@@ -1,0 +1,1741 @@
+{
+ "reviewer_1_items": 210,
+ "reviewer_2_items": 210,
+ "both": 210,
+ "per_item": {
+  "a": {
+   "n": 210,
+   "agree": 0.867,
+   "kappa": 0.0,
+   "kappa_note": "",
+   "na_mismatch": 0
+  },
+  "b": {
+   "n": 160,
+   "agree": 0.487,
+   "kappa": 0.005,
+   "kappa_note": "",
+   "na_mismatch": 0
+  },
+  "c": {
+   "n": 160,
+   "agree": 0.444,
+   "kappa": 0.063,
+   "kappa_note": "",
+   "na_mismatch": 0
+  },
+  "d": {
+   "n": 160,
+   "agree": 0.963,
+   "kappa": 0.0,
+   "kappa_note": "",
+   "na_mismatch": 10
+  },
+  "e": {
+   "n": 50,
+   "agree": 0.86,
+   "kappa": -0.061,
+   "kappa_note": "",
+   "na_mismatch": 7
+  },
+  "f": {
+   "n": 40,
+   "agree": 0.525,
+   "kappa": 0.1,
+   "kappa_note": "",
+   "na_mismatch": 0
+  }
+ },
+ "overall_accept_vs_not": {
+  "n": 210,
+  "agree": 0.519,
+  "kappa": 0.154,
+  "kappa_note": ""
+ },
+ "overall_3way": {
+  "n": 210,
+  "agree": 0.49,
+  "kappa": 0.135,
+  "kappa_note": ""
+ },
+ "disagreements": [
+  {
+   "id": "own-change_of_opinion-001",
+   "rubric_items": [
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is repairable by removing the unsupported role label, restoring the omitted changes of view, and distinguishing the final question from its confirmation in EN2006a-1089, whose two-word response cannot meet the four-word minimum for an added quote.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-002",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The change in position is supported, but the initial stance needs softer wording and the evidence must include the other speaker's proposed solution.",
+   "reviewer_2": "The item is accurate and well-supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-003",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The central market shift is supported, but the presentation's obsolescence is overstated and the evidence should include the explicit market concern and TV-only restriction.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-004",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer is substantively accurate, but the specific savings claim depends on an unlisted three-word segment, so the revised answer removes that detail while retaining the supported reasoning.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-007",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The Marketing Expert's tentative reaction is accurately reported, but two preceding segments are needed to establish what the earlier remarks refer to.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-change_of_opinion-009",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The transcript supports a change in the Project Manager's position rather than a collective reversal, and the evidence should include the earlier position and explicit advocacy for retaining voice recognition.",
+   "reviewer_2": "The item is accurate, well-supported, and correctly mapped to the transcript roles."
+  },
+  {
+   "id": "own-change_of_opinion-011",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer accurately describes the Marketing Expert's change of opinion, but the evidence needs IS1000c-0078 to establish what the initial doubts concerned.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-012",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer and evidence are supported, but the question should specify the later design proposal to distinguish it from other positive comments about changeable covers.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-change_of_opinion-013",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer accurately describes the change without claiming a final decision, but the evidence must include the Marketing Expert's actual trend description rather than the subsequent response to the Project Manager's doubt.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-014",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The original claims are supported, but the evidence and answer should establish the Marketing Expert's change of opinion through the expert's own explicit assessment rather than the Project Manager's reaction.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-015",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by distinguishing the specific cost objection from a general rejection of speech recognition, preserving the earlier single-word proposal, and adding the missing evidence.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-change_of_opinion-017",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The item is fixable by distinguishing objections to hard plastic from the User Interface Designer's specific material proposal and documenting the Industrial Designer's eventual endorsement.",
+   "reviewer_2": "The gold answer incorrectly attributed the titanium suggestion to the ID instead of the UI."
+  },
+  {
+   "id": "own-change_of_opinion-018",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question and gold answer are supported, but two additional segments are needed to make the evidence explicit and complete.",
+   "reviewer_2": "The item is accurate and well-supported by the transcript."
+  },
+  {
+   "id": "own-change_of_opinion-019",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "Considering an LCD configuration is not evidence that the Industrial Designer reversed the earlier affordability judgment.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-cross-001",
+   "rubric_items": [
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The central answer is supported, but the evidence needs the later question establishing what was being combined, and the answer should preserve the speaker's uncertainty about future changes.",
+   "reviewer_2": "The item is accurate and well-supported by the provided transcript segments."
+  },
+  {
+   "id": "own-cross-002",
+   "rubric_items": [
+    "b",
+    "d",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The core cross-meeting evidence is sound, but the answer overstates a tentative suggestion and omits relevant proposals for tagging data and visually comparing measures.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript segments."
+  },
+  {
+   "id": "own-cross-003",
+   "rubric_items": [
+    "b",
+    "c",
+    "d",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "Narrow the question to the two intended meetings, preserve the speakers' uncertainty, avoid claiming an exclusive work window, and complete the evidence for the travel discussion.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcripts."
+  },
+  {
+   "id": "own-cross-004",
+   "rubric_items": [
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer accurately reports the Project Manager's changing opinion but needs the later confirmation of the TV-only specification to answer what happened to the specific DVD-to-TV proposal.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles."
+  },
+  {
+   "id": "own-cross-007",
+   "rubric_items": [
+    "a",
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "reject"
+   ],
+   "reviewer_1": "The figures and attribution are supported, but the question should identify the ES2007 team and require information specific to both meetings.",
+   "reviewer_2": "The item is a cross-meeting question, but the passage findings reveal other meetings in the corpus with conflicting cost data, making the current answer incomplete/incorrect for a cross-library query."
+  },
+  {
+   "id": "own-cross-008",
+   "rubric_items": [
+    "b",
+    "c",
+    "d",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is answerable, but the gold answer misattributes the original lock proposal, omits important qualifications, and needs additional evidence for the development and appearance of the prototype's lock button.",
+   "reviewer_2": "The item is accurate, well-supported, and correctly identifies roles and evidence across the meeting series."
+  },
+  {
+   "id": "own-cross-009",
+   "rubric_items": [
+    "a",
+    "b",
+    "c",
+    "e",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "reject"
+   ],
+   "reviewer_1": "The gold answer is supported, but the question needs to identify the ES2007 team, and the revised answer clarifies what the rejected speech interface actually did.",
+   "reviewer_2": "The gold answer claims a final veto on speech recognition, but library findings show the team considered it 'handy' and kept it pending research."
+  },
+  {
+   "id": "own-cross-011",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The existing answer is supported, but it omits the earlier proposal in ES2010b explaining that a spoken locator phrase could trigger a beep.",
+   "reviewer_2": "The evidence spans were incomplete and the answer missed the initial proposal of the phrase in ES2010b."
+  },
+  {
+   "id": "own-cross-012",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by including the intervening ES2010c design discussion, explicitly grounding yellow as the company colour, and distinguishing intended illumination from demonstrated prototype functionality.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles."
+  },
+  {
+   "id": "own-cross-013",
+   "rubric_items": [
+    "b",
+    "c",
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "reject"
+   ],
+   "reviewer_1": "The gold answer is accurate but incomplete, and adding the explicit illumination question, initial favorable reactions and tactile distinction would make the cross-meeting account adequately supported.",
+   "reviewer_2": "The item is rejected because the gold answer ignores multiple meetings where the team actively considered and agreed to lighting, making the 'development' narrative false."
+  },
+  {
+   "id": "own-cross-014",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by adding the missing disposable-remote context and distinguishing the final battery-life target from the five-year guarantee.",
+   "reviewer_2": "The item is accurate and fully supported by the transcripts."
+  },
+  {
+   "id": "own-cross-015",
+   "rubric_items": [
+    "a",
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer and evidence are supported, but the question should identify the ES2012 team and clarify that it asks about the response to the sensor's expense rather than its numerical cost.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcripts."
+  },
+  {
+   "id": "own-cross-016",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "reject"
+   ],
+   "reviewer_1": "The cost limit and its reaffirmation are correct, but the evidence must include IS1000d-0038 to support the non-negotiability claim.",
+   "reviewer_2": "The item is not cross-complete as the same cost limit is mentioned in several other meetings in the corpus."
+  },
+  {
+   "id": "own-cross-017",
+   "rubric_items": [
+    "a",
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "reject"
+   ],
+   "reviewer_1": "Restrict the question to the two intended meetings, distinguish the BBC example from the broader discussion, specify the highest willingness-to-pay percentage, and add the missing segment establishing what respondents would pay more for.",
+   "reviewer_2": "The item fails cross-completeness because other meetings in the library contain relevant information about the age group's willingness to pay."
+  },
+  {
+   "id": "own-cross-018",
+   "rubric_items": [
+    "a",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer and evidence are supported, but the question needs to identify the meetings and speaker to distinguish this discussion from similar proposals elsewhere in the library.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the speaker's role."
+  },
+  {
+   "id": "own-cross-019",
+   "rubric_items": [
+    "a",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The original claims and role assignments are supported, but the question needs a team identifier and the answer needs the intervening material debate and the eventual proposed combination of titanium and softer decorative elements.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcripts."
+  },
+  {
+   "id": "own-cross-020",
+   "rubric_items": [
+    "c",
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The original claims and role attribution are supported, but the evidence needs context for the initial estimate and the answer needs the final financial trade-off to provide a complete cost account.",
+   "reviewer_2": "The answer was incomplete as it missed a mention of cost concerns in meeting IS1009c found in the passage findings."
+  },
+  {
+   "id": "own-cross-021",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by restoring the missing second-meeting proposal, documenting the LCD clarification and including the fruit-inspired colour alternatives.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles and evolution of the design ideas."
+  },
+  {
+   "id": "own-cross-022",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The cross-meeting connection and role attribution are sound, but the answer should avoid the misleading meeting ordinal and the uncited drawing claim, and the evidence should include the explicit explanation of the accidental shutdown.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles."
+  },
+  {
+   "id": "own-cross-023",
+   "rubric_items": [
+    "b",
+    "c",
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "Restrict the question to the two intended meetings, qualify the contradictory weight remarks, and include the missing inflation objection and supporting evidence.",
+   "reviewer_2": "The answer was incomplete as it missed additional reasons for rejecting titanium found in the library passages."
+  },
+  {
+   "id": "own-cross-024",
+   "rubric_items": [
+    "a",
+    "b",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The answer is substantively accurate, but the question needs an explicit meeting scope and the evidence needs three additional segments to establish the display context and complete the cost estimate.",
+   "reviewer_2": "The evidence spans were incomplete as they missed the segment containing the final cost figures."
+  },
+  {
+   "id": "own-cross-025",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The main material change is accurate, but the evidence needs explicit support for the initial decision and cost rationale, and the answer should include the intervening prototype design.",
+   "reviewer_2": "The item is accurate and fully supported by the transcripts."
+  },
+  {
+   "id": "own-cross-026",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question and role attributions are sound, but the evidence needs additional context and the answer must cover the screen's adoption, design development and eventual retention.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles and progression of the LCD screen discussion."
+  },
+  {
+   "id": "own-cross-027",
+   "rubric_items": [
+    "a",
+    "b",
+    "c",
+    "e",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is repairable by identifying the TS3009 team, covering the initial objections and subsequent placement decision, and describing the arc as an intended design rather than a confirmed implementation.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles."
+  },
+  {
+   "id": "own-cross-028",
+   "rubric_items": [
+    "b",
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The final denial is supported, but the feature history and the attribution of the pistol-shape explanation need correction.",
+   "reviewer_2": "The item is accurate and fully supported by the transcripts."
+  },
+  {
+   "id": "own-cross-029",
+   "rubric_items": [
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The individual reactions are accurate, but the collective score and the direction of the rating scale are needed to answer whether the team liked the prototype.",
+   "reviewer_2": "The item is accurate, well-supported by the transcripts, and correctly identifies the roles and ratings."
+  },
+  {
+   "id": "own-cross-030",
+   "rubric_items": [
+    "c",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The early cost discussion is accurate but incomplete without the unknown price difference, advanced-chip requirement and final budget review.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcripts."
+  },
+  {
+   "id": "own-cross_unanswerable-001",
+   "rubric_items": [
+    "a",
+    "e",
+    "f"
+   ],
+   "overall": [
+    "fixable",
+    "reject"
+   ],
+   "reviewer_1": "The unanswerable label is supported by the supplied passages, but the question should specify the systems and distinguish hands-on usability tests from opinion research.",
+   "reviewer_2": "The item is marked unanswerable, but the passage findings reveal specific mentions of 100 people in user research/tests."
+  },
+  {
+   "id": "own-cross_unanswerable-008",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The requested weight is genuinely unavailable, but the question must distinguish the plasticene prototype from the planned wooden case.",
+   "reviewer_2": "The item is correctly identified as unanswerable as no specific weight in grams is mentioned in the transcripts."
+  },
+  {
+   "id": "own-cross_unanswerable-010",
+   "rubric_items": [
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The original yes-or-no question can be answered negatively, so it should instead request the missing recycling arrangements.",
+   "reviewer_2": "The item is correctly identified as unanswerable as there is no mention of recycling in the transcripts."
+  },
+  {
+   "id": "own-decision_reason-001",
+   "rubric_items": [
+    "a",
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "Narrow the question to Informatics, distinguish unrestricted year eligibility from subsequent selection, and add the missing evidence for the alternatives.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-decision_reason-002",
+   "rubric_items": [
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The rule and decision are supported, but the gold answer conflates two speakers, the question uses an unlabeled role, and the evidence omits explicit confirmation of the agreement.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-decision_reason-003",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is sound, but the answer should include the movement concern, preserve the tentative recommendation, and cite the missing evidence for standard components.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-decision_reason-004",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by clarifying who confirmed the omitted costs and adding evidence connecting the locator hardware to the revised budget's \u20ac0.20 margin.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-decision_reason-005",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by preserving the Industrial Designer's uncertainty about durability and adding evidence that explicitly connects the rubber choice to RSI concerns.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-decision_reason-006",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The decision is supported, but the customer rationale needs more precise wording and two additional evidence segments are needed to establish the reasons explicitly.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-decision_reason-011",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is answerable, but the gold answer should focus on the market opportunity and functional trade-off rather than an incompletely cited later reference to the decision.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-decision_reason-012",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The question and role attributions are sound, but the answer and evidence need to capture the usability and budget trade-offs and explicitly establish the final choice of the first version.",
+   "reviewer_2": "Corrected the price from twelve Euros to twelve Euro fifty to match the transcript."
+  },
+  {
+   "id": "own-decision_reason-014",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The main rationale and role attributions are supported, but replacing the imprecise description of the survey result with the explicitly reported score makes the answer fully supported by the listed evidence.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-decision_reason-016",
+   "rubric_items": [
+    "a",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer is supported, but the question should identify the Marketing Expert and the evidence should include the named sales platforms and the online context of the sales projection.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-decision_reason-018",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer is supported by the full transcript, but the evidence needs the later confirmation that the team actually adopted the plastic replacement after the initial disagreement.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-disagreement-001",
+   "rubric_items": [
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The disagreements are genuine, but the item needs role-neutral wording and evidence that directly supports the reasoning behind the opposing views on the data phrase.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-002",
+   "rubric_items": [
+    "d"
+   ],
+   "overall": [
+    "accept",
+    "accept"
+   ],
+   "reviewer_1": "The transcript supports both sides of the disagreement, and the listed evidence adequately covers the gold answer.",
+   "reviewer_2": "The item is accurate and well-supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-004",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The answer, evidence and role attributions are supported, but the question should describe the LCD placement as a possible compromise rather than a bad position for both hands.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-006",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by adding the missing evidence for the Marketing Expert's responses and distinguishing children's enthusiasm from parents' appreciation of durability.",
+   "reviewer_2": "The item is accurate, well-supported, and correctly maps roles to the transcript."
+  },
+  {
+   "id": "own-disagreement-007",
+   "rubric_items": [
+    "a",
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by focusing on the explicit disagreement about customer demand, removing the ambiguous innovation-score comparison and including the Marketing Expert's direct response.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-009",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The cited claims are accurate, but the answer and evidence omit the Marketing Expert's alternative and the designers' reasoning about distinguishing the controls by touch.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-disagreement-010",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question and gold answer are supported, but the evidence needs ES2012a-0067 to establish the darkened-room context of the second objection.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-011",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The initial disagreement is supported by the transcript, but the evidence and answer need to include the speakers' explicit contrasting statements about what the budget permits.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-disagreement-012",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer needs to state that the LCD was dropped and distinguish the Marketing Expert's budget objection from opposition to the display itself.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-013",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The existing claims are supported, but the answer and evidence omit substantive responses from all three other participants about the strawberries' appeal, usefulness and safety.",
+   "reviewer_2": "The gold answer and evidence included claims and quotes not present in the provided transcript text."
+  },
+  {
+   "id": "own-disagreement-014",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The exchange supports a contrast in proposed scope and timing, but not an unequivocal disagreement about whether the remote should ever support other devices.",
+   "reviewer_2": "The item is accurate and well-supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-015",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is answerable, but the gold answer and evidence need to capture the profitability condition and avoid implying disagreement that the exchange does not establish.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-016",
+   "rubric_items": [
+    "a",
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The draft conflates an earlier redesign exchange with a later warning about product failure; the revised item targets the warning and the Project Manager's actual response.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-017",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by including the User Interface Designer's explicit objection and adding the missing evidence for the Industrial Designer's reasoning and clarification.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-018",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The disagreement is clearly documented, but the gold answer overstates some claims and omits a participant's position and relevant evidence about the competing layouts.",
+   "reviewer_2": "The item accurately captures the disagreement regarding button placement and RSI concerns."
+  },
+  {
+   "id": "own-disagreement-019",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The answer should distinguish initial approval from later objections and avoid paraphrasing acknowledgment as an explicit statement of decision authority.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-disagreement-020",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The disagreement is supported, but the evidence needs the segment explicitly identifying yellow.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-001",
+   "rubric_items": [
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is repairable by distinguishing storage from score calculation, including the word-average alternative, and documenting the proposal for two separate attributes rather than attributing it to everyone.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-002",
+   "rubric_items": [
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "Add explicit evidence of agreement on the display plan and clarify how corpus-wide numbering supports flexible meeting selections without conflicting IDs.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-003",
+   "rubric_items": [
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The deadlines and technology requirement are supported, but the answer and evidence should explicitly include the submission destination stated in segment 0414.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-004",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "accept",
+    "fixable"
+   ],
+   "reviewer_1": "The question is clear, the gold answer accurately summarizes supported concerns, and all necessary evidence and role attributions are correct.",
+   "reviewer_2": "The evidence spans were incomplete as they missed the segment mentioning visitors."
+  },
+  {
+   "id": "own-multi_place-005",
+   "rubric_items": [
+    "a",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer and evidence are supported, but the question should name the two participants who expressed a preference rather than calling them both designers.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_place-007",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The question is answerable, but the gold answer and evidence need to capture the explicit later decision to use kinetic energy and substantiate the Marketing Expert's request for innovation.",
+   "reviewer_2": "The evidence for the list of energy sources was incomplete, missing the kinetic and solar options."
+  },
+  {
+   "id": "own-multi_place-008",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The evidence and role attributions are correct, but the answer should preserve the Marketing Expert's expressed doubt about the RSI concern.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-010",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by adding the missing evidence for the price condition, voice-triggered beeping and deferred decision, and including the User Interface Designer's suggestion in the answer.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_place-012",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is sound, but the answer and evidence need to exclude the unrelated laptop and creativity remarks and include the whiteboard malfunction and additional digital pen assessments.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-013",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by adding the missing calculator and light-cell evidence and covering the other power-source proposals discussed in the meeting.",
+   "reviewer_2": "The item is accurate, well-supported, and correctly attributed."
+  },
+  {
+   "id": "own-multi_place-017",
+   "rubric_items": [
+    "a",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold claims are accurate, but the question needs to distinguish the highest percentage from other positive responses, and the evidence needs two contextual segments.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-018",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The gold answer is accurate in the full transcript, but the evidence must include IS1000d-0036 to support the superior's repeated email and the exact budget limit.",
+   "reviewer_2": "The evidence spans were incomplete as they omitted the segment mentioning the specific budget amount."
+  },
+  {
+   "id": "own-multi_place-019",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is answerable and the roles are correct, but the gold answer and evidence omit the negative chip quantities and the power-source discussion that explain how the reported cost target was reached.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-020",
+   "rubric_items": [
+    "a",
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "Correct the device being switched, add the missing evidence for the TV turning on, and preserve the qualifications about feasibility and price.",
+   "reviewer_2": "The evidence spans were missing segment 0185, which is necessary to complete the description of the proposal."
+  },
+  {
+   "id": "own-multi_place-021",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "accept",
+    "fixable"
+   ],
+   "reviewer_1": "The question is clear, the gold answer is supported by both evidence spans, and all role attributions are correct.",
+   "reviewer_2": "Fixed the gold answer to accurately reflect that the five Euros referred to the cost/resource of speech recognition, not the LCD."
+  },
+  {
+   "id": "own-multi_place-023",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The answer and role attributions are supported, but the evidence list needs segment 0111 to explicitly connect the additional cost to the display.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_place-024",
+   "rubric_items": [
+    "a",
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "Correct the question's premise, preserve the User Interface Designer's qualification, and add the missing evidence for coordination, the Marketing Expert's identity, and the email-sharing instructions.",
+   "reviewer_2": "The evidence spans were incomplete and missing key segments that supported the gold answer."
+  },
+  {
+   "id": "own-multi_place-025",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question is answerable, but the evidence misses the research finding and subsequent explicit agreement to include the screen, with placement deferred to the design round.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-026",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The answer, evidence and role attribution are supported, but the question should avoid placing the financial targets at the start of the meeting.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-027",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable because the cited evidence misses the slogan-size qualification and the answer overlooks the final branding arrangement.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_place-028",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The chip requirements are correct, but the missing price needs direct evidence rather than an unanswered question.",
+   "reviewer_2": "The evidence spans were slightly inaccurate, including an unnecessary segment and missing the segment confirming the lack of price."
+  },
+  {
+   "id": "own-multi_place-029",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "accept",
+    "fixable"
+   ],
+   "reviewer_1": "The evidence directly establishes that the team chose a normal battery instead of the more expensive kinetic option.",
+   "reviewer_2": "The answer is accurate, but the evidence quotes and spans needed slight refinement for precision."
+  },
+  {
+   "id": "own-multi_turn-001",
+   "rubric_items": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The initial explanation is recoverable, but the question must explicitly distinguish it from the speaker's subsequent correction about predicting topic segments.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_turn-003",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The item is fixable by describing the schedule as tentative and adding the missing evidence for the poster session alongside the thirty talks.",
+   "reviewer_2": "The evidence spans missed segment 0165, which is necessary to support the final sentence of the answer."
+  },
+  {
+   "id": "own-multi_turn-004",
+   "rubric_items": [
+    "c",
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The answer and evidence are supported, but the question must replace the role description 'annotators' with a neutral reference to the speakers.",
+   "reviewer_2": "The evidence spans were missing the concluding part of the argument in the transcript."
+  },
+  {
+   "id": "own-multi_turn-005",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The question, speaker attribution and evidence are sound, but the gold answer should preserve the personal scope of the Marketing Expert's criticism of existing remotes.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-007",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "accept",
+    "fixable"
+   ],
+   "reviewer_1": "The proposed hand layout and button function are supported by the cited transcript segments and correctly attributed to the User Interface Designer.",
+   "reviewer_2": "Corrected 'finger joint' to 'joint of the forefinger' to match the transcript's 'four finger'."
+  },
+  {
+   "id": "own-multi_turn-009",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by documenting both ends of the design transition and the cost constraint, and by preserving the tentative nature of the User Interface Designer's suggestion.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-010",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by clarifying the closing recommendation and extending the evidence, although both segments explicitly proposing Bluetooth are too short to quote under the four-word minimum.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-011",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by qualifying the Industrial Designer's claim, restoring the missing transition and fourth participant's contribution, and completing the supporting evidence.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-012",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The initial discussion is largely supported, but the answer should qualify the mouse anecdote and include the later usability evaluation in which handedness affected the score.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-013",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The animal and role assignments are correct, but the gold answer needs the Marketing Expert's and Project Manager's reasons, both of which are available in the existing evidence segments.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-014",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The existing claims are supported, but the answer should explicitly state the TV-only requirement and explain what teletext is, with the missing evidence added.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-018",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The roles and central exchange are correct, but the evidence cuts off before the activation-word proposal is completed and the answer overlooks the Project Manager's immediate technical remedies.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-019",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The question is answerable and the roles are correct, but the gold answer and evidence need to capture the chip trade-off, the speakers' fuller arguments, the tentative nature of the proposal and the eventual decision.",
+   "reviewer_2": "The UI designer's comment on phone prices was a rebuttal to the PM, not a point in favor of voice recognition."
+  },
+  {
+   "id": "own-multi_turn-020",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The original claims and role attributions are supported, but the question confuses location with orientation and the answer should focus on the discussion of making the remote stand upright.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_turn-022",
+   "rubric_items": [
+    "a",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The three findings and speaker attribution are supported, but the question should distinguish willingness to pay more from actual spending, and the evidence should include the focus group introduction.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_turn-023",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "accept",
+    "fixable"
+   ],
+   "reviewer_1": "The question is clear, the gold answer is supported by all three cited segments, and the speaker attribution is correct.",
+   "reviewer_2": "The evidence spans were incomplete as they missed the segment explicitly linking fruit/vegetables to bright colors."
+  },
+  {
+   "id": "own-multi_turn-024",
+   "rubric_items": [
+    "a",
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The initial figures are supported by the transcript, but the question needs to distinguish them from the later revised costing and the evidence needs to include the missing supporting turns.",
+   "reviewer_2": "The evidence spans were missing the specific segments where the cost and speech recognition price were explicitly stated."
+  },
+  {
+   "id": "own-multi_turn-027",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The item is fixable by completing the colour-option discussion, qualifying the Marketing Expert's payment claim and adding the missing evidence; the two-euro amount appears in segment 0167, which is too short for the required four-word quotation.",
+   "reviewer_2": "The item is accurate, well-supported, and correctly mapped to the transcript roles."
+  },
+  {
+   "id": "own-multi_turn-028",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "accept",
+    "fixable"
+   ],
+   "reviewer_1": "The gold answer accurately attributes the cited teamwork assessments, preserves the tentative leadership concern and is fully supported by the listed evidence.",
+   "reviewer_2": "The gold answer included claims and evidence not found in the provided transcript text."
+  },
+  {
+   "id": "own-multi_turn-029",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold answer is supported, but the evidence list needs the Project Manager's two requests to establish what each timing estimate concerns.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-030",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The item is answerable, but the gold answer should preserve the Marketing Expert's uncertainty and include the missing evidence for the proposed recognition mechanism.",
+   "reviewer_2": "The evidence spans were incorrectly formatted as a single range instead of specific segments."
+  },
+  {
+   "id": "own-multi_turn-031",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The initial reactions are grounded in the transcript, but the answer should preserve the tentative nature of the concern and both speakers' qualifications about wood quality.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-032",
+   "rubric_items": [
+    "a"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "Correct the popcorn-bowl description, explicitly cite the User Interface Designer's side-placement suggestion, and include the initial under-flip proposal and the reason for opposing it.",
+   "reviewer_2": "Fixed the evidence spans to correctly reference the individual segments where the quotes occur."
+  },
+  {
+   "id": "own-multi_turn-033",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The question is answerable and the named roles are correct, but the gold answer needs fuller speaker coverage, more precise wording and additional evidence segments.",
+   "reviewer_2": "Corrected the gold answer to remove the misattribution of the 'trendy' comment to the Marketing Expert."
+  },
+  {
+   "id": "own-multi_turn-035",
+   "rubric_items": [
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The gold claims and role attributions are supported, but the evidence and answer omit the actual material decision and a key response to the concerns; narrowing the question and adding the confirmation segments resolves the issue.",
+   "reviewer_2": "The item is accurate and fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-036",
+   "rubric_items": [
+    "b",
+    "c"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The gold answer and role attributions are supported, but two additional evidence segments are needed to establish the speaker's identity and the Project Manager's stated cost target.",
+   "reviewer_2": "The gold answer incorrectly attributed the cost target of 12.5 to the PM instead of the ME."
+  },
+  {
+   "id": "own-multi_turn-037",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The answer is broadly accurate but needs additional evidence for two claims and should include the radio remote experience.",
+   "reviewer_2": "The evidence spans were not provided as specific segment IDs, but the content is fully supported by the transcript."
+  },
+  {
+   "id": "own-multi_turn-039",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The answer should distinguish the durability rationale for hard plastic from the preference rationale for rubber.",
+   "reviewer_2": "The item is accurate and fully supported by the provided transcript."
+  },
+  {
+   "id": "own-multi_turn-040",
+   "rubric_items": [
+    "b"
+   ],
+   "overall": [
+    "fixable",
+    "fixable"
+   ],
+   "reviewer_1": "The prototype description is accurate in the full transcript but requires three additional evidence segments.",
+   "reviewer_2": "The evidence spans were incomplete, missing segments that explicitly mention the rubber sides and the specific buttons that remain functional."
+  },
+  {
+   "id": "own-unanswerable-004",
+   "rubric_items": [
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The requested score is genuinely absent, but the question should remove the participant role claim to comply with the EN meeting rule.",
+   "reviewer_2": "The item is correctly identified as unanswerable based on the provided findings."
+  },
+  {
+   "id": "own-unanswerable-009",
+   "rubric_items": [
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The original question admits a general compatibility answer from TS3009a, but explicitly requesting named TV brands makes it genuinely unanswerable from the supplied transcripts.",
+   "reviewer_2": "The question is clear and the answer is correctly identified as unanswerable based on the provided findings."
+  },
+  {
+   "id": "own-unanswerable-010",
+   "rubric_items": [
+    "e"
+   ],
+   "overall": [
+    "accept",
+    "reject"
+   ],
+   "reviewer_1": "The supplied transcripts discuss battery quantities and possible sizes but do not establish which battery size the Industrial Designer chose.",
+   "reviewer_2": "The item is marked unanswerable, but the passage findings reveal that AAA batteries were discussed, contradicting the drafter's claim."
+  },
+  {
+   "id": "own-unanswerable-018",
+   "rubric_items": [
+    "a",
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The original wording admits a supported qualitative answer, but explicitly asking for the monetary premium makes the item genuinely unanswerable from the supplied transcripts.",
+   "reviewer_2": "The item is correctly identified as unanswerable as no specific price is mentioned in the transcripts."
+  },
+  {
+   "id": "own-unanswerable-026",
+   "rubric_items": [
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The unanswerable designation is defensible when the question is explicitly restricted to IS1006b, which discusses battery power and consumption but gives no battery-life target.",
+   "reviewer_2": "The question is clear and the transcripts do not contain the answer."
+  },
+  {
+   "id": "own-unanswerable-036",
+   "rubric_items": [
+    "d"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The launch date is genuinely absent, but the question should not attribute an announcement to multiple managers.",
+   "reviewer_2": "The item is correctly identified as unanswerable based on the provided passage findings."
+  },
+  {
+   "id": "own-unanswerable-038",
+   "rubric_items": [
+    "e"
+   ],
+   "overall": [
+    "fixable",
+    "accept"
+   ],
+   "reviewer_1": "The library contains explicit battery guarantee periods, so the question should identify the intended team and whole-device guarantee.",
+   "reviewer_2": "The transcripts do not contain a guarantee period specifically for the remote control."
+  }
+ ]
+}

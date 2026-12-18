@@ -1,0 +1,1 @@
+{"model": "qwen3.5:9b", "k": 5, "vram_peak_mib": 6566, "vram_base_mib": 35, "num_ctx": 8192}

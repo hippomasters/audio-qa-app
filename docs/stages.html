@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio Q&A — Plan: skeleton first, then improve</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--card:#fff;--fg:#1b1f27;--mut:#5d6675;--bd:#dde1e7;--ac:#2563eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--vi:#7c3aed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header,main{max-width:1100px;margin:auto;padding:0 32px}header{padding-top:28px}h1{margin:0 0 4px;font-size:24px}h2{font-size:19px;margin:0 0 12px}h3{margin:0;font-size:16px}
+.sub{color:var(--mut)}section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin:18px 0}
+nav{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--bd);display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none;border:1px solid var(--bd);border-radius:16px;padding:4px 12px;font-size:13px;background:var(--card)}nav a:hover{border-color:var(--ac);color:var(--ac)}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;margin-right:4px}
+.ok{background:#dcfce7;color:var(--ok)}.warn{background:#fef3c7;color:var(--warn)}.bad{background:#fee2e2;color:var(--bad)}.info{background:#dbeafe;color:var(--ac)}.vi{background:#ede9fe;color:var(--vi)}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:left;vertical-align:top;font-size:13px}th{color:var(--mut);font-weight:600}
+.track{display:grid;grid-template-columns:repeat(11,1fr);margin:8px 0 4px}
+.st{text-align:center;position:relative;padding:34px 3px 0;font-size:11px;line-height:1.3;cursor:pointer}
+.st:before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:var(--bd)}
+.st .n{position:absolute;top:0;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--card);border:2px solid var(--bd);z-index:1}
+.st.done .n{background:var(--ok);border-color:var(--ok);color:#fff}.st.done:before{background:var(--ok)}
+.st.next .n{border-color:var(--ac);color:var(--ac);border-width:3px}
+.st.imp .n{border-color:var(--vi)}
+.stage{border:1px solid var(--bd);border-radius:12px;margin:12px 0;overflow:hidden}
+.stage>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px}
+.stage>summary::-webkit-details-marker{display:none}.stage[open]>summary{border-bottom:1px solid var(--bd)}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid var(--bd);flex:none}
+.done .num{background:var(--ok);border-color:var(--ok);color:#fff}.next .num{border-color:var(--ac);color:var(--ac);border-width:3px}.imp .num{border-color:var(--vi);color:var(--vi)}
+.body{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.body{grid-template-columns:1fr}}
+.box{border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.box ul{margin:0;padding-left:18px}.box li{margin:2px 0}
+.learn{border-color:#c4b5fd}.learn h4{color:var(--vi)}.gate{border-color:#fcd34d}.gate h4{color:var(--warn)}.metric{border-color:#93c5fd}.metric h4{color:var(--ac)}
+.flow{display:flex;gap:8px;flex-wrap:wrap}.fs{flex:1;min-width:150px;border:1px solid var(--bd);border-radius:10px;padding:10px}.fs b{display:block;color:var(--vi)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.feat{border:1px dashed var(--bd);border-radius:10px;padding:10px 12px}.feat b{color:var(--ac)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.cmp{grid-template-columns:1fr}}
+code{font-size:12px;background:#f1f3f6;padding:0 3px;border-radius:4px}
+.note{border-left:3px solid var(--warn);background:#fffbeb;padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+</style></head><body>
+<header><h1>Audio Q&amp;A — plan: skeleton first, then improve</h1>
+<div class="sub">Updated 2026-12-09 · Professional method: walking skeleton + eval-driven development · No dates · One stage at a time · Language: ASD-STE100</div></header>
+<main>
+<nav><a href="#method">Method</a><a href="#map">Stage map</a><a href="#now">What we have now</a><a href="#how">How you learn</a><a href="#stages">Stages</a><a href="#later">Features for later</a><a href="#ask">Current stage</a></nav>
+
+<section id="method"><h2>The method</h2>
+<div class="cmp">
+<div><b>1. Walking skeleton.</b> First, a thin version of <i>every</i> pipeline stage that runs end to end: file in → transcript → search → answer → web page. Simple parts, clean interfaces. It is not good yet, but it is complete.</div>
+<div><b>2. Eval-driven improvement.</b> A small test set (about 10 questions with known answers and timestamps) measures the skeleton. Then we improve <i>one pipeline stage at a time</i>. After each change, we run the same test and compare numbers.</div>
+</div>
+<svg viewBox="0 0 980 170" width="100%" style="max-width:980px;margin-top:14px">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6675"/></marker></defs>
+<g font-size="13" fill="#1b1f27" text-anchor="middle">
+<rect x="10" y="50" width="150" height="60" rx="10" fill="#fff" stroke="#dde1e7"/><text x="85" y="76">Clean foundation</text><text x="85" y="94" fill="#5d6675" font-size="11">Stage 1</text>
+<rect x="200" y="50" width="160" height="60" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="280" y="76">Walking skeleton</text><text x="280" y="94" fill="#5d6675" font-size="11">Stage 2: all parts, thin</text>
+<rect x="400" y="50" width="160" height="60" rx="10" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="480" y="76">Dev test set</text><text x="480" y="94" fill="#5d6675" font-size="11">Stage 3: baseline numbers</text>
+<rect x="610" y="10" width="200" height="140" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="710" y="34" fill="#7c3aed" font-weight="700">Improve loop (Stages 4–8)</text>
+<text x="710" y="60" font-size="12">1. Pick one pipeline stage</text><text x="710" y="80" font-size="12">2. Compare options, you decide</text><text x="710" y="100" font-size="12">3. Build + explain</text><text x="710" y="120" font-size="12">4. Measure → before / after</text>
+<rect x="850" y="50" width="120" height="60" rx="10" fill="#fff" stroke="#15803d" stroke-width="2"/><text x="910" y="76">Full eval</text><text x="910" y="94" fill="#5d6675" font-size="11">+ Ship (9, 10)</text>
+</g>
+<g stroke="#5d6675" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M160 80H198"/><path d="M360 80H398"/><path d="M560 80H606"/><path d="M810 80H848"/><path d="M700 150C700 168 760 168 760 152"/></g>
+</svg>
+<div class="note"><b>Assumption:</b> earlier decisions stay valid unless you reopen them: web app first (works on any OS, GPU optional), FastAPI + web page, qwen3.5:9b as the answer model, pyannote community-1 for speakers. In the improve loop, each of them can be re-checked with numbers.</div>
+</section>
+
+<section id="map"><h2>Stage map</h2><div class="track" id="track"></div>
+<div class="sub">Green = complete · Blue = current · Purple = improve loop (one pipeline stage each) · Click a stage for details.</div></section>
+
+<section id="now"><h2>What we have now</h2>
+<table>
+<tr><th>Part</th><th>Current state</th><th>Plan</th></tr>
+<tr><td>Security basics</td><td>Strict <code>.gitignore</code>, telemetry off, localhost only. Commit <code>c606c61</code>, branch <code>hardening/audio-qa</code></td><td><span class="pill ok">Done</span></td></tr>
+<tr><td>Hugging Face access</td><td>Read-only token <code>audio-qa-read</code>. pyannote 3.1, segmentation-3.0, community-1 open</td><td><span class="pill ok">Done</span></td></tr>
+<tr><td>Laptop environment</td><td>Old 211-package <code>.venv</code> (7.6 GB), GPU works. Fan wrapper <code>omen-fanmax</code></td><td><span class="pill warn">Stage 1</span> new small environment</td></tr>
+<tr><td>Old app (2 versions)</td><td>Runs end to end with problems: wrong speakers, correct answer not found, unreliable citations, transcript overwrite</td><td><span class="pill info">Stage 3</span> measured as the "old app" numbers</td></tr>
+<tr><td>Every pipeline part</td><td>See the baseline runs</td><td><span class="pill info">Stage 2</span> thin new version · <span class="pill vi">Stages 4–8</span> improved one by one</td></tr>
+<tr><td>Plan documents</td><td>This page, <code>plan.html</code>, <code>FEATURES.md</code>, <code>DECISIONS.md</code></td><td>This page replaces the others as the main plan</td></tr>
+</table></section>
+
+<section id="how"><h2>How you learn each stage</h2>
+<div class="flow">
+<div class="fs"><b>1. Logic first</b>You tell the logic in plain steps. I help you shape it.</div>
+<div class="fs"><b>2. I build it</b>Code that does exactly that logic, with tests.</div>
+<div class="fs"><b>3. Explainer</b>HTML page: data shape at each step, why each line exists, failure modes, numbers.</div>
+<div class="fs"><b>4. Check</b>Interview-style questions until you can explain it.</div>
+<div class="fs"><b>5. Commit</b>Your name. Explainers stay in <code>docs/learn/</code>.</div>
+</div></section>
+
+<section id="stages"><h2>Stages</h2><div id="slist"></div></section>
+
+<section id="later"><h2>Features for later (after shipping)</h2>
+<div class="grid">
+<div class="feat"><b>F2</b> Record audio in the app</div><div class="feat"><b>F5</b> Rename speakers</div><div class="feat"><b>F7</b> Correct transcript words</div><div class="feat"><b>F10</b> Follow-up questions</div><div class="feat"><b>F11</b> Ask about selected files only</div><div class="feat"><b>F13</b> Search across all recordings</div><div class="feat"><b>F14</b> Export TXT / SRT / DOCX / JSON</div><div class="feat"><b>F15</b> Summary and action items</div><div class="feat"><b>F16</b> Other languages</div><div class="feat"><b>Desktop app</b> Real window + installer</div><div class="feat"><b>Same speaker across files</b></div><div class="feat"><b>Model size by hardware</b></div>
+</div><p class="sub">You decide what moves into a stage when we reach that stage.</p></section>
+
+<section id="ask" style="border:2px solid var(--ac)"><h2>Current stage: Stage 1 — Clean foundation</h2>
+<p class="sub">Only this stage's questions. Later questions wait for their stage.</p>
+<p><b>Q1.</b> Do you agree with this plan (skeleton first, then improve one pipeline stage at a time)? (a) yes; (b) change: tell me what.</p>
+<p><b>Q2.</b> I remove these old files from the repository (Git history keeps them): <code>see_db.py</code>, <code>summerize_audio.py</code>, <code>test_whisper.py</code>, <code>test_pyannote.py</code>, <code>engin.py</code>, <code>chroma_dump.csv</code>, <code>timeline.json</code>, <code>final_transcript_hf.json</code>, <code>sample.flac</code> (empty), <code>sample_video_with_audio.mp4</code>. The old app files (<code>engine.py</code>, <code>streamlit_app.py</code>, 4 CLI scripts) move to <code>legacy/</code> so that Stage 3 can measure them. (a) yes; (b) keep some: tell me which.</p>
+<p><b>Q3.</b> Test audio <code>Test.mp3</code> (14.8 MB) and <code>jfk.flac</code> (1.2 MB): (a) keep in the repository; (b) move out and download for tests.</p>
+<p class="sub">Answer in chat, for example: "Q1 a, Q2 a, Q3 a".</p></section>
+</main>
+<script>
+var S=[
+{n:0,t:'Starting point',c:'done',goal:'Know the real state before changing anything.',build:['Security audit, strict .gitignore, telemetry off (c606c61)','Read-only HF token; access to all pyannote models','Laptop environment and fan wrapper','Baseline runs of both old versions: 12 defects found'],learn:['Why a write token is a risk','Why the old app refused a correct answer'],gate:['—'],metric:['—'],out:'This plan'},
+{n:1,t:'Clean foundation',c:'next',goal:'A clean repository that installs on any OS, with or without a GPU.',build:['Package layout audioqa/ with one module per pipeline stage and a clear interface for each','Remove clutter; old app to legacy/','Small dependency list; CPU and GPU install paths; lock file','Config file, test runner, GitHub Actions running tests on Linux, Windows, macOS','Honest README'],learn:['How a Python package and its interfaces are designed','Why interfaces let us swap one stage later','CPU vs CUDA PyTorch installs'],gate:['Q1–Q3 below'],metric:['Tests pass on 3 operating systems'],out:'Installable empty skeleton'},
+{n:2,t:'Walking skeleton',c:'',goal:'Every pipeline stage works end to end in a thin, simple form.',build:['Ingest: ffmpeg to 16 kHz mono','Transcript: Whisper with word timestamps + speakers, simple word-to-speaker match','Index: simple chunks + simple vector search','Answer: qwen3.5:9b with cited chunk IDs','Web: minimal FastAPI page (upload, transcript, ask)','CLI to run the same pipeline'],learn:['The full data flow: what goes in and out of each stage','The JSON shape between stages'],gate:['Simplest tool per stage: I propose, you confirm'],metric:['One file runs from upload to answer'],out:'Thin app that works end to end'},
+{n:3,t:'Dev test set + baseline',c:'',goal:'Numbers for the skeleton and for the old app.',build:['About 10 questions on Test.mp3 with known answer, speaker and time, plus 2–3 unanswerable','A script that measures the whole pipeline and each stage','Run on old app and skeleton; save numbers'],learn:['Recall@k, MRR, citation accuracy, refusal accuracy, latency','Why a fixed test set makes changes honest'],gate:['You check the questions and answers'],metric:['Before numbers: old app vs skeleton'],out:'eval/dev/ + baseline table'},
+{n:4,t:'Improve: Ingest',c:'imp',goal:'Any audio/video file, safely.',build:['All formats, size/length limits, safe names, clear errors'],learn:['Sample rate, channels','Path traversal and safe ffmpeg calls'],gate:['Limits (size, length)'],metric:['Format test matrix passes'],out:'Ingest stage done'},
+{n:5,t:'Improve: Transcript + speakers',c:'imp',goal:'Each word: correct text, speaker, time.',build:['Compare speech-to-text options on CPU and GPU','pyannote community-1 exclusive mode','Better word-to-speaker alignment','Model download without user token'],learn:['How Whisper works','Diarization: segmentation → embeddings → clustering','Alignment algorithm'],gate:['Speech-to-text tool','Model source + licence point'],metric:['Speaker accuracy on dev set, speed'],out:'Transcript stage done'},
+{n:6,t:'Improve: Retrieval',c:'imp',goal:'The correct part is found.',build:['Compare chunk sizes, embedding models, index options','Keyword + vector (hybrid) search'],learn:['Embeddings, cosine similarity','BM25 vs vectors, rank fusion'],gate:['Index tool','Embedding model'],metric:['Recall@k, MRR before/after'],out:'Retrieval stage done'},
+{n:7,t:'Improve: Answers + citations',c:'imp',goal:'Correct, cited answers; honest refusal.',build:['Prompt guardrail: transcript = data only','JSON answer + citation check','Refusal logic','Compare LLM runtimes'],learn:['Prompt injection','Structured output','Refusal measurement'],gate:['LLM runtime'],metric:['Citation accuracy, refusal accuracy, faithfulness'],out:'Answer stage done'},
+{n:8,t:'Improve: Web app',c:'imp',goal:'A regular user does everything in the browser.',build:['Progress + cancel','Transcript with audio player; click citation = play','Library, safe rename/delete'],learn:['Browser ↔ FastAPI, background jobs','Local web app security'],gate:['Look of the page: mock-ups, you choose','v1 feature list'],metric:['User task checklist passes'],out:'App ready for users'},
+{n:9,t:'Full evaluation',c:'',goal:'Public numbers with limits stated.',build:['Compare 3–4 datasets','30–40 question QA set, ~5 unanswerable','WER, DER, Recall@k, MRR, judge scores, citations, refusals, latency','Judge from a different model family','eval/results.json, eval/REPORT.md'],learn:['Each metric and how to defend it'],gate:['Dataset','Judge model'],metric:['REPORT.md'],out:'Evaluation report'},
+{n:10,t:'Ship',c:'',goal:'Anyone installs it on any OS.',build:['Install for each OS, CPU fallback tested','CI on 3 OSes','README for strangers, THIRD-PARTY.md','Release; main moves to tested code'],learn:['CI and what it proves','Licences and credits'],gate:['Release approval'],metric:['Fresh install works on 3 OSes'],out:'Public release + commit hash'}];
+var tr=document.getElementById('track'),L=document.getElementById('slist');
+function li(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+S.forEach(function(s){var d=document.createElement('div');d.className='st '+s.c;d.innerHTML='<span class="n">'+s.n+'</span>'+s.t;d.onclick=function(){var e=document.getElementById('s'+s.n);e.open=true;e.scrollIntoView({behavior:'smooth'})};tr.appendChild(d);
+var p=s.c=='done'?'<span class="pill ok">Complete</span>':s.c=='next'?'<span class="pill info">Current</span>':s.c=='imp'?'<span class="pill vi">Improve loop</span>':'<span class="pill warn">To build</span>';
+var e=document.createElement('details');e.className='stage '+s.c;e.id='s'+s.n;if(s.n==1)e.open=true;
+e.innerHTML='<summary><span class="num">'+s.n+'</span><div><h3>'+s.t+' '+p+'</h3><div class="sub">'+s.goal+'</div></div></summary><div class="body"><div class="box"><h4>'+(s.c=='done'?'Done':'Build')+'</h4>'+li(s.build)+'</div><div class="box learn"><h4>You learn and can explain</h4>'+li(s.learn)+'</div><div class="box gate"><h4>Your decisions (at this stage)</h4>'+li(s.gate)+'</div><div class="box metric"><h4>How we know it is done</h4>'+li(s.metric)+'<div class="sub" style="margin-top:6px">Result: '+s.out+'</div></div></div>';L.appendChild(e)});
+</script></body></html>

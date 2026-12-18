@@ -1,0 +1,180 @@
+[
+{"type":"multi_turn","meeting":"IS1008a","self_contained":true,
+ "question":"One team member first thought the project was about a new seven inch monitor. What did this person say about work done so far and about the time needed to give a design plan?",
+ "answer":"The Industrial Designer had not begun the design and had thought the team was designing a new monitor. The Industrial Designer said the design could take a month, or six months if other projects had problems. When the Project Manager asked for a written plan, the Industrial Designer asked if two weeks was close enough, and the Project Manager said that would be good.",
+ "places":[{"meeting":"IS1008a","label":"ID design status and time","quotes":[
+  {"text":"I thought we were designing a new monitor","near":307.50,"role":"ID"},
+  {"text":"If they uh go quickly then uh it could be a month","near":447.86,"role":"ID"},
+  {"text":"do you think um two weeks is a is close enough","near":507.57,"role":"ID"},
+  {"text":"Yes I think uh that would be good","near":517.22,"role":"PM"}]}],
+ "roles_in_answer":["ID","PM"],
+ "note":"Check monitor mix-up, month or six months, two weeks, PM acceptance."},
+
+{"type":"multi_turn","meeting":"IS1008b","self_contained":true,
+ "question":"Someone said that a person in a movie could say \"off\" and switch off the television. How did others answer this worry about speech recognition?",
+ "answer":"The User Interface Designer said the speech recogniser must filter out television speech, or someone in a movie saying \"off\" could turn the television off. The Marketing Expert said a recogniser that needs one exact word would not react to sentences on television. The User Interface Designer then said it is a great idea if the design can meet those requirements.",
+ "places":[{"meeting":"IS1008b","label":"movie says off worry","quotes":[
+  {"text":"you have someone in a movie saying off and your screen dies","near":1002.24,"role":"UI"},
+  {"text":"I don't think it would come through a sentence in a television","near":1071.08,"role":"ME"},
+  {"text":"I think it's a great idea if we can design it to to suit those requirements","near":1084.62,"role":"UI"}]}],
+ "roles_in_answer":["UI","ME"],
+ "note":"The first UI line holds both the filter need and the movie example."},
+
+{"type":"multi_turn","meeting":"IS1008c","self_contained":true,
+ "question":"How did the team react when the Industrial Designer proposed a remote control made of wood?",
+ "answer":"The Industrial Designer recommended making the remote control out of wood. The User Interface Designer said wood would have the same problems, because it chips if dropped. The Marketing Expert said he was ready to sell it.",
+ "places":[{"meeting":"IS1008c","label":"wood recommendation and reactions","quotes":[
+  {"text":"my recommendations um for the new remote control w um would be to have um have it be made out of wood","near":343.08,"role":"ID"},
+  {"text":"I think with wood though you'd run into the same types of problems","near":496.92,"role":"UI"},
+  {"text":"Actually, I'm ready to sell it","near":508.20,"role":"ME"}]}],
+ "roles_in_answer":["ID","UI","ME"],
+ "note":"Span about 165 s. The UI later said good quality wood might work (511.74); not in the answer."},
+
+{"type":"multi_turn","meeting":"IS1008d","self_contained":true,
+ "question":"A speaker said they might hold a popcorn bowl in one hand and a cup of Coca-Cola in the other. What was the talk about, and what ideas came up?",
+ "answer":"The talk was about where to put the microphone on the prototype. The Industrial Designer said the place depends on the circuit board design. The User Interface Designer said the microphone should not be under the flip, and later that it could be on the side. The Project Manager said the sides may be good.",
+ "places":[{"meeting":"IS1008d","label":"microphone place","quotes":[
+  {"text":"That depends on the uh s design of the circuit board inside","near":266.28,"role":"ID"},
+  {"text":"But it shouldn't be under the flip either","near":298.02,"role":"UI"},
+  {"text":"Maybe I've got my hand in the popcorn bowl and I'm holding my cup of Coca-Cola","near":338.28,"role":"ID"},
+  {"text":"the sides maybe is good","near":352.87,"role":"PM"}]}],
+ "roles_in_answer":["ID","UI","PM"],
+ "note":"The popcorn line is the Industrial Designer. The UI side idea is at 350.13 ('it can be on the side somewhere')."},
+
+{"type":"multi_place","meeting":"IS1008c","self_contained":true,
+ "question":"How did the team say a wooden remote control could fit the hand size of each user?",
+ "answer":"The Industrial Designer said people could design their own case on the internet and order it. The User Interface Designer said people could take hand measurements, so a larger hand gets a wider remote control. Later the Industrial Designer suggested sending a foam rubber ball that the buyer squeezes, to show the shape of the hand.",
+ "places":[
+  {"meeting":"IS1008c","label":"custom case order","quotes":[{"text":"they could do sort of a this um three-dimensional design on the internet","near":343.08,"role":"ID"}]},
+  {"meeting":"IS1008c","label":"hand size","quotes":[{"text":"people can actually do sort of quasi-measurements on their hand size","near":646.96,"role":"UI"}]},
+  {"meeting":"IS1008c","label":"foam ball","quotes":[{"text":"some sort of a foam rubber um ball","near":1100.37,"role":"ID"},{"text":"it would take the shape of their hand","near":1100.37,"role":"ID"}]}],
+ "roles_in_answer":["ID","UI"],
+ "note":"Three ideas at 343 s, 647 s and 1100 s."},
+
+{"type":"multi_place","meeting":"IS1008d","self_contained":true,
+ "question":"A speaker said the cost of one remote control came to nine point nine five Euro. What happened to this cost when the LCD display was added, and what did the Project Manager plan to do?",
+ "answer":"The Project Manager said the budget was twelve point five Euro and the cost came to nine point nine five Euro. The Marketing Expert said that adding about two to three Euro per remote for the display brings the cost to about twelve or twelve and a half. The Project Manager said he would try to negotiate with the vendors to get the production cost lower.",
+ "places":[
+  {"meeting":"IS1008d","label":"budget and display cost","quotes":[{"text":"it's coming to nine point nine five Euro","near":502.87,"role":"PM"},{"text":"so if we add approximately two to three Euro per","near":556.01,"role":"ME"},{"text":"now we're up around about twelve, twelve and a half","near":564.99,"role":"ME"}]},
+  {"meeting":"IS1008d","label":"vendor plan","quotes":[{"text":"I will try to negotiate with the vendors","near":660.19,"role":"PM"}]}],
+ "roles_in_answer":["PM","ME"],
+ "note":"Places at 503, 556-565 and 660 s. Check the 60 s gap rule."},
+
+{"type":"multi_place","meeting":"IS1008a","self_contained":false,
+ "question":"The Project Manager asked a team member to be the coordinator. What did the User Interface Designer say about that job, and how did the Project Manager ask the team to share mails?",
+ "answer":"The User Interface Designer said the job was to look at usability requirements and that it was not a coordinating position. Later the Project Manager asked the team to copy all mails to the Project Manager, to send to the management. The User Interface Designer said they could copy the Marketing Expert on discussions and documents.",
+ "places":[
+  {"meeting":"IS1008a","label":"coordinator role","quotes":[{"text":"you are my coordinator, am I right?","near":728.85,"role":"PM"},{"text":"my job from what I understood was to look at the usability requirements","near":737.41,"role":"UI"}]},
+  {"meeting":"IS1008a","label":"copy mails","quotes":[{"text":"him on any discussions or documents that are passed around","near":814.28,"role":"UI"},{"text":"I need to submit to the management","near":815.83,"role":"PM"}]}],
+ "roles_in_answer":["PM","UI"],
+ "note":"Two places 77 s apart."},
+
+{"type":"decision_reason","meeting":"IS1008c","self_contained":true,
+ "question":"Why did the team move to a wooden case for the remote control, and did the Industrial Designer say they agreed?",
+ "answer":"The Industrial Designer said rubber was eliminated because of heat, plastic melts and gets brittle, and manufacturing said curved cases cannot be made from titanium, so wood was left. The Marketing Expert said a choice of wood type and colour is a new idea. Later the Industrial Designer said they had come to some agreement on a wooden case.",
+ "places":[
+  {"meeting":"IS1008c","label":"materials eliminated","quotes":[{"text":"we were thinking about um rubber, but um unfortunately that's been eliminated because of the heat uh factor","near":219.89,"role":"ID"},{"text":"plastic also has this problem of melting and it's brittle it gets brittle after a while","near":260.16,"role":"ID"},{"text":"you couldn't make d curved cases out of titanium","near":260.16,"role":"ID"}]},
+  {"meeting":"IS1008c","label":"marketing view","quotes":[{"text":"it's actually a very innovative n different idea that uh you know you can choose your colour of wood","near":535.69,"role":"ME"}]},
+  {"meeting":"IS1008c","label":"agreement","quotes":[{"text":"I think we've kinda come to some agreement regarding um this concept of a wooden case","near":1384.76,"role":"ID"}]}],
+ "roles_in_answer":["ID","ME"],
+ "note":"The agreement claim rests on the Industrial Designer's own words only."},
+
+{"type":"decision_reason","meeting":"IS1008d","self_contained":true,
+ "question":"Why did the Industrial Designer want to sell the remote control online, for example through Amazon or eBay, and what did another speaker add?",
+ "answer":"The Industrial Designer suggested internet promotion and ordering with drop-shipping, so there is no storage and no transport to a shop. The Marketing Expert said online selling might sell more than two million units in one year. This was a suggestion, not a decision.",
+ "places":[
+  {"meeting":"IS1008d","label":"online sales idea","quotes":[{"text":"alternative um delivery and sales channel which would be um to use the internet for promotion and ordering","near":855.18,"role":"ID"}]},
+  {"meeting":"IS1008d","label":"more units","quotes":[{"text":"maybe there's a possibility of selling more than two million units in one year","near":971.23,"role":"ME"}]}],
+ "roles_in_answer":["ID","ME"],
+ "note":"Proposal only; the answer says so."},
+
+{"type":"change_of_opinion","meeting":"IS1008b","self_contained":true,
+ "question":"A speaker told about a friend who says \"call Mom\" to a phone. How did this speaker's statements about speech recognition in the remote control change during the meeting?",
+ "answer":"The Marketing Expert first said that speech recognition is requested by young buyers and could make the product first on the market. Then the Marketing Expert said it would not be possible within the cost the management wants. Later the Marketing Expert said he was not that good at the idea, but that single-word recognition like the phone example could be designed.",
+ "places":[
+  {"meeting":"IS1008b","label":"survey and cost problem","quotes":[{"text":"which always spends more money on trendy new things, speech recognition is requested","near":800.08,"role":"ME"},{"text":"in the cost that uh the management is looking for, that's not gonna be possible","near":866.00,"role":"ME"}]},
+  {"meeting":"IS1008b","label":"single word","quotes":[{"text":"with speech recognition uh th I'm not that good at that idea","near":1041.17,"role":"ME"},{"text":"So I think that uh something could be designed to recognise single word","near":1079.13,"role":"ME"}]}],
+ "roles_in_answer":["ME"],
+ "note":"Statements shift; not a clear reversal. Check 800/866 gap."},
+
+{"type":"change_of_opinion","meeting":"IS1008c","self_contained":true,
+ "question":"The User Interface Designer suggested a flip screen like on flip phones. What did the User Interface Designer say about the display later, and what did the Project Manager say to do?",
+ "answer":"The User Interface Designer first suggested a flip screen to stop accidental button presses. Later the User Interface Designer said that if the team wants to keep costs down, giving up the display may be a way to go. The Project Manager said the team would keep the simple design until the Marketing Expert finds the extra cost of a display.",
+ "places":[
+  {"meeting":"IS1008c","label":"flip screen idea","quotes":[{"text":"to put a flip screen on it, just like you have on flip phones","near":693.59,"role":"UI"}]},
+  {"meeting":"IS1008c","label":"display doubt","quotes":[{"text":"if we're trying to keep costs down, then maybe sacrificing the display","near":1310.24,"role":"UI"}]},
+  {"meeting":"IS1008c","label":"PM plan","quotes":[{"text":"we will stick with the the simple design for time being","near":1417.59,"role":"PM"}]}],
+ "roles_in_answer":["UI","PM"],
+ "note":"Places at 694, 1310 and 1418 s."},
+
+{"type":"disagreement","meeting":"IS1008b","self_contained":false,
+ "question":"The Marketing Expert spoke about taking a risk with a higher price. Later the Marketing Expert asked the Project Manager to go back to the management for a clear answer. How did the Project Manager respond?",
+ "answer":"The Marketing Expert said a higher price with added features could sell, but too expensive means people will not buy. Later the Marketing Expert said the Project Manager must ask the management to be more precise. The Project Manager answered that the Marketing Expert is the sales person who must give the sales projection, and that he did not mind convincing the management to spend more money. The quotes do not show full agreement.",
+ "places":[
+  {"meeting":"IS1008b","label":"risk with price","quotes":[{"text":"Now if we're gonna take a risk, and push this up a bit, make it more expensive","near":785.69,"role":"ME"}]},
+  {"meeting":"IS1008b","label":"go back to management","quotes":[{"text":"you're gonna have to go back the management and s be more s precise","near":1164.33,"role":"ME"},{"text":"you're the sales guy","near":1184.92,"role":"PM"},{"text":"so I don't mind to convince, okay, the management to spend some more money on the project","near":1200.95,"role":"PM"}]}],
+ "roles_in_answer":["ME","PM"],
+ "note":"Places about 380 s apart. The PM pushes back but also offers to convince the management."},
+
+{"type":"disagreement","meeting":"IS1008d","self_contained":true,
+ "question":"The User Interface Designer worried that a product might flop if the first version is not tested and there is no time to redesign it. What did the Project Manager answer?",
+ "answer":"The User Interface Designer asked about time for redesign after user tests. The Project Manager said no more changes would be made to the basic design. The User Interface Designer later said the turnaround time for evaluation and redesign is too short. The quotes do not show that they agreed.",
+ "places":[
+  {"meeting":"IS1008d","label":"redesign question","quotes":[{"text":"what about time for redesign if the users come back and tell us no this is bad","near":1095.59,"role":"UI"},{"text":"So no more changes will be made, okay, in this the basic design","near":1109.00,"role":"PM"}]},
+  {"meeting":"IS1008d","label":"turnaround too short","quotes":[{"text":"your evaluation and redesign turnaround time is too short","near":1198.93,"role":"UI"}]}],
+ "roles_in_answer":["UI","PM"],
+ "note":"Two places 104 s apart."},
+
+{"type":"cross","self_contained":true,
+ "question":"One person worried that a movie could say \"off\" and switch off the television. Later, what design feature did that person show to stop a voice-controlled remote control from changing things by accident?",
+ "answer":"In the first meeting the User Interface Designer said a person in a movie saying \"off\" could turn off the television. Later the User Interface Designer drew a remote control with a way to turn off the voice control, so the remote control does not change things by accident.",
+ "places":[
+  {"meeting":"IS1008b","label":"movie says off","quotes":[{"text":"you have someone in a movie saying off and your screen dies","near":1002.24,"role":"UI"}]},
+  {"meeting":"IS1008c","label":"voice control off switch","quotes":[{"text":"on the other side a way to turn off the voice control","near":786.82,"role":"UI"}]}],
+ "roles_in_answer":["UI"],
+ "note":"Cross b and c. The off-switch reason is in the same line."},
+
+{"type":"cross","self_contained":true,
+ "question":"What reasons did people give against titanium for the case of the remote control?",
+ "answer":"The User Interface Designer said steel or titanium is not economically viable. The Industrial Designer said titanium would be heavy. In a later meeting the Industrial Designer said that manufacturing said curved cases could not be made from titanium.",
+ "places":[
+  {"meeting":"IS1008b","label":"titanium cost and weight","quotes":[{"text":"having something like, I dunno, steel or titanium isn't really economically viable","near":516.79,"role":"UI"},{"text":"Titanium would be be heavy, too, wouldn't it","near":524.39,"role":"ID"}]},
+  {"meeting":"IS1008c","label":"titanium eliminated","quotes":[{"text":"you couldn't make d curved cases out of titanium","near":260.16,"role":"ID"}]}],
+ "roles_in_answer":["UI","ID"],
+ "note":"Cross b and c."},
+
+{"type":"cross","self_contained":false,
+ "question":"What did the team say about the cost of a display on the remote control?",
+ "answer":"In one meeting the Marketing Expert said that the cost of a display had to be found out. In a later meeting the User Interface Designer said the display could be taken off if it was too expensive. The Marketing Expert then said that adding about two to three Euro per remote would bring the cost up to about twelve or twelve and a half.",
+ "places":[
+  {"meeting":"IS1008c","label":"cost unknown","quotes":[{"text":"cause we have to find out cost on it","near":1357.27,"role":"ME"}]},
+  {"meeting":"IS1008d","label":"take display off","quotes":[{"text":"if we figure out it's too expensive, well then you just take it off","near":165.90,"role":"UI"}]},
+  {"meeting":"IS1008d","label":"display cost","quotes":[{"text":"so if we add approximately two to three Euro per","near":556.01,"role":"ME"}]}],
+ "roles_in_answer":["ME","UI"],
+ "note":"Cross c and d."},
+
+{"type":"unanswerable","meeting":"IS1008a","self_contained":false,
+ "question":"What is the name of the company that the team works for?","answer":null,
+ "places":[],"roles_in_answer":[],"absent":["Philips","Samsung","Foxconn"],"related_meeting":"IS1008a",
+ "note":"No company name is said in the first meeting."},
+
+{"type":"unanswerable","meeting":"IS1008b","self_contained":false,
+ "question":"How long is the warranty for the remote control?","answer":null,
+ "places":[],"roles_in_answer":[],"absent":["warranty","warranties"],"related_meeting":"IS1008b",
+ "note":"No talk about a warranty period."},
+
+{"type":"unanswerable","meeting":"IS1008c","self_contained":true,
+ "question":"Which wood did the team choose for the wooden remote control: oak, teak or walnut?","answer":null,
+ "places":[],"roles_in_answer":[],"absent":["oak","teak","walnut"],"related_meeting":"IS1008c",
+ "note":"The team only says exotic or very hard woods; no wood is named."},
+
+{"type":"unanswerable","meeting":"IS1008d","self_contained":false,
+ "question":"What brand name did the team give to the final remote control?","answer":null,
+ "places":[],"roles_in_answer":[],"absent":["brand name","trademark"],"related_meeting":"IS1008d",
+ "note":"No product or brand name is chosen."},
+
+{"type":"cross_unanswerable","self_contained":false,
+ "question":"What was the weight in grams of the wooden prototype of the remote control?","answer":null,
+ "places":[],"roles_in_answer":[],"absent":["grams","kilogram"],"related_meeting":"IS1008d",
+ "note":"The prototype is called heavy, but no weight value is given."}
+]

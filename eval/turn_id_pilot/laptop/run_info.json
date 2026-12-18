@@ -1,0 +1,16 @@
+{
+  "rows": 60,
+  "predictions": 120,
+  "gpu": [
+    "laptop"
+  ],
+  "details": [
+    {
+      "version": "0.40.11",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "gpu_share": 1.0
+    }
+  ],
+  "inputs_sha256": "95f7c20bab982e0ef4d125f8130c2e392ff189ad270f29b197488c1ae5c6fc68",
+  "answer_sha256": "f1a95d32931161a64c3a04cc88766d1bfb97b77d6d8d642e2b3c2e4816077934"
+}

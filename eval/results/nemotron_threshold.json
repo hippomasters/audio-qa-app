@@ -1,0 +1,227 @@
+{
+ "0.5": {
+  "wer_sub": 535,
+  "wer_del": 2395,
+  "wer_ins": 106,
+  "wer_errors": 3036,
+  "ref_words": 14993,
+  "wer": 0.202494497432135,
+  "wer_full_file": 0.20469552457813647,
+  "cpwer": 0.2563863136130194,
+  "speaker_accuracy": {
+   "matched_words": 12125,
+   "right_speaker": 11316,
+   "accuracy": 0.9332783505154639
+  },
+  "unmatched": {
+   "ref_tokens": 15062,
+   "unmatched_ref_tokens": 2937,
+   "unmatched_in_overlap": 2188,
+   "all_ref_in_overlap": 4909
+  },
+  "der_turns": {
+   "der": 0.28491472085091174,
+   "miss": 0.2650203126572746,
+   "false_alarm": 0.005050012938144403,
+   "confusion": 0.014844395255492766
+  },
+  "der_turns_no_collar": {
+   "der": 0.29933723037186105,
+   "miss": 0.27152919281684745,
+   "false_alarm": 0.010775658026174991,
+   "confusion": 0.017032379528838574
+  },
+  "der_turns_no_overlap": {
+   "der": 0.24331525070817245,
+   "miss": 0.2286503271057539,
+   "false_alarm": 0.005238253844562457,
+   "confusion": 0.009426669757856132
+  },
+  "der_transcript": {
+   "der": 0.37576784326414564,
+   "miss": 0.36488532391552947,
+   "false_alarm": 0.0016339291008058384,
+   "confusion": 0.009248590247810346
+  }
+ },
+ "0.4": {
+  "wer_sub": 535,
+  "wer_del": 2395,
+  "wer_ins": 106,
+  "wer_errors": 3036,
+  "ref_words": 14993,
+  "wer": 0.202494497432135,
+  "wer_full_file": 0.20469552457813647,
+  "cpwer": 0.2593877142666578,
+  "speaker_accuracy": {
+   "matched_words": 12125,
+   "right_speaker": 11277,
+   "accuracy": 0.9300618556701031
+  },
+  "unmatched": {
+   "ref_tokens": 15062,
+   "unmatched_ref_tokens": 2937,
+   "unmatched_in_overlap": 2188,
+   "all_ref_in_overlap": 4909
+  },
+  "der_turns": {
+   "der": 0.2767129023406781,
+   "miss": 0.25206493248035056,
+   "false_alarm": 0.008798168160949508,
+   "confusion": 0.015849801699378017
+  },
+  "der_turns_no_collar": {
+   "der": 0.29134195102591964,
+   "miss": 0.2557685612013715,
+   "false_alarm": 0.016900606195974506,
+   "confusion": 0.018672783628573667
+  },
+  "der_turns_no_overlap": {
+   "der": 0.23948771658375267,
+   "miss": 0.2217951353759769,
+   "false_alarm": 0.008064380061327807,
+   "confusion": 0.009628201146447963
+  },
+  "der_transcript": {
+   "der": 0.3766112356410737,
+   "miss": 0.36505078509029476,
+   "false_alarm": 0.001745385586585143,
+   "confusion": 0.009815064964193803
+  }
+ },
+ "0.3": {
+  "wer_sub": 535,
+  "wer_del": 2395,
+  "wer_ins": 106,
+  "wer_errors": 3036,
+  "ref_words": 14993,
+  "wer": 0.202494497432135,
+  "wer_full_file": 0.20469552457813647,
+  "cpwer": 0.26412325752017607,
+  "speaker_accuracy": {
+   "matched_words": 12125,
+   "right_speaker": 11220,
+   "accuracy": 0.925360824742268
+  },
+  "unmatched": {
+   "ref_tokens": 15062,
+   "unmatched_ref_tokens": 2937,
+   "unmatched_in_overlap": 2188,
+   "all_ref_in_overlap": 4909
+  },
+  "der_turns": {
+   "der": 0.2686121989928023,
+   "miss": 0.23832935690297227,
+   "false_alarm": 0.013302389029556515,
+   "confusion": 0.016980453060273498
+  },
+  "der_turns_no_collar": {
+   "der": 0.28420145939932345,
+   "miss": 0.2392350654635241,
+   "false_alarm": 0.024613790137249604,
+   "confusion": 0.02035260379854977
+  },
+  "der_turns_no_overlap": {
+   "der": 0.23546490010604706,
+   "miss": 0.21410882195061245,
+   "false_alarm": 0.011051418937201584,
+   "confusion": 0.010304659218232997
+  },
+  "der_transcript": {
+   "der": 0.37768903134891885,
+   "miss": 0.3651955636182141,
+   "false_alarm": 0.0017580249818796262,
+   "confusion": 0.010735442748825064
+  }
+ },
+ "0.2": {
+  "wer_sub": 535,
+  "wer_del": 2395,
+  "wer_ins": 106,
+  "wer_errors": 3036,
+  "ref_words": 14993,
+  "wer": 0.202494497432135,
+  "wer_full_file": 0.20469552457813647,
+  "cpwer": 0.2727272727272727,
+  "speaker_accuracy": {
+   "matched_words": 12125,
+   "right_speaker": 11127,
+   "accuracy": 0.9176907216494845
+  },
+  "unmatched": {
+   "ref_tokens": 15062,
+   "unmatched_ref_tokens": 2937,
+   "unmatched_in_overlap": 2188,
+   "all_ref_in_overlap": 4909
+  },
+  "der_turns": {
+   "der": 0.2631979416629857,
+   "miss": 0.22301960209345156,
+   "false_alarm": 0.021347938652511767,
+   "confusion": 0.01883040091702235
+  },
+  "der_turns_no_collar": {
+   "der": 0.2808016301250067,
+   "miss": 0.2211488857038302,
+   "false_alarm": 0.0370712004937055,
+   "confusion": 0.02258154392747094
+  },
+  "der_turns_no_overlap": {
+   "der": 0.23378390960895284,
+   "miss": 0.20628034297205278,
+   "false_alarm": 0.016791157865004507,
+   "confusion": 0.010712408771895589
+  },
+  "der_transcript": {
+   "der": 0.3799514831066451,
+   "miss": 0.36538400551169675,
+   "false_alarm": 0.0016362271726775746,
+   "confusion": 0.012931250422270791
+  }
+ },
+ "0.1": {
+  "wer_sub": 535,
+  "wer_del": 2395,
+  "wer_ins": 106,
+  "wer_errors": 3036,
+  "ref_words": 14993,
+  "wer": 0.202494497432135,
+  "wer_full_file": 0.20469552457813647,
+  "cpwer": 0.28159807910358164,
+  "speaker_accuracy": {
+   "matched_words": 12125,
+   "right_speaker": 10996,
+   "accuracy": 0.9068865979381443
+  },
+  "unmatched": {
+   "ref_tokens": 15062,
+   "unmatched_ref_tokens": 2937,
+   "unmatched_in_overlap": 2188,
+   "all_ref_in_overlap": 4909
+  },
+  "der_turns": {
+   "der": 0.2614904742622844,
+   "miss": 0.2023909599367943,
+   "false_alarm": 0.04017719053359805,
+   "confusion": 0.018922323791892043
+  },
+  "der_turns_no_collar": {
+   "der": 0.2850431084285847,
+   "miss": 0.19736051444927488,
+   "false_alarm": 0.06452178839212074,
+   "confusion": 0.02316080558718904
+  },
+  "der_turns_no_overlap": {
+   "der": 0.23622415789562448,
+   "miss": 0.19604129862452524,
+   "false_alarm": 0.029920381041176128,
+   "confusion": 0.010262478229923136
+  },
+  "der_transcript": {
+   "der": 0.38314350493648924,
+   "miss": 0.36589302843128657,
+   "false_alarm": 0.0017338952272264623,
+   "confusion": 0.015516581277976184
+  }
+ }
+}

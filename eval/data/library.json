@@ -1,0 +1,550 @@
+{
+ "seed": "audioqa-library-v1:",
+ "meetings": [
+  {
+   "id": "ES2004a",
+   "type": "scenario",
+   "series": "ES2004",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": true,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "ES2004b",
+   "type": "scenario",
+   "series": "ES2004",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "ES2004c",
+   "type": "scenario",
+   "series": "ES2004",
+   "qmsum_questions": 11,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "ES2004d",
+   "type": "scenario",
+   "series": "ES2004",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 13,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "ES2007a",
+   "type": "scenario",
+   "series": "ES2007",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 15 complete ES series"
+  },
+  {
+   "id": "ES2007b",
+   "type": "scenario",
+   "series": "ES2007",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 15 complete ES series"
+  },
+  {
+   "id": "ES2007c",
+   "type": "scenario",
+   "series": "ES2007",
+   "qmsum_questions": 5,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 15 complete ES series"
+  },
+  {
+   "id": "ES2007d",
+   "type": "scenario",
+   "series": "ES2007",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 15 complete ES series"
+  },
+  {
+   "id": "ES2012a",
+   "type": "scenario",
+   "series": "ES2012",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 19,
+   "dev": false,
+   "reason": "hash rank 2 of 15 complete ES series"
+  },
+  {
+   "id": "ES2012b",
+   "type": "scenario",
+   "series": "ES2012",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 2 of 15 complete ES series"
+  },
+  {
+   "id": "ES2012c",
+   "type": "scenario",
+   "series": "ES2012",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 2 of 15 complete ES series"
+  },
+  {
+   "id": "ES2012d",
+   "type": "scenario",
+   "series": "ES2012",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 18,
+   "dev": false,
+   "reason": "hash rank 2 of 15 complete ES series"
+  },
+  {
+   "id": "ES2003a",
+   "type": "scenario",
+   "series": "ES2003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 4 of 15 complete ES series"
+  },
+  {
+   "id": "ES2003b",
+   "type": "scenario",
+   "series": "ES2003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 10,
+   "dev": false,
+   "reason": "hash rank 4 of 15 complete ES series"
+  },
+  {
+   "id": "ES2003c",
+   "type": "scenario",
+   "series": "ES2003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 4 of 15 complete ES series"
+  },
+  {
+   "id": "ES2003d",
+   "type": "scenario",
+   "series": "ES2003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 4 of 15 complete ES series"
+  },
+  {
+   "id": "ES2010a",
+   "type": "scenario",
+   "series": "ES2010",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 14,
+   "dev": false,
+   "reason": "hash rank 5 of 15 complete ES series"
+  },
+  {
+   "id": "ES2010b",
+   "type": "scenario",
+   "series": "ES2010",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 5 of 15 complete ES series"
+  },
+  {
+   "id": "ES2010c",
+   "type": "scenario",
+   "series": "ES2010",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 5 of 15 complete ES series"
+  },
+  {
+   "id": "ES2010d",
+   "type": "scenario",
+   "series": "ES2010",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 5 of 15 complete ES series"
+  },
+  {
+   "id": "IS1009a",
+   "type": "scenario",
+   "series": "IS1009",
+   "qmsum_questions": 7,
+   "misd_dialogs_turns": 20,
+   "dev": true,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "IS1009b",
+   "type": "scenario",
+   "series": "IS1009",
+   "qmsum_questions": 8,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "IS1009c",
+   "type": "scenario",
+   "series": "IS1009",
+   "qmsum_questions": 9,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "IS1009d",
+   "type": "scenario",
+   "series": "IS1009",
+   "qmsum_questions": 13,
+   "misd_dialogs_turns": 16,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "IS1006a",
+   "type": "scenario",
+   "series": "IS1006",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 8 complete IS series"
+  },
+  {
+   "id": "IS1006b",
+   "type": "scenario",
+   "series": "IS1006",
+   "qmsum_questions": 9,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 8 complete IS series"
+  },
+  {
+   "id": "IS1006c",
+   "type": "scenario",
+   "series": "IS1006",
+   "qmsum_questions": 9,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 8 complete IS series"
+  },
+  {
+   "id": "IS1006d",
+   "type": "scenario",
+   "series": "IS1006",
+   "qmsum_questions": 8,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 1 of 8 complete IS series"
+  },
+  {
+   "id": "IS1008a",
+   "type": "scenario",
+   "series": "IS1008",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 2 of 8 complete IS series"
+  },
+  {
+   "id": "IS1008b",
+   "type": "scenario",
+   "series": "IS1008",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 13,
+   "dev": false,
+   "reason": "hash rank 2 of 8 complete IS series"
+  },
+  {
+   "id": "IS1008c",
+   "type": "scenario",
+   "series": "IS1008",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 15,
+   "dev": false,
+   "reason": "hash rank 2 of 8 complete IS series"
+  },
+  {
+   "id": "IS1008d",
+   "type": "scenario",
+   "series": "IS1008",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 2 of 8 complete IS series"
+  },
+  {
+   "id": "IS1000a",
+   "type": "scenario",
+   "series": "IS1000",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 8 complete IS series"
+  },
+  {
+   "id": "IS1000b",
+   "type": "scenario",
+   "series": "IS1000",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 8 complete IS series"
+  },
+  {
+   "id": "IS1000c",
+   "type": "scenario",
+   "series": "IS1000",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 8 complete IS series"
+  },
+  {
+   "id": "IS1000d",
+   "type": "scenario",
+   "series": "IS1000",
+   "qmsum_questions": 4,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 8 complete IS series"
+  },
+  {
+   "id": "TS3003a",
+   "type": "scenario",
+   "series": "TS3003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": true,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "TS3003b",
+   "type": "scenario",
+   "series": "TS3003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "TS3003c",
+   "type": "scenario",
+   "series": "TS3003",
+   "qmsum_questions": 5,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "TS3003d",
+   "type": "scenario",
+   "series": "TS3003",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "dev series (part a is the dev meeting and a distractor; parts b-d are test meetings)"
+  },
+  {
+   "id": "TS3009a",
+   "type": "scenario",
+   "series": "TS3009",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 2 of 6 complete TS series"
+  },
+  {
+   "id": "TS3009b",
+   "type": "scenario",
+   "series": "TS3009",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 10,
+   "dev": false,
+   "reason": "hash rank 2 of 6 complete TS series"
+  },
+  {
+   "id": "TS3009c",
+   "type": "scenario",
+   "series": "TS3009",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 18,
+   "dev": false,
+   "reason": "hash rank 2 of 6 complete TS series"
+  },
+  {
+   "id": "TS3009d",
+   "type": "scenario",
+   "series": "TS3009",
+   "qmsum_questions": 6,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 2 of 6 complete TS series"
+  },
+  {
+   "id": "TS3010a",
+   "type": "scenario",
+   "series": "TS3010",
+   "qmsum_questions": 2,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 6 complete TS series"
+  },
+  {
+   "id": "TS3010b",
+   "type": "scenario",
+   "series": "TS3010",
+   "qmsum_questions": 7,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 6 complete TS series"
+  },
+  {
+   "id": "TS3010c",
+   "type": "scenario",
+   "series": "TS3010",
+   "qmsum_questions": 7,
+   "misd_dialogs_turns": 20,
+   "dev": false,
+   "reason": "hash rank 3 of 6 complete TS series"
+  },
+  {
+   "id": "TS3010d",
+   "type": "scenario",
+   "series": "TS3010",
+   "qmsum_questions": 5,
+   "misd_dialogs_turns": 16,
+   "dev": false,
+   "reason": "hash rank 3 of 6 complete TS series"
+  },
+  {
+   "id": "EN2001a",
+   "type": "non-scenario",
+   "series": "EN2001",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2001b",
+   "type": "non-scenario",
+   "series": "EN2001",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2001d",
+   "type": "non-scenario",
+   "series": "EN2001",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2001e",
+   "type": "non-scenario",
+   "series": "EN2001",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2002a",
+   "type": "non-scenario",
+   "series": "EN2002",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": true,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2002b",
+   "type": "non-scenario",
+   "series": "EN2002",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2002c",
+   "type": "non-scenario",
+   "series": "EN2002",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2002d",
+   "type": "non-scenario",
+   "series": "EN2002",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2003a",
+   "type": "non-scenario",
+   "series": "EN2003",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2004a",
+   "type": "non-scenario",
+   "series": "EN2004",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2005a",
+   "type": "non-scenario",
+   "series": "EN2005",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  },
+  {
+   "id": "EN2006a",
+   "type": "non-scenario",
+   "series": "EN2006",
+   "qmsum_questions": 0,
+   "misd_dialogs_turns": 0,
+   "dev": false,
+   "reason": "non-scenario, no public question set; own questions only"
+  }
+ ],
+ "complete_series_available": {
+  "ES": 15,
+  "IS": 8,
+  "TS": 6
+ }
+}

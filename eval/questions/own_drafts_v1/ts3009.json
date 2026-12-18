@@ -1,0 +1,906 @@
+[
+ {
+  "type": "multi_turn",
+  "meeting": "TS3009a",
+  "self_contained": false,
+  "question": "How did the team talk about changeable fronts and the standard colour of the remote, and who said what?",
+  "answer": "The Marketing Expert said to make the remote universal and add a front to make it trendy. The Project Manager said users get a normal front and can change it when they buy. The Industrial Designer said the standard front should be grey or a simple colour. The Marketing Expert said people often dislike bright colours, so the remote should be grey or black, and a front can add colour.",
+  "places": [
+   {
+    "meeting": "TS3009a",
+    "label": "fronts and colour",
+    "quotes": [
+     {
+      "text": "I think we should make it universal and you can always use a front front on it",
+      "near": 1338.04,
+      "role": "ME"
+     },
+     {
+      "text": "you get a n a normal front with it, but you can change them uh when you buy the",
+      "near": 1348.05,
+      "role": "PM"
+     },
+     {
+      "text": "Well you can make profit with them, and it's a way to make them trendy.",
+      "near": 1359.77,
+      "role": "UI"
+     },
+     {
+      "text": "the standard front will be uh just grey or something uh b a simple colour not not very flashy",
+      "near": 1370.63,
+      "role": "ID"
+     },
+     {
+      "text": "people of often don't like bright colours or something. We have to make it grey or s or black.",
+      "near": 1388.58,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM",
+   "ID"
+  ],
+  "note": "Check each role's view matches its quote; the UI quote is context."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "TS3009b",
+  "self_contained": false,
+  "question": "Where did the group want to put the L_C_D_ screen on the remote, and what reasons did each person give?",
+  "answer": "The Marketing Expert wanted the screen at the top. The User Interface Designer wanted it at the bottom, because most remotes have space left there and the shape stays recognisable. The Project Manager said the User Interface Designer had a point. The Industrial Designer said the top is more familiar. The group did not settle it then: the Project Manager proposed to decide the functions first and the design later.",
+  "places": [
+   {
+    "meeting": "TS3009b",
+    "label": "LCD position",
+    "quotes": [
+     {
+      "text": "He thinks it's better to put the L_C_D_ at the bottom, and I think it's better at the top.",
+      "near": 1731.88,
+      "role": "ME"
+     },
+     {
+      "text": "most uh remotes have um some space left at the bottom, and that way you can keep the shape recognisable for everybody",
+      "near": 1744.2,
+      "role": "UI"
+     },
+     {
+      "text": "Mike Mike has a point, because um when when uh when I use a remote",
+      "near": 1765.0,
+      "role": "PM"
+     },
+     {
+      "text": "I think it's still important to have it at the top, because it's uh",
+      "near": 1814.14,
+      "role": "ID"
+     },
+     {
+      "text": "what if we we first decide the different functions, and then look at the design",
+      "near": 1859.82,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "UI",
+   "PM",
+   "ID"
+  ],
+  "note": "'Mike' in the PM quote = the UI designer (speaker B says 'I'm Mike, User Interface Designer' at ~1270)."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "TS3009c",
+  "self_contained": false,
+  "question": "How did the group decide what the case of the remote should be made of, and what worries came up?",
+  "answer": "The User Interface Designer proposed titanium or another metal for the whole remote except the front. The Industrial Designer said the non-removable part could be titanium with a plastic front. The Marketing Expert said plastic does not feel strong, then asked if they go for a titanium back and a plastic front. The Marketing Expert worried that a titanium back cannot be switched to match a new front colour, and the User Interface Designer said titanium is neutral.",
+  "places": [
+   {
+    "meeting": "TS3009c",
+    "label": "case material",
+    "quotes": [
+     {
+      "text": "use uh titanium or or a hard, yeah, some kind of metal for the uh the the whole remote except the front",
+      "near": 1404.01,
+      "role": "UI"
+     },
+     {
+      "text": "so not the front, could be titanium, to give that uh strong look",
+      "near": 1425.15,
+      "role": "ID"
+     },
+     {
+      "text": "But the feel of plastic isn't strong.",
+      "near": 1441.08,
+      "role": "ME"
+     },
+     {
+      "text": "So, we're going for a titanium back and a plastic front?",
+      "near": 1495.46,
+      "role": "ME"
+     },
+     {
+      "text": "when you have a titanium back, you can't switch it",
+      "near": 1524.37,
+      "role": "ME"
+     },
+     {
+      "text": "Well titanium is neutral.",
+      "near": 1534.24,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "UI",
+   "ID",
+   "ME"
+  ],
+  "note": "Decision sequence in one stretch; last quote is a short line (4 words)."
+ },
+ {
+  "type": "multi_turn",
+  "meeting": "TS3009d",
+  "self_contained": false,
+  "question": "What cost problems did the group find at the last meeting, and what did people say about the speaker and the chip?",
+  "answer": "The Project Manager said the sample speaker costs four and the costs must go to twelve and a half. The Marketing Expert said to kick the speaker out. The Project Manager said the advanced chip is needed for an L_C_D_ display. The Industrial Designer then said they have a huge problem and can never get below twelve and a half.",
+  "places": [
+   {
+    "meeting": "TS3009d",
+    "label": "speaker and chip cost",
+    "quotes": [
+     {
+      "text": "Well what costs a lot? The sample spea costs four.",
+      "near": 973.48,
+      "role": "PM"
+     },
+     {
+      "text": "Out. That's easy. Kick it out. Yeah.",
+      "near": 979.42,
+      "role": "ME"
+     },
+     {
+      "text": "No, the advanced chip is needed to have an L_C_D_ display.",
+      "near": 1116.34,
+      "role": "PM"
+     },
+     {
+      "text": "we can never get uh below the twelve and a half",
+      "near": 1150.05,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ME",
+   "ID"
+  ],
+  "note": "The 'huge problem' line follows a talk on curves; the answer only says what the ID said. 'Kick it out' reply is to the speaker/sensor line."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "TS3009b",
+  "self_contained": false,
+  "question": "What did the team say about adding an L_C_D_ screen, and where did they end up on it?",
+  "answer": "The Marketing Expert said research shows young people like an L_C_D_ screen and it is very important. The Project Manager said the twelve Euro fifty production cost could not pay for it. Later the Marketing Expert asked if they go with the L_C_D_ screen and the Project Manager said yes, but the User Interface Designer said they still needed to know the cost.",
+  "places": [
+   {
+    "meeting": "TS3009b",
+    "label": "LCD wanted vs cost",
+    "quotes": [
+     {
+      "text": "it's very important we should definitely have that in our uh designs",
+      "near": 740.34,
+      "role": "ME"
+     },
+     {
+      "text": "with twelve Euro fifty as production cost, we can't uh afford an L_C_D_",
+      "near": 751.03,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009b",
+    "label": "go with LCD",
+    "quotes": [
+     {
+      "text": "Alright, we go with the L_C_D_ screen?",
+      "near": 1644.71,
+      "role": "ME"
+     },
+     {
+      "text": "Uh well I think so, yes.",
+      "near": 1646.66,
+      "role": "PM"
+     },
+     {
+      "text": "we still need to know how much that will cost",
+      "near": 1648.15,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM",
+   "UI"
+  ],
+  "note": "'Young people like LCD' is in ME line at 715 (not quoted) and 740 (ages 16-20)."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "TS3009a",
+  "self_contained": false,
+  "question": "What price, profit and cost aims did the Project Manager give at the start, and what did he say later about reaching the profit aim?",
+  "answer": "The Project Manager said they want to sell the remote at twenty five Euros, with a worldwide profit aim of fifty million Euros and costs of twelve and a half Euros. Later he said the fifty million does not sell itself, so the team must make extra effort, such as fronts.",
+  "places": [
+   {
+    "meeting": "TS3009a",
+    "label": "aims",
+    "quotes": [
+     {
+      "text": "We're we want to sell it at twenty five Euros internationally",
+      "near": 731.04,
+      "role": "PM"
+     },
+     {
+      "text": "Our profit aim is, worldwide, fifty million Euros.",
+      "near": 742.29,
+      "role": "PM"
+     },
+     {
+      "text": "we want to keep it our costs at twelve and a half Euros",
+      "near": 747.94,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009a",
+    "label": "extra effort",
+    "quotes": [
+     {
+      "text": "And we should uh dispatch those kind of fronts fronts a a around the world",
+      "near": 1355.28,
+      "role": "PM"
+     },
+     {
+      "text": "those fifty million don't uh don't se sells itself so we have to uh make uh some extra effort like fronts",
+      "near": 1363.44,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "Check the exact words of the cost quote (line starts 'So I didn't uh exactly uh calculate')."
+ },
+ {
+  "type": "multi_place",
+  "meeting": "TS3009c",
+  "self_contained": false,
+  "question": "What did the team say about putting the company logo and slogan on the remote?",
+  "answer": "At first the Industrial Designer said the logo and the slogan could go on the remote, but the User Interface Designer wanted only the logo because too much text is too busy. Later the Industrial Designer said the slogan could go on the back next to the logo, small, and the Project Manager said no slogan on the front side.",
+  "places": [
+   {
+    "meeting": "TS3009c",
+    "label": "logo only?",
+    "quotes": [
+     {
+      "text": "I think um a logo, our company logo, and the slogan should be or could be",
+      "near": 1970.58,
+      "role": "ID"
+     },
+     {
+      "text": "Uh I I'd say only the logo.",
+      "near": 1980.66,
+      "role": "UI"
+     },
+     {
+      "text": "Too much text and it gets too too busy.",
+      "near": 1984.0,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009c",
+    "label": "slogan on back",
+    "quotes": [
+     {
+      "text": "The front side, no no l no slogan.",
+      "near": 2051.5,
+      "role": "PM"
+     },
+     {
+      "text": "No not on the front, but on the backside.",
+      "near": 2052.01,
+      "role": "ID"
+     },
+     {
+      "text": "to make it more recognisable, that the next to the logo you have the slogan",
+      "near": 2057.19,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "UI",
+   "PM"
+  ],
+  "note": "Answer does not claim group agreement; only ID/UI/PM statements."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "TS3009b",
+  "self_contained": false,
+  "question": "Why did the team leave out teletext and D_V_D_ control buttons on the remote?",
+  "answer": "The Project Manager got a mail from the bosses with new requirements: no teletext, and no D_V_D_ because of the time for the project. Later the Project Manager said they cannot integrate it with other remotes, so those buttons are irrelevant, and teletext is gone.",
+  "places": [
+   {
+    "meeting": "TS3009b",
+    "label": "new requirements",
+    "quotes": [
+     {
+      "text": "now the new project requirements, I'll just show them. I got this mail",
+      "near": 275.12,
+      "role": "PM"
+     },
+     {
+      "text": "Well, teletext goes out. We will not use teletext.",
+      "near": 281.61,
+      "role": "PM"
+     },
+     {
+      "text": "and they don't want it, because of our time we have for this project",
+      "near": 298.21,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009b",
+    "label": "buttons dropped",
+    "quotes": [
+     {
+      "text": "because we can't integrate it with any other uh remotes, all those buttons on those pictures are uh irrelevant",
+      "near": 2198.61,
+      "role": "PM"
+     },
+     {
+      "text": "Teletext is gone. So all those buttons that ar are to do with teletext",
+      "near": 2215.19,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "'it' in 'they don't want it' = D_V_D_ (words just before)."
+ },
+ {
+  "type": "decision_reason",
+  "meeting": "TS3009d",
+  "self_contained": false,
+  "question": "Why did the team drop the titanium for the back of the remote, and what did they choose instead?",
+  "answer": "The cost was too high: the Industrial Designer said they could never get below twelve and a half. The Marketing Expert said it is better to change the titanium to a hard plastic that looks like titanium than to lose the L_C_D_ screen. The Industrial Designer agreed and said they have to ditch the titanium, so the back became titanium-coloured plastic.",
+  "places": [
+   {
+    "meeting": "TS3009d",
+    "label": "cost problem",
+    "quotes": [
+     {
+      "text": "we can never get uh below the twelve and a half",
+      "near": 1150.05,
+      "role": "ID"
+     },
+     {
+      "text": "We have a big financial problem.",
+      "near": 1153.58,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "plastic like titanium",
+    "quotes": [
+     {
+      "text": "you could better change uh titanium to hard a hard kind of plastic looking like titanium than lose the L_C_D_ screen",
+      "near": 1290.42,
+      "role": "ME"
+     },
+     {
+      "text": "Yeah, well yeah. Alright. I agree with that.",
+      "near": 1306.94,
+      "role": "ID"
+     },
+     {
+      "text": "So titanium-coloured plastic for the back.",
+      "near": 1325.09,
+      "role": "ID"
+     },
+     {
+      "text": "So we have to use the ditch the titanium, I'm afraid.",
+      "near": 1339.8,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "ME"
+  ],
+  "note": "Later the PM says 'We have to dump our titanium' (1432)."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "TS3009c",
+  "self_contained": false,
+  "question": "How did the Industrial Designer's idea for the case material change in the second design meeting, and who pushed for it?",
+  "answer": "The Industrial Designer first kept hard plastic from the previous meeting, but said that as the others indicated it should be strong, plastic may not be enough. The Marketing Expert agreed it should change, and the Project Manager said plastic does not look strong. Later the Industrial Designer said the non-removable part could be titanium for a strong look, with a plastic front.",
+  "places": [
+   {
+    "meeting": "TS3009c",
+    "label": "plastic questioned",
+    "quotes": [
+     {
+      "text": "I suggested uh in the previous meeting hard plastic. But uh as you indicated uh it should be strong.",
+      "near": 400.44,
+      "role": "ID"
+     },
+     {
+      "text": "Yeah, we should change that.",
+      "near": 405.92,
+      "role": "ME"
+     },
+     {
+      "text": "Well maybe it it it is, but it doesn't look strong.",
+      "near": 411.66,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009c",
+    "label": "titanium back",
+    "quotes": [
+     {
+      "text": "so not the front, could be titanium, to give that uh strong look",
+      "near": 1425.15,
+      "role": "ID"
+     },
+     {
+      "text": "you have the best of both worlds",
+      "near": 1443.29,
+      "role": "ID"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "ME",
+   "PM"
+  ],
+  "note": "Check 'Yeah, we should change that' reacts to the case material line."
+ },
+ {
+  "type": "change_of_opinion",
+  "meeting": "TS3009d",
+  "self_contained": false,
+  "question": "What did the Project Manager think of the side view of the prototype, and did his view change during the talk?",
+  "answer": "At first the Project Manager said that with that side view in his hand it is terrible, and he wanted the ends thicker so it falls over the hand. Later he said that if the three others agree, that is it, and that it is not totally unusable, but he would not buy it himself. He then agreed to leave it as it is for now.",
+  "places": [
+   {
+    "meeting": "TS3009d",
+    "label": "terrible in hand",
+    "quotes": [
+     {
+      "text": "I think w when I have that in my hand, it's terrible.",
+      "near": 398.04,
+      "role": "PM"
+     },
+     {
+      "text": "fronts is a bit thicker, so th then it falls over your hands",
+      "near": 424.67,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "accepts for now",
+    "quotes": [
+     {
+      "text": "if you three uh agree then then that's it",
+      "near": 527.27,
+      "role": "PM"
+     },
+     {
+      "text": "No not totally. For me, I I wouldn't buy it. Let's say it like that.",
+      "near": 553.79,
+      "role": "PM"
+     },
+     {
+      "text": "So let it be like this at uh at this moment",
+      "near": 569.63,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM"
+  ],
+  "note": "'terrible' line starts 'When I look at this side view'."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "TS3009a",
+  "self_contained": false,
+  "question": "Who disagreed about a long box shape for the remote, and what did each person say?",
+  "answer": "The Industrial Designer said the long box shape must be useful, or the remote would have another shape. The Marketing Expert said he did not agree with the long box and that the remote must be made for the hand. The Industrial Designer said it fits the hand if held a certain way. Later the Industrial Designer described a box shape with round forms to fit the hand, and the Marketing Expert answered 'Right' and suggested a button to switch between systems.",
+  "places": [
+   {
+    "meeting": "TS3009a",
+    "label": "box shape and disagree",
+    "quotes": [
+     {
+      "text": "Yeah so the long box uh shaped thing must be uh, yeah, useful",
+      "near": 1028.97,
+      "role": "ID"
+     },
+     {
+      "text": "I don't agree with the long box uh shape it it has to be custom made for the hand",
+      "near": 1062.39,
+      "role": "ME"
+     },
+     {
+      "text": "But it does fit in the hand if you hold it like this",
+      "near": 1069.7,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009a",
+    "label": "round forms",
+    "quotes": [
+     {
+      "text": "box shape with convenient uh round uh shapes uh",
+      "near": 1137.31,
+      "role": "ID"
+     },
+     {
+      "text": "Right maybe something like this or and then a button here to switch between different systems",
+      "near": 1141.81,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "ME"
+  ],
+  "note": "Place 1 spans 1028-1074; place 2 from 1137."
+ },
+ {
+  "type": "disagreement",
+  "meeting": "TS3009b",
+  "self_contained": false,
+  "question": "Who disagreed about where to put the most used buttons, and why?",
+  "answer": "The Marketing Expert wanted the power, channel and volume buttons near the thumb. The Project Manager said that keeping the most used buttons in one place means the same moves, which is a cause of R_S_I_. Later the User Interface Designer wanted them in one big circle in the middle. The Marketing Expert then said the R_S_I_ point was true and the Project Manager said people should move their hand. The User Interface Designer said people need buttons centred.",
+  "places": [
+   {
+    "meeting": "TS3009b",
+    "label": "thumb vs RSI",
+    "quotes": [
+     {
+      "text": "I think it's very important to make um the power, channel and volume buttons uh near to the thumb",
+      "near": 1064.95,
+      "role": "ME"
+     },
+     {
+      "text": "the most used buttons all in one place, and you keep making the same um well moves",
+      "near": 1094.18,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009b",
+    "label": "circle vs apart",
+    "quotes": [
+     {
+      "text": "I think these should be in one big circle in the middle.",
+      "near": 1944.11,
+      "role": "UI"
+     },
+     {
+      "text": "When when you uh put them all in the same place, the most used buttons",
+      "near": 1950.12,
+      "role": "ME"
+     },
+     {
+      "text": "So people have to move their hand. And they get less uh complaints of R_S_I_.",
+      "near": 1972.55,
+      "role": "PM"
+     },
+     {
+      "text": "people don't like it when their buttons are all over the place. They they need to be centred.",
+      "near": 1986.77,
+      "role": "UI"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM",
+   "UI"
+  ],
+  "note": "ME 'what he said about RSI was kinda true' (1948) refers to the UI/PM RSI remark; check."
+ },
+ {
+  "type": "cross",
+  "self_contained": false,
+  "question": "Across the team's meetings, what happened to the plan to use titanium in the remote?",
+  "answer": "In the second design meeting the group went for a titanium back and a plastic front, and the Industrial Designer called it a nice trade-off. In the last meeting, because of cost, the Industrial Designer said titanium-coloured plastic for the back, and the Project Manager said they had to dump the titanium.",
+  "places": [
+   {
+    "meeting": "TS3009c",
+    "label": "titanium back chosen",
+    "quotes": [
+     {
+      "text": "So, we're going for a titanium back and a plastic front?",
+      "near": 1495.46,
+      "role": "ME"
+     },
+     {
+      "text": "Yeah, I think that's a nice trade-off.",
+      "near": 1498.78,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "titanium dropped",
+    "quotes": [
+     {
+      "text": "So titanium-coloured plastic for the back.",
+      "near": 1325.09,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "dump titanium",
+    "quotes": [
+     {
+      "text": "We have to dump our titanium, and we'll hate the managers for that",
+      "near": 1432.23,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ID",
+   "PM"
+  ],
+  "note": "Meetings c and d. ME quote is context."
+ },
+ {
+  "type": "cross",
+  "self_contained": false,
+  "question": "Across the team's meetings, how did the idea of an L_C_D_ screen develop?",
+  "answer": "In the functional design meeting the Marketing Expert said the young audience wants an L_C_D_ screen, and the Project Manager first said they could not afford it. In the next meeting the User Interface Designer said the screen will be implemented. In the last meeting, with the cost problem, the Industrial Designer said they could better dump the screen, but the Marketing Expert said not to dump it.",
+  "places": [
+   {
+    "meeting": "TS3009b",
+    "label": "LCD wanted",
+    "quotes": [
+     {
+      "text": "it's very important we should definitely have that in our uh designs",
+      "near": 740.34,
+      "role": "ME"
+     },
+     {
+      "text": "with twelve Euro fifty as production cost, we can't uh afford an L_C_D_",
+      "near": 751.03,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009c",
+    "label": "LCD implemented",
+    "quotes": [
+     {
+      "text": "an L_C_D_ s screen will be implemented",
+      "near": 812.35,
+      "role": "UI"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "dump or keep",
+    "quotes": [
+     {
+      "text": "But you can better, yeah, dump the L_C_D_ screen then.",
+      "near": 1275.25,
+      "role": "ID"
+     },
+     {
+      "text": "I don't think you should dump the L_C_D_ screen.",
+      "near": 1285.56,
+      "role": "ME"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "ME",
+   "PM",
+   "UI",
+   "ID"
+  ],
+  "note": "Check the ID 'dump the LCD then' suggestion is under the cost problem."
+ },
+ {
+  "type": "cross",
+  "self_contained": false,
+  "question": "Across the team's meetings, what did people say about using the company slogan?",
+  "answer": "In the functional design meeting the Project Manager noted the slogan 'we put the fashion in electronics' and said it could go on the remote. In the next meeting the Industrial Designer said the slogan could go on the back next to the logo. In the last meeting the prototype had the slogan in an arc above the logo, and the Project Manager joked that the title of the end document would say they could not put the fashion in electronics because of the costs.",
+  "places": [
+   {
+    "meeting": "TS3009b",
+    "label": "slogan noted",
+    "quotes": [
+     {
+      "text": "It's uh we mm put the fashion in electronics",
+      "near": 373.56,
+      "role": "PM"
+     },
+     {
+      "text": "So maybe that's a slogan we can put uh somewhere on our remote control or something",
+      "near": 383.51,
+      "role": "PM"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009c",
+    "label": "slogan on back",
+    "quotes": [
+     {
+      "text": "No not on the front, but on the backside.",
+      "near": 2052.01,
+      "role": "ID"
+     },
+     {
+      "text": "to make it more recognisable, that the next to the logo you have the slogan",
+      "near": 2057.19,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "slogan on prototype",
+    "quotes": [
+     {
+      "text": "And the company slogan, we thought in a kind of arc shape uh above the logo.",
+      "near": 367.51,
+      "role": "ID"
+     }
+    ]
+   },
+   {
+    "meeting": "TS3009d",
+    "label": "title joke",
+    "quotes": [
+     {
+      "text": "We put the fashion in electronics, but we couldn't because of the costs.",
+      "near": 2020.52,
+      "role": "PM"
+     }
+    ]
+   }
+  ],
+  "roles_in_answer": [
+   "PM",
+   "ID"
+  ],
+  "note": "Quotes show the ID and PM statements."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "TS3009a",
+  "self_contained": false,
+  "question": "How many centimetres long did the team want the remote to be?",
+  "answer": null,
+  "absent": [
+   "centimetres",
+   "centimeters",
+   "centimetre"
+  ],
+  "related_meeting": "TS3009a",
+  "note": "Team talks about shape and size but gives no length."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "TS3009b",
+  "self_contained": false,
+  "question": "Which company did the team name as the maker of the L_C_D_ screens?",
+  "answer": null,
+  "absent": [
+   "Samsung",
+   "Toshiba",
+   "Hitachi"
+  ],
+  "related_meeting": "TS3009b",
+  "note": "LCD is discussed with cost unknown; no maker is named."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "TS3009c",
+  "self_contained": false,
+  "question": "How many grams should the remote weigh, according to the team?",
+  "answer": null,
+  "absent": [
+   "grams",
+   "kilograms",
+   "ounces"
+  ],
+  "related_meeting": "TS3009c",
+  "note": "Weight appears only as 'not too heavy'; no number."
+ },
+ {
+  "type": "unanswerable",
+  "meeting": "TS3009d",
+  "self_contained": false,
+  "question": "On which date did the managers say the remote would go on sale?",
+  "answer": null,
+  "absent": [
+   "release date",
+   "launch date",
+   "on sale"
+  ],
+  "related_meeting": "TS3009d",
+  "note": "Last meeting covers cost and evaluation; no sale date."
+ },
+ {
+  "type": "cross_unanswerable",
+  "self_contained": false,
+  "question": "Across the team's meetings, which shops or retailers did the team name to sell the remote?",
+  "answer": null,
+  "absent": [
+   "Walmart",
+   "Tesco",
+   "Best Buy"
+  ],
+  "note": "No shops or sales channels are named."
+ }
+]

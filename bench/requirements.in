@@ -1,0 +1,10 @@
+torch
+torchaudio
+transformers[torch,audio]>=5.27.0
+accelerate
+faster-whisper
+pyannote.audio>=4.2.0
+huggingface_hub
+soundfile
+numpy
+nvidia-cublas-cu12

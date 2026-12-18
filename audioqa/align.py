@@ -1,0 +1,83 @@
+"""Stage 4 - align: give every ASR word a speaker from the diarization turns.
+
+Rule: the speaker whose turns overlap the word for the longest total time wins. Turns of
+different speakers may overlap (overlapped speech); the speaker with most overlap is chosen.
+A word that overlaps no turn takes the nearest turn within ``max_gap`` seconds. If there is
+none, it takes the speaker of the previous word (or the next word, at the start).
+"""
+
+from __future__ import annotations
+
+import bisect
+from dataclasses import dataclass
+
+from .transcript import Segment, Word, build_segments
+
+
+@dataclass(frozen=True)
+class Turn:
+    speaker: str
+    start: float
+    end: float
+
+
+def assign_speakers(words: list[Word], turns: list[Turn], max_gap: float = 1.0, default: str = "SPEAKER_00") -> list[Word]:
+    """Return new words with ``speaker`` set. Input words must be sorted by start time."""
+    if not turns:
+        return [Word(w.text, w.start, w.end, default) for w in words]
+    turns = sorted(turns, key=lambda t: (t.start, t.end))
+    starts = [t.start for t in turns]
+    prefix_max_end: list[float] = []
+    running = float("-inf")
+    for t in turns:
+        running = max(running, t.end)
+        prefix_max_end.append(running)
+
+    labels: list[str | None] = []
+    for w in words:
+        w0, w1 = w.start, max(w.end, w.start + 0.01)
+        hi = bisect.bisect_left(starts, w1)  # turns[:hi] start before the word ends
+        overlap: dict[str, float] = {}
+        i = hi - 1
+        while i >= 0 and prefix_max_end[i] > w0:
+            t = turns[i]
+            ov = min(w1, t.end) - max(w0, t.start)
+            if ov > 0:
+                overlap[t.speaker] = overlap.get(t.speaker, 0.0) + ov
+            i -= 1
+        if overlap:
+            labels.append(max(overlap.items(), key=lambda kv: kv[1])[0])
+            continue
+        mid = (w0 + w1) / 2
+        best, best_d = None, max_gap
+        for t in turns[max(0, hi - 50): hi + 50]:
+            d = 0.0 if t.start <= mid <= t.end else min(abs(mid - t.start), abs(mid - t.end))
+            if d <= best_d:
+                best, best_d = t.speaker, d
+        labels.append(best)
+
+    # Words with no turn near them: copy the previous label (or the next one at the start).
+    last = next((x for x in labels if x is not None), default)
+    out: list[Word] = []
+    for w, label in zip(words, labels):
+        if label is None:
+            label = last
+        last = label
+        out.append(Word(w.text, w.start, w.end, label))
+    return out
+
+
+def relabel_speakers(words: list[Word]) -> list[Word]:
+    """Rename speakers to SPEAKER_00, SPEAKER_01, ... in order of first spoken word."""
+    mapping: dict[str, str] = {}
+    out = []
+    for w in words:
+        if w.speaker not in mapping:
+            mapping[w.speaker] = f"SPEAKER_{len(mapping):02d}"
+        out.append(Word(w.text, w.start, w.end, mapping[w.speaker]))
+    return out
+
+
+def align(words: list[Word], turns: list[Turn], recording_id: str) -> list[Segment]:
+    """Words + diarization turns -> speaker segments."""
+    return build_segments(relabel_speakers(assign_speakers(words, turns)), recording_id)

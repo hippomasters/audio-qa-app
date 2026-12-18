@@ -1,0 +1,184 @@
+[00:00:13.800] SPEAKER_00: Good morning, I see you all find your places, is everybody sitting in the right place, yeah,
+[00:00:22.700] SPEAKER_00: I guess so, let's see, first I'll introduce myself, I don't know if everybody knows me, so, I'm Bart, hello, Bart, welcome.
+[00:00:51.380] SPEAKER_00: Let's see, let's start off with a little presentation, first I'll tell you a little bit about the setting, you can see a few cameras here, they'll record our actions, and you'll have wires and microphones, they will record your voice, there are also some microphones there.
+[00:01:21.380] SPEAKER_00: You don't have to pay a lot of attention on those, because they will disappear when you don't intend to do it, so, this is our project documents folder, there are some notes in it already, I see, some documents, I'll start with the presentation kickoff, it's being modified by the administrator, okay.
+[00:01:51.680] SPEAKER_00: Let's do it read -only, well, I don't know if you've noticed, but we're working for Real Reaction, it's a company in electronics, we put fashion in electronics, we make it work, we put a lot of effort in design and in the product itself.
+[00:02:14.420] SPEAKER_00: I'm Bart Beuth, I'm the project manager, so I'll direct you through the project, this is the agenda, we have our opening, acquaintance, tool training, project plan discussion closing,
+[00:02:29.720] SPEAKER_00: maybe I can sit down, and I can take some notes, or, let's see, maybe you can take the minutes, once in a while, I
+[00:02:44.240] SPEAKER_01: don't know, it's not a lot of work, but just, if
+[00:02:47.060] SPEAKER_00: you hear something, you can write down, just write
+[00:02:49.960] SPEAKER_02: it
+[00:02:50.080] SPEAKER_00: down. As you can see, it's the opening, acquaintance, tool training, acquaintance, this is a point we've done a bit, have you all seen the corporate website already, have you seen any flaws in it?
+[00:03:06.580] SPEAKER_00: I think I found one.
+[00:03:10.300] SPEAKER_03: I can't say I paid much attention to it, but,
+[00:03:12.600] SPEAKER_00: thank you, see if it works this
+[00:03:17.000] SPEAKER_02: way, no, it doesn't work here.
+[00:03:20.280] SPEAKER_02: Okay. Okay.
+[00:03:21.380] SPEAKER_00: No problem. But, on the corporate information side, there's, there was real remote, instead of real reaction.
+[00:03:32.100] SPEAKER_00: Real remote is not really the company we are, but, it's just a little, little fault.
+[00:03:39.440] SPEAKER_00: Okay. What are we going to do? Our project aim is, as you can see, a new remote control, it has to be original, trendy, and user friendly.
+[00:03:49.980] SPEAKER_00: So, these are the points why we also hired you. We've got the marketing experts for the trendy and user friendly look, and industrial designer,
+[00:04:09.420] SPEAKER_00: that's also user friendly and a bit original, and we've got our user interface designer,
+[00:04:17.120] SPEAKER_00: that's also, yeah. Yeah. So, that's about the new remote control. Our project method is,
+[00:04:26.480] SPEAKER_00: there are three phases we're going through. First is functional design, individual work, meetings, after the functional design, then the conceptual design, and the detail design.
+[00:04:40.800] SPEAKER_00: I had some rule indications on
+[00:04:45.280] SPEAKER_02: here.
+[00:04:47.680] SPEAKER_00: But, I think you know it already. Okay. So, I'm going to show you the design by yourself.
+[00:04:51.660] SPEAKER_00: The industrial designer is going to work on the working design, components design, and a bit of the look and feel design.
+[00:05:01.320] SPEAKER_00: The user interface designer is going to do the technical function design, user interface concept, and user interface design.
+[00:05:10.640] SPEAKER_00: And the marketing expert is doing a little bit of user requirements, specification, trend -watching, and product evaluation.
+[00:05:19.960] SPEAKER_00: so that's a bit what you're going to do but that will be all worked out in other meetings then we've got our first tool training we're going to work with a lot of high -tech tools here so it's it's handy if we have a little bit of training first as you can see we've got the smart boards
+[00:05:44.540] SPEAKER_00: here and here and the whiteboard in the whiteboard here there's a little toolbar on this side here are some functions you can save these functions we don't have anything to do with only undo you can undo a little piece of drawing a blank new document for each person select a pen razor capture we don't have to do
+[00:06:12.440] SPEAKER_00: anything with
+[00:06:15.180] SPEAKER_00: then we've got our pen this pen it's really funny because you can draw with it on this page in the I think it is format you can also select the current color and the line with but then first you have to select the pen function but we're going to work with it in a minute okay that's very
+[00:06:43.380] SPEAKER_00: simple and it's easy to draw your findings and drawings on there then a short thing about documents we've got our shared folder project project it was a project documents I think but all you all found that already because there are a lot of documents in it already so it will be okay and these are available on the
+[00:07:11.280] SPEAKER_00: smart boards as well so if you have a document you want to show just open it from the folder here here is a simple toolbar so they just said it's safe print move back or forward one page you can switch between the different drawings and then we're going to try out the white board so as you can
+[00:07:37.760] SPEAKER_00: see we're gonna cut to draw animal just to just to get a bit years early guys familiar with it.
+[00:07:47.460] SPEAKER_00: Mouse wasn't running away.
+[00:07:50.740] SPEAKER_00: Is anybody playing with
+[00:07:52.940] SPEAKER_02: the mouse? Okay.
+[00:07:54.840] SPEAKER_00: We're going to draw a animal and just sum up a few of its favorite characteristics.
+[00:08:04.980] SPEAKER_00: The only thing we have to look after is that we use different colors and different lines.
+[00:08:12.240] SPEAKER_00: I can start from now.
+[00:08:17.320] SPEAKER_00: You can use this pen by holding it like a little child, because if you hold it like this, the sensors will get blocked and the drawing won't get good.
+[00:08:28.900] SPEAKER_00: Another thing is you have to be a bit slow, because if you're going to draw really fast, then the pen won't hold up.
+[00:08:38.500] SPEAKER_00: So we choose format, current color, and we're going to start with the mouse.
+[00:08:44.000] SPEAKER_00: I think gray is appropriate.
+[00:08:48.520] SPEAKER_00: Then the line width. I think seven will be nice.
+[00:08:54.520] SPEAKER_00: Now you'll see my drawing capabilities.
+[00:08:58.100] SPEAKER_00: These are not very much, but here I have to do it real slow.
+[00:09:14.000] SPEAKER_03: How was it?
+[00:09:29.380] SPEAKER_02: Shark.
+[00:09:31.220] SPEAKER_00: I was trying to draw a dolphin, but I think his nose has to be a little bit, but it's close.
+[00:09:37.640] SPEAKER_03: I'm thinking about a swordfish.
+[00:09:39.520] SPEAKER_00: Yeah,
+[00:09:40.140] SPEAKER_03: it's a
+[00:09:40.560] SPEAKER_00: bit of a swordfish. He's got an eye.
+[00:09:44.480] SPEAKER_00: Whoa. Now we've got another function. We've got the eraser, and then you can undo this easily.
+[00:09:56.640] SPEAKER_00: It's okay.
+[00:09:58.820] SPEAKER_00: I've got to write down a few of his characteristics.
+[00:10:12.040] SPEAKER_00: We've got no text tool.
+[00:10:28.600] SPEAKER_00: I'm going to make a new one, and you can see that's the pencil.
+[00:10:30.280] SPEAKER_00: I don't know how many people see this. This is typically a do action, I think.
+[00:10:33.660] SPEAKER_00: Yeah.
+[00:10:36.380] SPEAKER_00: Pen.
+[00:10:39.560] SPEAKER_00: Maybe you have to hold it a bit upside down. Yeah, like this.
+[00:10:44.680] SPEAKER_00: I think that's it, because if you are going to do it like this, then it will be a stripe.
+[00:10:50.800] SPEAKER_00: I don't know, I'm just trying.
+[00:10:58.000] SPEAKER_00: This is not my work? Okay.
+[00:11:25.040] SPEAKER_00: I think it wants to draw another animal, I don't know.
+[00:11:31.220] SPEAKER_00: It lives for the fun.
+[00:11:39.840] SPEAKER_00: That's my characteristic about the dolphin, it lives for the fun. Okay.
+[00:11:44.780] SPEAKER_03: So
+[00:11:44.880] SPEAKER_00: now I'm going to hand over the pen on the new blank sheet to you.
+[00:11:51.720] SPEAKER_00: Thank you.
+[00:12:00.920] SPEAKER_03: I'm going to use a different line width, and I'm going to draw in black.
+[00:12:12.200] SPEAKER_03: Okay, I'm not much of an artist. But here we go.
+[00:12:23.260] SPEAKER_00: Maybe it's easier to draw with a smaller line width, I think.
+[00:12:28.060] SPEAKER_02: Because this is going a lot better than I
+[00:12:30.820] SPEAKER_00: did.
+[00:12:47.120] SPEAKER_00: Okay. Okay.
+[00:13:13.100] SPEAKER_00: I don't think I have a lot of time. I just want to be able to read the paper.
+[00:13:13.540] SPEAKER_00: Okay, it's probably the same color, but in this one. Okay, let me just go back to the first one.
+[00:13:13.920] SPEAKER_00: Let me see... Okay, I think it's a little better now.
+[00:13:24.460] SPEAKER_03: Okay, this is my, um...
+[00:13:31.940] SPEAKER_03: Sheep?
+[00:13:37.780] SPEAKER_00: That's nice.
+[00:13:40.100] SPEAKER_00: With, of course...
+[00:13:49.360] SPEAKER_03: A little blue dot, they always get sprayed on their butts.
+[00:13:54.520] SPEAKER_00: It's a real Dutch sheep. Yeah. For recognition. Yeah, I see.
+[00:14:02.680] SPEAKER_00: Maybe you can
+[00:14:03.540] SPEAKER_03: also
+[00:14:03.720] SPEAKER_00: write your name somewhere.
+[00:14:05.920] SPEAKER_03: They are...
+[00:14:08.860] SPEAKER_03: Come on.
+[00:14:18.340] SPEAKER_03: Let's go really slow when you're writing.
+[00:14:21.140] SPEAKER_00: Yeah.
+[00:14:38.940] SPEAKER_03: They're brilliant animals. And that's just a little me thing. So...
+[00:14:47.880] SPEAKER_03: I
+[00:14:48.480] SPEAKER_02: guess I'll pass the pen to our user interface designer. I'm just gonna draw its head.
+[00:14:57.000] SPEAKER_02: Let's see.
+[00:15:14.500] SPEAKER_02: Oh, there we go.
+[00:15:18.040] SPEAKER_02: There we go.
+[00:15:26.260] SPEAKER_02: So,
+[00:15:31.220] SPEAKER_02: we're gonna start up the pen.
+[00:15:35.340] SPEAKER_02: So... So, we're gonna write... So, that's half of the pen. So, that's half of the pen.
+[00:15:36.420] SPEAKER_02: That's exactly what I was saying. So, there's... Oh. Here we go.
+[00:15:39.160] SPEAKER_02: So, this is a lot. Yeah.
+[00:16:04.600] SPEAKER_02: Okay.
+[00:16:09.920] SPEAKER_00: Sweet.
+[00:16:11.060] SPEAKER_02: Yeah. You know what it is?
+[00:16:14.540] SPEAKER_02: Or who?
+[00:16:15.560] SPEAKER_00: Garfield. Garfield. Yeah.
+[00:16:18.080] SPEAKER_02: Just that.
+[00:16:23.440] SPEAKER_02: Okay.
+[00:16:26.080] SPEAKER_02: So.
+[00:16:29.740] SPEAKER_02: Yeah. That's enough.
+[00:16:33.620] SPEAKER_02: Use a blank? Yeah.
+[00:16:35.080] SPEAKER_00: Just a blank.
+[00:16:36.080] SPEAKER_02: Okay. Yeah.
+[00:16:39.380] SPEAKER_02: Yeah.
+[00:16:49.040] SPEAKER_01: Well, I was going to draw a cat, too, so I'll just try something else, something different than Garfield.
+[00:17:00.560] SPEAKER_01: Okay.
+[00:17:19.460] SPEAKER_01: Mine is a bit more skinny. Yeah.
+[00:17:21.760] SPEAKER_00: Yeah. Skinny
+[00:17:22.340] SPEAKER_01: cat.
+[00:17:24.120] SPEAKER_01: But.
+[00:17:25.240] SPEAKER_03: What a most interesting cat.
+[00:17:28.120] SPEAKER_00: Is it your cat, or did you find him on the street?
+[00:17:30.660] SPEAKER_00: Yeah. Yeah.
+[00:17:38.220] SPEAKER_01: It's supposed to be a cat, I like cats, because they are independent.
+[00:17:50.920] SPEAKER_03: Yeah. Yeah.
+[00:17:55.660] SPEAKER_03: Yeah. Yeah. Yeah.
+[00:18:00.280] SPEAKER_00: Yeah. Okay, that's pretty clear. So everybody knows how to work with the whiteboard now?
+[00:18:07.800] SPEAKER_00: So if you have any ideas or if you want to draw anything on the whiteboard, just ask and go ahead.
+[00:18:14.680] SPEAKER_00: It's pretty easy.
+[00:18:25.760] SPEAKER_00: So we've got the tool introduction. We
+[00:18:29.920] SPEAKER_02: move
+[00:18:31.440] SPEAKER_00: along to the project finance.
+[00:18:36.200] SPEAKER_00: As you can see, for a remote control, the selling price is 25 euros, our selling price.
+[00:18:46.040] SPEAKER_00: our profit aim is 50 million euros that's the least we have to get from our remote controls so we have to work together to reach our aims we can do it international so we have to focus on different kind of users different kind of cultures and different kind of trends as well
+[00:19:08.800] SPEAKER_00: but that's all in the later stadium our production cost can be maximal twelve and a half euros so that's also a point we have to keep in mind that we won't make remote controls with small televisions inside and stuff like that won't work so just try to remember these points selling price 25 profit aims 15 million but
+[00:19:38.180] SPEAKER_00: more important is the international market we're trying to focus on and production cost maximal twelve and a half euros so that leads us to our little discussion we've got about five or ten minutes left for discussion so I'm gonna sit down I think it's easier
+[00:20:01.760] SPEAKER_03: I've
+[00:20:04.500] SPEAKER_00: got a message five minutes okay that's good timing so
+[00:20:10.080] SPEAKER_03: just on a side note why is it my laptop is only giving me a black screen maybe
+[00:20:15.600] SPEAKER_00: you have to say the magic word
+[00:20:17.240] SPEAKER_03: does
+[00:20:19.920] SPEAKER_00: it do anything no maybe you have to just clap it down back up again it's
+[00:20:36.240] SPEAKER_03: okay
+[00:20:36.320] SPEAKER_00: but some you does everybody has experiences with remote controls and I mean not the ordinary mouse controls but also a little bit different ones like you can use for other kind
+[00:21:07.580] SPEAKER_03: of brought TV at home and the DVD player so we got like a lot of remote controls one for the TV one for the video
+[00:21:16.720] SPEAKER_02: recorder
+[00:21:17.040] SPEAKER_03: one for the DVD player yeah and I think it's it would be best to just make one remote control that can operate them all yeah
+[00:21:24.720] SPEAKER_00: yeah I've got one at home and you can program I think eight different devices in it and you can use it for your television anything else and it also operates on infrared so you have to got a little device inside your room and then you can operate it from the third or second floor so that's pretty handy
+[00:21:49.580] SPEAKER_00: when you have a video recorder or DVD player downstairs and you've got a link to your TV on the second floor yeah so that's a pretty handy thing but only the I think if you can put different kind of devices in one remote control it makes it a lot easier as well it's yeah it's good to remember
+[00:22:19.420] SPEAKER_03: yeah
+[00:22:20.020] SPEAKER_00: it's nice thank you so we we want different functions yeah and we can maybe see if we can do something with infrared but I don't know if it will exceed the production costs there's something we have to find out I think yeah
+[00:22:40.580] SPEAKER_03: but that would be really good we can do that
+[00:22:43.480] SPEAKER_00: and other functions for remote control maybe you can make
+[00:22:51.120] SPEAKER_03: a remote control for your TV or DVD player
+[00:22:53.480] SPEAKER_03: I think it has to be shockproof
+[00:22:57.460] SPEAKER_02: my
+[00:22:58.060] SPEAKER_03: remote control tends to fall
+[00:22:59.960] SPEAKER_02: a lot so I mean
+[00:23:05.380] SPEAKER_02: waterproof
+[00:23:09.260] SPEAKER_00: okay so these are a few things we can think of I will put the minutes from this meeting in our project folder and
+[00:23:21.120] SPEAKER_03: I'll put the minutes from this meeting in our project folder oh cream photo overnight be handy to put a battery status display on it so
+[00:23:28.820] SPEAKER_00: you can see battery status okay how
+[00:23:30.820] SPEAKER_03: much
+[00:23:31.020] SPEAKER_00: is left
+[00:23:31.320] SPEAKER_03: in the battery but they'll also really drag up the production cost so yeah we'll have to see about that too
+[00:23:39.840] SPEAKER_00: but
+[00:23:41.680] SPEAKER_03: maybe just a little lead that's
+[00:23:45.780] SPEAKER_00: an idea as well other ideas quick ideas no
+[00:23:50.460] SPEAKER_01: they were all mentioned okay
+[00:23:52.520] SPEAKER_00: any questions about this presentation kickoff presentation
+[00:23:57.540] SPEAKER_03: okay
+[00:24:03.740] SPEAKER_00: then I'll put the minutes from this meeting in the project folder and then we can all work finish meeting now okay we can all work on our own projects
+[00:24:27.680] SPEAKER_00: okay then I'll meet you in about half
+[00:24:32.040] SPEAKER_02: an
+[00:24:32.560] SPEAKER_00: hour I think okay
+[00:24:34.140] SPEAKER_02: so
+[00:24:34.620] SPEAKER_00: good luck
+[00:24:52.980] SPEAKER_00: you
