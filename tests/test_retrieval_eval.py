@@ -87,9 +87,14 @@ def test_question_set_shape():
     assert not any(q["source"] == "meetingqa" for q in qs)
 
 
+REF_MEETINGS = ("EN2002a", "ES2004a", "IS1009a", "TS3003a")
+
+
 @pytest.mark.skipif(not Q.exists(), reason="question set not built")
+@pytest.mark.skipif(not all((ROOT / f"eval/data/{m}/reference.json").exists() for m in REF_MEETINGS),
+                    reason="AMI reference files are not in Git; build them with eval/prepare_data.py")
 def test_own_quotes_found_in_reference():
-    ref = {m: json.loads((ROOT / f"eval/data/{m}/reference.json").read_text()) for m in ("EN2002a", "ES2004a", "IS1009a", "TS3003a")}
+    ref = {m: json.loads((ROOT / f"eval/data/{m}/reference.json").read_text()) for m in REF_MEETINGS}
     from build_own_questions import norm
 
     for q in (json.loads(l) for l in Q.read_text().splitlines()):

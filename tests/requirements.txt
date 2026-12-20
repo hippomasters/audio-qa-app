@@ -1,0 +1,10 @@
+# Packages for the CPU test suite (CI). The tests use fakes, so no torch, no models and no GPU are needed.
+# Versions match bench/requirements.lock.txt.
+pytest==9.2.0
+numpy==2.5.5
+sqlite-vec==0.1.9
+rapidfuzz==3.14.7
+scipy==1.18.1
+langchain-core==1.9.5
+langchain-ollama==1.2.0
+langchain-classic==1.1.0
