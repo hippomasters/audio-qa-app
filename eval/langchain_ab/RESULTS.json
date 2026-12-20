@@ -1,0 +1,572 @@
+{
+ "R1_R2": {
+  "R1": {
+   "final": {
+    "prompts": 3111,
+    "identical": 3111
+   },
+   "dev": {
+    "prompts": 441,
+    "identical": 441
+   }
+  },
+  "R2": {
+   "final/gen_qwen3.5_9b_k5.jsonl": {
+    "n": 1037,
+    "identical": 1037,
+    "current_parse_failed": 1,
+    "langchain_parse_failed": 1
+   },
+   "final/kaggle/gen_ministral-3_8b_k5.jsonl": {
+    "n": 1037,
+    "identical": 1037,
+    "current_parse_failed": 22,
+    "langchain_parse_failed": 22
+   },
+   "final/kaggle/gen_qwen3.5_9b_k5.jsonl": {
+    "n": 1037,
+    "identical": 1037,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "final/kaggle/gen_qwen3.5_9b_k8.jsonl": {
+    "n": 1037,
+    "identical": 1037,
+    "current_parse_failed": 1,
+    "langchain_parse_failed": 1
+   },
+   "final/latency/gen_ministral-3_8b_k5.jsonl": {
+    "n": 150,
+    "identical": 150,
+    "current_parse_failed": 3,
+    "langchain_parse_failed": 3
+   },
+   "final/latency/gen_qwen3.5_9b_k5.jsonl": {
+    "n": 150,
+    "identical": 150,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "final/latency/gen_qwen3.5_9b_k8.jsonl": {
+    "n": 150,
+    "identical": 150,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "dev/gen_gemma3_12b_k5.jsonl": {
+    "n": 147,
+    "identical": 147,
+    "current_parse_failed": 30,
+    "langchain_parse_failed": 30
+   },
+   "dev/gen_llama3.1_8b_k5.jsonl": {
+    "n": 147,
+    "identical": 147,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "dev/gen_ministral-3_8b_k5.jsonl": {
+    "n": 147,
+    "identical": 147,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "dev/gen_qwen3.5_9b_k3.jsonl": {
+    "n": 147,
+    "identical": 147,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "dev/gen_qwen3.5_9b_k5.jsonl": {
+    "n": 147,
+    "identical": 147,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   },
+   "dev/gen_qwen3.5_9b_k8.jsonl": {
+    "n": 147,
+    "identical": 147,
+    "current_parse_failed": 0,
+    "langchain_parse_failed": 0
+   }
+  }
+ },
+ "G": {
+  "a0": {
+   "n": 119,
+   "valid_json": 119,
+   "valid_citation_when_answering": 119,
+   "refused_answerable": {
+    "n": 91,
+    "small_sample": false,
+    "refused": 3
+   },
+   "refused_unanswerable": {
+    "n": 28,
+    "small_sample": true,
+    "refused": 18
+   }
+  },
+  "a0r": {
+   "n": 119,
+   "valid_json": 119,
+   "valid_citation_when_answering": 119,
+   "refused_answerable": {
+    "n": 91,
+    "small_sample": false,
+    "refused": 3,
+    "diff_vs_a0_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "refused_unanswerable": {
+    "n": 28,
+    "small_sample": true,
+    "refused": 18,
+    "diff_vs_a0_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "decision_agrees_with_a0": 119,
+   "visible_output_identical_to_a0": 119,
+   "raw_text_identical_to_a0": 119
+  },
+  "a1": {
+   "n": 119,
+   "valid_json": 119,
+   "valid_citation_when_answering": 119,
+   "refused_answerable": {
+    "n": 91,
+    "small_sample": false,
+    "refused": 3,
+    "diff_vs_a0_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "refused_unanswerable": {
+    "n": 28,
+    "small_sample": true,
+    "refused": 18,
+    "diff_vs_a0_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "decision_agrees_with_a0": 119,
+   "visible_output_identical_to_a0": 119,
+   "raw_text_identical_to_a0": 119,
+   "equal_by_rule_2_quality": true,
+   "texts_within_noise_floor": true
+  },
+  "a2": {
+   "n": 119,
+   "valid_json": 119,
+   "valid_citation_when_answering": 119,
+   "refused_answerable": {
+    "n": 91,
+    "small_sample": false,
+    "refused": 3,
+    "diff_vs_a0_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "refused_unanswerable": {
+    "n": 28,
+    "small_sample": true,
+    "refused": 18,
+    "diff_vs_a0_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "decision_agrees_with_a0": 119,
+   "visible_output_identical_to_a0": 119,
+   "raw_text_identical_to_a0": 119,
+   "equal_by_rule_2_quality": true,
+   "texts_within_noise_floor": true
+  }
+ },
+ "L": {
+  "a1": {
+   "n": 60,
+   "gen_s": {
+    "median": {
+     "current": 3.3203569224999683,
+     "langchain": 3.320925925499978,
+     "diff": 0.0005690030000096158,
+     "diff_ci95": [
+      -0.004973508999682963,
+      0.011971629000072426
+     ]
+    },
+    "p95": {
+     "current": 5.385433994549679,
+     "langchain": 5.3916225756502385,
+     "diff": 0.0061885811005595315,
+     "diff_ci95": [
+      -0.0024106830503338728,
+      0.028412889850369716
+     ]
+    }
+   },
+   "ttft_s": {
+    "median": {
+     "current": 1.4097977159999573,
+     "langchain": 1.4116752440002074,
+     "diff": 0.001877528000250095,
+     "diff_ci95": [
+      -0.003331725575014843,
+      0.008238824999807548
+     ]
+    },
+    "p95": {
+     "current": 1.529549288899966,
+     "langchain": 1.533128017799595,
+     "diff": 0.003578728899628958,
+     "diff_ci95": [
+      -0.009164237599998293,
+      0.01639875265025248
+     ]
+    }
+   },
+   "equal_by_rule_1": true,
+   "decision_agrees_with_a0": 60
+  },
+  "a2": {
+   "n": 60,
+   "gen_s": {
+    "median": {
+     "current": 3.3203569224999683,
+     "langchain": 3.3260552475001077,
+     "diff": 0.005698325000139448,
+     "diff_ci95": [
+      -0.010306743000001006,
+      0.013581967999925837
+     ]
+    },
+    "p95": {
+     "current": 5.385433994549679,
+     "langchain": 5.40529216625009,
+     "diff": 0.019858171700411376,
+     "diff_ci95": [
+      0.0072232349998557766,
+      0.020309304000420525
+     ]
+    }
+   },
+   "ttft_s": {
+    "median": {
+     "current": 1.4097977159999573,
+     "langchain": 1.4136627909999788,
+     "diff": 0.003865075000021534,
+     "diff_ci95": [
+      -0.0037141029997656005,
+      0.00983501000018805
+     ]
+    },
+    "p95": {
+     "current": 1.529549288899966,
+     "langchain": 1.533885211699794,
+     "diff": 0.004335922799828085,
+     "diff_ci95": [
+      -0.0032470040000589506,
+      0.015738673150190285
+     ]
+    }
+   },
+   "equal_by_rule_1": true,
+   "decision_agrees_with_a0": 60
+  }
+ },
+ "S": {
+  "n_questions": 119,
+  "n_quality": 91,
+  "info": {
+   "index": {
+    "split": {
+     "chunks": 959,
+     "chunk_size_chars": 2288,
+     "overlap_chars": 126,
+     "index_s": 54.41748605400062,
+     "mean_words": 353.4327424400417
+    },
+    "turn500": {
+     "chunks": 748,
+     "mean_chars": 2288.9064171122996,
+     "mean_words": 437.7085561497326
+    },
+    "hfe": {
+     "index_s": 38.83958646700012
+    }
+   },
+   "R7_setup_error": null,
+   "R8_vector_agreement": {
+    "query_cos_min": 0.9929426312446594,
+    "query_cos_mean": 0.9999407144153819,
+    "doc_cos_min": 0.9364567399024963,
+    "doc_cos_mean": 0.9838806641101837,
+    "n_docs": 50
+   }
+  },
+  "cur": {
+   "r1": 0.7692307692307693,
+   "r5": 0.967032967032967,
+   "mrr": 0.8555991627420199,
+   "all5_multi": {
+    "n": 18,
+    "small_sample": true,
+    "value": 0.8333333333333334
+   },
+   "errors": 0
+  },
+  "lc": {
+   "r1": 0.7692307692307693,
+   "r5": 0.967032967032967,
+   "mrr": 0.8555991627420199,
+   "all5_multi": {
+    "n": 18,
+    "small_sample": true,
+    "value": 0.8333333333333334
+   },
+   "errors": 0,
+   "identical_ranking_to_cur": 119,
+   "r1_diff": 0.0,
+   "r1_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "r5_diff": 0.0,
+   "r5_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mrr_diff": 0.0,
+   "mrr_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "latency_s": {
+    "median": {
+     "current": 0.7274806229979731,
+     "langchain": 0.7248574729983375,
+     "diff": -0.0026231499996356433,
+     "diff_ci95": [
+      -0.00847379385254498,
+      0.015392455001347116
+     ]
+    },
+    "p95": {
+     "current": 1.2147524235995661,
+     "langchain": 1.2042230321003444,
+     "diff": -0.010529391499221719,
+     "diff_ci95": [
+      -0.04053992999979528,
+      0.010792703219630783
+     ]
+    }
+   },
+   "latency_equal_or_better": true,
+   "pass": true
+  },
+  "ce": {
+   "r1": 0.7472527472527473,
+   "r5": 0.967032967032967,
+   "mrr": 0.8449764521193092,
+   "all5_multi": {
+    "n": 18,
+    "small_sample": true,
+    "value": 0.6666666666666666
+   },
+   "errors": 0,
+   "identical_ranking_to_cur": 33,
+   "r1_diff": -0.02197802197802198,
+   "r1_diff_ci95": [
+    -0.054945054945054944,
+    0.0
+   ],
+   "r5_diff": 0.0,
+   "r5_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mrr_diff": -0.010622710622710623,
+   "mrr_diff_ci95": [
+    -0.02802197802197802,
+    0.001465201465201465
+   ],
+   "latency_s": {
+    "median": {
+     "current": 0.7274806229979731,
+     "langchain": 0.7408660429991869,
+     "diff": 0.013385420001213788,
+     "diff_ci95": [
+      -0.0063678330006951,
+      0.05693577299825847
+     ]
+    },
+    "p95": {
+     "current": 1.2147524235995661,
+     "langchain": 1.2923113586010002,
+     "diff": 0.07755893500143407,
+     "diff_ci95": [
+      0.010104706799393126,
+      0.28182001274034046
+     ]
+    }
+   },
+   "latency_equal_or_better": false,
+   "pass": false
+  },
+  "hfe": {
+   "r1": 0.7692307692307693,
+   "r5": 0.967032967032967,
+   "mrr": 0.8555991627420199,
+   "all5_multi": {
+    "n": 18,
+    "small_sample": true,
+    "value": 0.8333333333333334
+   },
+   "errors": 0,
+   "identical_ranking_to_cur": 115,
+   "r1_diff": 0.0,
+   "r1_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "r5_diff": 0.0,
+   "r5_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mrr_diff": 0.0,
+   "mrr_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "latency_s": {
+    "median": {
+     "current": 0.7274806229979731,
+     "langchain": 0.7278122970001277,
+     "diff": 0.00033167400215461385,
+     "diff_ci95": [
+      -0.006051219500250222,
+      0.018952819998958148
+     ]
+    },
+    "p95": {
+     "current": 1.2147524235995661,
+     "langchain": 1.202723927900115,
+     "diff": -0.012028495699451192,
+     "diff_ci95": [
+      -0.032824330799849255,
+      0.033526136197906675
+     ]
+    }
+   },
+   "latency_equal_or_better": true,
+   "pass": true
+  },
+  "ens": {
+   "r1": 0.7692307692307693,
+   "r5": 0.967032967032967,
+   "mrr": 0.8565149136577709,
+   "all5_multi": {
+    "n": 18,
+    "small_sample": true,
+    "value": 0.8333333333333334
+   },
+   "errors": 0,
+   "identical_ranking_to_cur": 102,
+   "r1_diff": 0.0,
+   "r1_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "r5_diff": 0.0,
+   "r5_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mrr_diff": 0.0009157509157509155,
+   "mrr_diff_ci95": [
+    0.0,
+    0.0027472527472527466
+   ],
+   "latency_s": {
+    "median": {
+     "current": 0.7274806229979731,
+     "langchain": 0.7254849470027693,
+     "diff": -0.001995675995203783,
+     "diff_ci95": [
+      -0.011413086998800281,
+      0.01800538000134111
+     ]
+    },
+    "p95": {
+     "current": 1.2147524235995661,
+     "langchain": 1.1963448982989575,
+     "diff": -0.01840752530060863,
+     "diff_ci95": [
+      -0.06571074650419173,
+      0.03399578270054926
+     ]
+    }
+   },
+   "latency_equal_or_better": true,
+   "pass": true
+  },
+  "split": {
+   "r1": 0.7252747252747253,
+   "r5": 0.967032967032967,
+   "mrr": 0.8154151404151405,
+   "all5_multi": {
+    "n": 18,
+    "small_sample": true,
+    "value": 0.7222222222222222
+   },
+   "errors": 0,
+   "identical_ranking_to_cur": 0,
+   "r1_diff": -0.04395604395604396,
+   "r1_diff_ci95": [
+    -0.13186813186813187,
+    0.04395604395604396
+   ],
+   "r5_diff": 0.0,
+   "r5_diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mrr_diff": -0.04018402232687947,
+   "mrr_diff_ci95": [
+    -0.09252005930577357,
+    0.011922531833246113
+   ],
+   "latency_s": {
+    "median": {
+     "current": 0.7274806229979731,
+     "langchain": 0.9747331080016011,
+     "diff": 0.24725248500362795,
+     "diff_ci95": [
+      0.18404087259805238,
+      0.2905270896786077
+     ]
+    },
+    "p95": {
+     "current": 1.2147524235995661,
+     "langchain": 1.3955599443996107,
+     "diff": 0.18080752080004459,
+     "diff_ci95": [
+      0.0967579422873174,
+      0.4483261663379342
+     ]
+    }
+   },
+   "latency_equal_or_better": false,
+   "pass": false
+  }
+ }
+}

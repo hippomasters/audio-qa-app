@@ -14,7 +14,7 @@ run() {
   "$@" &
   local pid=$!
   while kill -0 "$pid" 2>/dev/null; do
-    if [ "$(ac)" != 1 ]; then
+    if [ "$(ac)" != 1 ] && sleep 10 && [ "$(ac)" != 1 ]; then
       echo "$(date -Is) AC adapter unplugged: stopping"
       pkill -TERM -P "$pid"; kill "$pid"; sleep 5; unload
       echo STOPPED_AC_LOST; exit 2
@@ -27,11 +27,13 @@ run() {
 echo "$(date -Is) waiting for AC and battery >= 80 % (now AC=$(ac), $(cap) %)"
 until [ "$(ac)" = 1 ] && [ "$(cap)" -ge 80 ]; do sleep 60; done
 echo "$(date -Is) start: AC=$(ac), battery $(cap) %, profile $(cat /sys/firmware/acpi/platform_profile 2>/dev/null)"
+if [ "$SKIP_GEN" != 1 ]; then
 [ -d "$L/gen" ] && mv "$L/gen" "$L/gen_battery_partial_$(date +%s)"
 if pgrep -f 'ollama runner' >/dev/null && [ -n "$(ollama ps | tail -n +2)" ]; then echo "a model is loaded by another job: not starting"; exit 1; fi
 run bash "$MAIN/bench/run-env.sh" "$PY" -W ignore "$W/eval/langchain_ab/gen/run.py" \
     --local-data "$MAIN/eval/evidence_pilot/cloud_data" --out "$L/gen" > "$L/gen.log" 2>&1 || { echo GEN_FAILED; exit 1; }
 grep -q AB_COMPLETE "$L/gen.log" || { echo GEN_INCOMPLETE; exit 1; }
+fi
 unload; sleep 5
 run bash "$MAIN/bench/run-env.sh" "$PY" -W ignore "$W/eval/langchain_ab/search_ab.py" > "$L/search.log" 2>&1 || { echo SEARCH_FAILED; exit 1; }
 grep -q SEARCH_AB_COMPLETE "$L/search.log" || { echo SEARCH_INCOMPLETE; exit 1; }

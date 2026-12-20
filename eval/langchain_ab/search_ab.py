@@ -138,19 +138,35 @@ def main():
     # ---- models for the question loop: embedders on the CPU, rerankers on the GPU (as in the app)
     store = Store(str(DB), SPECS[EMB].dim)
     emb = HFEmbedder(SPECS[EMB], "cpu", 512)
-    hf_cpu = HuggingFaceEmbeddings(model_name=SPECS[EMB].hf_id, model_kwargs={"device": "cpu", "local_files_only": True},
+    hf_cpu = HuggingFaceEmbeddings(model_name=SPECS[EMB].hf_id, model_kwargs={"device": "cpu", "local_files_only": True,
+                                   "model_kwargs": {"dtype": torch.float32}},  # same CPU precision as HFEmbedder
                                    encode_kwargs={"normalize_embeddings": True},
                                    query_encode_kwargs={"normalize_embeddings": True, "prompt": f"Instruct: {QUERY_TASK}\nQuery: "})
     rr = QwenReranker(device="cuda", max_length=1536)
-    ce = HuggingFaceCrossEncoder(model_name="Qwen/Qwen3-Reranker-0.6B", model_kwargs={
-        "device": "cuda", "max_length": 1536, "local_files_only": True, "prompts": {"meeting": INSTRUCT},
-        "default_prompt_name": "meeting", "model_kwargs": {"dtype": torch.float16}})
-    ce_rerank = CrossEncoderReranker(model=ce, top_n=RERANK_POOL)
+    # R7: with the model's shipped chat template, sentence-transformers refuses query/document pairs
+    # (first laptop run, 2026-12-20). Its error message names the fix: a chat template that renders both roles.
+    # This template renders the same text as audioqa/retrieval/rerank.py (prefix, instruction, query, document, suffix).
+    from audioqa.retrieval.rerank import PREFIX, SUFFIX
+    template = (PREFIX + "<Instruct>: " + INSTRUCT
+                + "\n<Query>: {{ messages | selectattr('role', 'eq', 'query') | map(attribute='content') | first }}"
+                + "\n<Document>: {{ messages | selectattr('role', 'eq', 'document') | map(attribute='content') | first }}" + SUFFIX)
+    ce_error = None
+    try:
+        ce = HuggingFaceCrossEncoder(model_name="Qwen/Qwen3-Reranker-0.6B", model_kwargs={
+            "device": "cuda", "max_length": 1536, "local_files_only": True, "model_kwargs": {"dtype": torch.float16},
+            # The model config sets a default web-search prompt; an empty named prompt keeps the query text unchanged.
+            "prompts": {"none": ""}, "default_prompt_name": "none",
+            "processor_kwargs": {"chat_template": template}})
+        ce_rerank = CrossEncoderReranker(model=ce, top_n=RERANK_POOL)
+        ce.score([("warm up", "warm up document")] * 4)
+    except Exception as exc:  # noqa: BLE001  (recorded as an R7 failure; the other arms still run)
+        ce_error = f"{type(exc).__name__}: {str(exc)[:300]}"
+        free()
+    info["R7_setup_error"] = ce_error
     for warm in ("warm up", "second warm up"):
         emb.encode_queries([warm], 1)
         hf_cpu.embed_query(warm)
         rr.score(warm, ["warm up document"] * 4)
-        ce.score([(warm, "warm up document")] * 4)
     chunk_docs = {m: [lc.to_doc(Hit(None, c.id, m, c.start, c.end, c.text, 0.0, c.turns)) for c in base[m][0]] for m in meetings}
     for m in meetings:
         for d, text in zip(chunk_docs[m], base[m][1]):
@@ -176,6 +192,8 @@ def main():
                 t = time.perf_counter(); docs = ret.invoke(q); tm["total"] = time.perf_counter() - t
                 tm.update(ret.base_retriever.timings, **ret.base_compressor.timings)
                 out = [d.metadata["hit"] for d in docs]
+            elif arm == "ce" and ce_error:
+                out, tm["error"] = [], ce_error
             elif arm == "ce":
                 t = time.perf_counter(); qv = emb.encode_queries([q])[0]; tm["embed"] = time.perf_counter() - t
                 t = time.perf_counter(); hits = hybrid(store, q, qv, k=RERANK_POOL, recording_ids=scope); tm["search"] = time.perf_counter() - t
