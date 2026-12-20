@@ -1,7 +1,8 @@
-"""Question -> retrieval -> answer -> citation check -> refusal.
+"""Question -> retrieval -> answer -> citation check -> refusal, as one LangChain (LCEL) chain.
 
 Retrieval follows docs/DECISIONS_V2.md: hybrid FTS5 + sqlite-vec with RRF, then the reranker on the top 20.
-Embedder, reranker and LLM are passed in, so tests can use fakes.
+The LangChain parts are in lc.py (tested against the code they replaced: eval/langchain_ab/RESULTS.md).
+Embedder, reranker and chat model are passed in, so tests can use fakes.
 """
 
 from __future__ import annotations
@@ -9,10 +10,9 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 
-from .answer import generate_answer
-from .retrieval.rerank import rerank_with
-from .retrieval.search import hybrid
-from .retrieval.store import Store
+from langchain_core.runnables import RunnableLambda
+
+from . import lc
 from .verify import REFUSAL_TEXT, Citation, verify
 
 
@@ -32,43 +32,49 @@ class Answer:
 
 
 class Pipeline:
-    def __init__(self, store: Store, embedder, llm, reranker=None, top_k: int = 5, pool: int = 20, rerank_floor: float | None = None,
+    def __init__(self, store, embedder, llm, reranker=None, top_k: int = 5, pool: int = 20, rerank_floor: float | None = None,
                  names: dict[str, str] | None = None):
+        """`llm` is a LangChain chat model, normally `lc.make_chat(...)` (ChatOllama)."""
         self.store, self.embedder, self.llm, self.reranker = store, embedder, llm, reranker
         self.top_k, self.pool, self.rerank_floor = top_k, pool, rerank_floor
         self.names = names or {}
 
     def retrieve(self, question: str, recording_ids: list[str] | None, timings: dict[str, float]) -> list:
-        t = time.perf_counter()
-        qvec = self.embedder.encode_queries([question])[0]
-        timings["embed"] = time.perf_counter() - t
-        t = time.perf_counter()
-        hits = hybrid(self.store, question, qvec, k=self.pool, recording_ids=recording_ids)
-        timings["search"] = time.perf_counter() - t
-        t = time.perf_counter()
-        if self.reranker is not None and hits:
-            hits = rerank_with(self.reranker, question, hits, self.top_k)
-        else:
-            hits = hits[: self.top_k]
-        timings["rerank"] = time.perf_counter() - t
-        return hits
+        ret = lc.retriever(self.store, self.embedder, self.reranker, self.top_k, self.pool, recording_ids or None)
+        docs = ret.invoke(question)
+        timings.update({"embed": 0.0, "search": 0.0, "rerank": 0.0}, **ret.base_retriever.timings, **ret.base_compressor.timings)
+        return [d.metadata["hit"] for d in docs]
+
+    def _chain(self, timings: dict[str, float]):
+        def retrieve_step(x):
+            return {**x, "hits": self.retrieve(x["question"], x["recording_ids"], timings)}
+
+        def answer_step(x):
+            if not x["hits"]:
+                return {**x, "raw": None, "res": None}
+            raw, res = lc.generate_structured(self.llm, x["question"], x["hits"], self.names)
+            return {**x, "raw": raw, "res": res}
+
+        # Plain sequence steps: a parallel LCEL step would run the search in another thread, and the
+        # SQLite connection may only be used in the thread that opened it.
+        return RunnableLambda(retrieve_step) | RunnableLambda(answer_step)
 
     def ask(self, question: str, recording_ids: list[str] | None = None) -> Answer:
         """Answer one question. ``recording_ids`` limits the search; None or empty searches all recordings."""
         t0 = time.perf_counter()
         timings: dict[str, float] = {}
-        hits = self.retrieve(question, recording_ids or None, timings)
+        out = self._chain(timings).invoke({"question": question, "recording_ids": recording_ids})
+        hits, res = out["hits"], out["res"]
         if not hits:
             timings["total"] = time.perf_counter() - t0
             return Answer(question, REFUSAL_TEXT, False, [], "no_evidence", timings)
-        raw, res = generate_answer(self.llm, question, hits, self.names)
         timings["generate"] = res.total_s
         if res.ttft_s is not None:
             timings["ttft"] = res.ttft_s
         t = time.perf_counter()
         top = hits[0].score if self.reranker is not None else None
-        v = verify(raw, hits, self.rerank_floor, top)
+        v = verify(out["raw"], hits, self.rerank_floor, top)
         timings["verify"] = time.perf_counter() - t
         timings["total"] = time.perf_counter() - t0
-        return Answer(question, v.answer, v.answerable, v.citations, v.refusal_reason, timings, hits, raw, v.dropped,
+        return Answer(question, v.answer, v.answerable, v.citations, v.refusal_reason, timings, hits, out["raw"], v.dropped,
                       res.prompt_tokens, res.output_tokens)

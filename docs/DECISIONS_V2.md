@@ -38,3 +38,11 @@ qwen3.5:9b via Ollama, top-5 chunks, refusal = the model's own answerable flag o
 - Configurations: qwen3.5:9b k5, qwen3.5:9b k8, ministral-3:8b k5.
 - Judge: GPT-6.3 Astra on all answers; Gemma 4 31B (Kaggle T4 x2) as a second judge on the calibration subset.
 - Calibration: Aditya labels 100 answers by hand (stratified: answered / refused / unanswerable).
+
+
+## 2026-12-20 LangChain (Aditya)
+- Rule: test LangChain in every place where it can replace project code; use it only where it is equal or better (`eval/langchain_ab/PLAN.md`, written before the runs).
+- Used (identical outputs, equal latency): prompt template, Pydantic parsing / structured output, `ChatOllama`, the SQLite hybrid search as a LangChain retriever, the reranker as a document compressor, the question flow as an LCEL chain (`audioqa/lc.py`, `audioqa/pipeline.py`). Results: `eval/langchain_ab/RESULTS.md`.
+- Not used: LangChain cross-encoder reranker and text splitter (worse), `SQLiteVec` (no recording filter).
+- Open: `HuggingFaceEmbeddings` and `BM25Retriever` + `EnsembleRetriever` are equal on development data; a held-out run needs Aditya's approval.
+- The eval scripts keep the earlier HTTP client (`audioqa/answer.py`) so that recorded runs stay reproducible.

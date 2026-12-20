@@ -1,7 +1,9 @@
-"""LangChain versions of the question path, for the A/B test in eval/langchain_ab/PLAN.md.
+"""LangChain parts of the question path.
 
-Each function here must reproduce the current code (answer.py, pipeline.py, retrieval/) exactly;
-tests/test_lc.py checks this. The app uses a part only after the A/B test shows equal or better results.
+Each part replaced project code only after the A/B test in eval/langchain_ab/ showed identical results at
+equal latency (RESULTS.md): prompt template, ChatOllama client, structured output (Pydantic), the SQLite
+hybrid search as a retriever, and the reranker as a document compressor. tests/test_lc.py checks each part
+against the code it replaced. pipeline.py joins the parts into one LCEL chain.
 """
 
 from __future__ import annotations
@@ -17,15 +19,13 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.retrievers import BaseRetriever
-from langchain_core.runnables import RunnableLambda
 from langchain_ollama import ChatOllama
 from pydantic import BaseModel, ConfigDict, Field
 
 from .answer import SYSTEM_PROMPT, LLMResult, build_user_prompt, fmt_time
-from .pipeline import Answer
 from .retrieval.rerank import rerank_with
 from .retrieval.search import hybrid
-from .verify import REFUSAL_TEXT, verify
+from .verify import verify
 
 
 class AnswerModel(BaseModel):
@@ -151,39 +151,22 @@ class HitReranker(BaseDocumentCompressor):
         return [to_doc(h) for h in out]
 
 
-def retriever(store, embedder, scorer, top_k: int = 5, pool: int = 20, recording_ids: list[str] | None = None):
+class TopK(BaseDocumentCompressor):
+    """No reranker: keep the first `top_k` search results."""
+
+    top_k: int = 5
+    timings: dict = Field(default_factory=dict)
+
+    def compress_documents(self, documents, query, callbacks=None):
+        t = time.perf_counter()
+        out = list(documents)[: self.top_k]
+        self.timings["rerank"] = time.perf_counter() - t
+        return out
+
+
+def retriever(store, embedder, scorer, top_k: int = 5, pool: int = 20,
+              recording_ids: list[str] | None = None) -> ContextualCompressionRetriever:
+    """Hybrid search for `pool` chunks, then the reranker (or a plain top-k cut) keeps `top_k`."""
     base = TranscriptRetriever(store=store, embedder=embedder, pool=pool, recording_ids=recording_ids)
-    if scorer is None:
-        return base | RunnableLambda(lambda docs: docs[:top_k])
-    return ContextualCompressionRetriever(base_compressor=HitReranker(scorer=scorer, top_k=top_k), base_retriever=base)
-
-
-def ask(store, embedder, scorer, chat: ChatOllama, question: str, recording_ids: list[str] | None = None, top_k: int = 5,
-        pool: int = 20, names: dict[str, str] | None = None, rerank_floor: float | None = None) -> Answer:
-    """R12: the full question flow as one LCEL chain. Same result as Pipeline.ask."""
-    t0 = time.perf_counter()
-    gen = structured_chain(chat)
-
-    def answer_step(x):
-        hits = [d.metadata["hit"] for d in x["docs"]]
-        if not hits:
-            return {"hits": [], "raw": None, "msg": None}
-        out = gen.invoke(prompt_vars(x["question"], hits, names))
-        parsed = out.get("parsed")
-        return {"hits": hits, "raw": parsed.model_dump() if parsed is not None else None, "msg": out["raw"]}
-
-    # Retrieval runs as a plain sequence step: RunnablePassthrough.assign would run it in a worker thread,
-    # and the SQLite connection may only be used in the thread that opened it.
-    ret = retriever(store, embedder, scorer, top_k, pool, recording_ids)
-    chain = (RunnableLambda(lambda x: {**x, "docs": ret.invoke(x["question"])})
-             | RunnableLambda(answer_step))
-    res = chain.invoke({"question": question})
-    timings = {"total": time.perf_counter() - t0}
-    hits = res["hits"]
-    if not hits:
-        return Answer(question, REFUSAL_TEXT, False, [], "no_evidence", timings)
-    top = hits[0].score if scorer is not None else None
-    v = verify(res["raw"], hits, rerank_floor, top)
-    usage = getattr(res["msg"], "usage_metadata", None) or {}
-    return Answer(question, v.answer, v.answerable, v.citations, v.refusal_reason, timings, hits, res["raw"], v.dropped,
-                  usage.get("input_tokens"), usage.get("output_tokens"))
+    step = HitReranker(scorer=scorer, top_k=top_k) if scorer is not None else TopK(top_k=top_k)
+    return ContextualCompressionRetriever(base_compressor=step, base_retriever=base)

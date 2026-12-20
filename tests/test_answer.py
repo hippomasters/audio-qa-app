@@ -1,6 +1,8 @@
 import numpy as np
 
-from audioqa.answer import LLMResult, SYSTEM_PROMPT, build_user_prompt, parse_json_output
+from fake_chat import fake_chat
+
+from audioqa.answer import SYSTEM_PROMPT, build_user_prompt, parse_json_output
 from audioqa.pipeline import Pipeline
 from audioqa.retrieval.chunking import Chunk
 from audioqa.retrieval.embed import FakeEmbedder
@@ -11,15 +13,6 @@ from audioqa.verify import REFUSAL_TEXT, parse_citation, verify
 def hit(i, rec="R1", text="hello", speakers=("A",), start=0.0, end=10.0, score=0.5):
     turns = [{"speaker": s, "start": start, "end": end, "text": text, "segment_id": None} for s in speakers]
     return Hit(i, f"{rec}#{i:05d}", rec, start, end, text, score, turns)
-
-
-class FakeLLM:
-    def __init__(self, text):
-        self.text, self.calls = text, []
-
-    def generate(self, system, user, json_schema=None):
-        self.calls.append((system, user))
-        return LLMResult(self.text, 0.1, 0.5, 100, 10)
 
 
 class FakeReranker:
@@ -110,7 +103,7 @@ def make_store():
 
 def test_pipeline_answer_with_citation_and_timings():
     st, emb = make_store()
-    llm = FakeLLM('{"answer": "The battery must be small.", "citations": [1], "answerable": true}')
+    llm, rec = fake_chat('{"answer": "The battery must be small.", "citations": [1], "answerable": true}')
     p = Pipeline(st, emb, llm, top_k=3)
     a = p.ask("What about the battery?", ["R1"])
     assert a.answerable and a.citations[0].recording_id == "R1"
@@ -119,29 +112,30 @@ def test_pipeline_answer_with_citation_and_timings():
     for k in ("embed", "search", "rerank", "generate", "verify", "total", "ttft"):
         assert k in a.timings
     # scope: the prompt holds no passage of R2
-    assert "Carol" not in llm.calls[0][1]
+    assert "Carol" not in rec.calls[0]["messages"][1]["content"]
+    assert (a.prompt_tokens, a.output_tokens) == (11, 7)
 
 
 def test_pipeline_refuses_when_model_says_so_and_on_bad_citation():
     st, emb = make_store()
-    a = Pipeline(st, emb, FakeLLM('{"answer": "", "citations": [], "answerable": false}')).ask("battery?", None)
+    a = Pipeline(st, emb, fake_chat('{"answer": "", "citations": [], "answerable": false}')[0]).ask("battery?", None)
     assert not a.answerable and a.answer == REFUSAL_TEXT and a.citations == []
-    a = Pipeline(st, emb, FakeLLM('{"answer": "x", "citations": [99], "answerable": true}')).ask("battery?", None)
+    a = Pipeline(st, emb, fake_chat('{"answer": "x", "citations": [99], "answerable": true}')[0]).ask("battery?", None)
     assert not a.answerable and a.refusal_reason == "no_valid_citation" and a.dropped_citations == [99]
-    a = Pipeline(st, emb, FakeLLM("not json")).ask("battery?", None)
+    a = Pipeline(st, emb, fake_chat("not json")[0]).ask("battery?", None)
     assert not a.answerable and a.refusal_reason == "invalid_output"
 
 
 def test_pipeline_no_hits_skips_llm():
     st, emb = make_store()
-    llm = FakeLLM("{}")
+    llm, rec = fake_chat("{}")
     a = Pipeline(st, emb, llm).ask("battery?", ["NOPE"])
-    assert not a.answerable and a.refusal_reason == "no_evidence" and llm.calls == []
+    assert not a.answerable and a.refusal_reason == "no_evidence" and rec.calls == []
 
 
 def test_pipeline_reranker_floor_and_order():
     st, emb = make_store()
-    llm = FakeLLM('{"answer": "red", "citations": [1], "answerable": true}')
+    llm, _ = fake_chat('{"answer": "red", "citations": [1], "answerable": true}')
     rr = FakeReranker({"Bob: the colour will be red": 0.9})
     a = Pipeline(st, emb, llm, rr, top_k=2).ask("colour?", ["R1"])
     assert a.hits[0].text.startswith("Bob") and a.answerable and a.citations[0].speakers == ["Bob"]

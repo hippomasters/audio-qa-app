@@ -2,15 +2,15 @@
 import json
 
 import pytest
-
-pytest.importorskip("langchain_core")
-pytest.importorskip("langchain_ollama")
+from fake_chat import fake_chat
 
 from audioqa import lc  # noqa: E402
 from audioqa.answer import JSON_SCHEMA, SYSTEM_PROMPT, LLMResult, build_user_prompt, generate_answer, parse_json_output  # noqa: E402
 from audioqa.pipeline import Pipeline  # noqa: E402
 from audioqa.retrieval.chunking import Chunk  # noqa: E402
 from audioqa.retrieval.embed import FakeEmbedder  # noqa: E402
+from audioqa.retrieval.rerank import rerank_with  # noqa: E402
+from audioqa.retrieval.search import hybrid  # noqa: E402
 from audioqa.retrieval.store import Hit, Store  # noqa: E402
 from audioqa.verify import verify  # noqa: E402
 
@@ -20,20 +20,6 @@ REPLY = {"answer": "They chose {blue}.", "citations": [1], "answerable": True}
 def hits():
     return [Hit(1, "r1:0", "r1", 0.0, 12.0, 'A: We chose {blue}. B: "Agreed."', 0.9, [{"speaker": "A", "text": "We chose {blue}.", "start": 0, "end": 5}]),
             Hit(2, "r2:0", "r2", 61.0, 75.0, "C: The battery lasts one day.", 0.5, [{"speaker": "C", "text": "The battery lasts one day.", "start": 61, "end": 75}])]
-
-
-class Recorder:
-    """Stands in for the ollama client inside ChatOllama and records the request."""
-
-    def __init__(self, text):
-        self.text, self.calls = text, []
-
-    def chat(self, **kw):
-        self.calls.append(kw)
-        yield {"model": kw["model"], "message": {"role": "assistant", "content": self.text[:5]}, "done": False}
-        yield {"model": kw["model"], "message": {"role": "assistant", "content": self.text[5:]}, "done": False}
-        yield {"model": kw["model"], "message": {"role": "assistant", "content": ""}, "done": True, "done_reason": "stop",
-               "prompt_eval_count": 11, "eval_count": 7}
 
 
 class Capture:
@@ -46,10 +32,7 @@ class Capture:
 
 
 def chat_with(text, **kw):
-    chat = lc.make_chat("qwen3.5:9b", "http://127.0.0.1:1", **kw)
-    rec = Recorder(text)
-    object.__setattr__(chat, "_client", rec)
-    return chat, rec
+    return fake_chat(text, **kw)
 
 
 def test_r1_prompt_template_renders_the_current_messages():
@@ -117,21 +100,28 @@ def library():
 
 
 @pytest.mark.parametrize("scope", [None, ["r1"], ["r2", "r1"]])
-def test_r5_r6_retriever_returns_the_pipeline_chunks_in_order(scope):
+def test_r5_r6_retriever_returns_the_reference_chunks_in_order(scope):
+    """Reference = the code before LangChain: hybrid search, then the reranker on the pool."""
     st, emb = library()
-    pipe = Pipeline(st, emb, llm=None, reranker=Scorer(), top_k=2, pool=4)
-    want = pipe.retrieve("blue remote", scope, {})
+    want = rerank_with(Scorer(), "blue remote", hybrid(st, "blue remote", emb.encode_queries(["blue remote"])[0], k=4, recording_ids=scope), 2)
     got = lc.retriever(st, emb, Scorer(), top_k=2, pool=4, recording_ids=scope).invoke("blue remote")
     assert [d.metadata["hit"] for d in got] == want
 
 
-def test_r12_chain_matches_pipeline_ask():
+def test_retriever_without_reranker_keeps_the_search_order():
+    st, emb = library()
+    want = hybrid(st, "blue remote", emb.encode_queries(["blue remote"])[0], k=4)[:2]
+    assert [d.metadata["hit"] for d in lc.retriever(st, emb, None, top_k=2, pool=4).invoke("blue remote")] == want
+
+
+def test_r12_pipeline_matches_the_code_before_langchain():
     st, emb = library()
     text = json.dumps({"answer": "Blue.", "citations": [1], "answerable": True})
-    pipe = Pipeline(st, emb, Capture(text), reranker=Scorer(), top_k=2, pool=4)
-    want = pipe.ask("blue remote", ["r1"])
+    ref_hits = rerank_with(Scorer(), "blue remote", hybrid(st, "blue remote", emb.encode_queries(["blue remote"])[0], k=4, recording_ids=["r1"]), 2)
+    raw, _ = generate_answer(Capture(text), "blue remote", ref_hits)
+    want = verify(raw, ref_hits, None, ref_hits[0].score)
     chat, _ = chat_with(text)
-    got = lc.ask(st, emb, Scorer(), chat, "blue remote", ["r1"], top_k=2, pool=4)
+    got = Pipeline(st, emb, chat, reranker=Scorer(), top_k=2, pool=4).ask("blue remote", ["r1"])
     assert (got.answer, got.answerable, [c.chunk_id for c in got.citations], got.refusal_reason) == \
            (want.answer, want.answerable, [c.chunk_id for c in want.citations], want.refusal_reason)
-    assert [h.chunk_id for h in got.hits] == [h.chunk_id for h in want.hits]
+    assert [h.chunk_id for h in got.hits] == [h.chunk_id for h in ref_hits]

@@ -9,9 +9,11 @@ Ask questions about a recording. Get an answer that cites the speaker and the ti
 1. **Ingest:** decode audio or video to WAV (`audioqa/ingest.py`).
 2. **Transcribe and label speakers:** Cohere Transcribe 2.0 and NVIDIA Nemotron-3-Diarization. Whisper + pyannote are kept only as a comparison baseline (`audioqa/transcriber.py`, `asr.py`, `diarize.py`).
 3. **Index:** split the transcript into passages and store them for keyword and vector search (`audioqa/retrieval/`).
-4. **Retrieve:** hybrid keyword and vector search, then a reranker. The top 5 passages go to the answer model (`audioqa/pipeline.py`).
-5. **Answer:** a local model run through Ollama writes a JSON answer with citations (`audioqa/answer.py`).
+4. **Retrieve:** hybrid keyword and vector search (SQLite FTS5 + sqlite-vec), then a reranker, wrapped as a LangChain retriever. The top 5 passages go to the answer model (`audioqa/lc.py`, `audioqa/pipeline.py`).
+5. **Answer:** a LangChain chain (prompt template, `ChatOllama`, structured output) runs a local model through Ollama and returns a JSON answer with citations (`audioqa/lc.py`).
 6. **Check:** citations that do not match a retrieved passage are dropped. If none are left, the app refuses (`audioqa/verify.py`).
+
+The LangChain parts replaced earlier hand-written code only after an A/B test showed identical answers and rankings at equal latency: [eval/langchain_ab/RESULTS.md](eval/langchain_ab/RESULTS.md).
 
 Design choices and the reasons for them: [docs/DECISIONS_V2.md](docs/DECISIONS_V2.md).
 

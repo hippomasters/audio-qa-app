@@ -21,6 +21,7 @@ Development questions only (119; 91 answerable with gold places). Laptop runs on
 
 ## Notes
 
+- **Laptop end-to-end check of the switched `Pipeline`** (`smoke_pipeline.py`, 5 development questions, reranker and answer model both on the 8 GB GPU): 5/5 same chunks as the saved Stage 4 run; 4/5 answer texts identical to the earlier laptop run. Ollama placed only 51 % of the model on the GPU because the reranker also held GPU memory, so generation was slower (median 7.3 s vs 3.3 s) and ran partly on the CPU. Control (`smoke_control.py`): under the same memory state the earlier HTTP client gives the same changed answer as LangChain, so the difference comes from the CPU offload, not from LangChain. GPU memory planning for the reranker and the answer model is an app-stage (Stage 6) item.
 - G (Kaggle 2× T4, Ollama 0.40.23): the current client run twice also gave 119/119 identical answers, so the model is deterministic here and "identical" is a real match.
 - Laptop generation latency: before each arm, a short different request clears Ollama's prompt cache. The arms send identical prompts, so without this the second and third arm would reuse the cached prompt.
 - Integration finding: `RunnablePassthrough.assign` runs a step in a worker thread; the SQLite connection then fails. `audioqa/lc.py` runs retrieval as a plain sequence step.
