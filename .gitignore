@@ -28,3 +28,10 @@ eval/results/answer/judge/old_unrun/batches.jsonl
 eval/results/answer/retrieval.json
 eval/results/final/retrieval.json
 eval/turn_id_pilot/cloud_data/dev_inputs.jsonl
+
+# LangChain A/B run outputs (regenerable)
+eval/langchain_ab/gen/cloud_data/
+eval/langchain_ab/gen/kernel/
+eval/langchain_ab/out/
+eval/langchain_ab/laptop/
+eval/langchain_ab/cloud/
