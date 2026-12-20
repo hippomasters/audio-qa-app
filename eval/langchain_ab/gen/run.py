@@ -88,6 +88,10 @@ def run_lane(out, rows, port, names, local):
                 hits = [SimpleNamespace(**h) for h in r["hits"]]
                 s = i % len(names)
                 for arm in names[s:] + names[:s]:
+                    if local:
+                        # The arms send byte-identical prompts. Without this, the second and third arm reuse
+                        # Ollama's cached prompt and look faster than a new question in the app.
+                        base.generate("Reply with OK.", f"Cache reset {r['id']} {arm}", None)
                     raw, res = arms[arm](r["question"], hits)
                     f.write(json.dumps({"id": r["id"], "arm": arm, "raw": raw, "text": res.text, "ttft_s": res.ttft_s,
                                         "gen_s": res.total_s, "prompt_tokens": res.prompt_tokens,
