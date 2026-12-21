@@ -17,7 +17,7 @@ Ask questions about a meeting recording. Each answer cites who said it and when.
 
 ## Results
 
-Speech scores: four AMI meetings. Search and timing: 60 AMI meetings and 1,037 held-out questions.
+Speech scores on four AMI meetings; search on 60 AMI meetings and 1,037 held-out questions.
 
 | | Result |
 |---|---|
