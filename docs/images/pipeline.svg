@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Audio Q&amp;A pipeline</title>
+  <desc id="d">Adding a recording decodes it, transcribes it, labels speakers and indexes speaker-turn passages. A question runs hybrid search, a reranker, a local answer model and a citation check, then returns an answer with speaker and time or a refusal.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8b96a8"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="469" rx="14" fill="#10151d" stroke="#2a3342"/>
+
+  <!-- Lane 1: add a recording -->
+  <text x="32" y="44" fill="#f2b45a" font-size="16" font-weight="600">Add a recording</text>
+  <text x="300" y="44" fill="#8b96a8" font-size="15">runs once per file</text>
+
+  <g font-size="15">
+    <rect x="32" y="62" width="196" height="112" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="48" y="92" fill="#eef2f7" font-size="17" font-weight="700">Decode</text>
+    <text x="48" y="118" fill="#b7c0cd">Audio or video file</text>
+    <text x="48" y="140" fill="#b7c0cd">ffmpeg → WAV</text>
+
+    <rect x="256" y="62" width="208" height="112" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="272" y="92" fill="#eef2f7" font-size="17" font-weight="700">Transcribe</text>
+    <text x="272" y="118" fill="#b7c0cd">Cohere Transcribe 2.0</text>
+    <!-- speaker-turn glyph -->
+    <g transform="translate(272 136)">
+      <rect x="0" y="0" width="38" height="10" rx="3" fill="#f2b45a"/>
+      <rect x="42" y="0" width="22" height="10" rx="3" fill="#5ec4b6"/>
+      <rect x="68" y="0" width="50" height="10" rx="3" fill="#f2b45a"/>
+      <rect x="122" y="0" width="16" height="10" rx="3" fill="#b391f2"/>
+      <rect x="142" y="0" width="34" height="10" rx="3" fill="#5ec4b6"/>
+    </g>
+
+    <rect x="492" y="62" width="208" height="112" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="508" y="92" fill="#eef2f7" font-size="17" font-weight="700">Label speakers</text>
+    <text x="508" y="118" fill="#b7c0cd">Nemotron-3-Diarization</text>
+    <text x="508" y="140" fill="#b7c0cd">Each word gets a</text>
+    <text x="508" y="160" fill="#b7c0cd">speaker and a time</text>
+
+    <rect x="728" y="62" width="200" height="112" rx="10" fill="#1d1a12" stroke="#f2b45a"/>
+    <text x="744" y="92" fill="#eef2f7" font-size="17" font-weight="700">Index</text>
+    <text x="744" y="118" fill="#b7c0cd">~500-word speaker-</text>
+    <text x="744" y="138" fill="#b7c0cd">turn passages</text>
+    <text x="744" y="160" fill="#b7c0cd">SQLite FTS5 + vectors</text>
+  </g>
+  <g stroke="#8b96a8" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="229" y1="118" x2="253" y2="118"/>
+    <line x1="465" y1="118" x2="489" y2="118"/>
+    <line x1="701" y1="118" x2="725" y2="118"/>
+  </g>
+
+  <!-- store link -->
+  <path d="M828 175 L828 232" stroke="#8b96a8" stroke-width="2" stroke-dasharray="5 5" fill="none" marker-end="url(#a)"/>
+  <text x="840" y="210" fill="#8b96a8" font-size="14">passages</text>
+
+  <!-- Lane 2: ask a question -->
+  <text x="32" y="222" fill="#5ec4b6" font-size="16" font-weight="600">Ask a question</text>
+  <text x="284" y="222" fill="#8b96a8" font-size="15">one recording, several, or all</text>
+
+  <g font-size="15">
+    <rect x="728" y="240" width="200" height="118" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="744" y="270" fill="#eef2f7" font-size="17" font-weight="700">Hybrid search</text>
+    <text x="744" y="296" fill="#b7c0cd">Keyword + vector,</text>
+    <text x="744" y="316" fill="#b7c0cd">fused (RRF)</text>
+    <text x="744" y="338" fill="#b7c0cd">20 passages</text>
+
+    <rect x="492" y="240" width="208" height="118" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="508" y="270" fill="#eef2f7" font-size="17" font-weight="700">Rerank</text>
+    <text x="508" y="296" fill="#b7c0cd">Qwen3-Reranker-0.6B</text>
+    <text x="508" y="318" fill="#b7c0cd">keeps the best 5</text>
+
+    <rect x="256" y="240" width="208" height="118" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="272" y="270" fill="#eef2f7" font-size="17" font-weight="700">Answer</text>
+    <text x="272" y="296" fill="#b7c0cd">Local model, Ollama</text>
+    <text x="272" y="318" fill="#b7c0cd">JSON answer with</text>
+    <text x="272" y="338" fill="#b7c0cd">passage citations</text>
+
+    <rect x="32" y="240" width="196" height="118" rx="10" fill="#18202b" stroke="#3a4556"/>
+    <text x="48" y="270" fill="#eef2f7" font-size="17" font-weight="700">Check</text>
+    <text x="48" y="296" fill="#b7c0cd">Drop citations that</text>
+    <text x="48" y="316" fill="#b7c0cd">match no passage;</text>
+    <text x="48" y="338" fill="#b7c0cd">none left → refuse</text>
+  </g>
+  <g stroke="#8b96a8" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="727" y1="299" x2="703" y2="299"/>
+    <line x1="491" y1="299" x2="467" y2="299"/>
+    <line x1="255" y1="299" x2="231" y2="299"/>
+  </g>
+
+  <!-- outputs -->
+  <path d="M130 359 L130 386" stroke="#8b96a8" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <rect x="32" y="392" width="440" height="50" rx="10" fill="#122220" stroke="#5ec4b6"/>
+  <text x="48" y="423" fill="#eef2f7" font-size="16" font-weight="700">Answer</text><text x="116" y="423" fill="#eef2f7" font-size="16">with speaker and time per citation</text>
+  <rect x="488" y="392" width="440" height="50" rx="10" fill="#18202b" stroke="#3a4556"/>
+  <text x="504" y="423" fill="#eef2f7" font-size="16" font-weight="700">or</text><text x="530" y="423" fill="#eef2f7" font-size="16">a refusal when the recording lacks the answer</text>
+</svg>

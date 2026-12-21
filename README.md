@@ -1,10 +1,14 @@
 # Audio Q&A
 
+[![tests](https://github.com/hippomasters/audio-qa-app/actions/workflows/tests.yml/badge.svg)](https://github.com/hippomasters/audio-qa-app/actions/workflows/tests.yml)
+
 Ask questions about a recording. Get an answer that cites the speaker and the time, or a plain "the recording does not say" when the answer is not there. All processing runs on your own computer.
 
 **Status: working prototype, not a packaged app.** There is no user interface and no one-command installer yet. What exists is the processing pipeline, its tests and an evaluation harness. The app scope is in [docs/SCOPE.md](docs/SCOPE.md).
 
 ## How it works
+
+<p align="center"><img src="docs/images/pipeline.svg" width="900" alt="Adding a recording decodes, transcribes, labels speakers and indexes passages. A question runs hybrid search, a reranker, a local answer model and a citation check, then answers with speaker and time or refuses."></p>
 
 1. **Ingest:** decode audio or video to WAV (`audioqa/ingest.py`).
 2. **Transcribe and label speakers:** Cohere Transcribe 2.0 and NVIDIA Nemotron-3-Diarization. Whisper + pyannote are kept only as a comparison baseline (`audioqa/transcriber.py`, `asr.py`, `diarize.py`).
@@ -53,6 +57,19 @@ There is no tested dependency list for the new pipeline yet. `eval/requirements-
 
 Scripts, question sets and results are in `eval/`. Start with [docs/EVALUATION_STATUS.md](docs/EVALUATION_STATUS.md). Results by stage: [speech](eval/results/SPEECH.md), [retrieval](eval/results/RETRIEVAL.md), [60-meeting library](eval/results/RETRIEVAL_LIBRARY.md), [answers](eval/results/ANSWER.md).
 
-## Older scripts
+## Repository structure
 
-`create_timeline.py`, `transcribe_hf.py`, `index_transcript.py` and `ask_question.py` in the repo root are the first version (Whisper, pyannote, ChromaDB). They are kept for reference. `requirements.txt` belongs to that version.
+<details>
+<summary>Folders</summary>
+
+| Path | Contents |
+|---|---|
+| `audioqa/` | Pipeline code: ingest, speech, retrieval, answer, citation check |
+| `tests/` | CPU test suite (fakes, no models). Runs in CI |
+| `eval/` | Evaluation scripts, question sets and results |
+| `bench/` | Speech model benchmarks and the locked environment |
+| `docs/` | Scope, decisions and evaluation status. `docs/archive/` holds superseded plans |
+| `legacy/v1/` | First prototype (Whisper, pyannote, ChromaDB) and its `requirements.txt`. Kept for reference |
+| `drafts/` | Unreviewed earlier code. Not used by the pipeline |
+
+</details>

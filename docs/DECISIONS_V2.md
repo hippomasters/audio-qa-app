@@ -1,6 +1,6 @@
 # Audio Q&A — decisions (rebuild, Dec 2026)
 
-Older docs/DECISIONS.md is superseded.
+Older docs/archive/DECISIONS.md is superseded.
 
 | Date | Stage | Decision | Basis |
 |---|---|---|---|

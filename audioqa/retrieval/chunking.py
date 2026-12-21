@@ -1,6 +1,6 @@
 """Chunkers: turn a speaker-aligned transcript into retrievable chunks.
 
-Three designs (docs/RETRIEVAL_OPTIONS.md section 3):
+Three designs (docs/archive/RETRIEVAL_OPTIONS.md section 3):
   - segment_chunks      one chunk per diarization segment
   - turn_window_chunks  consecutive speaker turns up to a word limit, with turn overlap
   - fixed_window_chunks fixed number of words, with word overlap

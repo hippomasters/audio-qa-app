@@ -6,7 +6,7 @@
 - Speech models (decided): Cohere Transcribe 2.0 (ASR) and NVIDIA Nemotron-3-Diarization. Whisper + pyannote are only a baseline for comparison.
 - Latency matters at every stage. Measure it; do not estimate it as fact.
 - Every number must come from a real run or document. Mark it measured / documented / not found.
-- Old docs in `docs/` (DECISIONS.md, PROPOSAL.md, FEATURES.md, *.html) are superseded. Do not follow them.
+- Old docs in `docs/archive/` (DECISIONS.md, PROPOSAL.md, FEATURES.md, *.html) are superseded. Do not follow them.
 - `audioqa/` and `eval/` contain unreviewed drafts. Do not treat them as approved code.
 - Secrets (HF token in `~/.config/audio-qa/`) never go into chat, logs, argv, commits or repo files.
 - User-facing docs use ASD-STE100 English.
