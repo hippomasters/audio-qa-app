@@ -70,25 +70,76 @@ def segment_chunks(segments, recording_id: str) -> list[Chunk]:
     return [Chunk(recording_id, i, s["start"], s["end"], s["text"], [_turn_of(s)]) for i, s in enumerate(_norm_segments(segments))]
 
 
+def _speaker_groups(segments, max_gap_s: float | None = None) -> list[list[dict]]:
+    """Consecutive segments of one speaker."""
+    groups: list[list[dict]] = []
+    end = 0.0
+    for s in _norm_segments(segments):
+        if groups and groups[-1][-1]["speaker"] == s["speaker"] and (max_gap_s is None or s["start"] - end <= max_gap_s):
+            groups[-1].append(s)
+            end = max(end, s["end"])
+        else:
+            groups.append([s])
+            end = s["end"]
+    return groups
+
+
+def _join(parts: list[dict]) -> dict:
+    return {**_turn_of(parts[0]), "end": max(p["end"] for p in parts), "text": " ".join(p["text"] for p in parts)}
+
+
 def merge_turns(segments, max_gap_s: float | None = None) -> list[dict]:
     """Merge consecutive segments of one speaker into turns."""
-    turns: list[dict] = []
-    for s in _norm_segments(segments):
-        t = _turn_of(s)
-        if turns and turns[-1]["speaker"] == t["speaker"] and (max_gap_s is None or t["start"] - turns[-1]["end"] <= max_gap_s):
-            turns[-1]["text"] += " " + t["text"]
-            turns[-1]["end"] = max(turns[-1]["end"], t["end"])
-        else:
-            turns.append(t)
-    return turns
+    return [_join(group) for group in _speaker_groups(segments, max_gap_s)]
+
+
+def _cut_segment(seg: dict, max_words: int) -> list[dict]:
+    """Cut one segment that is longer than `max_words`. Without word times, the time follows the share of the words."""
+    words = [w for w in seg["words"] if str(w["text"]).strip()]
+    if not words:
+        toks = seg["text"].split()
+        step = (seg["end"] - seg["start"]) / len(toks)
+        words = [{"text": tok, "start": seg["start"] + k * step, "end": seg["start"] + (k + 1) * step} for k, tok in enumerate(toks)]
+    return [{**_turn_of(seg), "start": float(part[0]["start"]), "end": float(part[-1]["end"]), "text": " ".join(str(w["text"]).strip() for w in part)}
+            for part in (words[a : a + max_words] for a in range(0, len(words), max_words))]
+
+
+def split_long_turns(segments, max_words: int, max_gap_s: float | None = None) -> list[dict]:
+    """Speaker turns as in `merge_turns`, but a turn longer than `max_words` becomes several parts.
+
+    A part has about an eighth of `max_words`, so that chunks can overlap inside a long turn. The parts are whole
+    segments where possible: they end at sentences or pauses and keep the measured times.
+    """
+    part_words = max(1, max_words // 8)
+    out: list[dict] = []
+    for group in _speaker_groups(segments, max_gap_s):
+        if sum(len(s["text"].split()) for s in group) <= max_words:
+            out.append(_join(group))
+            continue
+        parts: list[list[dict]] = []
+        size = 0
+        for s in group:
+            for piece in ([s] if len(s["text"].split()) <= max_words else _cut_segment(s, part_words)):
+                n = len(piece["text"].split())
+                if parts and size + n <= part_words:
+                    parts[-1].append(piece)
+                    size += n
+                else:
+                    parts.append([piece])
+                    size = n
+        out += [_join(p) for p in parts]
+    return out
 
 
 def turn_window_chunks(segments, recording_id: str, max_words: int = 200, overlap_turns: int = 1,
                        max_gap_s: float | None = None) -> list[Chunk]:
-    """Design B: consecutive turns up to `max_words`; the next chunk repeats the last `overlap_turns` turns."""
+    """Design B: consecutive turns up to `max_words`; the next chunk repeats the last `overlap_turns` turns.
+
+    No chunk has more than `max_words` words: a longer turn is cut first (`split_long_turns`).
+    """
     if max_words < 1 or overlap_turns < 0:
         raise ValueError("max_words must be >= 1 and overlap_turns >= 0")
-    turns = merge_turns(segments, max_gap_s)
+    turns = split_long_turns(segments, max_words, max_gap_s)
     chunks: list[Chunk] = []
     i = 0
     while i < len(turns):
