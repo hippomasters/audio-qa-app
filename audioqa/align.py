@@ -4,14 +4,16 @@ Rule: the speaker whose turns overlap the word for the longest total time wins. 
 different speakers may overlap (overlapped speech); the speaker with most overlap is chosen.
 A word that overlaps no turn takes the nearest turn within ``max_gap`` seconds. If there is
 none, it takes the speaker of the previous word (or the next word, at the start).
+Then the stray words of a sentence go to the main speaker of that sentence (`repair_sentences`).
 """
 
 from __future__ import annotations
 
 import bisect
+from collections import Counter
 from dataclasses import dataclass
 
-from .transcript import Segment, Word, build_segments
+from .transcript import SENTENCE_END, Segment, Word, build_segments
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,34 @@ def assign_speakers(words: list[Word], turns: list[Turn], max_gap: float = 1.0, 
     return out
 
 
+def repair_sentences(words: list[Word], share: float = 0.75, max_moved: int = 5, max_pause: float = 1.0) -> list[Word]:
+    """Give the few stray words of a sentence to the speaker who says the rest of it.
+
+    Diarization borders are often some words early or late. The speech model writes sentence ends, so a sentence
+    with one clear main speaker shows where the border belongs. A long pause also ends a sentence.
+    """
+    out: list[Word] = []
+    sentence: list[Word] = []
+
+    def close() -> None:
+        counts = Counter(w.speaker for w in sentence)
+        if len(counts) > 1:
+            main, n = counts.most_common(1)[0]
+            if n >= share * len(sentence) and len(sentence) - n <= max_moved:
+                sentence[:] = [Word(w.text, w.start, w.end, main) for w in sentence]
+        out.extend(sentence)
+        sentence.clear()
+
+    for w in words:
+        if sentence and w.start - sentence[-1].end > max_pause:
+            close()
+        sentence.append(w)
+        if w.text.rstrip().endswith(SENTENCE_END):
+            close()
+    close()
+    return out
+
+
 def relabel_speakers(words: list[Word]) -> list[Word]:
     """Rename speakers to SPEAKER_00, SPEAKER_01, ... in order of first spoken word."""
     mapping: dict[str, str] = {}
@@ -80,4 +110,4 @@ def relabel_speakers(words: list[Word]) -> list[Word]:
 
 def align(words: list[Word], turns: list[Turn], recording_id: str) -> list[Segment]:
     """Words + diarization turns -> speaker segments."""
-    return build_segments(relabel_speakers(assign_speakers(words, turns)), recording_id)
+    return build_segments(relabel_speakers(repair_sentences(assign_speakers(words, turns))), recording_id)
