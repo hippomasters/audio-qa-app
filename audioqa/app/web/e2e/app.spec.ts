@@ -78,7 +78,7 @@ test("open at the newest answer", async ({ page }) => {
 
 test("rename a speaker everywhere", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Transcript" }).click();
+  await page.getByRole("button", { name: "Transcript", exact: true }).click();
   await page.getByRole("button", { name: "Rename Speaker 1" }).click();
   await page.getByLabel("Name of Speaker 1").fill("Sarah");
   await page.keyboard.press("Enter");
@@ -90,7 +90,7 @@ test("rename a speaker everywhere", async ({ page }) => {
 
 test("play from a line of the transcript", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Transcript" }).click();
+  await page.getByRole("button", { name: "Transcript", exact: true }).click();
   const transcript = page.getByRole("complementary", { name: "Transcript" });
   await transcript.getByRole("button", { name: "Play from 0:40" }).click();
   await expect(transcript.locator("mark.now")).toBeVisible();
