@@ -5,7 +5,7 @@ import numpy as np  # noqa: E402
 
 from audioqa.retrieval import (  # noqa: E402
     Store, fixed_window_chunks, fts_query, merge_turns, rrf, search_global, search_per_recording,
-    segment_chunks, turn_window_chunks, with_header,
+    segment_chunks, split_long_turns, turn_window_chunks, with_header,
 )
 from audioqa.retrieval.embed import FakeEmbedder  # noqa: E402
 from audioqa.retrieval.rerank import rerank_with  # noqa: E402
@@ -67,9 +67,34 @@ def test_turn_window_without_overlap_has_no_repeats():
     assert len(all_turns) == len(set(all_turns))
 
 
-def test_turn_window_large_turn_stays_one_chunk():
-    ch = turn_window_chunks(segs(texts=[("A", "word " * 50), ("B", "short.")]), "r", max_words=10, overlap_turns=0)
-    assert ch[0].n_words == 50 and len(ch) == 2
+def talk(n_segments, words_each=20, speaker="A"):
+    return segs(texts=[(speaker, " ".join(f"s{i}w{k}" for k in range(words_each)) + ".") for i in range(n_segments)])
+
+
+def test_long_turn_is_cut_and_keeps_every_word_and_the_times():
+    source = talk(100)  # 2,000 words of one speaker
+    ch = turn_window_chunks(source, "r", max_words=200, overlap_turns=2)
+    assert all(c.n_words <= 200 for c in ch) and len(ch) >= 10
+    assert {w for c in ch for w in c.text.split()} == {w for s in source for w in s["text"].split()}
+    starts, ends = {s["start"] for s in source}, {s["end"] for s in source}
+    assert all(t["start"] in starts and t["end"] in ends for c in ch for t in c.turns)  # measured times, not estimates
+    for a, b in zip(ch, ch[1:]):
+        assert b.start < a.end < b.end  # neighbours overlap, and each one goes on
+
+
+def test_one_segment_longer_than_the_limit_is_cut():
+    with_times = segs(texts=[("A", "word " * 50), ("B", "short.")])
+    without = [{k: v for k, v in s.items() if k != "words"} for s in with_times]
+    for source in (with_times, without):
+        ch = turn_window_chunks(source, "r", max_words=10, overlap_turns=0)
+        assert all(c.n_words <= 10 for c in ch) and sum(c.n_words for c in ch) == 51
+        assert [c.start for c in ch] == sorted(c.start for c in ch) and ch[-1].speakers[-1] == "B"
+
+
+def test_turns_below_the_limit_do_not_change():
+    assert split_long_turns(segs(), 200) == merge_turns(segs())
+    long = segs(texts=[("B", "Do you want to start?")]) + [dict(s, start=s["start"] + 60, end=s["end"] + 60) for s in talk(30)]
+    assert split_long_turns(long, 200)[0] == merge_turns(long)[0]
 
 
 def test_fixed_window_sizes_overlap_and_times():

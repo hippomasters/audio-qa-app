@@ -42,3 +42,6 @@ node_modules/
 audioqa/app/static/
 audioqa/app/web/test-results/
 audioqa/app/web/playwright-report/
+
+# Answer v2 run files (contain question text)
+eval/answer_v2/runs/

@@ -1,0 +1,158 @@
+[
+ {
+  "name": "qwen_k5_v2",
+  "model": "qwen3.5:9b",
+  "context": "k5",
+  "prompt": "v2",
+  "kernel": "A",
+  "lane": 0,
+  "options": {
+   "presence_penalty": 0.0
+  },
+  "part": [
+   0,
+   2
+  ]
+ },
+ {
+  "name": "qwen_fit_v2",
+  "model": "qwen3.5:9b",
+  "context": "fit",
+  "prompt": "v2",
+  "kernel": "A",
+  "lane": 0,
+  "options": {
+   "presence_penalty": 0.0
+  },
+  "part": [
+   0,
+   2
+  ]
+ },
+ {
+  "name": "qwen_fit_cite",
+  "model": "qwen3.5:9b",
+  "context": "fit",
+  "prompt": "v2_cite",
+  "kernel": "A",
+  "lane": 0,
+  "options": {
+   "presence_penalty": 0.0
+  },
+  "part": [
+   0,
+   2
+  ]
+ },
+ {
+  "name": "qwen_k5_v2",
+  "model": "qwen3.5:9b",
+  "context": "k5",
+  "prompt": "v2",
+  "kernel": "A",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  },
+  "part": [
+   1,
+   2
+  ]
+ },
+ {
+  "name": "qwen_fit_v2",
+  "model": "qwen3.5:9b",
+  "context": "fit",
+  "prompt": "v2",
+  "kernel": "A",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  },
+  "part": [
+   1,
+   2
+  ]
+ },
+ {
+  "name": "qwen_fit_cite",
+  "model": "qwen3.5:9b",
+  "context": "fit",
+  "prompt": "v2_cite",
+  "kernel": "A",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  },
+  "part": [
+   1,
+   2
+  ]
+ },
+ {
+  "name": "ornith_k5_v2",
+  "model": "hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M",
+  "context": "k5",
+  "prompt": "v2",
+  "kernel": "B",
+  "lane": 0,
+  "options": {
+   "presence_penalty": 0.0
+  }
+ },
+ {
+  "name": "ornith_fit_v2",
+  "model": "hf.co/ornith-ai/Ornith-1.5-9B-GGUF:Q4_K_M",
+  "context": "fit",
+  "prompt": "v2",
+  "kernel": "B",
+  "lane": 0,
+  "options": {
+   "presence_penalty": 0.0
+  }
+ },
+ {
+  "name": "spark_k5_v2",
+  "model": "hf.co/XHToken/Spark-X2.6-4B-GGUF:Q4_K_M",
+  "context": "k5",
+  "prompt": "v2",
+  "kernel": "B",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  }
+ },
+ {
+  "name": "spark_fit_v2",
+  "model": "hf.co/XHToken/Spark-X2.6-4B-GGUF:Q4_K_M",
+  "context": "fit",
+  "prompt": "v2",
+  "kernel": "B",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  }
+ },
+ {
+  "name": "gemma12_k5_v2",
+  "model": "gemma4:12b-it-qat",
+  "context": "k5",
+  "prompt": "v2",
+  "kernel": "B",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  }
+ },
+ {
+  "name": "gemma12_fit_v2",
+  "model": "gemma4:12b-it-qat",
+  "context": "fit",
+  "prompt": "v2",
+  "kernel": "B",
+  "lane": 1,
+  "options": {
+   "presence_penalty": 0.0
+  }
+ }
+]

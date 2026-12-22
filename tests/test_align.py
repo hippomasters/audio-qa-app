@@ -1,4 +1,4 @@
-from audioqa.align import Turn, align, assign_speakers, relabel_speakers
+from audioqa.align import Turn, align, assign_speakers, relabel_speakers, repair_sentences
 from audioqa.transcript import Word, build_segments
 
 
@@ -100,3 +100,34 @@ def test_align_end_to_end_every_word_has_speaker_and_time():
     assert [(s.speaker, s.text, s.start, s.end) for s in segs] == [
         ("SPEAKER_00", "hello there", 0.0, 0.9), ("SPEAKER_01", "hi", 1.2, 1.4)]
     assert all(w.speaker and w.end >= w.start for s in segs for w in s.words)
+
+
+def spoken(text, labels, step=0.3):
+    return [Word(w, i * step, i * step + 0.2, s) for i, (w, s) in enumerate(zip(text.split(), labels, strict=True))]
+
+
+def test_late_border_goes_back_to_the_speaker_of_the_sentence():
+    words = spoken("shrink down the size of the control. Can I ask something?", "AAAAAAB" + "BBBB")
+    assert speakers(repair_sentences(words)) == list("AAAAAAA" + "BBBB")
+
+
+def test_early_border_and_stray_word_inside_a_sentence():
+    assert speakers(repair_sentences(spoken("Is that appropriate for you?", "ABBBB"))) == list("BBBBB")
+    assert speakers(repair_sentences(spoken("we wanted the smallest battery.", "AABAA"))) == list("AAAAA")
+
+
+def test_sentence_without_a_clear_main_speaker_does_not_change():
+    words = spoken("I think we no we should not.", "AAABBBB")
+    assert speakers(repair_sentences(words)) == list("AAABBBB")
+
+
+def test_short_reply_and_long_pause_keep_their_speaker():
+    assert speakers(repair_sentences(spoken("Do you agree? Yes. Then we go on.", "AAABAAAA"))) == list("AAABAAAA")
+    words = [Word("so", 0, 0.2, "B")] + [Word(w, 5 + i, 5.5 + i, "A") for i, w in enumerate("this is another one.".split())]
+    assert speakers(repair_sentences(words))[0] == "B"
+
+
+def test_repair_keeps_every_word_and_time():
+    words = spoken("one two three four. five six", "AAABAB")
+    out = repair_sentences(words)
+    assert [(w.text, w.start, w.end) for w in out] == [(w.text, w.start, w.end) for w in words]

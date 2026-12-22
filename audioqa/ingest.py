@@ -5,14 +5,18 @@ Safety rules:
 * The stored file is named by content hash (``<id>.wav``), never by the client name.
 * FFmpeg gets an absolute path, so a name like ``-i`` can not be read as an option.
 * Size and duration limits apply before and after decoding.
+
+FFmpeg ends without an error for many incomplete files, so ``decode_to_wav`` also checks how much was read.
 """
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import os
 import re
 import shutil
+import struct
 import subprocess
 import unicodedata
 import wave
@@ -26,6 +30,14 @@ ALLOWED_EXTENSIONS = frozenset({
     ".mp4", ".mkv", ".mov", ".avi", ".m4v", ".mpeg", ".mpg", ".3gp",
 })
 _RECORDING_ID = re.compile(r"^[0-9a-f]{16}$")
+_JOINERS = "\u200c\u200d"  # not printable, but some alphabets need them inside a word
+_AUDIO_STREAM = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: (\S+)", re.M)
+_VIDEO_STREAM = re.compile(r"^  Stream #0:\d+[^\n]*?: Video: (?![^\n]*\(attached pic\))", re.M)
+_DURATION = re.compile(r"^  Duration: (\d+):(\d+):(\d+\.\d+)", re.M)
+_READ_STOPPED = ("Error during demuxing", "File ended prematurely", ": partial file")
+MAX_BAD_PACKETS = 20    # about half a second of sound; good files can have some bad packets at the start or the end
+_ASF_FILE = bytes.fromhex("3026b2758e66cf11a6d900aa0062ce6c")        # WMA: start of the file, then the block with its size
+_ASF_PROPERTIES = bytes.fromhex("a1dcab8c47a9cf118ee400c00c205365")
 
 
 class IngestError(ValueError):
@@ -39,22 +51,31 @@ class Recording:
     wav_path: Path     # 16 kHz mono 16-bit WAV in the cache directory
     duration_s: float
     source_bytes: int
+    warning: str | None = None  # set when a part of the file could not be read
+
+
+@dataclass(frozen=True)
+class Probe:
+    tracks: list[int]           # stream numbers of the audio tracks that FFmpeg can decode
+    duration_s: float | None    # length of the audio in the file header; None when unknown or only estimated
+    is_mp3: bool = False
 
 
 def safe_filename(name: str, max_len: int = 120) -> str:
-    """Reduce any client file name to a harmless base name.
+    """Reduce any client file name to a harmless base name for display.
 
-    Removes directory parts (both separators), control characters, leading dots and every
-    character outside ``[A-Za-z0-9._ -]``. Never returns an empty string, ``.`` or ``..``.
+    Letters of all alphabets stay. Directory parts (both separators), control characters, characters that
+    change the text direction, leading dots and the characters that Windows does not allow go.
+    Never returns an empty string, ``.`` or ``..``.
     """
-    name = unicodedata.normalize("NFKC", name or "")
+    name = unicodedata.normalize("NFC", name or "")
     name = name.replace("\\", "/").split("/")[-1]
-    name = "".join(ch for ch in name if ch.isprintable())
-    name = re.sub(r"[^A-Za-z0-9._ -]+", "_", name).strip(" .")
+    name = "".join(ch for ch in name if ch.isprintable() or ch in _JOINERS)
+    name = re.sub(r'[<>:"|?*]+', "_", name).strip(f" .{_JOINERS}")
     name = re.sub(r"\.{2,}", ".", name)
     if len(name) > max_len:
         stem, ext = os.path.splitext(name)
-        name = stem[: max_len - len(ext)] + ext
+        name = (stem[: max(0, max_len - len(ext))] + ext)[:max_len]
     return name or "upload"
 
 
@@ -90,8 +111,80 @@ def wav_duration(path: str | Path) -> float:
         return w.getnframes() / float(w.getframerate())
 
 
-def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_seconds: float | None = None) -> float:
-    """Decode any audio or video file to 16 kHz mono 16-bit PCM WAV. Returns the duration (s).
+def _run_ffmpeg(args: list[str], timeout: float) -> tuple[int, str]:
+    proc = subprocess.run([find_ffmpeg(), "-nostdin", "-hide_banner", *args], capture_output=True, timeout=timeout)
+    return proc.returncode, proc.stderr.decode("utf-8", "replace").replace("\r\n", "\n")
+
+
+def probe(src: Path) -> Probe:
+    """Audio tracks and length as the file header gives them."""
+    _, text = _run_ffmpeg(["-i", str(src)], timeout=120)
+    tracks = list(dict.fromkeys(int(n) for n, codec in _AUDIO_STREAM.findall(text) if codec.rstrip(",") != "none"))
+    m = _DURATION.search(text)
+    known = m and "Estimating duration" not in text and not _VIDEO_STREAM.search(text)  # a video can be longer than its sound
+    return Probe(tracks, int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if known else None, "\nInput #0, mp3," in "\n" + text)
+
+
+def ends_early(src: Path) -> bool:
+    """True when the last part of an Ogg, WAV, AVI or WMA file is missing. FFmpeg does not always report this."""
+    size = src.stat().st_size
+    with open(src, "rb") as fh:
+        head = fh.read(12)
+        if head[:4] == b"RIFF":
+            declared = struct.unpack("<I", head[4:8])[0]
+            return declared not in (0, 0xFFFFFFFF) and declared + 8 > size + 4096  # programs that record to a pipe leave 0 or the maximum
+        if head == _ASF_FILE[:12]:
+            block = fh.read(1 << 16)
+            at = block.find(_ASF_PROPERTIES)
+            if at < 0 or len(block) < at + 92:
+                return False
+            live = block[at + 88] & 1
+            return not live and struct.unpack("<Q", block[at + 40: at + 48])[0] > size + 4096
+        if head[:4] != b"OggS":
+            return False
+        start = max(0, size - (1 << 17))  # a page has at most 65,307 bytes
+        fh.seek(start)
+        tail = fh.read()
+    at = tail.rfind(b"OggS")
+    if at < 0:
+        return False
+    if len(tail) < at + 27 or len(tail) < at + 27 + tail[at + 26]:
+        return True
+    n = tail[at + 26]
+    return len(tail) < at + 27 + n + sum(tail[at + 27: at + 27 + n])
+
+
+def _clock(seconds: float) -> str:
+    s = round(seconds)
+    return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
+
+
+def _missing_part(src: Path, info: Probe, duration: float, code: int, messages: str) -> str | None:
+    """A sentence for the user when a part of the file could not be read.
+
+    The number of bad packets says nothing for MP3: a cover picture at the end of a good file gives more of them
+    than a damaged part. So an MP3 file without its length in the header gets no warning.
+    """
+    bad_packets = 0 if info.is_mp3 else messages.count("Invalid data found")
+    if info.duration_s and info.duration_s - duration > max(2.0, 0.01 * info.duration_s):
+        return f"This file is incomplete or damaged. Only {_clock(duration)} of {_clock(info.duration_s)} could be read."
+    if code or ends_early(src) or any(m in messages for m in _READ_STOPPED) or bad_packets > MAX_BAD_PACKETS:
+        return f"This file is incomplete or damaged. {_clock(duration)} could be read. Some parts can be missing."
+    return None
+
+
+def _mix(tracks: list[int]) -> list[str]:
+    """Add all tracks. Each one starts at its own time in the file. The limiter prevents clipping."""
+    each = ";".join(f"[0:{n}]aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
+    joined = "".join(f"[t{n}]" for n in tracks)
+    return ["-filter_complex", f"{each};{joined}amix=inputs={len(tracks)}:duration=longest:normalize=0,alimiter=limit=0.95:level=0[mix]", "-map", "[mix]"]
+
+
+def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_seconds: float | None = None) -> tuple[float, str | None]:
+    """Decode any audio or video file to 16 kHz mono 16-bit PCM WAV. All audio tracks are mixed.
+
+    Returns the duration (s), and a warning when a part of the file could not be read. The warning is also
+    stored in the WAV file (``wav_warning``).
 
     ``max_seconds``: stop decoding after this many seconds (the caller then sees a duration
     above its limit and rejects the file, without decoding the whole of a very long file).
@@ -100,33 +193,65 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
     dst = Path(dst).resolve()
     dst.parent.mkdir(parents=True, exist_ok=True)
     tmp = dst.with_name(dst.name + ".part")
-    cmd = [
-        find_ffmpeg(), "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(src), "-vn", "-sn", "-dn", "-ac", "1", "-ar", str(SAMPLE_RATE),
-        "-c:a", "pcm_s16le",
-    ]
-    if max_seconds:
-        cmd += ["-t", f"{max_seconds:.3f}"]
-    cmd += ["-f", "wav", str(tmp)]
+    limit = ["-t", f"{max_seconds:.3f}"] if max_seconds else []
+
+    def decode(select: list[str]) -> tuple[int, str, float]:
+        code, messages = _run_ffmpeg(["-loglevel", "repeat+error", "-y", "-i", str(src), *select, "-ac", "1", "-ar", str(SAMPLE_RATE),
+                                      "-c:a", "pcm_s16le", *limit, "-f", "wav", str(tmp)], timeout)
+        if "No space left on device" in messages:
+            raise OSError(errno.ENOSPC, "the disk is full")
+        try:
+            return code, messages, wav_duration(tmp)
+        except (OSError, wave.Error, EOFError):
+            return code, messages, 0.0
+
+    one_track = ["-vn", "-sn", "-dn"]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        info = probe(src)
+        warning = None
+        code, messages, duration = decode(_mix(info.tracks) if len(info.tracks) > 1 else one_track)
+        if duration <= 0.1 and len(info.tracks) > 1:
+            code, messages, duration = decode(one_track)
+            warning = f"Only one of the {len(info.tracks)} audio tracks could be read."
+        if duration <= 0.1:
+            if code == 0:
+                raise IngestError("file contains no audio")
+            lines = messages.strip().splitlines()
+            raise IngestError("ffmpeg could not decode the file: " + (lines[-1] if lines else "no audio stream"))
+        if not (max_seconds and duration >= max_seconds - 0.1):
+            warning = _missing_part(src, info, duration, code, messages) or warning
+        if warning:
+            _store_warning(tmp, warning)
+        os.replace(tmp, dst)
     except subprocess.TimeoutExpired as exc:
-        tmp.unlink(missing_ok=True)
         raise IngestError("ffmpeg timed out while decoding the file") from exc
-    if proc.returncode != 0 or not tmp.exists():
+    finally:
         tmp.unlink(missing_ok=True)
-        lines = (proc.stderr or "").strip().splitlines()
-        raise IngestError("ffmpeg could not decode the file: " + (lines[-1] if lines else "no audio stream"))
-    try:
-        duration = wav_duration(tmp)
-    except (wave.Error, EOFError) as exc:
-        tmp.unlink(missing_ok=True)
-        raise IngestError("decoded audio is not a valid WAV file") from exc
-    if duration <= 0.1:
-        tmp.unlink(missing_ok=True)
-        raise IngestError("file contains no audio")
-    os.replace(tmp, dst)
-    return duration
+    return duration, warning
+
+
+def _store_warning(path: Path, warning: str) -> None:
+    """Add the warning as a comment at the end of the WAV file, so that it stays with the audio."""
+    text = warning.encode() + b"\0"
+    text += b"\0" * (len(text) % 2)
+    chunk = b"LIST" + struct.pack("<I", 12 + len(text)) + b"INFOICMT" + struct.pack("<I", len(text)) + text
+    with open(path, "r+b") as fh:
+        fh.seek(0, os.SEEK_END)
+        fh.write(chunk)
+        size = fh.tell()
+        fh.seek(4)
+        fh.write(struct.pack("<I", size - 8))
+
+
+def wav_warning(path: str | Path) -> str | None:
+    """The warning that ``decode_to_wav`` stored in the WAV file."""
+    with open(path, "rb") as fh:
+        fh.seek(max(0, os.fstat(fh.fileno()).st_size - 1024))
+        tail = fh.read()
+    at = tail.rfind(b"INFOICMT")
+    if at < 8 or tail[at - 8: at - 4] != b"LIST" or at - 8 + 8 + struct.unpack("<I", tail[at - 4: at])[0] != len(tail):
+        return None
+    return tail[at + 12:].rstrip(b"\0").decode("utf-8", "replace")
 
 
 def ingest(path: str | Path, settings: Settings | None = None, display_name: str | None = None) -> Recording:
@@ -148,13 +273,13 @@ def ingest(path: str | Path, settings: Settings | None = None, display_name: str
     rid = content_hash(src)
     wav = settings.cache_dir / "wav" / f"{rid}.wav"
     if wav.is_file():
-        duration = wav_duration(wav)
+        duration, warning = wav_duration(wav), wav_warning(wav)
     else:
-        duration = decode_to_wav(src, wav, max_seconds=settings.max_duration_s + 1.0)
+        duration, warning = decode_to_wav(src, wav, max_seconds=settings.max_duration_s + 1.0)
     if duration > settings.max_duration_s:
         wav.unlink(missing_ok=True)
         raise IngestError(f"recording is longer than the limit of {settings.max_duration_s / 3600:.1f} hours")
-    return Recording(id=rid, name=name, wav_path=wav, duration_s=duration, source_bytes=size)
+    return Recording(id=rid, name=name, wav_path=wav, duration_s=duration, source_bytes=size, warning=warning)
 
 
 def read_wav(path: str | Path):
