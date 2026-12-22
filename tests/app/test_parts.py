@@ -306,6 +306,24 @@ def test_not_enough_disk_space(paths):
         downloads.check_space(paths, 10**18)
 
 
+def test_own_answer_server_does_not_collect_memory(paths, monkeypatch):
+    started = {}
+
+    class Process:
+        pid = 1
+
+        def __init__(self, command, env, **_):
+            started.update(env)
+
+    runtime = ollama.OllamaRuntime(paths)
+    monkeypatch.setattr(runtime, "program", lambda: "ollama")
+    monkeypatch.setattr(ollama.subprocess, "Popen", Process)
+    monkeypatch.setattr(ollama, "responds", lambda host: bool(started))
+    monkeypatch.setattr(runtime, "find", lambda: None)
+    assert runtime.ensure_running() == ollama.PRIVATE_HOST
+    assert started["LLAMA_ARG_CACHE_RAM"] == "0"
+
+
 # ---- start, stop, menu entry
 def test_no_server_runs(paths):
     assert service.running_url(paths) is None

@@ -142,6 +142,21 @@ test("fit on a small screen", async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test("show a recording again when it cannot be deleted", async ({ page }) => {
+  await page.route("**/api/recordings/*", (route) =>
+    route.request().method() === "DELETE" ? route.fulfill({ status: 500, body: "" }) : route.continue(),
+  );
+  await page.goto("/");
+  const picker = page.getByRole("button", { name: "Choose a recording" });
+  const name = (await picker.locator(".name").textContent()) ?? "";
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Delete this recording" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  await expect(page.getByRole("alert")).toContainText("Try again");
+  await picker.click();
+  await expect(page.getByRole("dialog").getByRole("button", { name })).toBeVisible();
+});
+
 test("delete a recording and quit", async ({ page }) => {
   await page.goto("/");
   for (const left of [1, 0]) {

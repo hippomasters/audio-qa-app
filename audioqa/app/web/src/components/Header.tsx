@@ -1,6 +1,7 @@
 import { AudioLines, ChevronDown, Ellipsis } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { api, type Import, type Recording } from "../api";
+import { api, type Import, type Library, type Recording } from "../api";
 import { clock } from "../format";
 import type { LiveProgress } from "../live";
 import { player } from "../player";
@@ -26,6 +27,20 @@ export function Header(props: Props) {
   const { recordings, current, imports, uploads, onError } = props;
   const [deleting, setDeleting] = useState<Recording | null>(null);
   const [quitting, setQuitting] = useState(false);
+  const client = useQueryClient();
+
+  /** The recording disappears at once. If the server cannot delete it, the refreshed library shows it again. */
+  async function remove(id: string) {
+    const queryKey = ["library"];
+    await client.cancelQueries({ queryKey });
+    client.setQueryData<Library>(queryKey, (old) => old && { ...old, recordings: old.recordings.filter((r) => r.id !== id) });
+    try {
+      await api.deleteRecording(id);
+    } catch (e) {
+      onError(e);
+      void client.invalidateQueries({ queryKey });
+    }
+  }
   const active = imports.find((i) => i.status === "running") ?? imports.find((i) => i.status === "failed") ?? imports[0];
 
   return (
@@ -95,7 +110,7 @@ export function Header(props: Props) {
           onConfirm={() => {
             player.close(deleting.id);
             props.onDeleted(deleting.id);
-            void api.deleteRecording(deleting.id).catch(onError);
+            void remove(deleting.id);
           }}
         >
           This deletes the copy of the audio in Audio Q&amp;A, the transcript, the speaker names and all answers that use this recording.

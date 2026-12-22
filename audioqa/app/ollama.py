@@ -126,7 +126,8 @@ class OllamaRuntime:
         program = self.program()
         if not program:
             raise JobError("The program that runs the answer model is missing. Open Audio Q&A setup to download it.")
-        env = {**os.environ, "OLLAMA_HOST": f"127.0.0.1:{PRIVATE_PORT}", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1"}
+        env = {**os.environ, "OLLAMA_HOST": f"127.0.0.1:{PRIVATE_PORT}", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1",
+               "LLAMA_ARG_CACHE_RAM": "0"}  # the prompt cache grows by about 220 MB of main memory with each question, up to 8 GB
         if program == str(self.managed_program):
             env["OLLAMA_MODELS"] = str(self.paths.ollama / "models")
         flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
