@@ -11,6 +11,7 @@
 - Secrets (HF token in `~/.config/audio-qa/`) never go into chat, logs, argv, commits or repo files.
 - User-facing docs use ASD-STE100 English.
 - No git commits or pushes unless the task says so. Run `chown -R 1000:1000` on new files under `/workspace/hermes`.
-- Compute rule (Aditya): this project uses the laptop GPU (RTX 4070) for its GPU work, because the app runs there. Thermal rule (balanced for speed): one GPU job at a time; CPU threads ≤ 12; pause only when the CPU package reaches 95 °C and resume at 90 °C (the CPU limit is 100 °C). Do not stop work for temperatures below 95 °C. (LLM judging later uses the free Kaggle Model Proxy API, not a GPU.)
-- Rule from 2026-12-16 (Aditya; replaces the compute rule above for evaluations): big evaluation runs go to Kaggle (free T4 x2; max 2 GPU sessions at a time). The laptop runs only a subset, and only for what needs the laptop (latency of the app). Each subset gets a stated sample size and statistics: n per cell, 95 % intervals (bootstrap or Wilson); cells with n < 30 are flagged.
+- Compute rule (Aditya): the app and its speed tests run on the laptop GPU (RTX 4070). Big evaluation runs go to Kaggle (free T4 x2; max 2 GPU sessions at a time). The laptop runs only small subsets of an evaluation.
+- Statistics: state n per cell and 95 % intervals (bootstrap or Wilson). Flag cells with n < 30.
+- Laptop heat: CPU threads ≤ 12; pause only when the CPU package reaches 95 °C and resume at 90 °C (the CPU limit is 100 °C).
 - GPU jobs on the laptop run under `~/.local/bin/omen-fanmax <cmd>`; one model on the GPU at a time (8 GB).
