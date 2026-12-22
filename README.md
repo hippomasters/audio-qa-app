@@ -30,7 +30,7 @@ Full evaluation: [eval/results/FINAL.md](eval/results/FINAL.md).
 
 ## Install
 
-You need Windows or Linux, an NVIDIA graphics card with 8 GB of memory, and 30 GB of free disk space. The installer checks this first. If the computer is not suitable, it installs nothing.
+You need Windows or Linux, an NVIDIA graphics card with 8 GB of memory, and 30 GB of free disk space. The installer checks this first. The application is tested on a computer with 16 GB of main memory, and uses up to 3.5 GB of it. If the computer is not suitable, it installs nothing.
 
 **Linux**
 

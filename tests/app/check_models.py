@@ -10,6 +10,8 @@ import tempfile
 import time
 from pathlib import Path
 
+import psutil
+
 from audioqa.app.database import Database
 from audioqa.app.engine import Engine
 from audioqa.app.events import EventBus
@@ -33,12 +35,24 @@ def gpu_memory_mib() -> int:
     return max(int(line) for line in out.stdout.split())
 
 
-def wait(engine: Engine, finished) -> int:
-    peak = 0
+def main_memory_mib() -> int:
+    """Main memory of the application without files that the system can drop (Linux)."""
+    total = 0
+    for process in [psutil.Process(), *psutil.Process().children(recursive=True)]:
+        try:
+            status = Path(f"/proc/{process.pid}/status").read_text()
+        except OSError:
+            continue
+        total += sum(int(line.split()[1]) for line in status.splitlines() if line.startswith(("RssAnon", "RssShmem")))
+    return total >> 10
+
+
+def wait(engine: Engine, finished) -> str:
+    gpu = memory = 0
     while not finished():
-        peak = max(peak, gpu_memory_mib())
+        gpu, memory = max(gpu, gpu_memory_mib()), max(memory, main_memory_mib())
         time.sleep(0.05)
-    return peak
+    return f"peak: GPU {gpu} MiB, main memory {memory} MiB"
 
 
 def main() -> int:
@@ -63,7 +77,7 @@ def main() -> int:
                 print(failed[0]["error"])
                 return 1
             recording = engine.db.recordings()[0]
-            print(f"Ready after {time.monotonic() - bus.started:.1f} s for {recording['duration_s'] / 60:.1f} min, GPU peak {peak} MiB")
+            print(f"Ready after {time.monotonic() - bus.started:.1f} s for {recording['duration_s'] / 60:.1f} min, {peak}")
             ok = True
             for question in questions:
                 bus.started = time.monotonic()
@@ -72,7 +86,7 @@ def main() -> int:
                 q = engine.db.question(job)
                 ok &= q["status"] == "done"
                 times = {k: round(v, 2) for k, v in (q["timings"] or {}).items()}
-                print(f"\n{question}\n  {time.monotonic() - bus.started:.1f} s, GPU peak {peak} MiB, {q['outcome'] or q['error']}, {times}"
+                print(f"\n{question}\n  {time.monotonic() - bus.started:.1f} s, {peak}, {q['outcome'] or q['error']}, {times}"
                       f"\n  {q['answer']}")
                 for c in q["citations"]:
                     print(f"  passage {c['passage_start']:.0f} s, plays from {c['play_from']:.0f} s")

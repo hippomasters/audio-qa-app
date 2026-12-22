@@ -51,23 +51,23 @@ def loudness_peaks(audio: np.ndarray, bins: int = PEAK_BINS) -> list[float]:
 class StreamedReranker(QwenReranker):
     """The pipeline's reranker with its weights in main memory. Each layer moves to the graphics card when it runs.
 
-    Needs about 0.6 GB on the card for a moment instead of 1.8 GB all the time. The scores are the same model at the
-    same precision.
+    Needs about 0.6 GB on the card for a moment instead of 1.8 GB all the time. The weights load in half precision
+    directly: the constructor of the pipeline loads full precision on the processor, which needs 2 GB more main memory.
     """
 
     BATCHES = (10, 4, 1)
 
     def __init__(self, on_done: Callable[[], None]):
-        super().__init__(RERANKER, device="cpu", max_length=1536)
         import torch
         from accelerate import cpu_offload
+        from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        self.model.half()
-        weights = {k: v.pin_memory() for k, v in self.model.state_dict().items()}
-        cpu_offload(self.model, execution_device=torch.device("cuda:0"), state_dict=weights)
+        self.device, self.max_length, self.on_done = "cuda", 1536, on_done
+        self.tok = AutoTokenizer.from_pretrained(RERANKER, padding_side="left", local_files_only=True)
+        self.model = AutoModelForCausalLM.from_pretrained(RERANKER, dtype=torch.float16, local_files_only=True).eval()
+        self.yes, self.no = (self.tok.convert_tokens_to_ids(word) for word in ("yes", "no"))
+        cpu_offload(self.model, execution_device=torch.device("cuda:0"))
         self.model.forward = functools.partial(self.model.forward, logits_to_keep=1, use_cache=False)
-        self.device = "cuda"
-        self.on_done = on_done
 
     def score(self, question: str, docs: list[str], batch_size: int | None = None) -> list[float]:
         for size in self.BATCHES:
@@ -87,9 +87,16 @@ class StreamedReranker(QwenReranker):
 
 
 class QuestionEmbedder(HFEmbedder):
+    """The pipeline's embedder on the processor in half precision: 2 GB less main memory, about 0.2 s more for a question."""
+
     def __init__(self, on_start: Callable[[], None]):
-        super().__init__(EMBEDDER, "cpu", 512)
+        import torch
+        from transformers import AutoModel, AutoTokenizer
+
+        self.spec, self.device, self.max_length, self.dtype = EMBEDDER, "cpu", 512, torch.bfloat16
         self.on_start = on_start
+        self.tok = AutoTokenizer.from_pretrained(EMBEDDER.hf_id, padding_side="left", local_files_only=True)
+        self.model = AutoModel.from_pretrained(EMBEDDER.hf_id, dtype=self.dtype, local_files_only=True).eval()
 
     def encode_queries(self, questions: list[str], batch_size: int = 16) -> np.ndarray:
         self.on_start()

@@ -123,4 +123,4 @@ def serve(pipe: Connection, run) -> None:
             pipe.send({"type": "failed", "message": message[:1].upper() + message[1:]})
         except Exception:
             log.exception("job failed")
-            pipe.send({"type": "failed", "message": UNEXPECTED})
+            pipe.send({"type": "failed", "message": UNEXPECTED, "restart": True})

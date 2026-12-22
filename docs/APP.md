@@ -21,6 +21,7 @@ Files are in `~/.local/share/audio-qa` (Linux) or `%LOCALAPPDATA%\audio-qa` (Win
 
 - Speech models and the answer model take turns. Speech to text and speaker detection also take turns.
 - During questions, the answer model stays completely on the graphics card. The reranker keeps its weights in main memory and sends one layer at a time to the card. With both models on the card, only half of the answer model fits, and answers become slow (`eval/langchain_ab`: 4 to 28 s generation; now about 3 s).
+- Main memory: the search models load in half precision. In full precision the worker needed about 6 GB, and Linux stopped it on a 16 GB laptop with 4 GB free.
 - If the card is full, the speech batch becomes smaller and the job starts again.
 - After 30 minutes without work, the models leave the graphics card.
 

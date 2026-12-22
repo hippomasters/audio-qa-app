@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import multiprocessing
+import os
+import signal
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -12,6 +14,7 @@ from .errors import JobError
 from .ollama import stop_process_tree
 
 CRASHED = "The program that runs the models stopped unexpectedly. Try again."
+KILLED = "The system stopped the models, probably because the computer ran out of memory. Close other programs and try again."
 
 
 class WorkerProcess:
@@ -51,13 +54,21 @@ class WorkerProcess:
                     continue
                 message = self._pipe.recv()
                 if message["type"] == "failed":
+                    if message.get("restart"):  # for example a graphics driver that lost its state while the computer slept
+                        self.stop()
                     raise JobError(message["message"])
                 yield message
                 if message["type"] == "done":
                     return
         except (EOFError, OSError) as exc:
-            self.stop()
-            raise JobError(CRASHED) from exc
+            raise JobError(self._reason_of_death()) from exc
+
+    def _reason_of_death(self) -> str:
+        process = self._process
+        process.join(timeout=5)
+        killed = os.name == "posix" and process.exitcode == -signal.SIGKILL
+        self.stop()
+        return KILLED if killed else CRASHED
 
     def reply(self, message: dict) -> None:
         self._pipe.send(message)

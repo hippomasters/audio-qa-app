@@ -32,6 +32,7 @@ class FakeHost:
     def __init__(self, paths: Paths):
         self.settings = Settings(cache_dir=paths.media)
         self.index = LibraryIndex(paths.index)
+        self.broken = False
 
     def prepare_answers(self, host):
         time.sleep(float(os.environ.get("FAKE_PREPARE_S", 0)))
@@ -46,6 +47,12 @@ class FakeHost:
             time.sleep(60)
         if "crash" in name:
             os._exit(3)
+        if "killed" in name:
+            os.kill(os.getpid(), 9)
+        if "driver" in name and not self.broken:
+            self.broken = True
+        if self.broken:
+            raise RuntimeError("CUDA error: unknown error")
         for stage in ("load", "asr", "diarize", "align", "index"):
             progress(stage, 0.0)
             time.sleep(0.05)

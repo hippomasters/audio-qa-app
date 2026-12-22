@@ -124,6 +124,20 @@ def test_worker_crash_fails_the_job_and_the_next_job_works(client, tone):
     assert library(client)["imports"] == []
 
 
+@pytest.mark.skipif("sys.platform == 'win32'")
+def test_out_of_memory_is_explained(client, tone):
+    upload(client, tone(), "killed.wav")
+    failed = wait_for(lambda: next((i for i in library(client)["imports"] if i["status"] == "failed"), None))
+    assert "ran out of memory" in failed["error"]
+
+
+def test_broken_graphics_driver_state_does_not_fail_later_jobs(client, tone):
+    job = upload(client, tone(), "driver.wav")
+    wait_for(lambda: any(i["status"] == "failed" for i in library(client)["imports"]))
+    client.delete(f"/api/imports/{job}")
+    add_recording(client, tone(7))
+
+
 def test_unreadable_file_can_be_removed(client):
     upload(client, b"not audio", "broken.mp3")
     failed = wait_for(lambda: next((i for i in library(client)["imports"] if i["status"] == "failed"), None))
