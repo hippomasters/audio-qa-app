@@ -50,7 +50,9 @@ def main() -> None:
         temporary = Path(folder)
         bin_folder, home = temporary / "bin", temporary / "library"
         bin_folder.mkdir()
-        env = {**os.environ, "PATH": f"{bin_folder}{os.pathsep}{os.environ['PATH']}", "AUDIOQA_HOME": str(home),
+        # The CI shell is PowerShell 7; its module path breaks Windows PowerShell, which the installer uses.
+        inherited = {k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}
+        env = {**inherited, "PATH": f"{bin_folder}{os.pathsep}{os.environ['PATH']}", "AUDIOQA_HOME": str(home),
                "AUDIOQA_RELEASE_URL": f"http://127.0.0.1:{server.server_port}", "AUDIOQA_TORCH_BACKEND": "cpu", "AUDIOQA_MIN_DISK_GB": "5",
                "BROWSER": "true"}
 
