@@ -1,0 +1,51 @@
+# Audio Q&A: the application
+
+For people who change the code. The README is for users.
+
+## Parts
+
+| Part | File | Task |
+|---|---|---|
+| Web page | `audioqa/app/web/` (React, TypeScript, Vite) | Everything the user sees. The build goes to `audioqa/app/static/`. |
+| Server | `server.py`, `service.py` | HTTP interface on `127.0.0.1:47821`. One copy runs at a time. It refuses requests from other web sites. |
+| Engine | `engine.py` | One thread runs all jobs, one at a time. Questions go before waiting recordings. |
+| Worker | `worker.py`, `models.py` | A separate process with all model code. To cancel a job, the engine stops this process. |
+| Answer model | `ollama.py` | Uses the Ollama that already runs, or starts one on port 47822. |
+| Storage | `database.py`, `index.py` | `app.sqlite`: transcripts, names, questions, answers. `index.sqlite`: the search index of the pipeline. |
+| Playback position | `locate.py` | Finds the line inside a cited passage that supports the answer. |
+| First start | `downloads.py`, `gpu_check.py` | Checks the graphics card and downloads missing models. |
+
+Files are in `~/.local/share/audio-qa` (Linux) or `%LOCALAPPDATA%\audio-qa` (Windows). `AUDIOQA_HOME` changes the folder.
+
+## Graphics memory (8 GB)
+
+- Speech models and the answer model take turns. Speech to text and speaker detection also take turns.
+- During questions, the answer model stays completely on the graphics card. The reranker keeps its weights in main memory and sends one layer at a time to the card. With both models on the card, only half of the answer model fits, and answers become slow (`eval/langchain_ab`: 4 to 28 s generation; now about 3 s).
+- If the card is full, the speech batch becomes smaller and the job starts again.
+- After 30 minutes without work, the models leave the graphics card.
+
+## Develop
+
+```bash
+uv sync
+npm --prefix audioqa/app/web ci
+npm --prefix audioqa/app/web run build
+uv run audio-qa serve
+```
+
+For work on the page, run `npm --prefix audioqa/app/web run dev` at the same time.
+
+## Tests
+
+| Command | Checks |
+|---|---|
+| `python -m pytest tests/app` | Server, engine and worker process with fake models |
+| `npm test`, `npm run e2e` in `audioqa/app/web` | The page, in a real browser |
+| `python tests/app/check_install.py dist` | The real installer, an update and the removal (CI, Linux and Windows) |
+| `python tests/app/check_models.py FILE "Question?"` | The real models. Needs the graphics card, so CI cannot run it. |
+
+## Release
+
+1. Change `__version__` in `audioqa/app/__init__.py`.
+2. Run `check_models.py` on a computer with a graphics card.
+3. Push the tag `v<version>`. GitHub Actions runs all tests, then publishes the installers, the package and the checksums.

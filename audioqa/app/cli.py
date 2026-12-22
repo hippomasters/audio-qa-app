@@ -1,0 +1,81 @@
+"""Command line: ``audio-qa open | serve | stop | status | shortcut | uninstall``."""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import sys
+import webbrowser
+
+from . import __version__, gpu_check, service, shortcut
+from .paths import Paths
+
+
+def _open(paths: Paths, _: argparse.Namespace) -> int:
+    url = service.start_in_background(paths)
+    if not webbrowser.open(url):
+        print(f"Open this address in your browser: {url}")
+    return 0
+
+
+def _serve(paths: Paths, _: argparse.Namespace) -> int:
+    service.ignore_hangup()
+    service.serve(paths)
+    return 0
+
+
+def _stop(paths: Paths, _: argparse.Namespace) -> int:
+    print("Audio Q&A stopped." if service.stop(paths) else "Audio Q&A does not run.")
+    return 0
+
+
+def _status(paths: Paths, _: argparse.Namespace) -> int:
+    gpu = gpu_check.check()
+    url = service.running_url(paths)
+    print(f"Version:        {__version__}")
+    print(f"Running:        {url or 'no'}")
+    print(f"Graphics card:  {f'{gpu.name}, {gpu.memory_mib / 1024:.1f} GB' if gpu.supported else gpu.message}")
+    print(f"Files:          {paths.root}")
+    return 0 if gpu.supported else 1
+
+
+def _shortcut(paths: Paths, _: argparse.Namespace) -> int:
+    print(f"Added {shortcut.install(paths)}")
+    return 0
+
+
+def _uninstall(paths: Paths, args: argparse.Namespace) -> int:
+    service.stop(paths)
+    shortcut.remove()
+    if args.delete_library:
+        shutil.rmtree(paths.root, ignore_errors=True)
+        print("Deleted all recordings, transcripts and answers.")
+    else:
+        print(f"Your recordings and transcripts are still in {paths.root}")
+    print("To remove the program, run: uv tool uninstall audio-qa")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="audio-qa", description="Ask questions about your recordings. Everything stays on this computer.")
+    parser.add_argument("--version", action="version", version=__version__)
+    commands = parser.add_subparsers(dest="command", metavar="command")
+    parser.set_defaults(run=_open)
+    commands.add_parser("open", help="start the application and open it in the browser (default)").set_defaults(run=_open)
+    commands.add_parser("serve", help="run the application in this terminal").set_defaults(run=_serve)
+    commands.add_parser("stop", help="stop the application").set_defaults(run=_stop)
+    commands.add_parser("status", help="show the version, the graphics card and the location of the files").set_defaults(run=_status)
+    commands.add_parser("shortcut", help="add Audio Q&A to the applications menu").set_defaults(run=_shortcut)
+    remove = commands.add_parser("uninstall", help="stop the application and remove the menu entry")
+    remove.add_argument("--delete-library", action="store_true", help="also delete all recordings, transcripts and answers")
+    remove.set_defaults(run=_uninstall)
+    args = parser.parse_args(argv)
+    try:
+        sys.exit(args.run(Paths.default(), args))
+    except service.StartError as exc:
+        print(exc, file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

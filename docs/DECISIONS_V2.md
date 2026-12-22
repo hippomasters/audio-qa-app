@@ -46,3 +46,12 @@ qwen3.5:9b via Ollama, top-5 chunks, refusal = the model's own answerable flag o
 - Not used: LangChain cross-encoder reranker and text splitter (worse), `SQLiteVec` (no recording filter).
 - Open: `HuggingFaceEmbeddings` and `BM25Retriever` + `EnsembleRetriever` are equal on development data; a held-out run needs Aditya's approval.
 - The eval scripts keep the earlier HTTP client (`audioqa/answer.py`) so that recorded runs stay reproducible.
+
+
+## 2026-12-22 Application (Aditya)
+- Main screen: question first (mockup B). The transcript opens beside the conversation.
+- Web framework: FastAPI and React.
+- Installer: a small script and uv, one command for Linux and one for Windows. This replaces "the same command on every system" in SCOPE.md: PowerShell and Unix shells cannot run the same command on a clean computer.
+- Computers without a supported NVIDIA card: the installer checks first and stops with a clear message. Mac and AMD wait for pipeline work.
+- First version: add files, progress with time left, transcript, rename speakers, ask, citations that play, clear refusals, installer. Second version: search in the transcript, export, suggested questions, tray icon, start with the computer, installable page.
+- Licence: MIT.

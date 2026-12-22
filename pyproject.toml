@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "audio-qa"
+description = "Ask questions about your recordings. Each answer shows who said it and when, and everything stays on your computer."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aditya Gadwal" }]
+requires-python = ">=3.12,<3.13"
+dynamic = ["version"]
+dependencies = [
+  "accelerate>=1.16,<2",
+  "fastapi>=0.168,<1",
+  "filelock>=3.20",
+  "huggingface-hub>=2.7,<3",
+  "imageio-ffmpeg>=0.8.2",
+  "langchain-classic>=1.1,<2",
+  "langchain-core>=1.9.5,<2",
+  "langchain-ollama>=1.2,<2",
+  "numpy>=2.5,<3",
+  "platformdirs>=4.5",
+  "psutil>=7.2",
+  "sqlite-vec==0.1.9",
+  "torch==2.15.0",
+  "torchaudio==2.11.1",
+  "transformers>=5.27.1,<6",
+  "uvicorn>=0.58,<1",
+  "zstandard>=0.26",
+]
+
+[project.urls]
+Homepage = "https://github.com/hippomasters/audio-qa-app"
+
+[project.scripts]
+audio-qa = "audioqa.app.cli:main"
+
+[project.gui-scripts]
+audio-qa-app = "audioqa.app.cli:main"
+
+[tool.hatch.version]
+path = "audioqa/app/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["audioqa"]
+exclude = ["audioqa/app/web"]
+artifacts = ["audioqa/app/static"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'", "sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+include = ["audioqa/app/**/*.py", "tests/app/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF012"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["audioqa"]
+known-local-folder = ["fake_models", "conftest_tone", "app_helpers", "fake_chat"]

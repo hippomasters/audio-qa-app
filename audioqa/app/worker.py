@@ -1,0 +1,126 @@
+"""Worker processes. All model code runs here, so that a job can be cancelled by stopping the process.
+
+``models_main`` runs jobs that use the graphics card. ``download_main`` runs one download.
+Both get a pipe. They send ``progress`` messages, and one ``done`` or ``failed`` message for each job.
+"""
+
+from __future__ import annotations
+
+import logging
+import multiprocessing
+import os
+import threading
+from multiprocessing.connection import Connection
+from pathlib import Path
+
+from .errors import JobError
+from .paths import Paths
+
+log = logging.getLogger(__name__)
+UNEXPECTED = "Something went wrong in Audio Q&A. Try again. If it happens again, the log file has the details."
+
+CPU_THREADS = 12
+PRIVACY = {  # nothing about the user's recordings leaves the computer
+    "HF_HUB_DISABLE_TELEMETRY": "1", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "DO_NOT_TRACK": "1",
+    "LANGSMITH_TRACING": "false", "LANGCHAIN_TRACING_V2": "false", "TOKENIZERS_PARALLELISM": "false",
+}
+
+
+def _start(paths: Paths, name: str) -> None:
+    os.environ.update(PRIVACY)
+    os.environ["NO_PROXY"] = ",".join(filter(None, [os.environ.get("NO_PROXY"), "127.0.0.1", "localhost"]))
+    from .logs import configure
+
+    configure(paths.logs / f"{name}.log")
+    parent = multiprocessing.parent_process()
+
+    def stop_with_parent() -> None:
+        parent.join()
+        os._exit(1)
+
+    threading.Thread(target=stop_with_parent, daemon=True).start()
+
+
+def models_main(pipe: Connection, root: str, gpu_uuid: str | None) -> None:
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    if gpu_uuid:
+        os.environ["CUDA_VISIBLE_DEVICES"] = gpu_uuid
+    os.environ["OMP_NUM_THREADS"] = str(min(CPU_THREADS, os.cpu_count() or 1))
+    paths = Paths(Path(root))
+    _start(paths, "models")
+    if not os.environ.get("AUDIOQA_FFMPEG"):
+        import shutil
+
+        if not shutil.which("ffmpeg"):
+            import imageio_ffmpeg
+
+            os.environ["AUDIOQA_FFMPEG"] = imageio_ffmpeg.get_ffmpeg_exe()
+    from .models import ModelHost
+
+    host = ModelHost(paths)
+    serve(pipe, lambda job: run_model_job(host, job, pipe))
+
+
+def run_model_job(host, job: dict, pipe: Connection) -> dict:
+    if job["type"] == "prepare":
+        host.prepare_answers(job["host"])
+        return {}
+    if job["type"] == "ask":
+        from dataclasses import asdict
+
+        answer = host.ask(job["question"], job["recording_ids"], job["names"], job["host"],
+                          lambda stage: pipe.send({"type": "progress", "stage": stage}))
+        return {"answer": answer.answer, "refusal_reason": answer.refusal_reason, "timings": answer.timings,
+                "citations": [asdict(c) for c in answer.citations]}
+    if job["type"] == "transcribe":
+        def on_audio(recording_id: str, duration_s: float) -> bool:
+            pipe.send({"type": "audio", "recording_id": recording_id, "duration_s": duration_s})
+            return pipe.recv()["continue"]
+
+        result = host.transcribe(Path(job["path"]), job["name"], job["host"],
+                                 lambda stage, fraction: pipe.send({"type": "progress", "stage": stage, "fraction": fraction}), on_audio)
+        if result is None:
+            return {"duplicate": True}
+        transcript, peaks = result
+        return {"duplicate": False, "transcript": transcript.to_dict(), "peaks": peaks}
+    raise ValueError(f"unknown job {job['type']!r}")
+
+
+def download_main(pipe: Connection, root: str, _gpu_uuid: str | None) -> None:
+    paths = Paths(Path(root))
+    _start(paths, "downloads")
+    from . import downloads
+
+    def run(job: dict) -> dict:
+        def progress(done: int, total: int) -> None:
+            pipe.send({"type": "progress", "done": done, "total": total})
+
+        item = job["item"]
+        if item == "runtime":
+            downloads.fetch_runtime(paths, progress)
+        elif item == "answers":
+            downloads.fetch_answer_model(job["host"], job["size"], progress)
+        else:
+            downloads.fetch_repository(paths, downloads.repositories()[item], progress)
+        return {}
+
+    serve(pipe, run)
+
+
+def serve(pipe: Connection, run) -> None:
+    from audioqa.ingest import IngestError
+
+    while True:
+        try:
+            job = pipe.recv()
+        except EOFError:
+            return
+        try:
+            pipe.send({"type": "done", **run(job)})
+        except (JobError, IngestError) as exc:
+            log.warning("job failed: %s", exc)
+            message = str(exc)
+            pipe.send({"type": "failed", "message": message[:1].upper() + message[1:]})
+        except Exception:
+            log.exception("job failed")
+            pipe.send({"type": "failed", "message": UNEXPECTED})

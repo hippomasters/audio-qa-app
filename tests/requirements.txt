@@ -8,3 +8,13 @@ scipy==1.18.1
 langchain-core==1.9.5
 langchain-ollama==1.2.0
 langchain-classic==1.1.0
+# Application tests (tests/app)
+fastapi==0.168.4
+filelock==4.7.0
+huggingface-hub==2.8.0
+httpx==0.29.0
+platformdirs==4.16.0
+psutil==7.2.2
+ruff==0.17.8
+uvicorn==0.58.0
+zstandard==0.26.0

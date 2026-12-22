@@ -1,0 +1,74 @@
+"""Start a worker process, talk to it, and stop it."""
+
+from __future__ import annotations
+
+import multiprocessing
+from collections.abc import Callable, Iterator
+from pathlib import Path
+
+import psutil
+
+from .errors import JobError
+from .ollama import stop_process_tree
+
+CRASHED = "The program that runs the models stopped unexpectedly. Try again."
+
+
+class WorkerProcess:
+    def __init__(self, target: Callable, root: Path, gpu_uuid: str | None = None):
+        self._target, self._root, self._gpu_uuid = target, root, gpu_uuid
+        self._process: multiprocessing.process.BaseProcess | None = None
+        self._pipe = None
+
+    @property
+    def running(self) -> bool:
+        return self._process is not None and self._process.is_alive()
+
+    def _start(self) -> None:
+        context = multiprocessing.get_context("spawn")
+        self._pipe, child = context.Pipe()
+        self._process = context.Process(target=self._target, args=(child, str(self._root), self._gpu_uuid), daemon=False)
+        self._process.start()
+        child.close()
+
+    def run(self, job: dict, cancelled: Callable[[], bool]) -> Iterator[dict]:
+        """Yield the messages of one job; the last one has type ``done``. Raises JobError if the job fails.
+
+        When ``cancelled()`` becomes true the process is stopped and the iterator ends without a ``done`` message.
+        """
+        if not self.running:
+            self.stop()
+            self._start()
+        try:
+            self._pipe.send(job)
+            while True:
+                if cancelled():
+                    self.stop()
+                    return
+                if not self._pipe.poll(0.1):
+                    if not self.running and not self._pipe.poll():
+                        raise EOFError
+                    continue
+                message = self._pipe.recv()
+                if message["type"] == "failed":
+                    raise JobError(message["message"])
+                yield message
+                if message["type"] == "done":
+                    return
+        except (EOFError, OSError) as exc:
+            self.stop()
+            raise JobError(CRASHED) from exc
+
+    def reply(self, message: dict) -> None:
+        self._pipe.send(message)
+
+    def stop(self) -> None:
+        if self._process is not None and self._process.pid is not None:
+            try:
+                stop_process_tree(psutil.Process(self._process.pid))
+            except psutil.NoSuchProcess:
+                pass
+            self._process.join()
+        if self._pipe is not None:
+            self._pipe.close()
+        self._process = self._pipe = None

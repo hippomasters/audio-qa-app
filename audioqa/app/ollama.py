@@ -1,0 +1,173 @@
+"""The Ollama runtime that serves the answer model.
+
+An Ollama that already runs on this computer is used as it is. If there is none, the application starts its own
+on a private port: the ``ollama`` program of the user if it is installed, else the copy that setup downloaded.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import platform
+import shutil
+import subprocess
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+
+import psutil
+
+from .errors import JobError
+from .paths import Paths
+
+DEFAULT_HOST = "http://127.0.0.1:11434"
+PRIVATE_PORT = 47822
+PRIVATE_HOST = f"http://127.0.0.1:{PRIVATE_PORT}"
+ANSWER_MODEL = "qwen3.5:9b"
+CONTEXT_TOKENS = 8192
+VERSION = "0.40.25"
+
+
+@dataclass(frozen=True)
+class Download:
+    url: str
+    sha256: str
+    size: int
+
+
+_RELEASE = f"https://github.com/ollama/ollama/releases/download/v{VERSION}/"
+DOWNLOADS = {
+    ("Linux", "x86_64"): Download(_RELEASE + "ollama-linux-amd64.tar.zst",
+                                  "48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99", 1_757_000_000),
+    ("Windows", "AMD64"): Download(_RELEASE + "ollama-windows-amd64.zip",
+                                   "200af8fb0c11526e1f35fff6302edd18908e571da77d30a228eeed49a73b0ec1", 1_809_000_000),
+}
+
+
+def download_for_this_computer() -> Download | None:
+    return DOWNLOADS.get((platform.system(), platform.machine()))
+
+
+def request(host: str, path: str, body: dict | None = None, timeout: float = 10) -> dict:
+    """One JSON call. The proxy settings of the system are not used: the server is on this computer."""
+    data = json.dumps(body).encode() if body is not None else None
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(urllib.request.Request(host + path, data=data, headers={"Content-Type": "application/json"}), timeout=timeout) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def responds(host: str) -> bool:
+    try:
+        return "version" in request(host, "/api/version", timeout=2)
+    except (OSError, ValueError):
+        return False
+
+
+def has_model(host: str, model: str = ANSWER_MODEL) -> bool:
+    try:
+        return any(m["name"] == model for m in request(host, "/api/tags")["models"])
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def load_model(host: str) -> None:
+    """Load the answer model with the context size that the pipeline uses; another size makes Ollama load it again."""
+    try:
+        request(host, "/api/generate", {"model": ANSWER_MODEL, "keep_alive": "30m", "options": {"num_ctx": CONTEXT_TOKENS}}, timeout=300)
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")[:300]
+        raise JobError(f"The answer model could not start. Ollama says: {detail}") from exc
+    except OSError as exc:
+        raise JobError("The answer model did not respond. Try again.") from exc
+
+
+def unload_models(host: str) -> None:
+    """Free the graphics card before the speech models load."""
+    try:
+        loaded = [m["name"] for m in request(host, "/api/ps")["models"]]
+        for name in loaded:
+            request(host, "/api/generate", {"model": name, "keep_alive": 0}, timeout=60)
+        deadline = time.monotonic() + 30
+        while loaded and request(host, "/api/ps")["models"] and time.monotonic() < deadline:
+            time.sleep(0.1)
+    except (OSError, ValueError, KeyError):
+        return  # no server: nothing is loaded
+
+
+class OllamaRuntime:
+    """Finds, starts and stops the server. Only a server that this class started is stopped."""
+
+    def __init__(self, paths: Paths):
+        self.paths = paths
+        self._pid_file = paths.state / "ollama.pid"
+
+    @property
+    def managed_program(self) -> Path:
+        name = Path("ollama.exe") if os.name == "nt" else Path("bin/ollama")
+        return self.paths.ollama / VERSION / name
+
+    def program(self) -> str | None:
+        if self.managed_program.is_file():
+            return str(self.managed_program)
+        return shutil.which("ollama")
+
+    def installed(self) -> bool:
+        return self.program() is not None or self.find() is not None
+
+    def find(self) -> str | None:
+        return next((h for h in (DEFAULT_HOST, PRIVATE_HOST) if responds(h)), None)
+
+    def ensure_running(self) -> str:
+        host = self.find()
+        if host:
+            return host
+        program = self.program()
+        if not program:
+            raise JobError("The program that runs the answer model is missing. Open Audio Q&A setup to download it.")
+        env = {**os.environ, "OLLAMA_HOST": f"127.0.0.1:{PRIVATE_PORT}", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1"}
+        if program == str(self.managed_program):
+            env["OLLAMA_MODELS"] = str(self.paths.ollama / "models")
+        flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
+        with open(self.paths.logs / "ollama.log", "ab") as log:
+            process = subprocess.Popen([program, "serve"], env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, **flags)
+        self._pid_file.write_text(str(process.pid))
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            if responds(PRIVATE_HOST):
+                return PRIVATE_HOST
+            if process.poll() is not None:
+                break
+            time.sleep(0.2)
+        self.stop()
+        raise JobError(f"The answer model could not start. Details are in {self.paths.logs / 'ollama.log'}")
+
+    def stop(self) -> None:
+        try:
+            process = psutil.Process(int(self._pid_file.read_text()))
+            if "ollama" in process.name().lower():
+                stop_process_tree(process)
+        except (OSError, ValueError, psutil.Error):
+            pass
+        self._pid_file.unlink(missing_ok=True)
+
+
+def stop_process_tree(process: psutil.Process, grace_s: float = 5) -> None:
+    """Stop a process and everything it started."""
+    try:
+        family = [*process.children(recursive=True), process]
+    except psutil.NoSuchProcess:
+        return
+    for p in family:
+        try:
+            p.terminate()
+        except psutil.NoSuchProcess:
+            pass
+    _, alive = psutil.wait_procs(family, timeout=grace_s)
+    for p in alive:
+        try:
+            p.kill()
+        except psutil.NoSuchProcess:
+            pass
+    psutil.wait_procs(alive, timeout=grace_s)

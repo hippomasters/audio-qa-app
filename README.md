@@ -28,21 +28,32 @@ Speech scores on four AMI meetings; search on 60 AMI meetings and 1,037 held-out
 
 Full evaluation: [eval/results/FINAL.md](eval/results/FINAL.md).
 
-## Run it
+## Install
 
-Requirements: Python 3.12+, [Ollama](https://ollama.com) with `qwen3.5:9b`, and a GPU with 8 GB of memory. Model names are in `audioqa/config.py`.
+You need Windows or Linux, an NVIDIA graphics card with 8 GB of memory, and 30 GB of free disk space. The installer checks this first. If the computer is not suitable, it installs nothing.
 
-```python
-from audioqa.pipeline import Pipeline
-# Build the store, embedder, reranker and answer model as in eval/, then:
-answer = pipeline.ask("Who proposed the final design?", recording_ids=["IS1009a"])
-```
-
-Tests (CPU only, no models):
+**Linux**
 
 ```bash
-python -m pytest -q tests
+curl -LsSf https://github.com/hippomasters/audio-qa-app/releases/latest/download/install.sh | sh
 ```
+
+**Windows** (PowerShell)
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://github.com/hippomasters/audio-qa-app/releases/latest/download/install.ps1 | iex"
+```
+
+The application opens in your browser and downloads its models one time (up to 15.5 GB). After that, open **Audio Q&A** from the applications menu. You do not need a terminal again.
+
+- **Update:** run the same command again.
+- **Remove:** run `audio-qa uninstall`. Add `--delete-library` to also delete your recordings.
+
+Macs and AMD graphics cards are not supported yet.
+
+## Develop
+
+The parts of the application, the tests and the release steps are in [docs/APP.md](docs/APP.md).
 
 <details>
 <summary>Repository structure</summary>
@@ -50,6 +61,7 @@ python -m pytest -q tests
 | Path | Contents |
 |---|---|
 | `audioqa/` | Pipeline: ingest, speech, retrieval, answer, citation check |
+| `audioqa/app/` | Application: server, model worker, storage, web page |
 | `tests/` | Test suite, runs in CI |
 | `eval/` | Evaluation scripts, question sets and results |
 | `bench/` | Speech model benchmarks |
@@ -57,3 +69,7 @@ python -m pytest -q tests
 | `legacy/v1/` | First prototype (Whisper, pyannote, ChromaDB) |
 
 </details>
+
+## Licence
+
+The code has the [MIT licence](LICENSE). The models have their own licences: Cohere Transcribe 2.0, Qwen3-Reranker (Apache 2.0), Nemotron-3-Diarization (OpenMDW 1.1) and harrier-oss-v1 (MIT).

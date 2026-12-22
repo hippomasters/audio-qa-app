@@ -1,0 +1,102 @@
+"""Worker process with fake models: real ingest, search index, question chain and citation check; no graphics card."""
+
+import json
+import os
+import time
+from pathlib import Path
+
+from audioqa.app import worker
+from audioqa.app.gpu_check import GpuStatus
+from audioqa.app.index import LibraryIndex
+from audioqa.app.models import loudness_peaks
+from audioqa.app.paths import Paths
+from audioqa.config import Settings
+from audioqa.ingest import ingest, read_wav
+from audioqa.pipeline import Pipeline
+from audioqa.retrieval import CHUNKERS, with_header
+from audioqa.retrieval.embed import FakeEmbedder
+from audioqa.transcript import Segment, Transcript
+
+GPU = GpuStatus(True, "Test card", 8188, None)
+SCRIPT = [
+    ("SPEAKER_00", "Okay, so just to go over what we agreed in the last meeting."),
+    ("SPEAKER_01", "The prototype gave us more insight into the ergonomics of the design."),
+    ("SPEAKER_00", "Slight problem, we were four euros over budget for what we were hoping to do."),
+    ("SPEAKER_00", "Changing it to plastic and a solid unit with a single curved design brings us back under the costs."),
+    ("SPEAKER_01", "It will not be as comfortable in the hand."),
+    ("SPEAKER_00", "It is very much about making concessions, unfortunately."),
+]
+
+
+class FakeHost:
+    def __init__(self, paths: Paths):
+        self.settings = Settings(cache_dir=paths.media)
+        self.index = LibraryIndex(paths.index)
+
+    def prepare_answers(self, host):
+        time.sleep(float(os.environ.get("FAKE_PREPARE_S", 0)))
+
+    def transcribe(self, path, name, host, progress, on_audio):
+        progress("ingest", 0.0)
+        recording = ingest(path, self.settings, name)
+        if not on_audio(recording.id, recording.duration_s):
+            return None
+        if "slow" in name:
+            progress("asr", 0.25)
+            time.sleep(60)
+        if "crash" in name:
+            os._exit(3)
+        for stage in ("load", "asr", "diarize", "align", "index"):
+            progress(stage, 0.0)
+            time.sleep(0.05)
+            progress(stage, 1.0)
+        step = recording.duration_s / len(SCRIPT)
+        segments = [Segment(f"{recording.id}-{i:05d}", s, i * step, (i + 0.9) * step, t) for i, (s, t) in enumerate(SCRIPT)]
+        transcript = Transcript(recording.id, recording.name, recording.duration_s, segments)
+        chunks = CHUNKERS["turn500_o2"](segments, recording.id)
+        texts = [with_header(c, recording.name) for c in chunks]
+        self.index.replace_recording(recording.id, recording.name, recording.duration_s, chunks,
+                                     FakeEmbedder(self.index.dim).encode_documents(texts), texts)
+        return transcript, loudness_peaks(read_wav(recording.wav_path)[0])
+
+    def ask(self, question, recording_ids, names, host, stage):
+        from fake_chat import fake_chat
+
+        for name in ("load", "search", "write"):
+            stage(name)
+        if "slow" in question:
+            time.sleep(60)
+        reply = {"answer": "They changed it to plastic and a solid unit with a single curved design.", "citations": [1], "answerable": True}
+        if "TV company" in question:
+            reply = {"answer": "", "citations": [], "answerable": False}
+        text = "no json" if "unusable" in question else json.dumps(reply)
+        return Pipeline(self.index, FakeEmbedder(self.index.dim), fake_chat(text)[0], names=names).ask(question, recording_ids)
+
+
+def models_main(pipe, root, gpu_uuid):
+    host = FakeHost(Paths(Path(root)))
+    worker.serve(pipe, lambda job: worker.run_model_job(host, job, pipe))
+
+
+def download_main(pipe, root, gpu_uuid):
+    def run(job):
+        if job["item"] == "ranking":
+            raise worker.JobError("The download stopped.")
+        for part in range(1, 6):
+            pipe.send({"type": "progress", "done": part * job["size"] // 5, "total": job["size"]})
+            time.sleep(0.05)
+        (Path(root) / "state" / f"{job['item']}.fake").touch()
+        return {}
+
+    worker.serve(pipe, run)
+
+
+class FakeRuntime:
+    def find(self):
+        return "http://127.0.0.1:1"
+
+    def ensure_running(self):
+        return "http://127.0.0.1:1"
+
+    def stop(self):
+        pass

@@ -1,0 +1,32 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    uses: ./.github/workflows/app.yml
+
+  pipeline:
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    needs: [app, pipeline]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: dist
+      - name: The tag must match the version of the application
+        run: test -f "dist/audio_qa-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Audio Q&A ${GITHUB_REF_NAME#v}" dist/*
+        env:
+          GH_TOKEN: ${{ github.token }}

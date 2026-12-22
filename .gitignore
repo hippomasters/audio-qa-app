@@ -35,3 +35,10 @@ eval/langchain_ab/gen/kernel/
 eval/langchain_ab/out/
 eval/langchain_ab/laptop/
 eval/langchain_ab/cloud/
+
+# Application: build output and web packages
+dist/
+node_modules/
+audioqa/app/static/
+audioqa/app/web/test-results/
+audioqa/app/web/playwright-report/
