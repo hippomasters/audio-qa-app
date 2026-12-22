@@ -1,0 +1,984 @@
+# Code map
+
+Read this guide up to the line `<!-- files -->` before you open code. The part after it lists every function: search it, do not read it all. Then open only the function you need, at the line given there.
+
+- **You know what you want to change:** use "Where to look" or "From the screen to the code".
+- **You know a name:** `python scripts/code_map.py --find NAME` prints only the matching lines of this map.
+- **After you change code:** run `python scripts/code_map.py`. It corrects line numbers, adds new functions as `TODO: describe`, drops deleted ones, and lists functions whose code changed so that you can correct their description. `--check` only reports.
+- Tests and evaluation scripts: [docs/MAP_TESTS_EVAL.md](docs/MAP_TESTS_EVAL.md). Old code that nothing uses: `legacy/v1/`, `drafts/`.
+
+References have the form `file:function`. The script checks that each one exists.
+
+## The parts and how they connect
+
+```text
+Browser page (audioqa/app/web, React)
+   |  HTTP /api/...  and one event stream /api/events
+   v
+Server process  = server.py (routes) + engine.py (one thread that runs one job at a time)
+   |  pipe, one job at a time                         |  app.sqlite (database.py)
+   v                                                  |  index.sqlite (delete only)
+Model process   = worker.py + models.py --------------+  index.sqlite (write, search)
+   |  calls the pipeline in audioqa/*.py              |  media/wav/<id>.wav (ingest.py)
+   |  HTTP
+   v
+Ollama (answer model): port 11434 if one already runs, else the app starts its own on 47822
+Download process = worker.py + downloads.py, only during setup
+```
+
+- All model code is in the model process, so a cancel is a stopped process (`process.py:WorkerProcess.stop`).
+- The server process never loads a model.
+- `audioqa/app/` is the application. The other files in `audioqa/` are the pipeline and do not import the application.
+- `audioqa/app/static/` is the built page. Do not edit it; change `audioqa/app/web/src/` and build.
+
+## Where to look
+
+| To change | Start at |
+|---|---|
+| A web address or its checks | `server.py:create_app` |
+| Order of jobs, cancel, retry, what happens after a failure | `engine.py:Engine._loop`, `engine.py:Engine._next`, `engine.py:Engine._fail` |
+| Steps of a new recording | `engine.py:Engine._run_import`, then `models.py:ModelHost.transcribe` |
+| Steps of a question | `engine.py:Engine._run_question`, then `pipeline.py:Pipeline.ask` |
+| The prompt and its rules | `SYSTEM_PROMPT` in `audioqa/answer.py`, filled by `lc.py:prompt_vars` |
+| Size of the passages | `CHUNKERS` in `chunking.py`, chosen in `models.py:ModelHost._add_to_index` |
+| Search and ranking | `search.py:hybrid`, `models.py:StreamedReranker.score`, joined in `lc.py:retriever` |
+| When the app refuses to answer | `verify.py:verify`, then `engine.py:outcome_of` for the text that the user sees |
+| The quoted line and the time where playback starts | `locate.py:supporting_lines` |
+| Who said a word | `align.py:assign_speakers` |
+| Accepted files, limits, decoding, file names | `ingest.py:ingest`, `config.py:Settings`, `ingest.py:safe_filename` |
+| What is stored | `MIGRATIONS` in `audioqa/app/database.py` (only add a new entry), `store.py:Store._init` |
+| Time left | `estimate.py:Estimator` |
+| Models to download | `downloads.py:items`, `downloads.py:repositories`, `ANSWER_MODEL` in `audioqa/app/ollama.py` |
+| GPU memory use | `models.py:ModelHost.transcribe`, `models.py:ModelHost.prepare_answers`, `ollama.py:unload_models` |
+| Error texts | `JobError` texts where they are raised; `UNEXPECTED` in `worker.py`; `CRASHED` and `KILLED` in `process.py`; refusals at the top of `engine.py` |
+| Start, stop, port, second copy | `service.py:serve`, `service.py:start_in_background`, `service.py:stop` |
+| Install and update | `install.sh:main`, `install.ps1:Test-Computer` |
+| Colours, spacing, dark mode | `audioqa/app/web/src/styles.css` |
+
+## From the screen to the code
+
+| On the screen | Component | Call | Server | What it runs |
+|---|---|---|---|---|
+| Page opens | `App.tsx:App`, `live.ts:useLive` | `GET /api/state`, `/api/library`, `/api/events` | `server.py:create_app.events` | First listener also loads the question models: `engine.py:Engine.prepare` |
+| Download, Continue | `Screens.tsx:SetupScreen` | `api.ts:api.startSetup` | `server.py:create_app.start_setup` | `engine.py:Engine._run_setup` → `worker.py:download_main` |
+| Pause (setup) | `Screens.tsx:SetupScreen` | `api.ts:api.cancelSetup` | `server.py:create_app.cancel_setup` | `engine.py:Engine.cancel` |
+| Add recording, or drop files | `Imports.tsx:AddButton`, `App.tsx:DropArea`, `uploads.ts:useUploads` | `api.ts:upload` | `server.py:create_app.add_import` | `engine.py:Engine.add_import` → `engine.py:Engine._run_import` |
+| Progress and time left | `Imports.tsx:useImportStatus` | event `progress` | — | `engine.py:Engine._report`, `estimate.py:Estimator.remaining_s` |
+| Try again (recording) | `Imports.tsx:ImportRow` | `api.ts:api.retryImport` | `server.py:create_app.retry_import` | `engine.py:Engine.retry_import` |
+| Cancel or remove (recording) | `Imports.tsx:ImportRow` | `api.ts:api.removeImport` | `server.py:create_app.remove_import` | `engine.py:Engine.remove_import` |
+| Choose a recording | `Header.tsx:Header` | none, address `#/recording/<id>` | — | `selection.ts:useSelection` |
+| Recordings to search | `AskBox.tsx:AskBox.toggle` | none, sent with the question | — | becomes `question_scope` |
+| Ask | `AskBox.tsx:AskBox.submit`, `Conversation.tsx:Conversation.ask` | `api.ts:api.ask` | `server.py:create_app.ask` | `engine.py:Engine.add_question` → `engine.py:Engine._run_question` |
+| Answer, refusal, error | `QuestionItem.tsx:QuestionItem` | `api.ts:api.questions` | `server.py:create_app.questions` | `database.py:Database.questions` |
+| Try again (question) | `Conversation.tsx:Conversation` (`onRetry`) | `api.ts:api.removeQuestion`, then `api.ts:api.ask` | two routes | a new question replaces the old one |
+| Cancel or delete a question | `QuestionItem.tsx:QuestionItem` | `api.ts:api.removeQuestion` | `server.py:create_app.remove_question` | `engine.py:Engine.remove_question` |
+| Quote and Play | `Evidence.tsx:Evidence` | `api.ts:api.recording`, audio address | `server.py:create_app.audio` | `player.ts:Player.playFrom`; the time comes from `locate.py:supporting_lines` |
+| Show in transcript, Transcript | `TranscriptPanel.tsx:TranscriptPanel` | `api.ts:api.recording` | `server.py:create_app.recording` | `database.py:Database.transcript` |
+| Waveform, speed, back 10 s | `Waveform.tsx:Waveform`, `TranscriptPanel.tsx:PlayerBar` | none | — | `player.ts:Player.seek`; bars from `models.py:loudness_peaks` |
+| Rename a speaker | `Speakers.tsx:NameInput` | `api.ts:api.renameSpeaker` | `server.py:create_app.rename_speaker` | `database.py:Database.set_speaker_name` |
+| Delete this recording | `Header.tsx:Header.remove` | `api.ts:api.deleteRecording` | `server.py:create_app.delete_recording` | `engine.py:Engine.delete_recording` |
+| Quit Audio Q&A | `Header.tsx:Header` | `api.ts:api.quit` | `server.py:create_app.quit_application` | `service.py:serve` ends, `engine.py:Engine.stop` |
+| "Cannot run on this computer" | `Screens.tsx:UnsupportedScreen` | `gpu` in `/api/state` | `server.py:create_app.state` | `gpu_check.py:check` |
+| "Does not respond", "is closed" | `Screens.tsx:StoppedScreen` | lost stream, or event `closed` | — | `events.py:EventBus.close` |
+
+## Events from the server to the page
+
+Sent with `events.py:EventBus.publish`, received in `live.ts:useLive`; `live.ts:refresh` decides which data loads again.
+
+| Event | Sent by | The page |
+|---|---|---|
+| `hello` | `server.py:create_app.events` at each connection | loads everything again |
+| `library` | engine, when recordings or imports change | loads the library and all question lists |
+| `added` | `engine.py:Engine._run_import` at the end | selects the recording, or says that it is already there |
+| `questions` | engine, when a question changes | loads the questions of that recording |
+| `recording` | `server.py:create_app.rename_speaker` | loads that transcript and its names |
+| `progress` | `engine.py:Engine._report` | status text and bar |
+| `setup` | `engine.py:Engine._set_setup` | download screen |
+| `closed` | `events.py:EventBus.close` | "Audio Q&A is closed" |
+
+## The two long flows
+
+**A new recording.** `server.py:create_app.add_import` saves the upload → `database.py:Database.add_import` (`queued`) → engine thread takes it → `ingest.py:ingest` (WAV, id = hash of the content) → the model process asks "continue?"; the engine says no if the library has that id → `asr.py:CohereASR.transcribe` → `diarize.py:NemotronDiarizer.diarize` → `align.py:align` → `chunking.py:turn_window_chunks` → `embed.py:HFEmbedder.encode_documents` → `index.py:LibraryIndex.replace_recording` → back in the engine: `database.py:Database.add_recording` stores the transcript and deletes the import in one step → upload deleted → event `added`.
+
+**A question.** `server.py:create_app.ask` → `database.py:Database.add_question` → engine thread (before waiting recordings) → `ollama.py:OllamaRuntime.ensure_running` → `models.py:ModelHost.prepare_answers` → `pipeline.py:Pipeline.ask`: `search.py:hybrid` (20 passages) → `models.py:StreamedReranker.score` (best 5) → `lc.py:generate_structured` → `verify.py:verify` → back in the engine: `engine.py:outcome_of`, `engine.py:Engine._citation` → `database.py:Database.answer_question` → event `questions`.
+
+## Stored data
+
+Folder: `paths.py:Paths` (Linux `~/.local/share/audio-qa`, or `AUDIOQA_HOME`).
+
+| File | Contents | Written by |
+|---|---|---|
+| `app.sqlite` | recordings with transcript and loudness, speaker names, imports, questions, scope, citations, stage costs | `database.py:Database`, only in the server process |
+| `index.sqlite` | passages, keyword index, vectors, indexed texts | `index.py:LibraryIndex`: model process writes and searches, engine deletes |
+| `media/wav/<id>.wav` | 16 kHz mono audio, used for models and playback | `ingest.py:decode_to_wav` |
+| `uploads/` | files that wait or failed | `server.py:create_app.add_import` |
+| `state/` | `server.lock`, `server.json` (address), `ollama.pid`, `*.incomplete` (unfinished downloads) | `service.py:serve`, `ollama.py:OllamaRuntime`, `downloads.py:fetch_repository` |
+| `ollama/` | own copy of Ollama and its models | `downloads.py:fetch_runtime` |
+| `logs/` | `server`, `models`, `downloads`, `ollama`, `start` | `logs.py:configure` |
+
+## Change these together
+
+Each row is one fact that stands in more than one file. Nothing warns you when only one place changes.
+
+| Fact | Places |
+|---|---|
+| Accepted file types | `ALLOWED_EXTENSIONS` in `audioqa/ingest.py`; `TYPES` in `Imports.tsx` |
+| Stages of a recording | `STAGES`, `PER_AUDIO_SECOND`, `INITIAL_COSTS` in `estimate.py`; `progress(...)` calls in `models.py`; `STAGES` in `Imports.tsx` |
+| Stages of a question (`load`, `search`, `write`) | `models.py:ModelHost.ask`, `models.py:ModelHost.prepare_answers`; `STAGES` in `QuestionItem.tsx` |
+| Refusal reasons | `verify.py:verify`, `no_evidence` in `pipeline.py:Pipeline.ask`; `engine.py:outcome_of` |
+| Outcomes | `engine.py:outcome_of`; `Question` in `api.ts`; `QuestionItem.tsx:QuestionItem` |
+| Shape of API data | `database.py`, `server.py`; types in `api.ts` |
+| Event names | senders in `engine.py` and `server.py`; `ServerEvent` in `api.ts`; `live.ts:refresh` |
+| Embedding model | `EMBEDDER` in `audioqa/app/index.py`; `models.py:QuestionEmbedder`; a change makes every stored index invalid |
+| Model files to download | `MODEL_FILES` in `downloads.py`; `asr.py:resolve_model_path` |
+| Context size | `CONTEXT_TOKENS` in `audioqa/app/ollama.py`; default of `lc.py:make_chat` |
+| Smallest graphics card | `MIN_MEMORY_MIB` in `gpu_check.py`; `MIN_GPU_MIB` in `install.sh`; `$minGpuMiB` in `install.ps1` |
+| Port 47821 | `PORT` in `service.py`; `SERVER` in `web/vite.config.ts` |
+| Longest question (1000), longest name (60) | `server.py:NewQuestion`, `server.py:SpeakerName`; `MAX_LENGTH` in `AskBox.tsx` and `Speakers.tsx` |
+| Model process interface | `worker.py:run_model_job`, `models.py:ModelHost`; the fake in `tests/app/fake_models.py` |
+
+<!-- files -->
+## App: start, stop and files
+
+### `audioqa/app/__init__.py`
+
+Holds `__version__`, the version of the application and of the release.
+
+### `audioqa/app/__main__.py`
+
+Makes `python -m audioqa.app` work.
+
+### `audioqa/app/cli.py`
+
+The command `audio-qa`. A `StartError` is printed and ends with exit code 1.
+
+- L14 `_open` — Start the server if needed and open the browser. This is the menu entry and the default command.
+- L21 `_serve` — Run the server in this process.
+- L27 `_stop` — Stop the running server.
+- L32 `_status` — Print version, address, graphics card and folder. Exit code 1 without a supported card.
+- L42 `_shortcut` — Add the menu entry.
+- L47 `_uninstall` — Stop, remove the menu entry, and with `--delete-library` delete the whole data folder.
+- L63 `main` — Read the arguments and run one of the functions above.
+
+### `audioqa/app/service.py`
+
+One running copy: lock, port, address file, start in the background, stop.
+
+- L28 `StartError` — Error text for the terminal.
+- L32 `_address_file` — Path of `state/server.json`.
+- L36 `running_url` — Address of the running copy after a health check of its instance id, or None.
+- L46 `_listen` — Open port 47821, or any free port if it is taken.
+- L62 `serve` — Take the lock, build engine and app, write the address file, run uvicorn until quit.
+- L102 `start_in_background` — Start `serve` as a separate process and wait up to 60 s for its address.
+- L129 `stop` — Call `/api/quit` and wait until the processes end.
+- L142 `_server_processes` — The server process, and on Windows also its launcher.
+- L156 `ignore_hangup` — Keep the server alive when the terminal closes.
+
+### `audioqa/app/shortcut.py`
+
+Entry in the Linux applications menu or the Windows Start menu.
+
+- L27 `program` — Path of `audio-qa-app`, the start program without a console window.
+- L33 `_linux_entry` — Path of the `.desktop` file.
+- L38 `_windows_link` — Path of the `.lnk` file.
+- L42 `_copy_icon` — Copy an icon from the package to the data folder.
+- L49 `_quoted` — Quote a path for PowerShell.
+- L53 `install` — Write the menu entry.
+- L69 `remove` — Delete the menu entry.
+
+### `audioqa/app/paths.py`
+
+Every file and folder of the application.
+
+- L13 `Paths` — Folder layout below one root.
+- L17 `Paths.default` — Root from `AUDIOQA_HOME` or the user data folder of the system.
+- L23 `Paths.database` — `app.sqlite`.
+- L27 `Paths.index` — `index.sqlite`.
+- L31 `Paths.media` — Cache folder that the pipeline gets; WAV files are in `wav/` below it.
+- L36 `Paths.uploads` — Uploaded files that wait or failed.
+- L40 `Paths.ollama` — Own copy of Ollama and its models.
+- L44 `Paths.logs` — Log files.
+- L48 `Paths.state` — Lock, address, process id, download markers.
+- L52 `Paths.audio` — WAV file of one recording.
+- L55 `Paths.create` — Create the folders; only the user can read them on Linux.
+
+### `audioqa/app/logs.py`
+
+Log set-up for each process.
+
+- L10 `configure` — Write to one file, 2 MB, two old copies.
+
+### `audioqa/app/errors.py`
+
+`JobError` and the text for a full graphics card (`GPU_FULL`).
+
+- L4 `JobError` — A failed job with a text for the user. Any other exception becomes the general text `UNEXPECTED`.
+
+### `audioqa/app/gpu_check.py`
+
+Is there an NVIDIA card with about 8 GB?
+
+- L14 `Gpu` — One card as `nvidia-smi` reports it.
+- L22 `GpuStatus` — Supported or not, with the text for the user.
+- L28 `GpuStatus.to_dict` — For `/api/state`.
+- L32 `list_gpus` — Ask `nvidia-smi`; an empty list on any failure.
+- L50 `best_gpu` — The card with the most memory.
+- L54 `check` — Status of the best card.
+
+## App: server and jobs
+
+### `audioqa/app/server.py`
+
+HTTP routes. They check input and call the engine or the database; no job logic is here.
+
+- L39 `cache_rule` — Cache header: built files for ever, API never.
+- L47 `LocalOnly` — Middleware that refuses other hosts and other web sites, and adds the security headers.
+- L50 `LocalOnly.__init__` — Allowed host names with the port.
+- L54 `LocalOnly.__call__` — Check Host, Origin and Sec-Fetch headers of each request.
+- L75 `SpeakerName` — Body of a rename: up to 60 characters.
+- L79 `NewQuestion` — Body of a question: 1 to 1000 characters and the recordings to search.
+- L84 `create_app` — Build the FastAPI app: starts and stops the engine, defines all routes, serves the built page.
+- L104 `create_app.health` **GET /api/health** — Version and instance id; used to find the running copy.
+- L108 `create_app.state` **GET /api/state** — Graphics card, setup and last progress event.
+- L112 `create_app.events` **GET /api/events** — Event stream. The first listener starts the early load of the question models.
+- L120 `create_app.start_setup` **POST /api/setup** — Start or continue the downloads.
+- L124 `create_app.cancel_setup` **DELETE /api/setup** — Pause the downloads.
+- L128 `create_app.quit_application` **POST /api/quit** — End the event streams and stop the server.
+- L134 `create_app.library` **GET /api/library** — All recordings and imports.
+- L138 `create_app.add_import` **POST /api/imports** — Check type and size, stream the file to `uploads/`, add the job. Errors: 413, 415, 422, 507.
+- L171 `create_app.retry_import` **POST /api/imports/{import_id}/retry** — Queue a failed recording again.
+- L175 `create_app.remove_import` **DELETE /api/imports/{import_id}** — Cancel or remove a recording that is not finished.
+- L179 `create_app.recording` **GET /api/recordings/{recording_id}** — Transcript lines, speakers with names, loudness.
+- L187 `create_app.rename_speaker` **PUT /api/recordings/{recording_id}/speakers/{speaker}** — Save a name; an empty name restores the default.
+- L195 `create_app.delete_recording` **DELETE /api/recordings/{recording_id}** — Delete a recording and what belongs to it.
+- L200 `create_app.audio` **GET /api/recordings/{recording_id}/audio** — The WAV file; supports ranges for seeking.
+- L209 `create_app.questions` **GET /api/recordings/{recording_id}/questions** — Questions and answers of one recording.
+- L214 `create_app.ask` **POST /api/recordings/{recording_id}/questions** — Add a question; no scope means only this recording.
+- L222 `create_app.remove_question` **DELETE /api/questions/{question_id}** — Cancel or delete a question.
+
+### `audioqa/app/engine.py`
+
+The heart of the application: one thread, one job at a time, setup → questions → recordings → early load. Refusal texts are at the top.
+
+- L36 `outcome_of` — Refusal reason of `verify.py` → `answered`, `not_found`, `unusable` or `unsupported`.
+- L47 `Engine` — Owns the job thread, the two worker processes, setup state and progress.
+- L48 `Engine.__init__` — Connects the parts. Tests pass fakes for the workers, the runtime, the card and the setup check.
+- L71 `Engine.start` — Queue interrupted jobs again, delete stray uploads, start the thread.
+- L76 `Engine._remove_stray_uploads` — Delete uploads without an import.
+- L83 `Engine.stop` — End the thread, both workers and an Ollama that the app started.
+- L92 `Engine.wake` — Tell the thread to look for work.
+- L96 `Engine.prepare` — Ask for an early load of the question models.
+- L102 `Engine.cancel` — Stop a job if it runs now, and wait until it has ended. The caller changes the database.
+- L112 `Engine.snapshot` — Setup and last progress for `/api/state`.
+- L116 `Engine.ready` — Card supported and setup finished; without it only setup runs.
+- L119 `Engine.start_setup` — Request the downloads.
+- L126 `Engine.cancel_setup` — Pause the downloads.
+- L130 `Engine._loop` — The thread: check setup, then take and run jobs; stop the model process after 30 idle minutes.
+- L157 `Engine._next` — Choose the next job. This is where the order is decided.
+- L173 `Engine._is_cancelled` — Function that tells a worker call whether to stop.
+- L176 `Engine._fail` — Save the error of a job and tell the page. Does nothing for a cancelled job.
+- L188 `Engine._report` — Remember and send a progress event.
+- L193 `Engine._set_setup` — Change the setup state and send it.
+- L197 `Engine._check_setup` — Find what is missing; sets `needed` or `ready`.
+- L206 `Engine._run_setup` — Check disk space, download each missing item, check again.
+- L226 `Engine._item_progress` — Bytes done of one download.
+- L230 `Engine.add_import` — Save a new recording job; stops an early load, because the speech models need the card.
+- L240 `Engine._run_import` — Transcribe one file in the model process, answer its "continue?" question, save the result.
+- L277 `Engine._discard` — Remove audio and index entries of an import that did not finish.
+- L282 `Engine._remove_files` — Remove a recording from the index and delete its WAV.
+- L290 `Engine.remove_import` — Cancel, delete the entry and the upload.
+- L299 `Engine.retry_import` — `failed` → `queued`.
+- L306 `Engine.delete_recording` — Cancel a running question about it, then delete database rows, index entries and audio.
+- L317 `Engine._run_prepare` — Load the question models early; a failure is only logged.
+- L324 `Engine.add_question` — Save a question and wake the thread.
+- L330 `Engine.remove_question` — Cancel and delete a question.
+- L338 `Engine._run_question` — Start Ollama if needed, ask the model process, turn the result into an outcome, save it.
+- L367 `Engine._citation` — Add the quoted lines and the playback time to a citation.
+
+### `audioqa/app/process.py`
+
+Start, talk to and stop a worker process. Texts `CRASHED` and `KILLED`.
+
+- L20 `WorkerProcess` — One process that stays alive between jobs.
+- L21 `WorkerProcess.__init__` — Function to run, data folder, optional graphics card.
+- L27 `WorkerProcess.running` — Is the process alive?
+- L30 `WorkerProcess._start` — Start it with a new pipe (method `spawn`).
+- L37 `WorkerProcess.run` — Send one job and yield its messages until `done`. Ends early on cancel; raises `JobError` on failure or death.
+- L66 `WorkerProcess._reason_of_death` — Killed by the system (memory) or crashed.
+- L73 `WorkerProcess.reply` — Send an answer to a question of the worker.
+- L76 `WorkerProcess.stop` — Stop the process and everything it started.
+
+### `audioqa/app/worker.py`
+
+Code that runs inside the two worker processes. Privacy variables are set here.
+
+- L29 `_start` — Environment, log file, and a thread that ends the worker when the server ends.
+- L44 `models_main` — Entry of the model process: offline mode, card, CPU threads, ffmpeg, then wait for jobs.
+- L64 `run_model_job` — Job types `prepare`, `ask`, `transcribe` → the matching `ModelHost` method.
+- L89 `download_main` — Entry of the download process: `runtime`, `answers`, or a model repository.
+- L110 `serve` — Job loop. `JobError` and `IngestError` keep their text; other errors become `UNEXPECTED` and restart the process.
+
+### `audioqa/app/events.py`
+
+Messages from any thread to the browser connections.
+
+- L10 `EventBus` — One queue for each open page.
+- L11 `EventBus.__init__` — Empty list of listeners.
+- L16 `EventBus.listeners` — Number of open pages.
+- L20 `EventBus.publish` — Send an event to all pages; safe from any thread.
+- L29 `EventBus.close` — Tell all pages that the app closes.
+- L33 `EventBus.stream` — Events for one page until `closed`.
+
+### `audioqa/app/estimate.py`
+
+Time that remains for a recording, learned from earlier ones.
+
+- L14 `Estimator` — Expected time of each stage; costs are saved in `stage_costs`.
+- L15 `Estimator.__init__` — Start values, replaced by learned costs.
+- L24 `Estimator.update` — New stage or fraction.
+- L32 `Estimator._expected` — Seconds for one stage, for some stages multiplied by the length of the audio.
+- L35 `Estimator.remaining_s` — Seconds left; None before the length is known.
+- L47 `Estimator.overall_fraction` — Position of the progress bar, 0 to 1.
+- L56 `Estimator.learned_costs` — Costs after this recording, moved 40 % towards the measured time.
+
+## App: storage
+
+### `audioqa/app/database.py`
+
+`app.sqlite`. Every call opens its own connection, so any thread may use it. Tables are in `MIGRATIONS`.
+
+- L49 `Database` — All reads and writes of the application data.
+- L50 `Database.__init__` — Create or upgrade the tables; refuses a library of a newer version.
+- L61 `Database._connect` — Connection in one transaction, 30 s wait for a lock.
+- L72 `Database.add_recording` — Save transcript, loudness and stage costs, and delete the import, in one step.
+- L82 `Database.recordings` — List for the picker, newest first.
+- L87 `Database.recording` — One recording with loudness, without transcript.
+- L92 `Database.transcript` — The transcript of one recording.
+- L97 `Database.delete_recording` — Also deletes answers that cite it and open questions that include it.
+- L105 `Database.speaker_names` — Speaker id → name.
+- L110 `Database.set_speaker_name` — Save a name, or delete it when empty.
+- L119 `Database.add_import` — New job with status `queued`.
+- L123 `Database.imports` — Jobs for the page: `queued`, `running` or `failed`.
+- L128 `Database.import_paths` — Upload paths that are still needed.
+- L132 `Database.import_` — One job with its path.
+- L137 `Database.set_import` — Change status and error.
+- L141 `Database.delete_import` — Delete the job.
+- L145 `Database.next_import` — Oldest queued recording.
+- L151 `Database.add_question` — Save question and scope.
+- L160 `Database._question` — Add scope and citations to a row.
+- L170 `Database.questions` — All questions of one recording, oldest first.
+- L175 `Database.question` — One question.
+- L180 `Database.next_question` — Oldest queued question.
+- L185 `Database.set_question` — Change status and error.
+- L189 `Database.answer_question` — Save outcome, answer, times and citations; nothing if the question was deleted.
+- L198 `Database.delete_question` — Delete the question with scope and citations.
+- L203 `Database.requeue_interrupted` — `running` → `queued` at start.
+- L209 `Database.stage_costs` — Learned stage costs.
+
+### `audioqa/app/index.py`
+
+`index.sqlite`: the pipeline's `Store` with replace and delete. `EMBEDDER` is the embedding model.
+
+- L13 `LibraryIndex` — Keeps a copy of each indexed text, because the keyword index needs it to delete an entry.
+- L20 `LibraryIndex.__init__` — Open the file and add the extra table.
+- L27 `LibraryIndex._remove` — Delete one recording from all index tables.
+- L37 `LibraryIndex.remove_recording` — The same in its own transaction.
+- L41 `LibraryIndex.replace_recording` — Delete and write one recording in one transaction.
+
+## App: models and downloads
+
+### `audioqa/app/models.py`
+
+Everything that uses the graphics card, in the model process. Speech models and answer model take turns.
+
+- L38 `is_out_of_memory` — Is this error a full graphics card?
+- L42 `loudness_peaks` — 1000 loudness values for the waveform.
+- L51 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
+- L60 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
+- L72 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
+- L89 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
+- L92 `QuestionEmbedder.__init__` — Load in half precision.
+- L101 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
+- L106 `ModelHost` — Holds the models of this process between jobs.
+- L107 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
+- L116 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card, and it stays smaller.
+- L157 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
+- L173 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
+- L195 `ModelHost.ask` — Prepare, then run the pipeline for one question. Gets recording names, not speaker names.
+
+### `audioqa/app/ollama.py`
+
+The Ollama server and the answer model (`ANSWER_MODEL`, `CONTEXT_TOKENS`, `VERSION`).
+
+- L34 `Download` — Address, checksum and size of one Ollama package.
+- L49 `download_for_this_computer` — Package for this system, or None.
+- L53 `request` — One JSON call without a proxy.
+- L61 `responds` — Does an Ollama answer at this address?
+- L68 `has_model` — Is the answer model installed there?
+- L75 `load_model` — Load the answer model with the right context size.
+- L86 `unload_models` — Remove all models from the card before the speech models load.
+- L99 `OllamaRuntime` — Find, start and stop Ollama.
+- L102 `OllamaRuntime.__init__` — Folders and process id file.
+- L107 `OllamaRuntime.managed_program` — Path of the downloaded copy.
+- L111 `OllamaRuntime.program` — Downloaded copy, else `ollama` of the user.
+- L116 `OllamaRuntime.installed` — Is any Ollama available?
+- L119 `OllamaRuntime.find` — First server that responds: 11434, then 47822.
+- L122 `OllamaRuntime.ensure_running` — Address of a running server; starts one on 47822 if there is none.
+- L147 `OllamaRuntime.stop` — Stop only a server that the app started.
+- L157 `stop_process_tree` — End a process and its children, first politely, then by force.
+
+### `audioqa/app/downloads.py`
+
+What setup must download, and how.
+
+- L32 `Item` — One line of the download screen.
+- L38 `items` — The six downloads with their sizes.
+- L50 `repositories` — Item id → Hugging Face model.
+- L56 `_marker` — File that marks an unfinished model download.
+- L60 `_snapshot_complete` — Are `config.json` and all weight files there?
+- L69 `repository_ready` — Can this model load without a network?
+- L85 `missing` — Items that are not ready. Starts Ollama to look for the answer model.
+- L97 `check_space` — Enough disk for the downloads and 3 GB more?
+- L110 `fetch_repository` — Download one model; continues after an interruption.
+- L141 `_folder_size` — Bytes in a folder, for the progress.
+- L151 `fetch_runtime` — Download, check and unpack Ollama.
+- L167 `_download` — One file with resume and checksum.
+- L196 `_unpack` — `.zip` or `.tar.zst`.
+- L209 `fetch_answer_model` — Let Ollama pull the answer model and report the bytes.
+
+## App: evidence
+
+### `audioqa/app/locate.py`
+
+Which lines of a cited passage support the answer.
+
+- L21 `_words` — Words of three or more characters, without common words.
+- L25 `supporting_lines` — Up to three lines that share the rarest words with question and answer, plus up to two to finish the sentence.
+
+## Web page: state and data
+
+### `audioqa/app/web/src/main.tsx`
+
+Starts React. Data never goes stale by time; events make it load again.
+
+- L11 `client` — Store for server data (React Query).
+
+### `audioqa/app/web/src/App.tsx`
+
+Decides which screen shows, and joins header, conversation and transcript.
+
+- L14 `App` — Start, setup, unsupported, closed or main screen; holds the open transcript and the notice.
+- L91 `DropArea` — Drop files anywhere on the page.
+
+### `audioqa/app/web/src/api.ts`
+
+All calls to the server and the types of its data. The types must match `server.py` and `database.py`.
+
+- L1 `Recording` — Recording in the picker.
+- L8 `Import` — Recording that is not finished.
+- L15 `Library` — Recordings and imports.
+- L20 `Segment` — One transcript line.
+- L27 `Speaker` — Id and optional name.
+- L32 `RecordingDetail` — Recording with loudness, speakers and lines.
+- L38 `Citation` — Source of an answer: playback time, passage, quoted lines.
+- L46 `Question` — Question with status, outcome, answer and citations.
+- L58 `SetupItem` — One download.
+- L65 `Setup` — State of the setup.
+- L71 `Progress` — Progress of a recording or a question.
+- L75 `AppState` — Answer of `/api/state`.
+- L83 `ServerEvent` — All event types.
+- L90 `ApiError` — Error with a text for the user.
+- L92 `OFFLINE` — Text when the server does not answer.
+- L94 `call` — One request; turns failures into `ApiError`.
+- L106 `errorMessage` — Text from the server, or a general text.
+- L116 `json` — Options for a request with a JSON body.
+- L122 `api` — One function for each route.
+- L123 `api.state` **GET /api/state** — Setup, card and progress.
+- L124 `api.startSetup` **POST /api/setup** — Start the downloads.
+- L125 `api.cancelSetup` **DELETE /api/setup** — Pause the downloads.
+- L126 `api.quit` **POST /api/quit** — Stop the application.
+- L127 `api.library` **GET /api/library** — Recordings and imports.
+- L128 `api.recording` **GET /api/recordings/{id}** — Transcript, names and loudness.
+- L129 `api.deleteRecording` **DELETE /api/recordings/{id}** — Delete a recording.
+- L130 `api.renameSpeaker` **PUT /api/recordings/{id}/speakers/{speaker}** — Name a speaker.
+- L132 `api.retryImport` **POST /api/imports/{id}/retry** — Try a failed recording again.
+- L133 `api.removeImport` **DELETE /api/imports/{id}** — Cancel or remove a recording in progress.
+- L134 `api.questions` **GET /api/recordings/{id}/questions** — Questions of a recording.
+- L135 `api.ask` **POST /api/recordings/{id}/questions** — Ask a question.
+- L137 `api.removeQuestion` **DELETE /api/questions/{id}** — Cancel or delete a question.
+- L141 `upload` — Send one file with progress (XMLHttpRequest).
+
+### `audioqa/app/web/src/live.ts`
+
+The event stream.
+
+- L5 `LiveProgress` — Progress with the time when it arrived.
+- L6 `Connection` — `connecting`, `open`, `lost` or `closed`.
+- L7 `Added` — Event for a finished recording.
+- L9 `refresh` — Event → which data loads again.
+- L29 `useLive` — Open the stream; returns connection and last progress.
+
+### `audioqa/app/web/src/uploads.ts`
+
+Files on their way to the server.
+
+- L6 `useUploads` — Sends files one after the other and keeps their progress.
+
+### `audioqa/app/web/src/selection.ts`
+
+The chosen recording is in the address (`#/recording/<id>`).
+
+- L3 `read` — Id from the address.
+- L5 `subscribe` — Listen to address changes.
+- L11 `pinSelection` — Put the shown recording into the address without a history entry.
+- L18 `useSelection` — Current id and a function to change it.
+
+### `audioqa/app/web/src/player.ts`
+
+One audio element for the whole page.
+
+- L3 `PlayerState` — Recording, time, speed, playing, error.
+- L12 `Player` — Plays one recording at a time.
+- L17 `Player.constructor` — Connect the audio events to the state.
+- L24 `Player.set` — Change the state and tell the components.
+- L29 `Player.open` — Load another recording if needed.
+- L37 `Player.playFrom` — Play from a time; used by sources and transcript lines.
+- L44 `Player.seek` — Move without starting.
+- L50 `Player.toggle` — Play or pause.
+- L56 `Player.resume` — Start playing.
+- L61 `Player.pause` — Pause.
+- L65 `Player.close` — Forget a recording that is deleted.
+- L73 `Player.setRate` — Playback speed.
+- L79 `Player.subscribe` — For `usePlayer`.
+- L84 `Player.snapshot` — For `usePlayer`.
+- L87 `player` — The one player.
+- L89 `usePlayer` — Player state in a component.
+
+### `audioqa/app/web/src/format.ts`
+
+Pure functions for texts and lists. Tested in `format.test.ts`.
+
+- L3 `clock` — Seconds → `1:02:03`.
+- L11 `timeLeft` — Seconds → "3 min left".
+- L17 `bytes` — Bytes → GB or MB.
+- L21 `speakerName` — Given name, or "Speaker 1".
+- L27 `speakerColor` — Colour number 0 to 3.
+- L36 `Turn` — Paragraph of one speaker.
+- L45 `turns` — Lines → paragraphs; a new one after 45 s of one speaker.
+- L56 `indexAt` — Last item that starts at or before a time.
+- L68 `bars` — Fewer loudness values, keeping the loudest.
+- L77 `scopeLabel` — Text for the searched recordings.
+
+## Web page: components
+
+### `audioqa/app/web/src/components/Header.tsx`
+
+Top bar: picker, add, recordings in progress, transcript button, menu with delete and quit.
+
+- L26 `Header` — The bar and its two confirmations.
+- L33 `Header.remove` — Hide the recording at once, delete it, and load the list again after an error.
+- L129 `Status` — Short text about the recording in progress.
+- L133 `ImportStatusText` — The same for one import.
+
+### `audioqa/app/web/src/components/Imports.tsx`
+
+Adding recordings and their progress. `STAGES` has the texts, `TYPES` the file types.
+
+- L7 `Upload` — A file that is being copied.
+- L24 `AddButton` — Button with the hidden file input.
+- L48 `useCountdown` — Counts the time left down between two events.
+- L60 `useImportStatus` — Text and fraction for one import.
+- L69 `Bar` — Progress bar.
+- L84 `ImportRow` — One recording with try again and cancel.
+- L110 `ImportListProps` — Input of the list.
+- L117 `ImportList` — Imports, then uploads.
+- L136 `Welcome` — Screen of an empty library.
+
+### `audioqa/app/web/src/components/Conversation.tsx`
+
+Questions of one recording and the question box.
+
+- L21 `useStickToEnd` — Keeps the newest answer in view unless the user scrolls up.
+- L54 `Conversation` — List of questions; retry deletes the old question and asks again.
+- L61 `Conversation.ask` — Send a question for this recording.
+
+### `audioqa/app/web/src/components/AskBox.tsx`
+
+Question box with the choice of recordings.
+
+- L17 `AskBox` — Text, scope and send button; Enter sends.
+- L25 `AskBox.submit` — Send, and clear the text on success.
+- L40 `AskBox.toggle` — Add or remove a recording; at least one stays.
+
+### `audioqa/app/web/src/components/QuestionItem.tsx`
+
+One question with its state. `STAGES` has the texts.
+
+- L23 `QuestionItem` — Working, failed with retry, answered with sources, or refusal.
+
+### `audioqa/app/web/src/components/Evidence.tsx`
+
+One source of an answer.
+
+- L9 `Evidence` — Play button, quoted lines with speaker, waveform, link to the transcript.
+
+### `audioqa/app/web/src/components/TranscriptPanel.tsx`
+
+Transcript beside the conversation.
+
+- L11 `TranscriptView` — Which recording, and optionally the time, passage and quote to show.
+- L27 `TranscriptPanel` — Loads the recording; speakers, lines and player.
+- L49 `Lines` — Only visible paragraphs are in the page; marks the quote and the line that plays, and follows playback.
+- L127 `PlayerBar` — Play, back 10 s, waveform and speed.
+
+### `audioqa/app/web/src/components/Speakers.tsx`
+
+Speaker names above the transcript.
+
+- L8 `Speakers` — One button for each speaker.
+- L42 `NameInput` — Text field; Enter or leaving saves, Escape cancels.
+
+### `audioqa/app/web/src/components/Waveform.tsx`
+
+Loudness bars as a slider.
+
+- L14 `Waveform` — Draws 200 bars and the position.
+- L18 `Waveform.onClick` — Click → time.
+- L23 `Waveform.onKeyDown` — Arrow keys move 5 s.
+
+### `audioqa/app/web/src/components/Screens.tsx`
+
+Full-page screens.
+
+- L4 `UnsupportedScreen` — No suitable graphics card.
+- L13 `StoppedScreen` — Closed on purpose, or no answer from the server.
+- L26 `SetupScreen` — Downloads with progress, pause and errors.
+
+### `audioqa/app/web/src/components/Popover.tsx`
+
+Button with a panel.
+
+- L12 `Popover` — Closes with Escape, a click outside or a menu choice.
+- L17 `Popover.place` — Position above or below the button.
+
+### `audioqa/app/web/src/components/Confirm.tsx`
+
+Question before delete and quit.
+
+- L11 `Confirm` — Dialog with cancel and one action.
+
+### `audioqa/app/web/src/components/Notice.tsx`
+
+Short message at the bottom.
+
+- L6 `Notice` — Closes by itself after 8 s.
+
+## Pipeline: from file to transcript
+
+### `audioqa/__init__.py`
+
+Public names of the speech pipeline.
+
+### `audioqa/config.py`
+
+Settings with environment overrides (`AUDIOQA_...`): limits, model names, batch size, offline mode.
+
+- L12 `_env_int` — Whole number from the environment, or the default.
+- L19 `_env_float` — Number from the environment, or the default.
+- L27 `Settings` — Limits: 2 GB, 4 hours. Speech batch 8.
+- L53 `Settings.max_upload_bytes` — Upload limit in bytes.
+
+### `audioqa/ingest.py`
+
+Check a file and decode it with ffmpeg to 16 kHz mono WAV.
+
+- L31 `IngestError` — Problem with a file, with a text for the user.
+- L36 `Recording` — Id, name, WAV path, length, size.
+- L44 `safe_filename` — Base name with only ASCII letters, digits and `._ -`; everything else becomes `_`.
+- L61 `is_recording_id` — 16 hexadecimal characters?
+- L65 `check_extension` — Refuse other file types.
+- L72 `content_hash` — Recording id: start of the SHA-256 of the content. The same file always gets the same id.
+- L81 `find_ffmpeg` — `AUDIOQA_FFMPEG`, else ffmpeg on the PATH.
+- L88 `wav_duration` — Length from the WAV header.
+- L93 `decode_to_wav` — Run ffmpeg into a `.part` file, then rename. Fails on the exit code; messages of ffmpeg with exit code 0 are ignored.
+- L132 `ingest` — All checks, then the WAV from the cache or from ffmpeg.
+- L160 `read_wav` — WAV → samples from -1 to 1.
+
+### `audioqa/transcriber.py`
+
+The speech stages in order: ingest, asr, diarize, align.
+
+- L30 `Transcriber` — Speech model and speaker model behind one call.
+- L31 `Transcriber.__init__` — Default models, or the ones that are passed in.
+- L39 `Transcriber.load` — Load both models. The app does not use it, because both do not fit with the rest.
+- L54 `Transcriber.unload` — Free both models.
+- L58 `Transcriber.transcribe` — File → `Transcript`, with progress and times for each stage.
+
+### `audioqa/asr.py`
+
+Speech to text with Cohere Transcribe 2.0.
+
+- L22 `resolve_model_path` — Local folder of a Hugging Face model.
+- L31 `merge_unaligned` — Put words without a time between their neighbours.
+- L72 `CohereASR` — The speech model.
+- L75 `CohereASR.__init__` — Settings only; loads nothing.
+- L81 `CohereASR.load` — Load to the card.
+- L94 `CohereASR.unload` — Free the card.
+- L99 `CohereASR.transcribe` — Samples → words with times, in batches of 35 s parts. English only.
+
+### `audioqa/diarize.py`
+
+Who speaks when, with NVIDIA Nemotron-3-Diarization.
+
+- L19 `build_diarizer` — Model that the setting names.
+- L31 `NemotronDiarizer` — The speaker model.
+- L34 `NemotronDiarizer.__init__` — Settings only; loads nothing.
+- L40 `NemotronDiarizer.load` — Load to the card.
+- L51 `NemotronDiarizer.unload` — Free the card.
+- L56 `NemotronDiarizer.logits` — Speaker scores for each 10 ms; the whole recording in one call.
+- L66 `NemotronDiarizer.turns_from_logits` — Scores above the threshold → speaker turns, which may overlap.
+- L74 `NemotronDiarizer.diarize` — Samples → turns.
+
+### `audioqa/align.py`
+
+Join words and speaker turns.
+
+- L18 `Turn` — Speaker, start, end.
+- L24 `assign_speakers` — Speaker with the longest overlap, else the nearest turn within 1 s, else the speaker before.
+- L70 `relabel_speakers` — `SPEAKER_00`, `SPEAKER_01`, … in order of first word.
+- L81 `align` — Words and turns → transcript lines.
+
+### `audioqa/transcript.py`
+
+Data classes of the transcript and its text formats.
+
+- L13 `Word` — Text, times, speaker.
+- L21 `Segment` — One line: speaker, times, text, words.
+- L31 `Transcript` — Recording with all lines; this is what the database stores.
+- L42 `Transcript.words` — All words.
+- L46 `Transcript.speakers` — Speakers in order of appearance.
+- L53 `Transcript.to_dict` — For JSON and the worker pipe.
+- L56 `Transcript.to_json` — JSON text.
+- L60 `Transcript.from_dict` — Back from a dictionary.
+- L75 `Transcript.from_json` — Back from JSON.
+- L78 `Transcript.to_txt` — Plain text; not used by the app yet.
+- L81 `Transcript.to_srt` — Subtitles; not used by the app yet.
+- L85 `join_words` — Words → text.
+- L90 `build_segments` — New line at a speaker change, a pause over 1.2 s, a sentence end after 12 words, or 60 words.
+- L133 `_ts` — Time for SRT and TXT.
+- L141 `_name` — Speaker name or id.
+- L145 `to_srt` — Subtitles with optional names.
+- L153 `to_txt` — Plain text with optional names.
+
+### `audioqa/gpu.py`
+
+Graphics memory helpers.
+
+- L10 `_Memory` — Structure for the NVIDIA library.
+- L14 `VramMonitor` — Highest memory use during a block; for measurements.
+- L22 `VramMonitor.__init__` — Connect to the NVIDIA library.
+- L36 `VramMonitor.read_mib` — Memory in use now.
+- L44 `VramMonitor._loop` — Sample in a thread.
+- L50 `VramMonitor.__enter__` — Start.
+- L57 `VramMonitor.__exit__` — Stop and keep the peak.
+- L68 `sync_cuda` — Wait for the card, for correct times.
+- L78 `free_gpu` — Give unused memory back.
+
+### `audioqa/baselines.py`
+
+Whisper and pyannote, for comparison only. The app does not use them.
+
+- L19 `WhisperASR` — Same interface as `CohereASR`.
+- L22 `WhisperASR.__init__` — Settings only.
+- L26 `WhisperASR.load` — Load to the card.
+- L34 `WhisperASR.unload` — Free the card.
+- L38 `WhisperASR.transcribe` — Samples → words.
+- L54 `PyannoteDiarizer` — Same interface as `NemotronDiarizer`.
+- L57 `PyannoteDiarizer.__init__` — Settings only.
+- L61 `PyannoteDiarizer.load` — Load to the card.
+- L70 `PyannoteDiarizer.unload` — Free the card.
+- L74 `PyannoteDiarizer.diarize` — Samples → turns.
+
+## Pipeline: search
+
+### `audioqa/retrieval/__init__.py`
+
+Public names of the search code.
+
+### `audioqa/retrieval/chunking.py`
+
+Transcript → passages. `CHUNKERS` names the variants; the app uses `turn500_o2`.
+
+- L18 `Chunk` — Passage with times, text and turns.
+- L27 `Chunk.id` — `<recording id>#<number>`.
+- L31 `Chunk.n_words` — Number of words.
+- L35 `Chunk.speakers` — Speakers in the passage.
+- L43 `_seg_get` — Read a field of a dictionary or an object.
+- L47 `_norm_segments` — Clean, sorted lines.
+- L64 `_turn_of` — Line → turn.
+- L68 `segment_chunks` — One passage for each line.
+- L73 `merge_turns` — Join lines of the same speaker into one turn, without a size limit.
+- L86 `turn_window_chunks` — Whole turns up to a word limit, with overlap. A single longer turn stays one passage.
+- L108 `_flat_words` — All words with time and speaker.
+- L125 `fixed_window_chunks` — Windows with a fixed number of words.
+- L149 `with_header` — Passage with recording name, time and speaker ids. Only the index gets this text, not the answer model.
+
+### `audioqa/retrieval/store.py`
+
+SQLite file with passages, keyword index (FTS5) and vectors (sqlite-vec). One thread only.
+
+- L22 `Hit` — Passage that a search found.
+- L34 `fts_query` — Question → safe keyword query; None when only common words remain.
+- L41 `Store` — The index file.
+- L42 `Store.__init__` — Open it and load the vector extension.
+- L52 `Store._init` — Create the tables.
+- L67 `Store.close` — Close the file.
+- L71 `Store.add_recording` — Row for a recording.
+- L74 `Store.add_chunks` — Passages, keyword text and vectors; commits by itself.
+- L92 `Store.count` — Number of passages.
+- L97 `Store._hits` — Row numbers → `Hit`.
+- L104 `Store.bm25_search` — Keyword search, optionally in some recordings.
+- L118 `Store.dense_search` — Vector search, one query for each recording.
+- L132 `Store.disk_bytes` — Size of the file.
+
+### `audioqa/retrieval/search.py`
+
+Search methods. The app uses `hybrid`.
+
+- L15 `rrf` — Join ranked lists by rank.
+- L36 `bm25` — Keyword search only.
+- L40 `dense` — Vector search only.
+- L44 `hybrid` — 50 from each search, joined with `rrf`.
+- L53 `search_global` — One index for all recordings; for evaluation.
+- L58 `search_per_recording` — One index for each recording; for evaluation.
+
+### `audioqa/retrieval/embed.py`
+
+Text → vector.
+
+- L15 `EmbedderSpec` — Model name, question template, size.
+- L28 `HFEmbedder` — Embedding model from Hugging Face.
+- L31 `HFEmbedder.__init__` — Load to a device; `max_length` cuts longer texts.
+- L40 `HFEmbedder.unload` — Free the memory.
+- L50 `HFEmbedder._encode` — Batches, longest first; vector of the last token.
+- L65 `HFEmbedder.encode_documents` — Vectors of passages.
+- L68 `HFEmbedder.encode_queries` — Vectors of questions, with the template.
+- L71 `HFEmbedder.time_queries` — Time for each question; for evaluation.
+- L81 `FakeEmbedder` — Vectors from word hashes, for tests.
+- L84 `FakeEmbedder.__init__` — Size of the vectors.
+- L88 `FakeEmbedder._vec` — Vector of one text.
+- L98 `FakeEmbedder.encode_documents` — Vectors of passages.
+- L101 `FakeEmbedder.encode_queries` — Vectors of questions.
+
+### `audioqa/retrieval/rerank.py`
+
+Second, more exact ranking with Qwen3-Reranker.
+
+- L13 `QwenReranker` — Yes/no model for a question and a passage.
+- L14 `QwenReranker.__init__` — Load to a device. The app has its own version: `StreamedReranker`.
+- L25 `QwenReranker.score` — Share of "yes" for each passage; longer texts are cut.
+- L38 `QwenReranker.rerank` — Passages in the new order.
+- L49 `rerank_with` — The same for any object with `score`; the app uses this one.
+
+## Pipeline: from question to answer
+
+### `audioqa/pipeline.py`
+
+One question from search to checked answer.
+
+- L20 `Answer` — Text, citations, refusal reason and times.
+- L34 `Pipeline` — Search index, embedder, chat model and reranker together.
+- L35 `Pipeline.__init__` — Best 5 of 20 passages. `names` are recording names.
+- L42 `Pipeline.retrieve` — Search and rank.
+- L48 `Pipeline._chain` — The LangChain steps; no parallel steps, because the index allows one thread.
+- L62 `Pipeline.ask` — Question → `Answer`. Without passages it refuses with `no_evidence` and does not call the model.
+
+### `audioqa/lc.py`
+
+LangChain parts that `pipeline.py` joins.
+
+- L31 `AnswerModel` — Form of the model's reply.
+- L39 `_literal` — Protect braces in the prompt.
+- L49 `prompt_vars` — Passages and question for the prompt. A passage has recording name, time and text, without speakers.
+- L56 `parse_with_langchain` — Reply → dictionary; for the comparison tests.
+- L63 `verified_tuple` — Checked result; for the comparison tests.
+- L69 `make_chat` — Chat model at an Ollama address: no thinking, temperature 0, up to 512 tokens.
+- L76 `_FirstToken` — Measures the time to the first token.
+- L77 `_FirstToken.__init__` — No time yet.
+- L80 `_FirstToken.on_llm_new_token` — Save the time of the first token.
+- L85 `_result` — Reply text, times and token counts.
+- L91 `generate_client` — Older call without a template; for the comparison tests.
+- L101 `structured_chain` — Prompt and model with a fixed reply form.
+- L105 `generate_structured` — The call that the app uses. An unusable reply gives None.
+- L113 `to_doc` — `Hit` → LangChain document.
+- L119 `TranscriptRetriever` — The hybrid search as a LangChain retriever.
+- L129 `TranscriptRetriever._get_relevant_documents` — Embed the question and search.
+- L139 `HitReranker` — The reranker as a LangChain step.
+- L147 `HitReranker.compress_documents` — Rank and keep the best.
+- L154 `TopK` — Used without a reranker.
+- L160 `TopK.compress_documents` — Keep the first ones.
+- L167 `retriever` — Search and ranking together.
+
+### `audioqa/answer.py`
+
+`SYSTEM_PROMPT` (used by the app) and the older Ollama client (evaluation and tests only).
+
+- L37 `fmt_time` — Seconds → clock time.
+- L42 `build_user_prompt` — Older form of the prompt; must equal `lc.py`.
+- L54 `LLMResult` — Reply text, times and token counts.
+- L62 `parse_json_output` — Find the JSON object in a reply.
+- L85 `OllamaLLM` — Older client; evaluation only.
+- L97 `OllamaLLM.generate` — One streamed call.
+- L125 `OllamaLLM.unload` — Remove the model from the card.
+- L150 `_evidence_answer` — Test variant: exact quotes must be in the passages.
+- L181 `_turn_context` — Test variant: numbered turns with speakers.
+- L196 `generate_answer` — One call with a chosen variant; evaluation only.
+
+### `audioqa/verify.py`
+
+Check the citations and decide whether to refuse.
+
+- L17 `Citation` — Checked source with passage, times and turns.
+- L29 `Verified` — Answer or refusal, with the reason.
+- L37 `parse_citation` — Accepts `3`, `"3"`, `"[3]"`, `"S3"` or a passage id.
+- L59 `verify` — Refuses with `invalid_output`, `model_flag`, `no_valid_citation`, `empty_answer` or `score_floor`. It checks that a source exists, not that it supports the answer.
+
+## Install and release
+
+### `install.sh`
+
+Linux installer and updater.
+
+- L14 `say` — Print a line.
+- L15 `fail` — Print an error and stop.
+- L17 `check_computer` — System, processor, graphics card and disk space, before anything is installed.
+- L38 `find_uv` — Use uv, or install it.
+- L49 `download` — One file of the release.
+- L53 `main` — Check, download, compare checksums, stop the old copy, install, add the menu entry, open.
+
+### `install.ps1`
+
+Windows installer and updater, same steps.
+
+- L16 `Test-Computer` — Processor, graphics card and disk space.
+- L31 `Test-Uv` — Is a suitable uv installed?
+- L36 `Get-ReleaseFile` — One file of the release.
+- L41 `Invoke-Checked` — Run a program and stop on an error code.
+
+### `scripts/build_release.sh`
+
+Build page, wheel, package versions and checksums into `dist/`.
+
+### `scripts/code_map.py`
+
+Keeps this map in step with the code.
+
+- L31 `git` — Output of a git command.
+- L35 `files` — Files that git knows or that are new.
+- L40 `python_symbols` — Functions, classes and routes of a Python file.
+- L68 `text_symbols` — Functions of TypeScript, shell and PowerShell files.
+- L94 `symbols` — Either of the two.
+- L101 `refresh` — Rebuild the file part of this map and find problems.
+- L151 `to_review` — Functions that changed after the last commit of this map.
+- L165 `generated` — Text of the map of tests and evaluation scripts.
+- L189 `main` — Command line.

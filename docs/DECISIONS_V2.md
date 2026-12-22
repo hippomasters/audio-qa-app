@@ -55,3 +55,10 @@ qwen3.5:9b via Ollama, top-5 chunks, refusal = the model's own answerable flag o
 - Computers without a supported NVIDIA card: the installer checks first and stops with a clear message. Mac and AMD wait for pipeline work.
 - First version: add files, progress with time left, transcript, rename speakers, ask, citations that play, clear refusals, installer. Second version: search in the transcript, export, suggested questions, tray icon, start with the computer, installable page.
 - Licence: MIT.
+
+
+## 2026-12-22 Audit of the application (Aditya)
+- Long recordings with one speaker: the pipeline cuts long turns into passages. The app checks the size of the prompt.
+- Incomplete or damaged files: add them with a visible warning.
+- Frozen answer model: stop an answer after 120 s.
+- Files with several audio tracks: mix all tracks.

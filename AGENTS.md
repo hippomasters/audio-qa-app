@@ -1,5 +1,6 @@
 # Audio Q&A — agent rules
 
+- Find code: read `MAP.md` up to `<!-- files -->`, or run `python scripts/code_map.py --find NAME`. After you change code, run `python scripts/code_map.py` and correct what it reports.
 - Scope: `docs/SCOPE.md`. Do not add anything outside it. Out of scope: Hindi, fine-tuning, live recording, summaries, accounts, cloud hosting, per-OS app builds.
 - Owner: Aditya Gadwal. He makes every real decision. Give facts and options; never choose for him.
 - Decisions are made at their own stage (retrieval design, embedding model, reranker, answer model, evaluation details). Do not fix them early.
