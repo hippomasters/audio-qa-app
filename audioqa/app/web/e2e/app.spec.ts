@@ -66,6 +66,16 @@ test("say clearly that the answer is not in the recording", async ({ page }) => 
   await expect(answer.getByRole("button", { name: /Play/ })).toHaveCount(0);
 });
 
+test("open at the newest answer", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 500 });
+  await page.goto("/");
+  await expect(page.locator(".evidence blockquote").first()).toBeAttached();
+  await expect(page.getByRole("article").last()).toBeInViewport({ ratio: 1 });
+  await page.mouse.move(500, 200);
+  await page.mouse.wheel(0, -2000);
+  await expect(page.getByRole("article").first().getByRole("heading")).toBeInViewport();
+});
+
 test("rename a speaker everywhere", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Transcript" }).click();

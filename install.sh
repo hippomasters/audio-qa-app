@@ -7,7 +7,9 @@ RELEASE_URL="${AUDIOQA_RELEASE_URL:-https://github.com/hippomasters/audio-qa-app
 TORCH_BACKEND="${AUDIOQA_TORCH_BACKEND:-auto}"
 UV_VERSION=0.14.0
 MIN_GPU_MIB=7600
-MIN_DISK_GB=30
+LIBRARY="${AUDIOQA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/audio-qa}"
+if [ -f "$LIBRARY/app.sqlite" ]; then MIN_DISK_GB=10; else MIN_DISK_GB=30; fi # an update does not download the models again
+MIN_DISK_GB="${AUDIOQA_MIN_DISK_GB:-$MIN_DISK_GB}"
 
 say() { printf '%s\n' "$*"; }
 fail() { printf '\n%s\n' "$*" >&2; exit 1; }

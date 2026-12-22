@@ -8,7 +8,10 @@
     $torchBackend = if ($env:AUDIOQA_TORCH_BACKEND) { $env:AUDIOQA_TORCH_BACKEND } else { 'auto' }
     $uvVersion = '0.14.0'
     $minGpuMiB = 7600
-    $minDiskGB = 30
+    $library = if ($env:AUDIOQA_HOME) { $env:AUDIOQA_HOME } else { Join-Path $env:LOCALAPPDATA 'audio-qa' }
+    $minDiskGB = if ($env:AUDIOQA_MIN_DISK_GB) { [int]$env:AUDIOQA_MIN_DISK_GB }
+        elseif (Test-Path (Join-Path $library 'app.sqlite')) { 10 }  # an update does not download the models again
+        else { 30 }
 
     function Test-Computer {
         if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Audio Q&A needs a computer with an x86-64 processor. Nothing was installed.' }

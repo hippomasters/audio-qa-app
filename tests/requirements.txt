@@ -12,6 +12,7 @@ langchain-classic==1.1.0
 fastapi==0.168.4
 filelock==4.7.0
 huggingface-hub==2.8.0
+imageio-ffmpeg==0.8.2
 httpx==0.29.0
 platformdirs==4.16.0
 psutil==7.2.2

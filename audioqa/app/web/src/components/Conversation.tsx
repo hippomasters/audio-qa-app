@@ -31,8 +31,12 @@ function useStickToEnd() {
     const box = scroller.current;
     const inner = content.current;
     if (!box || !inner) return;
+    let top = box.scrollTop;
     const onScroll = () => {
-      stick.current = box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX;
+      // Content that grows also moves the end away, so only a movement up means that the user left the end.
+      if (box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX) stick.current = true;
+      else if (box.scrollTop < top) stick.current = false;
+      top = box.scrollTop;
     };
     const observer = new ResizeObserver(() => {
       if (stick.current) box.scrollTo(0, box.scrollHeight);
