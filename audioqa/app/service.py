@@ -131,13 +131,26 @@ def stop(paths: Paths) -> bool:
     url = running_url(paths)
     if url is None:
         return False
-    process = psutil.Process(json.loads(_address_file(paths).read_text())["pid"])
+    processes = _server_processes(json.loads(_address_file(paths).read_text())["pid"])
     request(url, "/api/quit", {})
-    try:
-        process.wait(timeout=STOP_TIMEOUT_S)
-    except psutil.TimeoutExpired as exc:
-        raise StartError("Audio Q&A did not stop.") from exc
+    _, alive = psutil.wait_procs(processes, timeout=STOP_TIMEOUT_S)
+    if alive:
+        raise StartError("Audio Q&A did not stop.")
     return True
+
+
+def _server_processes(pid: int) -> list[psutil.Process]:
+    """The server, and on Windows also the small Python launcher that started it: it keeps the start log open."""
+    try:
+        server = psutil.Process(pid)
+        parent = server.parent()
+        if parent and "audioqa.app" in parent.cmdline():
+            return [server, parent]
+        return [server]
+    except psutil.NoSuchProcess:
+        return []
+    except psutil.AccessDenied:
+        return [server]
 
 
 def ignore_hangup() -> None:
