@@ -5,20 +5,21 @@ import uuid
 from collections.abc import AsyncIterable, Callable
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.sse import EventSourceResponse, ServerSentEvent
-from pydantic import BaseModel, StringConstraints
+from pydantic import BaseModel, Field, StringConstraints
 from starlette.staticfiles import StaticFiles
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from audioqa.config import Settings
 from audioqa.ingest import IngestError, check_extension, safe_filename
 
-from . import __version__
+from . import __version__, exports
 from .engine import Engine
 
 log = logging.getLogger(__name__)
@@ -68,6 +69,27 @@ class LocalOnly:
         await self.app(scope, receive, send_with_headers)
 
 
+class RecordingName(BaseModel):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+
+
+class LineText(BaseModel):
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=5000)]
+
+
+class Clip(BaseModel):
+    recording_id: str
+    start: float = Field(ge=0)
+    end: float = Field(ge=0)
+
+
+class NewNote(BaseModel):
+    question: Annotated[str, StringConstraints(max_length=1000)] | None = None
+    speaker: Annotated[str, StringConstraints(max_length=60)] | None = None
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=20000)]
+    clips: list[Clip] = Field(max_length=50)
+
+
 class SpeakerName(BaseModel):
     name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=60)]
 
@@ -75,6 +97,10 @@ class SpeakerName(BaseModel):
 class NewQuestion(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
     recording_ids: list[str]
+
+
+def download(data: bytes, name: str, media_type: str) -> Response:
+    return Response(data, media_type=media_type, headers={"content-disposition": f"attachment; filename*=UTF-8''{quote(name)}"})
 
 
 def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], None]) -> FastAPI:
@@ -176,7 +202,65 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
         transcript = db.transcript(recording_id)
         names = db.speaker_names(recording_id)
         return {**found, "speakers": [{"id": s, "name": names.get(s)} for s in sorted(transcript.speakers)],
-                "segments": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text} for s in transcript.segments]}
+                "segments": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text,
+                              "words": [[w.text, w.start, w.end] for w in s.words]} for s in transcript.segments],
+                "suggestions": db.suggestions(recording_id)}
+
+    @app.patch("/api/recordings/{recording_id}", status_code=204)
+    def rename_recording(recording_id: str, body: RecordingName) -> None:
+        recording_or_404(recording_id)
+        db.rename_recording(recording_id, body.name)
+        bus.publish({"type": "library"})
+        bus.publish({"type": "recording", "recording_id": recording_id})
+
+    @app.put("/api/recordings/{recording_id}/lines/{position}", status_code=204)
+    def correct_line(recording_id: str, position: int, body: LineText) -> None:
+        recording_or_404(recording_id)
+        if not engine.correct_line(recording_id, position, body.text):
+            raise HTTPException(404, "This line is not in the transcript.")
+
+    @app.get("/api/recordings/{recording_id}/export")
+    def export(recording_id: str, kind: Literal["txt", "srt", "md"]) -> Response:
+        found = recording_or_404(recording_id)
+        text = exports.export(kind, found["name"], db.transcript(recording_id), db.speaker_names(recording_id), db.notes(recording_id))
+        return download(text.encode(), f"{Path(found['name']).stem}.{kind}", f"{exports.FORMATS[kind]}; charset=utf-8")
+
+    @app.get("/api/recordings/{recording_id}/clip")
+    def clip(recording_id: str, start: Annotated[float, Query(ge=0)], end: Annotated[float, Query(ge=0)]) -> Response:
+        found = recording_or_404(recording_id)
+        path = engine.paths.audio(recording_id)
+        if not path.is_file():
+            raise HTTPException(404, "The audio of this recording is missing.")
+        at = exports.fmt_time(start).replace(":", ".")
+        return download(exports.clip(path, start, end), f"{Path(found['name']).stem} {at}.wav", "audio/wav")
+
+    @app.get("/api/recordings/{recording_id}/notes")
+    def notes(recording_id: str) -> list[dict]:
+        recording_or_404(recording_id)
+        return db.notes(recording_id)
+
+    @app.post("/api/recordings/{recording_id}/notes", status_code=201)
+    def add_note(recording_id: str, body: NewNote) -> dict:
+        recording_or_404(recording_id)
+        note_id = db.add_note(recording_id, body.question, body.speaker, body.text, [c.model_dump() for c in body.clips])
+        bus.publish({"type": "notes", "recording_id": recording_id})
+        return {"id": note_id}
+
+    @app.delete("/api/notes/{note_id}", status_code=204)
+    def delete_note(note_id: str) -> None:
+        if recording_id := db.delete_note(note_id):
+            bus.publish({"type": "notes", "recording_id": recording_id})
+
+    @app.get("/api/search")
+    def search(q: Annotated[str, Query(max_length=200)]) -> list[dict]:
+        names = {}
+        found = db.search(q)
+        for hit in found:
+            rid = hit["recording_id"]
+            if rid not in names:
+                names[rid] = exports.speaker_labels(db.transcript(rid), db.speaker_names(rid))
+            hit["speaker_name"] = names[rid].get(hit["speaker"], "Speaker")
+        return found
 
     @app.put("/api/recordings/{recording_id}/speakers/{speaker}", status_code=204)
     def rename_speaker(recording_id: str, speaker: str, body: SpeakerName) -> None:

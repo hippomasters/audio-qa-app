@@ -6,6 +6,7 @@ import pytest
 from audioqa.app.downloads import Item
 from audioqa.app.engine import PROBLEM, PROBLEM_DISK, TOO_SLOW
 from audioqa.app.errors import DISK_FULL, JobError
+from audioqa.app.events import EventBus
 from audioqa.app.gpu_check import GpuStatus
 from audioqa.app.process import WorkerProcess
 
@@ -277,3 +278,66 @@ def test_setup_can_pause_and_continue(started, paths, monkeypatch):
     monkeypatch.setenv("FAKE_DOWNLOAD_S", "0")
     engine.start_setup()
     wait_for(lambda: engine.snapshot["setup"]["status"] == "ready")
+
+
+@needs_ffmpeg
+def test_only_questions_with_an_answer_are_suggested(started, paths, tone, monkeypatch):
+    engine = started(suggest=True)
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    wait_for(lambda: engine._current is None)
+    assert engine.db.suggestions(recording["id"]) == []
+    monkeypatch.setattr(EventBus, "listeners", 1)
+    engine.wake()
+    wait_for(lambda: engine.db.next_suggestion() is None and engine.db.next_without_suggestions() is None and engine._current is None)
+    assert engine.db.suggestions(recording["id"]) == ["Why did the team change the case to plastic?",
+                                                      "How many euros over budget were they?"]
+
+
+@needs_ffmpeg
+def test_correction_during_indexing_is_not_lost(started, paths, tone):
+    engine = started()
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    wait_for(lambda: engine._current is None)
+    real, corrected_once = engine._models.run, []
+
+    def run(job, cancelled):
+        if job["type"] == "index" and not corrected_once:
+            corrected_once.append(True)
+            engine.correct_line(recording["id"], 2, "Slight problem, we were five euros over budget.")
+        yield from real(job, cancelled)
+
+    engine._models.run = run
+    engine.correct_line(recording["id"], 2, "Slight problem, we were six euros over budget.")
+    for _ in range(2):
+        question = engine.add_question(recording["id"], "How did the team get back under budget?", [recording["id"]])
+        wait_for(lambda question=question: engine.db.question(question)["status"] in ("done", "failed"))
+    with sqlite3.connect(paths.index) as index:
+        text = " ".join(r[0] for r in index.execute("SELECT text FROM chunks"))
+    index.close()
+    assert "five euros" in text and "six euros" not in text
+
+
+@needs_ffmpeg
+def test_stop_while_questions_are_suggested_keeps_them_for_later(make_engine, paths, tone, monkeypatch):
+    engine = make_engine(suggest=True)
+    engine.start()
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    monkeypatch.setattr(EventBus, "listeners", 1)
+    waiting = []
+
+    def run(job, cancelled):
+        if job["type"] != "suggest":
+            return
+        waiting.append(True)
+        while not cancelled():
+            pass
+        yield from ()
+
+    engine._models.run = run
+    engine.wake()
+    wait_for(lambda: waiting)
+    engine.stop()
+    assert engine.db.next_without_suggestions() == recording["id"]

@@ -30,7 +30,7 @@ def main() -> None:
 
         downloads.check_space = lambda *_: None
         engine = Engine(paths, Database(paths.database), EventBus(), fake_models.models_main, fake_models.download_main,
-                        fake_models.FakeRuntime(), fake_models.GPU, missing)
+                        fake_models.FakeRuntime(), fake_models.GPU, missing, suggest="suggest" in sys.argv)
 
         def quit_() -> None:
             server.should_exit = True

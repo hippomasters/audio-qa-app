@@ -16,6 +16,11 @@ def _words(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]{3,}", text.lower())) - STOPWORDS
 
 
+def shares_words(lines: list[Segment], text: str) -> bool:
+    wanted = _words(text)
+    return any(_words(s.text) & wanted for s in lines)
+
+
 def supporting_lines(transcript: Transcript, start: float, end: float, question: str, answer: str) -> list[Segment]:
     inside = [s for s in transcript.segments if s.end >= start and s.start <= end]
     if not inside:

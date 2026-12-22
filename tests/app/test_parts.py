@@ -7,6 +7,8 @@ import sys
 import threading
 import urllib.error
 import urllib.request
+import zlib
+from contextlib import closing
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,8 +17,9 @@ import pytest
 
 from audioqa import lc
 from audioqa.app import downloads, gpu_check, models, ollama, service, shortcut, worker
+from audioqa.app.corrections import corrected
 from audioqa.app.database import Database
-from audioqa.app.engine import outcome_of
+from audioqa.app.engine import outcome_of, sample_of
 from audioqa.app.errors import DISK_FULL, JobError, StartError, job_message, library_message
 from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
@@ -482,10 +485,13 @@ def test_old_library_gets_the_new_column(tmp_path):
     path = tmp_path / "app.sqlite"
     db = sqlite3.connect(path)
     db.executescript(f"BEGIN; {MIGRATIONS[0]} PRAGMA user_version=1; COMMIT;")
-    db.execute("INSERT INTO recordings VALUES ('a','Old.wav',5,1,'[]',x'00')")
+    old = transcript()
+    db.execute("INSERT INTO recordings VALUES (?,'Old.wav',5,1,'[]',?)", (old.recording_id, zlib.compress(old.to_json().encode())))
     db.commit()
     db.close()
-    assert Database(path).recordings()[0]["warning"] is None
+    opened = Database(path)
+    assert opened.recordings()[0]["warning"] is None
+    assert len(opened.search("lunch")) == 1 and opened.transcript(old.recording_id) == old
 
 
 @needs_ffmpeg
@@ -628,3 +634,46 @@ def test_prompt_fits_for_every_length_and_scope(paths, monkeypatch, minutes):
     prompt = " ".join(m["content"] for m in recorder.calls[0]["messages"])
     assert "parking code is 4417" in prompt
     assert len(prompt.split()) * 1.35 + 512 <= ollama.CONTEXT_TOKENS
+
+
+def spoken(text, start=0.0, step=1.0):
+    words = [Word(w, start + i * step, start + (i + 1) * step, "A") for i, w in enumerate(text.split())]
+    return Segment("a-0", "A", start, words[-1].end, text, words)
+
+
+@pytest.mark.parametrize(("old", "new", "expected"), [
+    ("we met Sara today", "we met Sarah today", [0, 1, 2, 3]),
+    ("four euros", "forty four euros", [0, 0.5, 1]),
+    ("the uh plan", "the plan", [0, 2]),
+    ("a b c", "x y z", [0, 1, 2]),
+])
+def test_corrected_words_keep_their_times(old, new, expected):
+    segment = spoken(old)
+    result = corrected(segment, new)
+    assert result.text == new and [w.text for w in result.words] == new.split()
+    starts = [w.start for w in result.words]
+    assert starts == sorted(starts) and starts[0] >= segment.start and result.words[-1].end <= segment.end
+    if old != "four euros":
+        assert starts == expected
+
+
+def test_corrected_line_without_word_times():
+    result = corrected(Segment("a-0", "A", 10.0, 12.0, "one two"), "three four")
+    assert [(w.text, w.start, w.end) for w in result.words] == [("three", 10.0, 11.0), ("four", 11.0, 12.0)]
+
+
+def test_lines_of_an_old_library_can_be_searched(tmp_path):
+    db = Database(tmp_path / "app.sqlite")
+    db.add_recording(transcript(), [0.1])
+    with closing(sqlite3.connect(tmp_path / "app.sqlite")) as raw:
+        raw.execute("DELETE FROM lines")
+        raw.commit()
+    assert Database(tmp_path / "app.sqlite").search("plastic")[0]["start"] == 20.0
+
+
+def test_sample_covers_the_whole_recording():
+    t = transcript(texts=[f"line{i} " + "word " * 40 for i in range(200)])
+    sample = sample_of(t)
+    assert len(sample.split()) < 2200
+    assert "line0 " in sample and "line160 " in sample
+    assert sample_of(transcript(texts=["short"])) == "short"

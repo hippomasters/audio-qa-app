@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import time
 import uuid
@@ -41,7 +42,21 @@ MIGRATIONS = [
     CREATE TABLE stage_costs(stage TEXT PRIMARY KEY, cost REAL NOT NULL);
     """,
     "ALTER TABLE recordings ADD COLUMN warning TEXT;",
+    """
+    ALTER TABLE recordings ADD COLUMN suggested INTEGER NOT NULL DEFAULT 0;
+    CREATE TABLE suggestions(
+      recording_id TEXT NOT NULL REFERENCES recordings(id) ON DELETE CASCADE, position INTEGER NOT NULL,
+      question TEXT NOT NULL, state TEXT NOT NULL, PRIMARY KEY(recording_id, position));
+    CREATE TABLE notes(
+      id TEXT PRIMARY KEY, recording_id TEXT NOT NULL REFERENCES recordings(id) ON DELETE CASCADE,
+      question TEXT, speaker TEXT, text TEXT NOT NULL, clips TEXT NOT NULL, created_at REAL NOT NULL);
+    CREATE INDEX notes_recording ON notes(recording_id, created_at);
+    CREATE VIRTUAL TABLE lines USING fts5(
+      text, recording_id UNINDEXED, position UNINDEXED, start UNINDEXED, speaker UNINDEXED, tokenize='unicode61');
+    """,
 ]
+SUGGESTIONS = 3
+SEARCH_LIMIT = 200
 
 
 class Database:
@@ -54,6 +69,7 @@ class Database:
                 raise StartError("The library was made by a newer version of Audio Q&A. Install the latest version to open it.")
             for number, script in enumerate(MIGRATIONS[version:], start=version + 1):
                 db.executescript(f"BEGIN; {script} PRAGMA user_version={number}; COMMIT;")
+        self._index_old_lines()
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -73,8 +89,44 @@ class Database:
             db.execute("INSERT OR IGNORE INTO recordings(id, name, duration_s, created_at, peaks, transcript, warning) "
                        "VALUES (?,?,?,?,?,?,?)",
                        (transcript.recording_id, transcript.name, transcript.duration_s, time.time(), json.dumps(peaks), blob, warning))
+            self._write_lines(db, transcript)
             db.executemany("INSERT OR REPLACE INTO stage_costs VALUES (?,?)", list((costs or {}).items()))
             db.execute("DELETE FROM imports WHERE id=?", (import_id,))
+
+    @staticmethod
+    def _write_lines(db: sqlite3.Connection, transcript: Transcript) -> None:
+        db.execute("DELETE FROM lines WHERE recording_id=?", (transcript.recording_id,))
+        db.executemany("INSERT INTO lines(text, recording_id, position, start, speaker) VALUES (?,?,?,?,?)",
+                       [(s.text, transcript.recording_id, i, s.start, s.speaker) for i, s in enumerate(transcript.segments)])
+
+    def _index_old_lines(self) -> None:
+        with self._connect() as db:
+            done = {r[0] for r in db.execute("SELECT DISTINCT recording_id FROM lines")}
+            missing = [r["id"] for r in db.execute("SELECT id FROM recordings") if r["id"] not in done]
+        for recording_id in missing:
+            transcript = self.transcript(recording_id)
+            with self._connect() as db:
+                self._write_lines(db, transcript)
+
+    def rename_recording(self, recording_id: str, name: str) -> None:
+        with self._connect() as db:
+            db.execute("UPDATE recordings SET name=? WHERE id=?", (name, recording_id))
+
+    def change_transcript(self, transcript: Transcript) -> None:
+        blob = zlib.compress(transcript.to_json(indent=None).encode())
+        with self._connect() as db:
+            db.execute("UPDATE recordings SET transcript=? WHERE id=?", (blob, transcript.recording_id))
+            self._write_lines(db, transcript)
+
+    def search(self, text: str) -> list[dict]:
+        words = re.findall(r"\w+", text)
+        if not words:
+            return []
+        with self._connect() as db:
+            rows = db.execute("SELECT l.recording_id, r.name AS recording, l.start, l.speaker, l.text FROM lines l "
+                              "JOIN recordings r ON r.id=l.recording_id WHERE lines MATCH ? "
+                              "ORDER BY r.created_at DESC, r.id, l.position LIMIT ?", (f'"{" ".join(words)}" *', SEARCH_LIMIT)).fetchall()
+        return [dict(r) for r in rows]
 
     def recordings(self) -> list[dict]:
         with self._connect() as db:
@@ -97,6 +149,7 @@ class Database:
             db.execute("DELETE FROM questions WHERE id IN (SELECT question_id FROM citations WHERE recording_id=?)", (recording_id,))
             db.execute("DELETE FROM questions WHERE status!='done' AND id IN (SELECT question_id FROM question_scope WHERE recording_id=?)",
                        (recording_id,))
+            db.execute("DELETE FROM lines WHERE recording_id=?", (recording_id,))
             db.execute("DELETE FROM recordings WHERE id=?", (recording_id,))
 
     def speaker_names(self, recording_id: str) -> dict[str, str]:
@@ -201,3 +254,50 @@ class Database:
     def stage_costs(self) -> dict[str, float]:
         with self._connect() as db:
             return {r["stage"]: r["cost"] for r in db.execute("SELECT stage, cost FROM stage_costs")}
+
+    def notes(self, recording_id: str) -> list[dict]:
+        with self._connect() as db:
+            rows = db.execute("SELECT id, question, speaker, text, clips FROM notes WHERE recording_id=? ORDER BY created_at, id",
+                              (recording_id,)).fetchall()
+        return [{**dict(r), "clips": json.loads(r["clips"])} for r in rows]
+
+    def add_note(self, recording_id: str, question: str | None, speaker: str | None, text: str, clips: list[dict]) -> str:
+        note_id = uuid.uuid4().hex
+        with self._connect() as db:
+            db.execute("INSERT INTO notes VALUES (?,?,?,?,?,?,?)",
+                       (note_id, recording_id, question, speaker, text, json.dumps(clips), time.time()))
+        return note_id
+
+    def delete_note(self, note_id: str) -> str | None:
+        with self._connect() as db:
+            row = db.execute("SELECT recording_id FROM notes WHERE id=?", (note_id,)).fetchone()
+            db.execute("DELETE FROM notes WHERE id=?", (note_id,))
+        return row["recording_id"] if row else None
+
+    def suggestions(self, recording_id: str) -> list[str]:
+        with self._connect() as db:
+            rows = db.execute("SELECT question FROM suggestions WHERE recording_id=? AND state='good' ORDER BY position", (recording_id,))
+            return [r["question"] for r in rows]
+
+    def next_without_suggestions(self) -> str | None:
+        with self._connect() as db:
+            row = db.execute("SELECT id FROM recordings WHERE suggested=0 ORDER BY created_at DESC, id LIMIT 1").fetchone()
+        return row["id"] if row else None
+
+    def add_suggestions(self, recording_id: str, questions: list[str]) -> None:
+        with self._connect() as db:
+            if db.execute("UPDATE recordings SET suggested=1 WHERE id=?", (recording_id,)).rowcount:
+                db.executemany("INSERT OR REPLACE INTO suggestions VALUES (?,?,?,'new')",
+                               [(recording_id, i, q) for i, q in enumerate(questions)])
+
+    def next_suggestion(self) -> dict | None:
+        with self._connect() as db:
+            row = db.execute("SELECT s.recording_id, s.position, s.question FROM suggestions s WHERE s.state='new' AND "
+                             "(SELECT count(*) FROM suggestions g WHERE g.recording_id=s.recording_id AND g.state='good') < ? "
+                             "ORDER BY s.rowid LIMIT 1", (SUGGESTIONS,)).fetchone()
+        return dict(row) if row else None
+
+    def set_suggestion(self, recording_id: str, position: int, good: bool) -> None:
+        with self._connect() as db:
+            db.execute("UPDATE suggestions SET state=? WHERE recording_id=? AND position=?",
+                       ("good" if good else "bad", recording_id, position))

@@ -13,6 +13,7 @@ from .paths import Paths
 log = logging.getLogger(__name__)
 
 CPU_THREADS = 12
+CLOSEST = 2
 PRIVACY = {
     "HF_HUB_DISABLE_TELEMETRY": "1", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "DO_NOT_TRACK": "1",
     "LANGSMITH_TRACING": "false", "LANGCHAIN_TRACING_V2": "false", "TOKENIZERS_PARALLELISM": "false",
@@ -64,6 +65,7 @@ def run_model_job(host, job: dict, pipe: Connection) -> dict:
         answer = host.ask(job["question"], job["recording_ids"], job["names"], job["host"],
                           lambda stage: pipe.send({"type": "progress", "stage": stage}))
         return {"answer": answer.answer, "refusal_reason": answer.refusal_reason, "timings": answer.timings,
+                "closest": [{"recording_id": h.recording_id, "start": h.start, "end": h.end} for h in answer.hits[:CLOSEST]],
                 "citations": [asdict(c) for c in answer.citations]}
     if job["type"] == "transcribe":
         def on_audio(recording_id: str, duration_s: float) -> bool:
@@ -76,6 +78,8 @@ def run_model_job(host, job: dict, pipe: Connection) -> dict:
             return {"duplicate": True}
         transcript, peaks, warning = result
         return {"duplicate": False, "transcript": transcript.to_dict(), "peaks": peaks, "warning": warning}
+    if job["type"] == "suggest":
+        return {"questions": host.suggest(job["text"], job["count"], job["host"])}
     if job["type"] == "index":
         from audioqa.transcript import Transcript
 

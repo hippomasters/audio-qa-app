@@ -15,8 +15,7 @@ from audioqa.app.paths import Paths
 from audioqa.app.server import create_app
 
 import fake_models
-
-PORT = 47999
+from app_helpers import PORT
 
 
 @pytest.fixture
@@ -29,7 +28,7 @@ def paths(tmp_path):
 @pytest.fixture
 def make_engine(paths):
     def make(**options):
-        options = {"find_missing": lambda: [], "gpu": fake_models.GPU, "runtime": fake_models.FakeRuntime(), **options}
+        options = {"find_missing": lambda: [], "gpu": fake_models.GPU, "runtime": fake_models.FakeRuntime(), "suggest": False, **options}
         return Engine(paths, Database(paths.database), EventBus(), fake_models.models_main, fake_models.download_main, **options)
 
     return make

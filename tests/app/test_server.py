@@ -1,14 +1,18 @@
 import shutil
+import sqlite3
 import subprocess
 import time
+from contextlib import closing
 
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
 
+from audioqa.app.server import create_app
 from audioqa.ingest import read_wav
 
 import fake_models
-from app_helpers import wait_for
+from app_helpers import PORT, wait_for
 from conftest_tone import write_tone
 
 pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
@@ -292,3 +296,83 @@ def test_try_a_failed_question_again(client, tone):
     assert client.post(f"/api/questions/{failed}/retry").status_code == 202
     assert finished(client, rid, failed)["status"] == "done"
     assert [q["id"] for q in client.get(f"/api/recordings/{rid}/questions").json()] == [first, failed]
+
+
+def test_rename_a_recording(client, tone):
+    rid = add_recording(client, tone())
+    assert client.patch(f"/api/recordings/{rid}", json={"name": "  Budget, final  "}).status_code == 204
+    assert library(client)["recordings"][0]["name"] == "Budget, final"
+    assert client.patch(f"/api/recordings/{rid}", json={"name": " "}).status_code == 422
+
+
+def test_correct_a_line_changes_transcript_search_and_later_answers(make_engine, tone):
+    engine = make_engine()
+    with TestClient(create_app(engine, PORT, "test", lambda: None), base_url=f"http://127.0.0.1:{PORT}") as client:
+        rid = add_recording(client, tone())
+        before = client.get(f"/api/recordings/{rid}").json()["segments"]
+        text = "Slight problem, we were five euros under budget."
+        assert client.put(f"/api/recordings/{rid}/lines/2", json={"text": text}).status_code == 204
+        after = client.get(f"/api/recordings/{rid}").json()["segments"]
+        assert after[2]["text"] == text
+        assert (after[2]["start"], after[2]["end"]) == (before[2]["start"], before[2]["end"])
+        assert after[1] == before[1] and after[3] == before[3]
+        assert [h["start"] for h in client.get("/api/search", params={"q": "five euros"}).json()] == [after[2]["start"]]
+        assert client.get("/api/search", params={"q": "four euros"}).json() == []
+        assert finished(client, rid, ask(client, rid, "What about the budget?"))["outcome"] == "answered"
+        with closing(sqlite3.connect(engine.paths.index)) as index:
+            assert "five euros" in " ".join(r[0] for r in index.execute("SELECT text FROM chunks"))
+        assert client.put(f"/api/recordings/{rid}/lines/99", json={"text": "x"}).status_code == 404
+
+
+def test_search_in_all_recordings(client, tone):
+    first, second = add_recording(client, tone(), "One.wav"), add_recording(client, tone(7), "Two.wav")
+    client.put(f"/api/recordings/{first}/speakers/SPEAKER_01", json={"name": "Sarah"})
+    hits = client.get("/api/search", params={"q": "ergonom"}).json()
+    assert {h["recording_id"] for h in hits} == {first, second}
+    assert next(h for h in hits if h["recording_id"] == first)["speaker_name"] == "Sarah"
+    for odd in ('"', "* OR", "(", "   ", "NEAR("):
+        assert client.get("/api/search", params={"q": odd}).status_code == 200
+    client.delete(f"/api/recordings/{second}")
+    assert {h["recording_id"] for h in client.get("/api/search", params={"q": "ergonom"}).json()} == {first}
+
+
+def test_notes_and_exports(client, tone):
+    rid = add_recording(client, tone(), "Réunion.wav")
+    client.put(f"/api/recordings/{rid}/speakers/SPEAKER_00", json={"name": "Sarah"})
+    clips = [{"recording_id": rid, "start": 1.0, "end": 2.5}]
+    first = client.post(f"/api/recordings/{rid}/notes", json={"question": "Why?", "text": "Because.", "clips": clips}).json()["id"]
+    client.post(f"/api/recordings/{rid}/notes", json={"speaker": "SPEAKER_00", "text": "Slight problem", "clips": clips})
+    assert [n["text"] for n in client.get(f"/api/recordings/{rid}/notes").json()] == ["Because.", "Slight problem"]
+    text = client.get(f"/api/recordings/{rid}/export", params={"kind": "md"})
+    assert "## Why?" in text.text and "> Slight problem" in text.text and "> Sarah, 0:01" in text.text
+    assert "R%C3%A9union.md" in text.headers["content-disposition"]
+    assert "Sarah: Okay" in client.get(f"/api/recordings/{rid}/export", params={"kind": "txt"}).text
+    assert "Speaker 2: The prototype" in client.get(f"/api/recordings/{rid}/export", params={"kind": "txt"}).text
+    assert "00:00:01,000 -->" in client.get(f"/api/recordings/{rid}/export", params={"kind": "srt"}).text
+    assert client.get(f"/api/recordings/{rid}/export", params={"kind": "exe"}).status_code == 422
+    client.delete(f"/api/notes/{first}")
+    assert len(client.get(f"/api/recordings/{rid}/notes").json()) == 1
+
+
+def test_save_a_piece_of_sound(client, tone, tmp_path):
+    rid = add_recording(client, tone())
+    path = tmp_path / "clip.wav"
+    path.write_bytes(client.get(f"/api/recordings/{rid}/clip", params={"start": 1, "end": 2.5}).content)
+    audio, rate = read_wav(path)
+    assert len(audio) / rate == pytest.approx(1.5, abs=0.01)
+    for start, end in ((5, 99), (99, 100), (3, 1)):
+        assert client.get(f"/api/recordings/{rid}/clip", params={"start": start, "end": end}).status_code == 200
+
+
+def test_question_without_an_answer_shows_the_closest_lines(client, tone):
+    rid = add_recording(client, tone())
+    question = finished(client, rid, ask(client, rid, "Which TV company pays for the prototype?"))
+    assert question["outcome"] == "not_found"
+    assert "prototype" in question["citations"][0]["lines"][0]["text"]
+    unrelated = finished(client, rid, ask(client, rid, "Which TV company?"))
+    assert unrelated["citations"] == []
+
+
+def test_words_have_times(client, tone):
+    rid = add_recording(client, tone())
+    assert all(isinstance(s["words"], list) for s in client.get(f"/api/recordings/{rid}").json()["segments"])

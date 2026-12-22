@@ -1,5 +1,7 @@
 import time
 
+PORT = 47999
+
 
 def wait_for(condition, timeout=20):
     deadline = time.monotonic() + timeout

@@ -13,7 +13,7 @@ from audioqa.ingest import ingest, read_wav
 from audioqa.pipeline import Pipeline
 from audioqa.retrieval import CHUNKERS, with_header
 from audioqa.retrieval.embed import FakeEmbedder
-from audioqa.transcript import Segment, Transcript
+from audioqa.transcript import Segment, Transcript, Word
 
 GPU = GpuStatus(True, "Test card", 8188, None)
 SCRIPT = [
@@ -24,6 +24,12 @@ SCRIPT = [
     ("SPEAKER_01", "It will not be as comfortable in the hand."),
     ("SPEAKER_00", "It is very much about making concessions, unfortunately."),
 ]
+
+
+def timed(text, speaker, start, end):
+    words = text.split()
+    step = (end - start) / len(words)
+    return [Word(w, start + i * step, start + (i + 1) * step, speaker) for i, w in enumerate(words)]
 
 
 class FakeHost:
@@ -57,7 +63,8 @@ class FakeHost:
             time.sleep(0.05)
             progress(stage, 1.0)
         step = recording.duration_s / len(SCRIPT)
-        segments = [Segment(f"{recording.id}-{i:05d}", s, i * step, (i + 0.9) * step, t) for i, (s, t) in enumerate(SCRIPT)]
+        segments = [Segment(f"{recording.id}-{i:05d}", s, i * step, (i + 0.9) * step, t, timed(t, s, i * step, (i + 0.9) * step))
+                    for i, (s, t) in enumerate(SCRIPT)]
         transcript = Transcript(recording.id, recording.name, recording.duration_s, segments)
         self._add_to_index(transcript)
         return transcript, loudness_peaks(read_wav(recording.wav_path)[0]), recording.warning
@@ -70,6 +77,9 @@ class FakeHost:
 
     def index_transcript(self, transcript, host):
         self._add_to_index(transcript)
+
+    def suggest(self, text, count, host):
+        return ["Why did the team change the case to plastic?", "Which TV company is the buyer?", "How many euros over budget were they?"]
 
     def ask(self, question, recording_ids, names, host, stage):
         from fake_chat import fake_chat

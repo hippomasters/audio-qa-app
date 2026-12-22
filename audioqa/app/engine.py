@@ -10,15 +10,16 @@ from collections.abc import Callable, Iterable
 from contextlib import closing
 from pathlib import Path
 
-from audioqa.transcript import Transcript
+from audioqa.transcript import Segment, Transcript
 
 from . import downloads, gpu_check, ollama, worker
+from .corrections import corrected
 from .database import Database
 from .errors import JobError, is_disk_full, job_message
 from .estimate import Estimator
 from .events import EventBus
 from .index import LibraryIndex
-from .locate import supporting_lines
+from .locate import shares_words, supporting_lines
 from .paths import Paths
 from .process import WorkerProcess
 
@@ -26,6 +27,9 @@ log = logging.getLogger(__name__)
 IDLE_S = 30 * 60
 RETRY_S = 5
 ANSWER_LIMIT_S = 120
+INDEX_DELAY_S = 20
+SUGGESTION_CANDIDATES = 6
+SAMPLE_PARTS, SAMPLE_WORDS = 5, 350
 
 NOT_FOUND = "The recording does not contain the answer to this question."
 NOT_FOUND_MANY = "The selected recordings do not contain the answer to this question."
@@ -46,11 +50,28 @@ def outcome_of(reason: str | None) -> str:
     return "unsupported"
 
 
+def sample_of(transcript: Transcript) -> str:
+    segments = transcript.segments
+    parts = []
+    for n in range(SAMPLE_PARTS):
+        lines: list[str] = []
+        size = 0
+        for s in segments[n * len(segments) // SAMPLE_PARTS:(n + 1) * len(segments) // SAMPLE_PARTS]:
+            size += len(s.text.split())
+            lines.append(s.text)
+            if size >= SAMPLE_WORDS:
+                break
+        if lines:
+            parts.append("\n".join(lines))
+    return "\n[...]\n".join(parts)
+
+
 class Engine:
     def __init__(self, paths: Paths, database: Database, bus: EventBus, models_target: Callable = worker.models_main,
                  download_target: Callable = worker.download_main, runtime: ollama.OllamaRuntime | None = None,
                  gpu: gpu_check.GpuStatus | None = None, find_missing: Callable | None = None, idle_s: float = IDLE_S,
-                 retry_s: float = RETRY_S, answer_limit_s: float = ANSWER_LIMIT_S):
+                 retry_s: float = RETRY_S, answer_limit_s: float = ANSWER_LIMIT_S,
+                 suggest: bool = True):
         self.paths, self.db, self.bus = paths, database, bus
         self.runtime = runtime or ollama.OllamaRuntime(paths)
         self.gpu = gpu or gpu_check.check()
@@ -60,7 +81,10 @@ class Engine:
         self._downloads = WorkerProcess(download_target, paths.root)
         self._find_missing = find_missing or (lambda: downloads.missing(paths, self.runtime))
         self._idle_s, self._retry_s, self._answer_limit_s = idle_s, retry_s, answer_limit_s
+        self._suggest = suggest
         self._to_index: list[str] = []
+        self._index_after = 0.0
+        self._changed: set[str] = set()
         self._wake = threading.Condition()
         self._stopping = False
         self._current: str | None = None
@@ -197,12 +221,17 @@ class Engine:
             return "question", question
         if waiting := self.db.next_import():
             return "import", waiting
-        if self._to_index:
+        if self._to_index and time.monotonic() >= self._index_after:
             return "index", {"id": "index", "recording_id": self._to_index.pop(0)}
         if self._prepare:
             self._prepare = False
             if self.db.recordings():
                 return "prepare", {"id": "prepare"}
+        if self._suggest and self.bus.listeners and not self._to_index:
+            if candidate := self.db.next_suggestion():
+                return "check", {"id": "check", **candidate}
+            if recording_id := self.db.next_without_suggestions():
+                return "suggest", {"id": "suggest", "recording_id": recording_id}
         return None
 
     def _is_cancelled(self, job_id: str) -> Callable[[], bool]:
@@ -324,6 +353,8 @@ class Engine:
                 index.remove_recording(recording_id)
 
     def _with_index(self, action: Callable):
+        if not self.paths.index.exists():
+            self._models.stop()
         try:
             with closing(LibraryIndex(self.paths.index)) as index:
                 return action(index)
@@ -338,7 +369,7 @@ class Engine:
             return action(index)
 
     def _unindexed(self, recording_ids: Iterable[str]) -> list[str]:
-        return self._with_index(lambda index: [i for i in recording_ids if not index.is_current(i)])
+        return self._with_index(lambda index: [i for i in recording_ids if i in self._changed or not index.is_current(i)])
 
     def _find_unindexed(self) -> None:
         self._to_index = self._unindexed(r["id"] for r in self.db.recordings())
@@ -350,10 +381,8 @@ class Engine:
             log.warning("could not prepare the search of a recording: %s", exc)
 
     def _index_again(self, recording_ids: list[str], cancelled: Callable[[], bool]) -> None:
-        unindexed = self._unindexed(recording_ids)
-        if unindexed:
-            self._models.stop()
-        for recording_id in unindexed:
+        for recording_id in self._unindexed(recording_ids):
+            self._changed.discard(recording_id)
             transcript = self.db.transcript(recording_id)
             if transcript is None or cancelled():
                 continue
@@ -386,6 +415,58 @@ class Engine:
         self.db.delete_recording(recording_id)
         self._remove_files(recording_id)
         self.bus.publish({"type": "library"})
+
+    def _run_suggest(self, item: dict) -> None:
+        recording_id = item["recording_id"]
+        transcript = self.db.transcript(recording_id)
+        if transcript is None:
+            return
+        questions: list[str] = []
+        try:
+            job = {"type": "suggest", "text": sample_of(transcript), "count": SUGGESTION_CANDIDATES, "host": self.runtime.ensure_running()}
+            for message in self._models.run(job, self._with_limit(self._is_cancelled(item["id"]))):
+                questions = message.get("questions", [])
+        except JobError as exc:
+            log.warning("could not suggest questions: %s", exc)
+        if not self._stopping:
+            self.db.add_suggestions(recording_id, questions)
+
+    def _run_check(self, item: dict) -> None:
+        recording_id = item["recording_id"]
+        good = False
+        try:
+            self._index_again([recording_id], self._is_cancelled(item["id"]))
+            job = {"type": "ask", "question": item["question"], "recording_ids": [recording_id], "names": {},
+                   "host": self.runtime.ensure_running()}
+            for message in self._models.run(job, self._with_limit(self._is_cancelled(item["id"]))):
+                good = message["type"] == "done" and message["refusal_reason"] is None
+        except JobError as exc:
+            log.warning("could not check a suggested question: %s", exc)
+        if self._stopping:
+            return
+        self.db.set_suggestion(recording_id, item["position"], good)
+        if good:
+            self.bus.publish({"type": "recording", "recording_id": recording_id})
+
+    def _with_limit(self, cancelled: Callable[[], bool]) -> Callable[[], bool]:
+        deadline = time.monotonic() + self._answer_limit_s
+        return lambda: cancelled() or time.monotonic() > deadline
+
+    def correct_line(self, recording_id: str, position: int, text: str) -> bool:
+        transcript = self.db.transcript(recording_id)
+        if transcript is None or not 0 <= position < len(transcript.segments):
+            return False
+        transcript.segments[position] = corrected(transcript.segments[position], text)
+        self.db.change_transcript(transcript)
+        self._changed.add(recording_id)
+        with closing(LibraryIndex(self.paths.index)) as index:
+            index.remove_recording(recording_id)
+        with self._wake:
+            self._index_after = time.monotonic() + INDEX_DELAY_S
+            if recording_id not in self._to_index:
+                self._to_index.append(recording_id)
+        self.bus.publish({"type": "recording", "recording_id": recording_id})
+        return True
 
     def _run_prepare(self, _: dict) -> None:
         try:
@@ -452,7 +533,10 @@ class Engine:
             self._fail("question", job_id, UNUSABLE)
             return
         texts = {"answered": result["answer"], "not_found": NOT_FOUND if len(scope) == 1 else NOT_FOUND_MANY, "unsupported": UNSUPPORTED}
-        citations = [self._citation(c, item["question"], result["answer"]) for c in result["citations"]]
+        if outcome == "not_found":
+            citations = [self._closest(c, item["question"]) for c in result["closest"]]
+        else:
+            citations = [self._citation(c, item["question"], result["answer"]) for c in result["citations"]]
         self.db.answer_question(job_id, outcome, texts[outcome], [c for c in citations if c], result["timings"])
         self.bus.publish({"type": "questions", "recording_id": home})
 
@@ -464,3 +548,9 @@ class Engine:
         return {"recording_id": cited["recording_id"], "passage_start": cited["start"], "passage_end": cited["end"],
                 "play_from": lines[0].start if lines else cited["start"],
                 "lines": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text} for s in lines]}
+
+    def _closest(self, found: dict, question: str) -> dict | None:
+        citation = self._citation(found, question, "")
+        if citation is None or not shares_words([Segment("", **line) for line in citation["lines"]], question):
+            return None
+        return citation
