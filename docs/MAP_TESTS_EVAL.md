@@ -6,7 +6,7 @@ Made by `scripts/code_map.py`. Do not edit. The text comes from names and docstr
 
 ### `audioqa/app/web/e2e/app.spec.ts`
 
-L36 add a recording, ask, check the source and play it; L61 say clearly that the answer is not in the recording; L68 open at the newest answer; L78 rename a speaker everywhere; L90 play from a line of the transcript; L102 ask about several recordings; L114 cancel a recording and a question; L129 explain a file that cannot be used; L135 fit on a small screen; L144 show a recording again when it cannot be deleted; L159 delete a recording and quit; L174 download the models at first start
+L38 add a recording, ask, check the source and play it; L63 say clearly that the answer is not in the recording; L70 open at the newest answer; L80 rename a speaker everywhere; L92 play from a line of the transcript; L104 ask about several recordings; L116 cancel a recording and a question; L131 explain a file that cannot be used; L137 fit on a small screen; L146 show a recording again when it cannot be deleted; L161 say when the library cannot be used, and continue by itself; L183 delete a recording and quit; L198 download the models at first start
 
 ### `audioqa/app/web/src/format.test.ts`
 
@@ -408,7 +408,7 @@ L7 `write_tone`
 
 Worker process with fake models: real ingest, search index, question chain and citation check; no graphics card.
 
-L31 `FakeHost`; L83 `models_main`; L88 `download_main`; L101 `FakeRuntime`
+L31 `FakeHost`; L83 `models_main`; L94 `download_main`; L107 `FakeRuntime`
 
 ### `tests/app/serve_fake.py`
 
@@ -418,15 +418,15 @@ L11 `main`
 
 ### `tests/app/test_engine.py`
 
-Setup, restart and idle behaviour of the engine.
+Setup, restart, idle behaviour and errors of the engine.
 
-L18 `enough_disk_space`; L23 `started`; L37 `missing_from`; L41 `test_setup_downloads_what_is_missing`; L50 `test_failed_setup_can_continue`; L61 `test_unsupported_computer_runs_no_jobs`; L70 `test_interrupted_import_starts_again`; L88 `test_new_recording_does_not_wait_for_early_loading`; L100 `test_worker_process_stops`
+L21 `enough_disk_space`; L26 `started`; L40 `missing_from`; L44 `test_setup_downloads_what_is_missing`; L53 `test_failed_setup_can_continue`; L64 `test_unsupported_computer_runs_no_jobs`; L73 `test_interrupted_import_starts_again`; L91 `test_new_recording_does_not_wait_for_early_loading`; L103 `test_worker_process_stops`; L111 `add_file`; L118 `test_database_error_pauses_the_work_and_does_not_end_it`; L135 `test_full_disk_fails_the_recording_and_the_work_continues` (Nothing can be saved when a recording is ready, not even that it failed); L165 `test_question_fails_when_its_answer_cannot_be_saved`; L179 `test_engine_stops_while_it_waits_for_the_library`; L192 `test_crash_on_a_full_disk_is_explained`
 
 ### `tests/app/test_parts.py`
 
 Parts of the application without a server or a process.
 
-L28 `transcript`; L33 `fill`; L40 `test_index_replace_and_remove`; L57 `test_failed_write_changes_nothing`; L68 `test_playback_starts_at_the_supporting_line`; L74 `test_quote_ends_with_a_full_sentence`; L81 `test_playback_on_a_real_meeting`; L89 `test_estimate_counts_down_and_learns`; L108 `test_database_refuses_a_newer_library`; L119 `test_deleting_a_recording_deletes_open_questions_about_it`; L133 `test_refusal_reasons`; L138 `FakeSpeechModel`; L160 `host`; L171 `run`; L178 `wav`; L188 `test_speech_models_are_never_loaded_together`; L198 `test_smaller_batches_after_out_of_memory`; L208 `test_file_without_speech`; L214 `test_out_of_memory_detection`; L219 `test_peaks_of_silence`; L225 `test_graphics_card_check`; L233 `test_graphics_card_list`; L240 `Response`; L255 `test_download_continues_and_checks_the_file`; L278 `test_repository_is_ready_only_when_all_weights_are_there`; L288 `test_model_in_the_cache_is_found_without_a_network`; L304 `test_not_enough_disk_space`; L309 `test_own_answer_server_does_not_collect_memory`; L328 `test_no_server_runs`; L335 `test_start_stop_and_remove`; L350 `test_menu_entry`
+L35 `transcript`; L40 `fill`; L47 `test_index_replace_and_remove`; L64 `test_failed_write_changes_nothing`; L75 `test_playback_starts_at_the_supporting_line`; L81 `test_quote_ends_with_a_full_sentence`; L88 `test_playback_on_a_real_meeting`; L96 `test_estimate_counts_down_and_learns`; L115 `test_database_refuses_a_newer_library`; L126 `test_deleting_a_recording_deletes_open_questions_about_it`; L140 `test_refusal_reasons`; L145 `FakeSpeechModel`; L167 `host`; L178 `run`; L185 `wav`; L195 `test_speech_models_are_never_loaded_together`; L205 `test_smaller_batches_after_out_of_memory`; L215 `test_file_without_speech`; L221 `test_out_of_memory_detection`; L226 `test_peaks_of_silence`; L232 `test_graphics_card_check`; L240 `test_graphics_card_list`; L247 `Response`; L262 `test_download_continues_and_checks_the_file`; L285 `test_repository_is_ready_only_when_all_weights_are_there`; L295 `test_model_in_the_cache_is_found_without_a_network`; L311 `test_not_enough_disk_space`; L316 `test_own_answer_server_does_not_collect_memory`; L335 `test_no_server_runs`; L342 `test_start_stop_and_remove`; L357 `test_menu_entry`; L368 `WordTokenizer` (One token for each word); L376 `KeepOrder`; L385 `asking` (``ask(texts of one speaker for each recording)`` and the requests that reached the answer model); L411 `test_prompt_that_fits_is_sent`; L418 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L425 `test_prompt_limit_leaves_room_for_the_answer`; L438 `test_full_disk_is_explained`; L454 `test_full_disk_in_the_model_process_is_explained`
 
 ### `tests/app/test_server.py`
 

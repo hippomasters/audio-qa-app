@@ -10,6 +10,17 @@ export function UnsupportedScreen({ message }: { message: string }) {
   );
 }
 
+export function ProblemScreen({ message }: { message: string }) {
+  return (
+    <main className="screen">
+      <h1>Audio Q&amp;A cannot open your library</h1>
+      <p className="lead" role="alert">
+        {message}
+      </p>
+    </main>
+  );
+}
+
 export function StoppedScreen({ unexpected = false }: { unexpected?: boolean }) {
   return (
     <main className="screen">

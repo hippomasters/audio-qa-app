@@ -5,6 +5,7 @@ Questions go before waiting recordings. A running recording is not interrupted b
 
 from __future__ import annotations
 
+import functools
 import logging
 import threading
 import time
@@ -16,7 +17,7 @@ from audioqa.transcript import Transcript
 
 from . import downloads, gpu_check, ollama, worker
 from .database import Database
-from .errors import JobError
+from .errors import JobError, is_disk_full, job_message
 from .estimate import Estimator
 from .events import EventBus
 from .index import LibraryIndex
@@ -26,10 +27,13 @@ from .process import WorkerProcess
 
 log = logging.getLogger(__name__)
 IDLE_S = 30 * 60  # release the graphics card after this time without work (Ollama uses the same time)
+RETRY_S = 5       # pause after an error of the job thread itself, for example a full disk
 
 NOT_FOUND = "The recording does not contain the answer to this question."
 NOT_FOUND_MANY = "The selected recordings do not contain the answer to this question."
 UNSUPPORTED = "No passage was found that supports an answer, so none is shown."
+PROBLEM_DISK = "The disk is full, so Audio Q&A cannot save its work. Free some disk space. The work then continues by itself."
+PROBLEM = "Audio Q&A cannot use its library at the moment. It tries again every few seconds. If this message stays, restart Audio Q&A."
 UNUSABLE = "The answer model did not give a usable answer. Try again or ask in other words."
 
 
@@ -47,7 +51,8 @@ def outcome_of(reason: str | None) -> str:
 class Engine:
     def __init__(self, paths: Paths, database: Database, bus: EventBus, models_target: Callable = worker.models_main,
                  download_target: Callable = worker.download_main, runtime: ollama.OllamaRuntime | None = None,
-                 gpu: gpu_check.GpuStatus | None = None, find_missing: Callable | None = None, idle_s: float = IDLE_S):
+                 gpu: gpu_check.GpuStatus | None = None, find_missing: Callable | None = None, idle_s: float = IDLE_S,
+                 retry_s: float = RETRY_S):
         self.paths, self.db, self.bus = paths, database, bus
         self.runtime = runtime or ollama.OllamaRuntime(paths)
         self.gpu = gpu or gpu_check.check()
@@ -56,7 +61,7 @@ class Engine:
         self._models = WorkerProcess(models_target, paths.root, best.uuid if best else None)
         self._downloads = WorkerProcess(download_target, paths.root)
         self._find_missing = find_missing or (lambda: downloads.missing(paths, self.runtime))
-        self._idle_s = idle_s
+        self._idle_s, self._retry_s = idle_s, retry_s
         self._wake = threading.Condition()
         self._stopping = False
         self._current: str | None = None        # id of the running import or question
@@ -65,6 +70,8 @@ class Engine:
         self._setup_requested = False
         self._setup = {"status": "checking", "error": None, "items": []}
         self._progress: dict | None = None      # last progress event, for browsers that connect later
+        self._owed: list[Callable[[], None]] = []  # results of finished jobs that are not saved yet
+        self._problem: str | None = None        # why the thread cannot work now
         self._thread = threading.Thread(target=self._loop, name="engine", daemon=True)
 
     # ---- control
@@ -110,7 +117,7 @@ class Engine:
 
     @property
     def snapshot(self) -> dict:
-        return {"setup": self._setup, "progress": self._progress}
+        return {"setup": self._setup, "progress": self._progress, "problem": self._problem}
 
     @property
     def ready(self) -> bool:
@@ -130,29 +137,63 @@ class Engine:
     def _loop(self) -> None:
         if self.gpu.supported:
             self._check_setup()
-        while True:
-            with self._wake:
-                job = None
-                idle_since = time.monotonic()
-                while not self._stopping and (job := self._next()) is None:
-                    self._wake.wait(timeout=5)
-                    if self._models.running and time.monotonic() - idle_since > self._idle_s:
-                        self._models.stop()
-                if self._stopping:
-                    return
-                kind, item = job
-                self._current = item["id"]
+        while not self._stopping:
+            try:
+                self._settle()
+                if job := self._wait_for_job():
+                    self._run(*job)
+            except Exception as exc:  # this thread does all the work: no error may end it
+                self._pause(exc)
+
+    def _wait_for_job(self) -> tuple[str, dict] | None:
+        """The next job, or None when the application stops."""
+        idle_since = time.monotonic()
+        with self._wake:
+            while not self._stopping:
+                job = self._next()
+                self._set_problem(None)
+                if job:
+                    self._current = job[1]["id"]
+                    return job
+                self._wake.wait(timeout=5)
+                if self._models.running and time.monotonic() - idle_since > self._idle_s:
+                    self._models.stop()
+        return None
+
+    def _run(self, kind: str, item: dict) -> None:
+        try:
             try:
                 getattr(self, f"_run_{kind}")(item)
-            except Exception:
+            except Exception as exc:
                 log.exception("job %s failed", kind)
-                self._fail(kind, item["id"], worker.UNEXPECTED)
-            finally:
-                with self._wake:
-                    self._progress = None
-                    self._current = None
-                    self._cancelled.discard(item["id"])
-                    self._wake.notify_all()
+                self._fail(kind, item["id"], job_message(exc, self.paths.root))
+            self._settle()
+        finally:
+            with self._wake:
+                self._progress = None
+                self._current = None
+                self._cancelled.discard(item["id"])
+                self._wake.notify_all()
+
+    def _settle(self) -> None:
+        """Save what finished jobs still owe. An entry that fails stays in the list, and no new job starts before it is saved."""
+        while self._owed:
+            self._owed[0]()
+            del self._owed[0]
+
+    def _pause(self, exc: Exception) -> None:
+        """Tell the user why no work is done, then wait before the next try."""
+        problem = PROBLEM_DISK if is_disk_full(exc, self.paths.root) else PROBLEM
+        if problem != self._problem:
+            log.error("the job thread cannot work", exc_info=exc)
+        self._set_problem(problem)
+        with self._wake:
+            self._wake.wait_for(lambda: self._stopping, timeout=self._retry_s)
+
+    def _set_problem(self, problem: str | None) -> None:
+        if problem != self._problem:
+            self._problem = problem
+            self.bus.publish({"type": "problem", "problem": problem})
 
     def _next(self) -> tuple[str, dict] | None:
         if self._setup_requested:
@@ -174,8 +215,10 @@ class Engine:
         return lambda: self._stopping or job_id in self._cancelled
 
     def _fail(self, kind: str, job_id: str, message: str) -> None:
-        if self._is_cancelled(job_id)():
-            return
+        if not self._is_cancelled(job_id)():
+            self._owed.append(functools.partial(self._save_failure, kind, job_id, message))
+
+    def _save_failure(self, kind: str, job_id: str, message: str) -> None:
         if kind == "import":
             self.db.set_import(job_id, "failed", message)
             self.bus.publish({"type": "library"})
@@ -257,17 +300,17 @@ class Engine:
                                   "fraction": estimator.overall_fraction(), "remaining_s": estimator.remaining_s()})
                 else:
                     result = message
+            if result is None:  # cancelled
+                return
+            if result["duplicate"]:
+                self.db.delete_import(job_id)
+            else:
+                self.db.add_recording(Transcript.from_dict(result["transcript"]), result["peaks"], estimator.learned_costs(), job_id)
         except JobError as exc:
-            self._discard(recording_id)
             self._fail("import", job_id, str(exc))
             return
-        if result is None:  # cancelled
-            self._discard(recording_id)
-            return
-        if result["duplicate"]:
-            self.db.delete_import(job_id)
-        else:
-            self.db.add_recording(Transcript.from_dict(result["transcript"]), result["peaks"], estimator.learned_costs(), job_id)
+        finally:
+            self._owed.insert(0, functools.partial(self._discard, recording_id))  # first: on a full disk it makes space
         path.unlink(missing_ok=True)
         self.bus.publish({"type": "library"})
         self.bus.publish({"type": "added", "import_id": job_id, "recording_id": recording_id, "duplicate": result["duplicate"],
@@ -280,12 +323,14 @@ class Engine:
             self._remove_files(recording_id)
 
     def _remove_files(self, recording_id: str) -> None:
-        index = LibraryIndex(self.paths.index)
         try:
-            index.remove_recording(recording_id)
+            self.paths.audio(recording_id).unlink(missing_ok=True)
         finally:
-            index.close()
-        self.paths.audio(recording_id).unlink(missing_ok=True)
+            index = LibraryIndex(self.paths.index)
+            try:
+                index.remove_recording(recording_id)
+            finally:
+                index.close()
 
     def remove_import(self, import_id: str) -> None:
         item = self.db.import_(import_id)

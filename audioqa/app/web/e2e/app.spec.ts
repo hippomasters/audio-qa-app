@@ -1,4 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
+import { existsSync, renameSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 /** A WAV file with a tone. Another frequency gives another recording. */
 function tone(seconds: number, frequency: number): Buffer {
@@ -155,6 +157,28 @@ test("show a recording again when it cannot be deleted", async ({ page }) => {
   await expect(page.getByRole("alert")).toContainText("Try again");
   await picker.click();
   await expect(page.getByRole("dialog").getByRole("button", { name })).toBeVisible();
+});
+
+test("say when the library cannot be used, and continue by itself", async ({ page, request }) => {
+  const { logs } = (await (await request.get("/api/state")).json()) as { logs: string };
+  const library = join(dirname(logs), "app.sqlite");
+  const picker = page.getByRole("button", { name: "Choose a recording" });
+  const fresh = await page.context().newPage();
+  await page.goto("/");
+  await expect(picker).toBeVisible();
+  await expect.poll(() => existsSync(`${library}-wal`)).toBe(false); // no open connection
+  renameSync(library, `${library}.away`);
+  try {
+    await expect(page.getByRole("alert").filter({ hasText: "cannot use its library" })).toBeVisible({ timeout: 15_000 });
+    await fresh.goto("/");
+    await expect(fresh.getByRole("heading", { name: "Audio Q&A cannot open your library" })).toBeVisible();
+  } finally {
+    renameSync(`${library}.away`, library);
+  }
+  await expect(page.getByRole("alert").filter({ hasText: "cannot use its library" })).toHaveCount(0, { timeout: 15_000 });
+  await expect(picker).toBeVisible();
+  await expect(fresh.getByRole("button", { name: "Choose a recording" })).toBeVisible();
+  await fresh.close();
 });
 
 test("delete a recording and quit", async ({ page }) => {

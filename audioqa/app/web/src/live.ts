@@ -22,6 +22,10 @@ function refresh(client: QueryClient, event: ServerEvent) {
     case "setup":
       client.setQueryData<AppState>(["state"], (old) => old && { ...old, setup: event.setup });
       break;
+    case "problem":
+      client.setQueryData<AppState>(["state"], (old) => old && { ...old, problem: event.problem });
+      if (event.problem === null) void client.invalidateQueries(); // requests may have failed in the meantime
+      break;
   }
 }
 

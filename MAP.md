@@ -36,7 +36,7 @@ Download process = worker.py + downloads.py, only during setup
 | To change | Start at |
 |---|---|
 | A web address or its checks | `server.py:create_app` |
-| Order of jobs, cancel, retry, what happens after a failure | `engine.py:Engine._loop`, `engine.py:Engine._next`, `engine.py:Engine._fail` |
+| Order of jobs, cancel, retry, what happens after a failure | `engine.py:Engine._loop`, `engine.py:Engine._next`, `engine.py:Engine._fail`, `engine.py:Engine._settle`, `engine.py:Engine._pause` |
 | Steps of a new recording | `engine.py:Engine._run_import`, then `models.py:ModelHost.transcribe` |
 | Steps of a question | `engine.py:Engine._run_question`, then `pipeline.py:Pipeline.ask` |
 | The prompt and its rules | `SYSTEM_PROMPT` in `audioqa/answer.py`, filled by `lc.py:prompt_vars` |
@@ -50,7 +50,7 @@ Download process = worker.py + downloads.py, only during setup
 | Time left | `estimate.py:Estimator` |
 | Models to download | `downloads.py:items`, `downloads.py:repositories`, `ANSWER_MODEL` in `audioqa/app/ollama.py` |
 | GPU memory use | `models.py:ModelHost.transcribe`, `models.py:ModelHost.prepare_answers`, `ollama.py:unload_models` |
-| Error texts | `JobError` texts where they are raised; `UNEXPECTED` in `worker.py`; `CRASHED` and `KILLED` in `process.py`; refusals at the top of `engine.py` |
+| Error texts | `JobError` texts where they are raised; `UNEXPECTED`, `DISK_FULL` and `GPU_FULL` in `errors.py`; `TOO_LONG` in `models.py`; `CRASHED` and `KILLED` in `process.py`; refusals at the top of `engine.py` |
 | Start, stop, port, second copy | `service.py:serve`, `service.py:start_in_background`, `service.py:stop` |
 | Install and update | `install.sh:main`, `install.ps1:Test-Computer` |
 | Colours, spacing, dark mode | `audioqa/app/web/src/styles.css` |
@@ -210,9 +210,12 @@ Log set-up for each process.
 
 ### `audioqa/app/errors.py`
 
-`JobError` and the text for a full graphics card (`GPU_FULL`).
+`JobError`, the general texts (`UNEXPECTED`, `DISK_FULL`, `GPU_FULL`) and the check for a full disk.
 
-- L4 `JobError` — A failed job with a text for the user. Any other exception becomes the general text `UNEXPECTED`.
+- L11 `JobError` — A failed job with a text for the user. Any other exception becomes the general text `UNEXPECTED`.
+- L20 `no_space` — Less than 1 MiB free on the disk of a folder.
+- L27 `is_disk_full` — Did this error come from a full disk? SQLite often says only "disk I/O error", so the free space counts too.
+- L34 `job_message` — Text for an error that nobody expected: `DISK_FULL` or `UNEXPECTED`.
 
 ### `audioqa/app/gpu_check.py`
 
@@ -260,40 +263,46 @@ HTTP routes. They check input and call the engine or the database; no job logic 
 
 The heart of the application: one thread, one job at a time, setup → questions → recordings → early load. Refusal texts are at the top.
 
-- L36 `outcome_of` — Refusal reason of `verify.py` → `answered`, `not_found`, `unusable` or `unsupported`.
-- L47 `Engine` — Owns the job thread, the two worker processes, setup state and progress.
-- L48 `Engine.__init__` — Connects the parts. Tests pass fakes for the workers, the runtime, the card and the setup check.
-- L71 `Engine.start` — Queue interrupted jobs again, delete stray uploads, start the thread.
-- L76 `Engine._remove_stray_uploads` — Delete uploads without an import.
-- L83 `Engine.stop` — End the thread, both workers and an Ollama that the app started.
-- L92 `Engine.wake` — Tell the thread to look for work.
-- L96 `Engine.prepare` — Ask for an early load of the question models.
-- L102 `Engine.cancel` — Stop a job if it runs now, and wait until it has ended. The caller changes the database.
-- L112 `Engine.snapshot` — Setup and last progress for `/api/state`.
-- L116 `Engine.ready` — Card supported and setup finished; without it only setup runs.
-- L119 `Engine.start_setup` — Request the downloads.
-- L126 `Engine.cancel_setup` — Pause the downloads.
-- L130 `Engine._loop` — The thread: check setup, then take and run jobs; stop the model process after 30 idle minutes.
-- L157 `Engine._next` — Choose the next job. This is where the order is decided.
-- L173 `Engine._is_cancelled` — Function that tells a worker call whether to stop.
-- L176 `Engine._fail` — Save the error of a job and tell the page. Does nothing for a cancelled job.
-- L188 `Engine._report` — Remember and send a progress event.
-- L193 `Engine._set_setup` — Change the setup state and send it.
-- L197 `Engine._check_setup` — Find what is missing; sets `needed` or `ready`.
-- L206 `Engine._run_setup` — Check disk space, download each missing item, check again.
-- L226 `Engine._item_progress` — Bytes done of one download.
-- L230 `Engine.add_import` — Save a new recording job; stops an early load, because the speech models need the card.
-- L240 `Engine._run_import` — Transcribe one file in the model process, answer its "continue?" question, save the result.
-- L277 `Engine._discard` — Remove audio and index entries of an import that did not finish.
-- L282 `Engine._remove_files` — Remove a recording from the index and delete its WAV.
-- L290 `Engine.remove_import` — Cancel, delete the entry and the upload.
-- L299 `Engine.retry_import` — `failed` → `queued`.
-- L306 `Engine.delete_recording` — Cancel a running question about it, then delete database rows, index entries and audio.
-- L317 `Engine._run_prepare` — Load the question models early; a failure is only logged.
-- L324 `Engine.add_question` — Save a question and wake the thread.
-- L330 `Engine.remove_question` — Cancel and delete a question.
-- L338 `Engine._run_question` — Start Ollama if needed, ask the model process, turn the result into an outcome, save it.
-- L367 `Engine._citation` — Add the quoted lines and the playback time to a citation.
+- L40 `outcome_of` — Refusal reason of `verify.py` → `answered`, `not_found`, `unusable` or `unsupported`.
+- L51 `Engine` — Owns the job thread, the two worker processes, setup state and progress.
+- L52 `Engine.__init__` — Connects the parts. Tests pass fakes for the workers, the runtime, the card and the setup check.
+- L78 `Engine.start` — Queue interrupted jobs again, delete stray uploads, start the thread.
+- L83 `Engine._remove_stray_uploads` — Delete uploads without an import.
+- L90 `Engine.stop` — End the thread, both workers and an Ollama that the app started.
+- L99 `Engine.wake` — Tell the thread to look for work.
+- L103 `Engine.prepare` — Ask for an early load of the question models.
+- L109 `Engine.cancel` — Stop a job if it runs now, and wait until it has ended. The caller changes the database.
+- L119 `Engine.snapshot` — Setup, last progress and problem text for `/api/state`.
+- L123 `Engine.ready` — Card supported and setup finished; without it only setup runs.
+- L126 `Engine.start_setup` — Request the downloads.
+- L133 `Engine.cancel_setup` — Pause the downloads.
+- L137 `Engine._loop` — The thread: check setup, then take and run jobs. No exception ends it: see `_pause`.
+- L148 `Engine._wait_for_job` — Wait for the next job and mark it as current; clears the problem text, stops the model process after 30 idle minutes.
+- L163 `Engine._run` — Run one job. Any exception becomes a failed job; then `_settle`, then the job is no longer current.
+- L178 `Engine._settle` — Run the saves that finished jobs still owe (`_owed`). One that fails stays first in the list.
+- L184 `Engine._pause` — After an error of the thread itself: tell the page why, wait `RETRY_S`, try again.
+- L193 `Engine._set_problem` — Remember and send the reason why no job can run; None when work continues.
+- L198 `Engine._next` — Choose the next job. This is where the order is decided.
+- L214 `Engine._is_cancelled` — Function that tells a worker call whether to stop.
+- L217 `Engine._fail` — Note that a job failed; `_settle` saves it. Does nothing for a cancelled job.
+- L221 `Engine._save_failure` — Write the error of a job to the database and tell the page.
+- L231 `Engine._report` — Remember and send a progress event.
+- L236 `Engine._set_setup` — Change the setup state and send it.
+- L240 `Engine._check_setup` — Find what is missing; sets `needed` or `ready`.
+- L249 `Engine._run_setup` — Check disk space, download each missing item, check again.
+- L269 `Engine._item_progress` — Bytes done of one download.
+- L273 `Engine.add_import` — Save a new recording job; stops an early load, because the speech models need the card.
+- L283 `Engine._run_import` — Transcribe one file in the model process, answer its "continue?" question, save the result. Always owes a `_discard`, which does nothing when the recording was saved.
+- L320 `Engine._discard` — Remove audio and index entries of an import that did not finish.
+- L325 `Engine._remove_files` — Remove a recording from the index and delete its WAV.
+- L335 `Engine.remove_import` — Cancel, delete the entry and the upload.
+- L344 `Engine.retry_import` — `failed` → `queued`.
+- L351 `Engine.delete_recording` — Cancel a running question about it, then delete database rows, index entries and audio.
+- L362 `Engine._run_prepare` — Load the question models early; a failure is only logged.
+- L369 `Engine.add_question` — Save a question and wake the thread.
+- L375 `Engine.remove_question` — Cancel and delete a question.
+- L383 `Engine._run_question` — Start Ollama if needed, ask the model process, turn the result into an outcome, save it.
+- L412 `Engine._citation` — Add the quoted lines and the playback time to a citation.
 
 ### `audioqa/app/process.py`
 
@@ -304,19 +313,19 @@ Start, talk to and stop a worker process. Texts `CRASHED` and `KILLED`.
 - L27 `WorkerProcess.running` — Is the process alive?
 - L30 `WorkerProcess._start` — Start it with a new pipe (method `spawn`).
 - L37 `WorkerProcess.run` — Send one job and yield its messages until `done`. Ends early on cancel; raises `JobError` on failure or death.
-- L66 `WorkerProcess._reason_of_death` — Killed by the system (memory) or crashed.
-- L73 `WorkerProcess.reply` — Send an answer to a question of the worker.
-- L76 `WorkerProcess.stop` — Stop the process and everything it started.
+- L66 `WorkerProcess._reason_of_death` — Killed by the system (memory), full disk, or crashed.
+- L75 `WorkerProcess.reply` — Send an answer to a question of the worker.
+- L78 `WorkerProcess.stop` — Stop the process and everything it started.
 
 ### `audioqa/app/worker.py`
 
 Code that runs inside the two worker processes. Privacy variables are set here.
 
-- L29 `_start` — Environment, log file, and a thread that ends the worker when the server ends.
-- L44 `models_main` — Entry of the model process: offline mode, card, CPU threads, ffmpeg, then wait for jobs.
-- L64 `run_model_job` — Job types `prepare`, `ask`, `transcribe` → the matching `ModelHost` method.
-- L89 `download_main` — Entry of the download process: `runtime`, `answers`, or a model repository.
-- L110 `serve` — Job loop. `JobError` and `IngestError` keep their text; other errors become `UNEXPECTED` and restart the process.
+- L28 `_start` — Environment, log file, and a thread that ends the worker when the server ends.
+- L43 `models_main` — Entry of the model process: offline mode, card, CPU threads, ffmpeg, then wait for jobs.
+- L63 `run_model_job` — Job types `prepare`, `ask`, `transcribe` → the matching `ModelHost` method.
+- L88 `download_main` — Entry of the download process: `runtime`, `answers`, or a model repository.
+- L109 `serve` — Job loop. `JobError` and `IngestError` keep their text; other errors become `UNEXPECTED` and restart the process, or `DISK_FULL`.
 
 ### `audioqa/app/events.py`
 
@@ -391,20 +400,23 @@ Time that remains for a recording, learned from earlier ones.
 
 Everything that uses the graphics card, in the model process. Speech models and answer model take turns.
 
-- L38 `is_out_of_memory` — Is this error a full graphics card?
-- L42 `loudness_peaks` — 1000 loudness values for the waveform.
-- L51 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
-- L60 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
-- L72 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
-- L89 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
-- L92 `QuestionEmbedder.__init__` — Load in half precision.
-- L101 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
-- L106 `ModelHost` — Holds the models of this process between jobs.
-- L107 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
-- L116 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card, and it stays smaller.
-- L157 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
-- L173 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
-- L195 `ModelHost.ask` — Prepare, then run the pipeline for one question. Gets recording names, not speaker names.
+- L43 `is_out_of_memory` — Is this error a full graphics card?
+- L47 `loudness_peaks` — 1000 loudness values for the waveform.
+- L56 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
+- L65 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
+- L77 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
+- L94 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
+- L97 `QuestionEmbedder.__init__` — Load in half precision.
+- L106 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
+- L111 `PromptSizeCheck` — LangChain callback that stops a prompt that is too long before it goes to Ollama.
+- L119 `PromptSizeCheck.__init__` — Tokenizer of the reranker, limit in tokens, text for the user.
+- L122 `PromptSizeCheck.on_chat_model_start` — Count the tokens of all messages; raises `JobError` above the limit.
+- L129 `ModelHost` — Holds the models of this process between jobs.
+- L130 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
+- L139 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card, and it stays smaller.
+- L180 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
+- L196 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
+- L218 `ModelHost.ask` — Prepare, then run the pipeline for one question, with a `PromptSizeCheck` on the chat model. Gets recording names, not speaker names.
 
 ### `audioqa/app/ollama.py`
 
@@ -468,7 +480,7 @@ Starts React. Data never goes stale by time; events make it load again.
 Decides which screen shows, and joins header, conversation and transcript.
 
 - L14 `App` — Start, setup, unsupported, closed or main screen; holds the open transcript and the notice.
-- L91 `DropArea` — Drop files anywhere on the page.
+- L97 `DropArea` — Drop files anywhere on the page.
 
 ### `audioqa/app/web/src/api.ts`
 
@@ -486,27 +498,27 @@ All calls to the server and the types of its data. The types must match `server.
 - L65 `Setup` — State of the setup.
 - L71 `Progress` — Progress of a recording or a question.
 - L75 `AppState` — Answer of `/api/state`.
-- L83 `ServerEvent` — All event types.
-- L90 `ApiError` — Error with a text for the user.
-- L92 `OFFLINE` — Text when the server does not answer.
-- L94 `call` — One request; turns failures into `ApiError`.
-- L106 `errorMessage` — Text from the server, or a general text.
-- L116 `json` — Options for a request with a JSON body.
-- L122 `api` — One function for each route.
-- L123 `api.state` **GET /api/state** — Setup, card and progress.
-- L124 `api.startSetup` **POST /api/setup** — Start the downloads.
-- L125 `api.cancelSetup` **DELETE /api/setup** — Pause the downloads.
-- L126 `api.quit` **POST /api/quit** — Stop the application.
-- L127 `api.library` **GET /api/library** — Recordings and imports.
-- L128 `api.recording` **GET /api/recordings/{id}** — Transcript, names and loudness.
-- L129 `api.deleteRecording` **DELETE /api/recordings/{id}** — Delete a recording.
-- L130 `api.renameSpeaker` **PUT /api/recordings/{id}/speakers/{speaker}** — Name a speaker.
-- L132 `api.retryImport` **POST /api/imports/{id}/retry** — Try a failed recording again.
-- L133 `api.removeImport` **DELETE /api/imports/{id}** — Cancel or remove a recording in progress.
-- L134 `api.questions` **GET /api/recordings/{id}/questions** — Questions of a recording.
-- L135 `api.ask` **POST /api/recordings/{id}/questions** — Ask a question.
-- L137 `api.removeQuestion` **DELETE /api/questions/{id}** — Cancel or delete a question.
-- L141 `upload` — Send one file with progress (XMLHttpRequest).
+- L85 `ServerEvent` — All event types.
+- L93 `ApiError` — Error with a text for the user.
+- L95 `OFFLINE` — Text when the server does not answer.
+- L97 `call` — One request; turns failures into `ApiError`.
+- L109 `errorMessage` — Text from the server, or a general text.
+- L119 `json` — Options for a request with a JSON body.
+- L125 `api` — One function for each route.
+- L126 `api.state` **GET /api/state** — Setup, card and progress.
+- L127 `api.startSetup` **POST /api/setup** — Start the downloads.
+- L128 `api.cancelSetup` **DELETE /api/setup** — Pause the downloads.
+- L129 `api.quit` **POST /api/quit** — Stop the application.
+- L130 `api.library` **GET /api/library** — Recordings and imports.
+- L131 `api.recording` **GET /api/recordings/{id}** — Transcript, names and loudness.
+- L132 `api.deleteRecording` **DELETE /api/recordings/{id}** — Delete a recording.
+- L133 `api.renameSpeaker` **PUT /api/recordings/{id}/speakers/{speaker}** — Name a speaker.
+- L135 `api.retryImport` **POST /api/imports/{id}/retry** — Try a failed recording again.
+- L136 `api.removeImport` **DELETE /api/imports/{id}** — Cancel or remove a recording in progress.
+- L137 `api.questions` **GET /api/recordings/{id}/questions** — Questions of a recording.
+- L138 `api.ask` **POST /api/recordings/{id}/questions** — Ask a question.
+- L140 `api.removeQuestion` **DELETE /api/questions/{id}** — Cancel or delete a question.
+- L144 `upload` — Send one file with progress (XMLHttpRequest).
 
 ### `audioqa/app/web/src/live.ts`
 
@@ -516,7 +528,7 @@ The event stream.
 - L6 `Connection` — `connecting`, `open`, `lost` or `closed`.
 - L7 `Added` — Event for a finished recording.
 - L9 `refresh` — Event → which data loads again.
-- L29 `useLive` — Open the stream; returns connection and last progress.
+- L33 `useLive` — Open the stream; returns connection and last progress.
 
 ### `audioqa/app/web/src/uploads.ts`
 
@@ -651,8 +663,9 @@ Loudness bars as a slider.
 Full-page screens.
 
 - L4 `UnsupportedScreen` — No suitable graphics card.
-- L13 `StoppedScreen` — Closed on purpose, or no answer from the server.
-- L26 `SetupScreen` — Downloads with progress, pause and errors.
+- L13 `ProblemScreen` — Shown instead of the library when it cannot be read at the first load.
+- L24 `StoppedScreen` — Closed on purpose, or no answer from the server.
+- L37 `SetupScreen` — Downloads with progress, pause and errors.
 
 ### `audioqa/app/web/src/components/Popover.tsx`
 

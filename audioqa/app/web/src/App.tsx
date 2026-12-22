@@ -5,7 +5,7 @@ import { Conversation } from "./components/Conversation";
 import { Header } from "./components/Header";
 import { Welcome } from "./components/Imports";
 import { Notice } from "./components/Notice";
-import { SetupScreen, StoppedScreen, UnsupportedScreen } from "./components/Screens";
+import { ProblemScreen, SetupScreen, StoppedScreen, UnsupportedScreen } from "./components/Screens";
 import { TranscriptPanel, type TranscriptView } from "./components/TranscriptPanel";
 import { type Added, useLive } from "./live";
 import { pinSelection, useSelection } from "./selection";
@@ -37,6 +37,7 @@ export function App() {
   }, [currentId]);
 
   if (connection === "closed") return <StoppedScreen />;
+  if (state.data?.problem && !library.data) return <ProblemScreen message={state.data.problem} />;
   if (!state.data || !library.data) {
     const failed = state.isError || library.isError || connection === "lost";
     return failed ? <StoppedScreen unexpected /> : <main className="screen" aria-busy="true" />;
@@ -65,6 +66,11 @@ export function App() {
       {connection === "lost" && (
         <p className="banner" role="status">
           The connection to Audio Q&amp;A is lost. Trying again. If this stays, open Audio Q&amp;A from the applications menu.
+        </p>
+      )}
+      {connection !== "lost" && state.data.problem && (
+        <p className="banner" role="alert">
+          {state.data.problem}
         </p>
       )}
       <div className={view ? "workspace with-transcript" : "workspace"}>

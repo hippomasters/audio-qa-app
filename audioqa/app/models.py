@@ -13,6 +13,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
+from langchain_core.callbacks import BaseCallbackHandler
 
 from audioqa import lc
 from audioqa.config import Settings
@@ -33,6 +34,10 @@ from .paths import Paths
 
 log = logging.getLogger(__name__)
 PEAK_BINS = 1000
+CHAT_FORMAT_TOKENS = 128  # what Ollama adds around the messages: at most 67 in 1,478 saved prompts of the answer model
+TOO_LONG = ("The text that was found for this question is too long for the answer model. This happens when one person speaks for a long "
+            "time without a break.")
+TOO_LONG_MANY = "The text that was found for this question is too long for the answer model. Select fewer recordings and ask again."
 
 
 def is_out_of_memory(exc: BaseException) -> bool:
@@ -101,6 +106,24 @@ class QuestionEmbedder(HFEmbedder):
     def encode_queries(self, questions: list[str], batch_size: int = 16) -> np.ndarray:
         self.on_start()
         return super().encode_queries(questions, batch_size)
+
+
+class PromptSizeCheck(BaseCallbackHandler):
+    """Refuse a prompt that does not fit in the context. Ollama may cut it without a message, and the answer is then wrong.
+
+    ``tokenizer`` is the one of the reranker: it counts almost the same as the answer model, which has no tokenizer here.
+    """
+
+    raise_error = True  # without this LangChain only logs the error and sends the prompt
+
+    def __init__(self, tokenizer, limit: int, message: str):
+        self.tokenizer, self.limit, self.message = tokenizer, limit, message
+
+    def on_chat_model_start(self, serialized, messages, **kwargs) -> None:
+        size = sum(len(self.tokenizer.encode(m.content, add_special_tokens=False)) for batch in messages for m in batch)
+        if size > self.limit:
+            log.warning("the prompt has %d tokens, the limit is %d", size, self.limit)
+            raise JobError(self.message)
 
 
 class ModelHost:
@@ -197,4 +220,6 @@ class ModelHost:
         stage("load")
         self.prepare_answers(host)
         chat = lc.make_chat(ollama.ANSWER_MODEL, host, num_ctx=ollama.CONTEXT_TOKENS)
+        limit = chat.num_ctx - chat.num_predict - CHAT_FORMAT_TOKENS
+        chat.callbacks = [PromptSizeCheck(self._reranker.tok, limit, TOO_LONG if len(recording_ids) == 1 else TOO_LONG_MANY)]
         return Pipeline(self.index, self._embedder, chat, self._reranker, names=names).ask(question, recording_ids)

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import psutil
 
-from .errors import JobError
+from .errors import DISK_FULL, JobError, no_space
 from .ollama import stop_process_tree
 
 CRASHED = "The program that runs the models stopped unexpectedly. Try again."
@@ -68,6 +68,8 @@ class WorkerProcess:
         process.join(timeout=5)
         killed = os.name == "posix" and process.exitcode == -signal.SIGKILL
         self.stop()
+        if no_space(self._root):  # the models cannot even open the search index
+            return DISK_FULL
         return KILLED if killed else CRASHED
 
     def reply(self, message: dict) -> None:

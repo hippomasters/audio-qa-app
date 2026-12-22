@@ -82,7 +82,13 @@ class FakeHost:
 
 def models_main(pipe, root, gpu_uuid):
     host = FakeHost(Paths(Path(root)))
-    worker.serve(pipe, lambda job: worker.run_model_job(host, job, pipe))
+
+    def run(job):
+        if job["type"] == "exit":
+            os._exit(1)
+        return worker.run_model_job(host, job, pipe)
+
+    worker.serve(pipe, run, Path(root))
 
 
 def download_main(pipe, root, gpu_uuid):
@@ -95,7 +101,7 @@ def download_main(pipe, root, gpu_uuid):
         (Path(root) / "state" / f"{job['item']}.fake").touch()
         return {}
 
-    worker.serve(pipe, run)
+    worker.serve(pipe, run, Path(root))
 
 
 class FakeRuntime:

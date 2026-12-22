@@ -1,26 +1,33 @@
 """Parts of the application without a server or a process."""
 
+import errno
 import json
+import multiprocessing
 import sqlite3
+import threading
 import urllib.error
 import urllib.request
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from audioqa.app import downloads, gpu_check, ollama, service, shortcut
+from audioqa import lc
+from audioqa.app import downloads, gpu_check, models, ollama, service, shortcut, worker
 from audioqa.app.database import Database
 from audioqa.app.engine import outcome_of
-from audioqa.app.errors import JobError
+from audioqa.app.errors import DISK_FULL, JobError, job_message
 from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
 from audioqa.app.locate import supporting_lines
-from audioqa.app.models import ModelHost, is_out_of_memory, loudness_peaks
+from audioqa.app.models import TOO_LONG, TOO_LONG_MANY, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.retrieval import CHUNKERS, with_header
 from audioqa.retrieval.embed import FakeEmbedder
 from audioqa.transcript import Segment, Transcript, Word
+
+from fake_chat import fake_chat
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -355,3 +362,105 @@ def test_menu_entry(paths, tmp_path, monkeypatch):
     assert Path(next(line for line in text.splitlines() if line.startswith("Icon=")).split("=")[1]).is_file()
     shortcut.remove()
     assert not entry.exists()
+
+
+# ---- size of the prompt
+class WordTokenizer:
+    """One token for each word."""
+
+    @staticmethod
+    def encode(text, add_special_tokens=True):
+        return text.split()
+
+
+class KeepOrder:
+    tok = WordTokenizer()
+
+    @staticmethod
+    def score(question, docs):
+        return [1 - i / 100 for i in range(len(docs))]
+
+
+@pytest.fixture
+def asking(paths, monkeypatch):
+    """``ask(texts of one speaker for each recording)`` and the requests that reached the answer model."""
+    monkeypatch.setattr(ollama, "load_model", lambda host: None)
+    host = ModelHost(paths)
+    host._embedder, host._reranker = FakeEmbedder(host.index.dim), KeepOrder()
+    requests = []
+
+    def make_chat(_model, _host, **options):
+        chat, recorder = fake_chat(json.dumps({"answer": "x", "citations": [1], "answerable": True}), **options)
+        recorder.calls = requests
+        return chat
+
+    monkeypatch.setattr(models, "lc", SimpleNamespace(make_chat=make_chat))
+
+    def ask(*word_counts):
+        ids = [str(i) * 16 for i in range(len(word_counts))]
+        for rid, count in zip(ids, word_counts, strict=True):
+            t = Transcript(rid, "Talk.wav", 60.0, [Segment(f"{rid}-0", "SPEAKER_00", 0, 60, " ".join(["budget"] * count), [])])
+            chunks = CHUNKERS["turn500_o2"](t.segments, rid)
+            texts = [with_header(c, t.name) for c in chunks]
+            host.index.replace_recording(rid, t.name, t.duration_s, chunks, host._embedder.encode_documents(texts), texts)
+        return host.ask("What about the budget?", ids, {}, "http://127.0.0.1:1", lambda stage: None)
+
+    return ask, requests
+
+
+def test_prompt_that_fits_is_sent(asking):
+    ask, requests = asking
+    assert ask(3000, 3000).answer == "x"
+    assert len(requests) == 1
+
+
+@pytest.mark.parametrize(("word_counts", "message"), [((8000,), TOO_LONG), ((3000, 3000, 3000), TOO_LONG_MANY)])
+def test_prompt_that_is_too_long_is_an_error_and_is_not_sent(asking, word_counts, message):
+    ask, requests = asking
+    with pytest.raises(JobError, match=message[:60]):
+        ask(*word_counts)
+    assert requests == []
+
+
+def test_prompt_limit_leaves_room_for_the_answer():
+    chat = lc.make_chat(ollama.ANSWER_MODEL, "http://127.0.0.1:1", num_ctx=ollama.CONTEXT_TOKENS)
+    limit = chat.num_ctx - chat.num_predict - models.CHAT_FORMAT_TOKENS
+    assert limit == 7552
+    check = PromptSizeCheck(WordTokenizer(), limit, "too long")
+    from langchain_core.messages import HumanMessage
+
+    check.on_chat_model_start({}, [[HumanMessage("w " * limit)]])
+    with pytest.raises(JobError):
+        check.on_chat_model_start({}, [[HumanMessage("w " * (limit + 1))]])
+
+
+# ---- full disk
+def test_full_disk_is_explained(tmp_path, monkeypatch):
+    db = sqlite3.connect(tmp_path / "small.sqlite")
+    db.execute("CREATE TABLE t(x)")
+    db.execute("PRAGMA max_page_count=2")
+    with pytest.raises(sqlite3.OperationalError) as full:
+        db.execute("INSERT INTO t VALUES (?)", ("x" * 100_000,))
+    db.close()
+    assert job_message(full.value, tmp_path) == DISK_FULL
+    assert job_message(OSError(errno.ENOSPC, "No space left on device"), tmp_path) == DISK_FULL
+    unclear = sqlite3.OperationalError("disk I/O error")
+    assert job_message(unclear, tmp_path) != DISK_FULL
+    monkeypatch.setattr("shutil.disk_usage", lambda _: SimpleNamespace(free=0))
+    assert job_message(unclear, tmp_path) == DISK_FULL
+    assert job_message(ValueError("a bug"), tmp_path) != DISK_FULL
+
+
+def test_full_disk_in_the_model_process_is_explained(tmp_path):
+    ours, theirs = multiprocessing.Pipe()
+
+    def run(job):
+        raise OSError(errno.ENOSPC, "No space left on device")
+
+    thread = threading.Thread(target=worker.serve, args=(theirs, run, tmp_path))
+    thread.start()
+    ours.send({"type": "ask"})
+    assert ours.recv() == {"type": "failed", "message": DISK_FULL, "restart": False}
+    ours.close()
+    thread.join(timeout=5)
+    assert not thread.is_alive()

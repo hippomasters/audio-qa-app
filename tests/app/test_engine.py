@@ -1,10 +1,13 @@
-"""Setup, restart and idle behaviour of the engine."""
+"""Setup, restart, idle behaviour and errors of the engine."""
 
 import shutil
+import sqlite3
 
 import pytest
 
 from audioqa.app.downloads import Item
+from audioqa.app.engine import PROBLEM, PROBLEM_DISK
+from audioqa.app.errors import DISK_FULL, JobError
 from audioqa.app.gpu_check import GpuStatus
 from audioqa.app.process import WorkerProcess
 
@@ -103,3 +106,91 @@ def test_worker_process_stops(paths):
     assert process.running
     process.stop()
     assert not process.running
+
+
+def add_file(engine, paths, name, data):
+    path = paths.uploads / name
+    path.write_bytes(data)
+    return engine.add_import(name, path)
+
+
+@needs_ffmpeg
+def test_database_error_pauses_the_work_and_does_not_end_it(started, paths, tone):
+    engine = started(retry_s=0.1)
+    real = engine.db.next_question
+
+    def broken():
+        raise sqlite3.OperationalError("disk I/O error")
+
+    engine.db.next_question = broken
+    engine.wake()
+    wait_for(lambda: engine.snapshot["problem"] == PROBLEM)
+    add_file(engine, paths, "a.wav", tone())
+    engine.db.next_question = real
+    wait_for(lambda: engine.db.recordings())
+    assert engine.snapshot["problem"] is None
+
+
+@needs_ffmpeg
+def test_full_disk_fails_the_recording_and_the_work_continues(started, paths, tone):
+    """Nothing can be saved when a recording is ready, not even that it failed."""
+    engine = started(retry_s=0.1)
+    real_add, real_set, full = engine.db.add_recording, engine.db.set_import, []
+
+    def add_recording(*_):
+        full.append(True)
+        raise sqlite3.OperationalError("database or disk is full")
+
+    def set_import(*args):
+        if full:
+            raise sqlite3.OperationalError("database or disk is full")
+        real_set(*args)
+
+    engine.db.add_recording, engine.db.set_import = add_recording, set_import
+    first = add_file(engine, paths, "first.wav", tone())
+    wait_for(lambda: engine.snapshot["problem"] == PROBLEM_DISK)
+    assert list((paths.media / "wav").iterdir()) == []  # an unfinished recording does not keep its space
+    engine.db.add_recording, engine.db.set_import = real_add, real_set
+    add_file(engine, paths, "next.wav", tone(9))
+    wait_for(lambda: [r["name"] for r in engine.db.recordings()] == ["next.wav"])
+    [left] = engine.db.imports()
+    assert (left["id"], left["status"], left["error"]) == (first, "failed", DISK_FULL)
+    assert engine.snapshot["problem"] is None
+    engine.retry_import(first)
+    wait_for(lambda: len(engine.db.recordings()) == 2)
+    assert engine.db.imports() == []
+
+
+@needs_ffmpeg
+def test_question_fails_when_its_answer_cannot_be_saved(started, paths, tone):
+    engine = started(retry_s=0.1)
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+
+    def answer_question(*_):
+        raise sqlite3.OperationalError("database or disk is full")
+
+    engine.db.answer_question = answer_question
+    question = engine.add_question(recording["id"], "What about the budget?", [recording["id"]])
+    wait_for(lambda: engine.db.question(question)["status"] == "failed")
+    assert engine.db.question(question)["error"] == DISK_FULL
+
+
+def test_engine_stops_while_it_waits_for_the_library(make_engine):
+    engine = make_engine(retry_s=60)
+
+    def broken():
+        raise sqlite3.OperationalError("disk I/O error")
+
+    engine.db.next_question = broken
+    engine.start()
+    wait_for(lambda: engine.snapshot["problem"])
+    engine.stop()
+    assert not engine._thread.is_alive()
+
+
+def test_crash_on_a_full_disk_is_explained(paths, monkeypatch):
+    process = WorkerProcess(fake_models.models_main, paths.root)
+    monkeypatch.setattr("audioqa.app.process.no_space", lambda folder: folder == paths.root)
+    with pytest.raises(JobError, match="disk is full"):
+        list(process.run({"type": "exit"}, lambda: False))

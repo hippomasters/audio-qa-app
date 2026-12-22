@@ -78,11 +78,14 @@ export interface AppState {
   gpu: { supported: boolean; name: string | null; message: string | null };
   setup: Setup;
   progress: Progress | null;
+  /** Why no job can run now, for example a full disk. */
+  problem: string | null;
 }
 
 export type ServerEvent =
   | { type: "hello" | "library" | "closed" }
   | { type: "setup"; setup: Setup }
+  | { type: "problem"; problem: string | null }
   | { type: "questions" | "recording"; recording_id: string }
   | { type: "added"; import_id: string; recording_id: string; duplicate: boolean; name: string }
   | Progress;

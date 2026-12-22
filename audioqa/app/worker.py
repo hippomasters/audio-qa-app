@@ -13,11 +13,10 @@ import threading
 from multiprocessing.connection import Connection
 from pathlib import Path
 
-from .errors import JobError
+from .errors import JobError, is_disk_full, job_message
 from .paths import Paths
 
 log = logging.getLogger(__name__)
-UNEXPECTED = "Something went wrong in Audio Q&A. Try again. If it happens again, the log file has the details."
 
 CPU_THREADS = 12
 PRIVACY = {  # nothing about the user's recordings leaves the computer
@@ -58,7 +57,7 @@ def models_main(pipe: Connection, root: str, gpu_uuid: str | None) -> None:
     from .models import ModelHost
 
     host = ModelHost(paths)
-    serve(pipe, lambda job: run_model_job(host, job, pipe))
+    serve(pipe, lambda job: run_model_job(host, job, pipe), paths.root)
 
 
 def run_model_job(host, job: dict, pipe: Connection) -> dict:
@@ -104,10 +103,11 @@ def download_main(pipe: Connection, root: str, _gpu_uuid: str | None) -> None:
             downloads.fetch_repository(paths, downloads.repositories()[item], progress)
         return {}
 
-    serve(pipe, run)
+    serve(pipe, run, paths.root)
 
 
-def serve(pipe: Connection, run) -> None:
+def serve(pipe: Connection, run, folder: Path) -> None:
+    """Run the jobs that arrive. ``folder`` is where they write."""
     from audioqa.ingest import IngestError
 
     while True:
@@ -121,6 +121,6 @@ def serve(pipe: Connection, run) -> None:
             log.warning("job failed: %s", exc)
             message = str(exc)
             pipe.send({"type": "failed", "message": message[:1].upper() + message[1:]})
-        except Exception:
+        except Exception as exc:
             log.exception("job failed")
-            pipe.send({"type": "failed", "message": UNEXPECTED, "restart": True})
+            pipe.send({"type": "failed", "message": job_message(exc, folder), "restart": not is_disk_full(exc, folder)})
