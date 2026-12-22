@@ -1,10 +1,14 @@
+import errno
+import struct
+import subprocess
 import wave
 
+import numpy as np
 import pytest
 from conftest import needs_ffmpeg, write_tone_wav
 
 from audioqa import ingest as ing
-from audioqa.ingest import IngestError, check_extension, content_hash, ingest, is_recording_id, safe_filename
+from audioqa.ingest import IngestError, check_extension, content_hash, ingest, is_recording_id, read_wav, safe_filename
 
 
 @pytest.mark.parametrize("raw, expected", [
@@ -18,7 +22,16 @@ from audioqa.ingest import IngestError, check_extension, content_hash, ingest, i
     (None, "upload"),
     (".hidden.mp3", "hidden.mp3"),
     ("a\x00b\nc.mp3", "abc.mp3"),
-    ("my talk; rm -rf ~.mp3", "my talk_ rm -rf _.mp3"),
+    ("my talk; rm -rf ~.mp3", "my talk; rm -rf ~.mp3"),
+    ("what? a <b> c:d|e*.mp3", "what_ a _b_ c_d_e_.mp3"),
+    ("बैठक.wav", "बैठक.wav"),
+    ("मीटिंग.wav", "मीटिंग.wav"),
+    ("Q3 résumé (final).wav", "Q3 résumé (final).wav"),
+    ("re\u0301sume\u0301.wav", "résumé.wav"),
+    ("会议 記録.m4a", "会议 記録.m4a"),
+    ("safe\u202e3pm.exe.mp3", "safe3pm.exe.mp3"),
+    ("क्\u200dष.wav", "क्\u200dष.wav"),
+    ("\u200d\u200c", "upload"),
     ("a..b...c.mp3", "a.b.c.mp3"),
 ])
 def test_safe_filename(raw, expected):
@@ -34,6 +47,7 @@ def test_safe_filename_never_has_separator_or_is_empty():
 def test_safe_filename_length_keeps_extension():
     out = safe_filename("x" * 500 + ".mp3", max_len=50)
     assert len(out) == 50 and out.endswith(".mp3")
+    assert len(safe_filename("a." + "x" * 500)) <= 120
 
 
 def test_extension_check():
@@ -108,7 +122,7 @@ def test_converts_to_16k_mono_and_caches(tmp_path, settings):
 def test_hostile_name_is_not_used_as_path_or_option(tmp_path, settings):
     src = write_tone_wav(tmp_path / "-i.wav", seconds=1.0)  # name looks like an FFmpeg option
     rec = ingest(src, settings, display_name="../../evil name;rm.wav")
-    assert rec.name == "evil name_rm.wav"
+    assert rec.name == "evil name;rm.wav"
     assert rec.wav_path.parent == settings.cache_dir / "wav"
     ok = ingest(src, settings)  # the real file name "-i.wav" is passed as an absolute path
     assert ok.id == rec.id
@@ -130,3 +144,144 @@ def test_duration_limit(tmp_path, settings):
     with pytest.raises(IngestError, match="longer than"):
         ingest(src, settings)
     assert not list((settings.cache_dir / "wav").glob("*"))
+
+# ---- incomplete and damaged files
+def ffmpeg(*args):
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-y", *map(str, args)], check=True)
+
+
+VIDEO = ["-f", "lavfi", "-i", "testsrc=duration=20:size=160x120:rate=10"]
+SOUND = ["-f", "lavfi", "-i", "anoisesrc=duration=20:amplitude=0.2:sample_rate=44100:seed=1"]
+FORMATS = {
+    "wav": [], "flac": [], "mp3": [], "ogg": [], "opus": [], "m4a": ["-movflags", "+faststart"], "mkv": [], "webm": [], "wma": [],
+    "video.mp4": ["-c:v", "mpeg4", "-movflags", "+faststart"], "avi": ["-c:v", "mpeg4"], "mpg": ["-r", "25"],
+    "noheader.mp3": ["-q:a", "5", "-write_xing", "0"], "fragments.mp4": ["-movflags", "frag_keyframe+empty_moov"],
+}
+
+
+def make(folder, name):
+    path = folder / f"a.{name}"
+    ffmpeg(*(VIDEO if name in ("video.mp4", "avi", "mpg") else []), *SOUND, *FORMATS[name], path)
+    return path
+
+
+@pytest.fixture
+def big(settings):
+    settings.max_upload_mb = 50
+    return settings
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("name", FORMATS)
+def test_a_good_file_has_no_warning(tmp_path, big, name):
+    rec = ingest(make(tmp_path, name), big)
+    assert rec.warning is None and rec.duration_s == pytest.approx(20, abs=0.3)
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("name", [n for n in FORMATS if n not in ("mpg", "noheader.mp3")])  # these two have no length and no end mark
+def test_half_a_file_is_read_with_a_warning(tmp_path, big, name):
+    data = make(tmp_path, name).read_bytes()
+    cut = tmp_path / f"cut.{name}"
+    cut.write_bytes(data[: len(data) // 2 // 2 * 2])
+    rec = ingest(cut, big)
+    assert 5 < rec.duration_s < 15 and "incomplete or damaged" in rec.warning
+    assert ingest(cut, big).warning == rec.warning  # also when the WAV is already there
+    audio, rate = read_wav(rec.wav_path)
+    assert len(audio) / rate == pytest.approx(rec.duration_s)  # the stored warning is not sound
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("name", ["flac", "mp3", "ogg", "m4a", "mkv", "video.mp4"])
+def test_a_damaged_middle_gives_a_warning(tmp_path, big, name):
+    data = bytearray(make(tmp_path, name).read_bytes())
+    third = len(data) // 3
+    data[third: 2 * third] = np.random.default_rng(3).bytes(third)
+    bad = tmp_path / f"bad.{name}"
+    bad.write_bytes(data)
+    assert "incomplete or damaged" in ingest(bad, big).warning
+
+
+@needs_ffmpeg
+def test_harmless_oddities_give_no_warning(tmp_path, big):
+    mp3 = make(tmp_path, "mp3").read_bytes()
+    plain = make(tmp_path, "noheader.mp3").read_bytes()
+    wav = bytearray(make(tmp_path, "wav").read_bytes())
+    wav[4:8] = struct.pack("<I", 0xFFFFFFFF)  # a program that recorded to a pipe
+    at = wav.index(b"data")
+    wav[at + 4: at + 8] = struct.pack("<I", 0xFFFFFFFF)
+    picture = np.random.default_rng(1).bytes(300_000)
+    item = struct.pack("<II", len(picture), 2) + b"Cover Art (Front)\0" + picture
+    size = struct.pack("<IIII", 2000, len(item) + 32, 1, 0x80000000) + bytes(8)
+    files = {"cover.mp3": mp3 + item + b"APETAGEX" + size, "cover, no length.mp3": plain + item + b"APETAGEX" + size, "tag.mp3": mp3 + b"TAG" + b"x" * 125, "padding.mp3": mp3 + bytes(4096), "middle.mp3": plain[1000:], "pipe.wav": bytes(wav)}
+    for name, data in files.items():
+        (tmp_path / name).write_bytes(data)
+        assert ingest(tmp_path / name, big).warning is None, name
+
+
+@needs_ffmpeg
+def test_a_video_that_is_longer_than_its_sound_gives_no_warning(tmp_path, big):
+    path = tmp_path / "short sound.mp4"
+    ffmpeg(*VIDEO, "-f", "lavfi", "-i", "sine=duration=6", "-c:v", "mpeg4", path)
+    rec = ingest(path, big)
+    assert rec.warning is None and rec.duration_s == pytest.approx(6, abs=0.3)
+
+
+@needs_ffmpeg
+def test_a_full_disk_is_not_a_damaged_file(tmp_path, settings, monkeypatch):
+    real = ing._run_ffmpeg
+
+    def full(args, timeout):
+        code, messages = real(args, timeout)
+        return (228, "av_interleaved_write_frame(): No space left on device") if "-y" in args else (code, messages)
+
+    monkeypatch.setattr(ing, "_run_ffmpeg", full)
+    with pytest.raises(OSError) as error:
+        ingest(write_tone_wav(tmp_path / "a.wav", 1.0, 16000, 1), settings)
+    assert error.value.errno == errno.ENOSPC and not list((settings.cache_dir / "wav").iterdir())
+
+
+# ---- several audio tracks
+def strength(rec, hz):
+    audio, rate = read_wav(rec.wav_path)
+    spectrum = np.abs(np.fft.rfft(audio))
+    f = np.fft.rfftfreq(len(audio), 1 / rate)
+    return spectrum[(f > hz - 20) & (f < hz + 20)].max()
+
+
+@needs_ffmpeg
+def test_all_tracks_are_mixed_and_keep_their_start(tmp_path, big):
+    path = tmp_path / "screen.mkv"
+    ffmpeg("-f", "lavfi", "-i", "sine=frequency=300:duration=10", "-itsoffset", "4", "-f", "lavfi", "-i", "sine=frequency=2000:duration=10",
+           "-map", "0:a", "-map", "1:a", path)
+    rec = ingest(path, big)
+    assert rec.duration_s == pytest.approx(14, abs=0.2) and rec.warning is None
+    assert 0.5 < strength(rec, 2000) / strength(rec, 300) < 2
+    audio, rate = read_wav(rec.wav_path)
+    early = np.abs(np.fft.rfft(audio[: 3 * rate]))
+    assert early[3 * 2000] < 0.02 * early[3 * 300]  # the second track is silent before its start
+
+
+@needs_ffmpeg
+def test_loud_tracks_do_not_clip(tmp_path, big):
+    path = tmp_path / "loud.mkv"
+    loud = ["-f", "lavfi", "-i", "aevalsrc=0.9*sin(2*PI*440*t):d=5"]
+    ffmpeg(*loud, *loud, "-map", "0:a", "-map", "1:a", path)
+    audio, _ = read_wav(ingest(path, big).wav_path)
+    assert 0.5 < np.abs(audio).max() < 0.99
+
+
+@needs_ffmpeg
+def test_a_track_that_cannot_be_mixed_leaves_the_other_one_with_a_warning(tmp_path, big, monkeypatch):
+    path = tmp_path / "two.mkv"
+    ffmpeg("-f", "lavfi", "-i", "sine=duration=3", "-f", "lavfi", "-i", "sine=duration=3", "-map", "0:a", "-map", "1:a", path)
+    monkeypatch.setattr(ing, "probe", lambda src: ing.Probe([0, 7], 3.0))  # track 7 does not exist
+    rec = ingest(path, big)
+    assert rec.duration_s == pytest.approx(3, abs=0.1) and "Only one of the 2 audio tracks" in rec.warning
+
+
+@needs_ffmpeg
+def test_file_names_that_the_system_cannot_print_do_not_stop_the_import(tmp_path, big):
+    source = tmp_path / "बैठक é.wav"
+    write_tone_wav(source, 1.0, 16000, 1)
+    assert ingest(source, big).name == "बैठक é.wav"
