@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install ffmpeg
-        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Install test packages
         run: python -m pip install -r tests/requirements.txt
+      - name: Add ffmpeg
+        run: python tests/app/add_ffmpeg.py
       - name: Run tests
         run: python -m pytest -q -rs --ignore=tests/app
