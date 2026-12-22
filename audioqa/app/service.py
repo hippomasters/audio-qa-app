@@ -14,6 +14,7 @@ import time
 import uuid
 
 import filelock
+import psutil
 
 from .ollama import request
 from .paths import Paths
@@ -21,6 +22,7 @@ from .paths import Paths
 log = logging.getLogger(__name__)
 PORT = 47821
 START_TIMEOUT_S = 60
+STOP_TIMEOUT_S = 60
 
 
 class StartError(RuntimeError):
@@ -86,7 +88,7 @@ def serve(paths: Paths) -> None:
 
             app = create_app(engine, port, instance, quit_)
             server = uvicorn.Server(uvicorn.Config(app, log_config=None, access_log=False, timeout_graceful_shutdown=3))
-            _address_file(paths).write_text(json.dumps({"url": f"http://127.0.0.1:{port}", "instance": instance}))
+            _address_file(paths).write_text(json.dumps({"url": f"http://127.0.0.1:{port}", "instance": instance, "pid": os.getpid()}))
             log.info("listening on port %d", port)
             server.run(sockets=[listener])
         except Exception:
@@ -125,17 +127,17 @@ def start_in_background(paths: Paths) -> str:
 
 
 def stop(paths: Paths) -> bool:
-    """Stop the running application and wait for it. Returns False when it did not run."""
+    """Stop the running application and wait until its process ends. Returns False when it did not run."""
     url = running_url(paths)
     if url is None:
         return False
+    process = psutil.Process(json.loads(_address_file(paths).read_text())["pid"])
     request(url, "/api/quit", {})
-    lock = filelock.FileLock(paths.state / "server.lock")
     try:
-        with lock.acquire(timeout=60):
-            return True
-    except filelock.Timeout as exc:
+        process.wait(timeout=STOP_TIMEOUT_S)
+    except psutil.TimeoutExpired as exc:
         raise StartError("Audio Q&A did not stop.") from exc
+    return True
 
 
 def ignore_hangup() -> None:

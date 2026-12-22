@@ -314,6 +314,19 @@ def test_no_server_runs(paths):
     assert service.stop(paths) is False
 
 
+def test_start_stop_and_remove(paths, monkeypatch, capsys):
+    from audioqa.app import cli
+
+    monkeypatch.setenv("AUDIOQA_HOME", str(paths.root))
+    monkeypatch.setattr(shortcut, "remove", lambda: None)
+    url = service.start_in_background(paths)
+    assert service.start_in_background(paths) == url == service.running_url(paths)
+    with pytest.raises(SystemExit) as done:
+        cli.main(["uninstall", "--delete-library"])
+    assert done.value.code == 0 and "Deleted all" in capsys.readouterr().out
+    assert not paths.root.exists()
+
+
 @pytest.mark.skipif("sys.platform != 'linux'")
 def test_menu_entry(paths, tmp_path, monkeypatch):
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "share"))

@@ -79,7 +79,7 @@ def main() -> None:
         program = shutil.which("audio-qa", path=str(tools))
         subprocess.run([program, "status"], env=env, check=True)
         subprocess.run([program, "uninstall", "--delete-library"], env=env, check=True)
-        assert not home.exists() or not any(home.iterdir())
+        assert not home.exists(), list(home.rglob("*"))
         subprocess.run([uv, "tool", "uninstall", "audio-qa"], env=env, check=True)
     print("The installer works.")
 

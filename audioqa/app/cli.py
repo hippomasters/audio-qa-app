@@ -48,7 +48,11 @@ def _uninstall(paths: Paths, args: argparse.Namespace) -> int:
     service.stop(paths)
     shortcut.remove()
     if args.delete_library:
-        shutil.rmtree(paths.root, ignore_errors=True)
+        try:
+            if paths.root.exists():
+                shutil.rmtree(paths.root)
+        except OSError as exc:
+            raise service.StartError(f"Some files could not be deleted: {exc}. Delete this folder yourself: {paths.root}") from exc
         print("Deleted all recordings, transcripts and answers.")
     else:
         print(f"Your recordings and transcripts are still in {paths.root}")
