@@ -17,7 +17,6 @@ interface Props {
 
 const NEAR_END_PX = 48;
 
-/** Show the newest answer while the content grows, unless the user scrolled up. */
 function useStickToEnd() {
   const scroller = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -33,7 +32,6 @@ function useStickToEnd() {
     if (!box || !inner) return;
     let top = box.scrollTop;
     const onScroll = () => {
-      // Content that grows also moves the end away, so only a movement up means that the user left the end.
       if (box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX) stick.current = true;
       else if (box.scrollTop < top) stick.current = false;
       top = box.scrollTop;

@@ -2,7 +2,6 @@ import { expect, type Page, test } from "@playwright/test";
 import { existsSync, renameSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-/** A WAV file with a tone. Another frequency gives another recording. */
 function tone(seconds: number, frequency: number): Buffer {
   const rate = 16000;
   const samples = seconds * rate;
@@ -166,7 +165,7 @@ test("say when the library cannot be used, and continue by itself", async ({ pag
   const fresh = await page.context().newPage();
   await page.goto("/");
   await expect(picker).toBeVisible();
-  await expect.poll(() => existsSync(`${library}-wal`)).toBe(false); // no open connection
+  await expect.poll(() => existsSync(`${library}-wal`)).toBe(false);
   renameSync(library, `${library}.away`);
   try {
     await expect(page.getByRole("alert").filter({ hasText: "cannot use its library" })).toBeVisible({ timeout: 15_000 });

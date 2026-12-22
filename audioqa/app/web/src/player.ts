@@ -8,7 +8,6 @@ export interface PlayerState {
   error: boolean;
 }
 
-/** One audio element for the whole page: only one recording plays at a time. */
 class Player {
   private audio = new Audio();
   private listeners = new Set<() => void>();
@@ -54,7 +53,6 @@ class Player {
   }
 
   private resume() {
-    // The promise rejects when another action interrupts the start; the error event reports real failures.
     this.audio.play().catch(() => this.set({ playing: !this.audio.paused }));
   }
 

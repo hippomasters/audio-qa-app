@@ -9,6 +9,7 @@
 - Every number must come from a real run or document. Mark it measured / documented / not found.
 - Old docs in `docs/archive/` (DECISIONS.md, PROPOSAL.md, FEATURES.md, *.html) are superseded. Do not follow them.
 - `audioqa/` and `eval/` contain unreviewed drafts. Do not treat them as approved code.
+- No comments or docstrings in the code of the application (`audioqa/app`, `tests/app`, `scripts`, installers). Descriptions go into `MAP.md`.
 - Secrets (HF token in `~/.config/audio-qa/`) never go into chat, logs, argv, commits or repo files.
 - User-facing docs use ASD-STE100 English.
 - No git commits or pushes unless the task says so. Run `chown -R 1000:1000` on new files under `/workspace/hermes`.

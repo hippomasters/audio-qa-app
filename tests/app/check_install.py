@@ -1,9 +1,3 @@
-"""Run the real installer on a clean computer without a graphics card (CI), then start, check, stop and remove the application.
-
-``python tests/app/check_install.py dist``. A stand-in for ``nvidia-smi`` reports a card, and PyTorch is the CPU build.
-The files come from a local web server instead of the GitHub release.
-"""
-
 import functools
 import http.server
 import json
@@ -50,7 +44,6 @@ def main() -> None:
         temporary = Path(folder)
         bin_folder, home = temporary / "bin", temporary / "library"
         bin_folder.mkdir()
-        # The CI shell is PowerShell 7; its module path breaks Windows PowerShell, which the installer uses.
         inherited = {k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}
         env = {**inherited, "PATH": f"{bin_folder}{os.pathsep}{os.environ['PATH']}", "AUDIOQA_HOME": str(home),
                "AUDIOQA_RELEASE_URL": f"http://127.0.0.1:{server.server_port}", "AUDIOQA_TORCH_BACKEND": "cpu", "AUDIOQA_MIN_DISK_GB": "5",

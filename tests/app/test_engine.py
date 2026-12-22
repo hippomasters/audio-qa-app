@@ -1,12 +1,10 @@
-"""Setup, restart, idle behaviour and errors of the engine."""
-
 import shutil
 import sqlite3
 
 import pytest
 
 from audioqa.app.downloads import Item
-from audioqa.app.engine import PROBLEM, PROBLEM_DISK
+from audioqa.app.engine import PROBLEM, PROBLEM_DISK, TOO_SLOW
 from audioqa.app.errors import DISK_FULL, JobError
 from audioqa.app.gpu_check import GpuStatus
 from audioqa.app.process import WorkerProcess
@@ -133,7 +131,6 @@ def test_database_error_pauses_the_work_and_does_not_end_it(started, paths, tone
 
 @needs_ffmpeg
 def test_full_disk_fails_the_recording_and_the_work_continues(started, paths, tone):
-    """Nothing can be saved when a recording is ready, not even that it failed."""
     engine = started(retry_s=0.1)
     real_add, real_set, full = engine.db.add_recording, engine.db.set_import, []
 
@@ -149,7 +146,7 @@ def test_full_disk_fails_the_recording_and_the_work_continues(started, paths, to
     engine.db.add_recording, engine.db.set_import = add_recording, set_import
     first = add_file(engine, paths, "first.wav", tone())
     wait_for(lambda: engine.snapshot["problem"] == PROBLEM_DISK)
-    assert list((paths.media / "wav").iterdir()) == []  # an unfinished recording does not keep its space
+    assert list((paths.media / "wav").iterdir()) == []
     engine.db.add_recording, engine.db.set_import = real_add, real_set
     add_file(engine, paths, "next.wav", tone(9))
     wait_for(lambda: [r["name"] for r in engine.db.recordings()] == ["next.wav"])
@@ -194,3 +191,89 @@ def test_crash_on_a_full_disk_is_explained(paths, monkeypatch):
     monkeypatch.setattr("audioqa.app.process.no_space", lambda folder: folder == paths.root)
     with pytest.raises(JobError, match="disk is full"):
         list(process.run({"type": "exit"}, lambda: False))
+
+
+@needs_ffmpeg
+def test_answer_that_takes_too_long_is_stopped(started, paths, tone):
+    engine = started(answer_limit_s=0.5)
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    slow = engine.add_question(recording["id"], "a slow question", [recording["id"]])
+    following = engine.add_question(recording["id"], "What about the budget?", [recording["id"]])
+    wait_for(lambda: engine.db.question(following)["status"] == "done")
+    assert engine.db.question(slow)["status"] == "failed"
+    assert engine.db.question(slow)["error"] == TOO_SLOW
+    assert engine.runtime.stops == 1
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("damage", ["deleted", "damaged", "old passages"])
+def test_search_index_is_made_again(started, make_engine, paths, tone, damage):
+    engine = make_engine()
+    engine.start()
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    engine.stop()
+    if damage == "old passages":
+        db = sqlite3.connect(paths.index)
+        db.execute("UPDATE chunks SET text=?", ("word " * 600,))
+        db.commit()
+        db.close()
+    else:
+        for file in paths.root.glob("index.sqlite*"):
+            file.unlink()
+        if damage == "damaged":
+            paths.index.write_bytes(b"this is not a database" * 1000)
+    engine = started()
+    question = engine.add_question(recording["id"], "How did the team get back under budget?", [recording["id"]])
+    wait_for(lambda: engine.db.question(question)["status"] in ("done", "failed"))
+    assert engine.db.question(question)["outcome"] == "answered"
+    assert engine._unindexed([recording["id"]]) == []
+
+
+@needs_ffmpeg
+def test_search_index_is_made_again_without_a_question(make_engine, started, paths, tone):
+    engine = make_engine()
+    engine.start()
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    engine.stop()
+    for file in paths.root.glob("index.sqlite*"):
+        file.unlink()
+    engine = started()
+    wait_for(lambda: engine._unindexed([recording["id"]]) == [])
+
+
+@needs_ffmpeg
+def test_search_index_that_disappears_while_the_application_runs(started, paths, tone):
+    engine = started()
+    add_file(engine, paths, "a.wav", tone())
+    [recording] = wait_for(engine.db.recordings)
+    wait_for(lambda: engine._current is None)
+    for file in paths.root.glob("index.sqlite*"):
+        file.unlink()
+    question = engine.add_question(recording["id"], "How did the team get back under budget?", [recording["id"]])
+    wait_for(lambda: engine.db.question(question)["status"] in ("done", "failed"))
+    assert engine.db.question(question)["outcome"] == "answered"
+
+
+def test_files_that_no_recording_uses_are_removed(started, paths):
+    folder = paths.media / "wav"
+    folder.mkdir(parents=True)
+    (folder / f"{'a' * 16}.wav").touch()
+    (folder / f"{'b' * 16}.wav.part").touch()
+    engine = started()
+    wait_for(lambda: engine._current is None and list(folder.iterdir()) == [])
+
+
+def test_setup_can_pause_and_continue(started, paths, monkeypatch):
+    monkeypatch.setenv("FAKE_DOWNLOAD_S", "30")
+    engine = started(find_missing=missing_from(paths, "speech"))
+    wait_for(lambda: engine.snapshot["setup"]["status"] == "needed")
+    engine.start_setup()
+    wait_for(lambda: engine.snapshot["setup"]["items"][0]["done"] > 0)
+    engine.cancel_setup()
+    wait_for(lambda: engine.snapshot["setup"]["status"] == "needed")
+    monkeypatch.setenv("FAKE_DOWNLOAD_S", "0")
+    engine.start_setup()
+    wait_for(lambda: engine.snapshot["setup"]["status"] == "ready")

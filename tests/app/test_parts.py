@@ -1,9 +1,9 @@
-"""Parts of the application without a server or a process."""
-
 import errno
 import json
 import multiprocessing
 import sqlite3
+import subprocess
+import sys
 import threading
 import urllib.error
 import urllib.request
@@ -17,16 +17,18 @@ from audioqa import lc
 from audioqa.app import downloads, gpu_check, models, ollama, service, shortcut, worker
 from audioqa.app.database import Database
 from audioqa.app.engine import outcome_of
-from audioqa.app.errors import DISK_FULL, JobError, job_message
+from audioqa.app.errors import DISK_FULL, JobError, StartError, job_message, library_message
 from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
 from audioqa.app.locate import supporting_lines
 from audioqa.app.models import TOO_LONG, TOO_LONG_MANY, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
-from audioqa.retrieval import CHUNKERS, with_header
+from audioqa.pipeline import Pipeline
+from audioqa.retrieval import CHUNKERS, Chunk, with_header
 from audioqa.retrieval.embed import FakeEmbedder
-from audioqa.transcript import Segment, Transcript, Word
+from audioqa.transcript import Segment, Transcript, Word, build_segments
 
+from app_helpers import wait_for
 from fake_chat import fake_chat
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,7 +45,6 @@ def fill(index, t):
     index.replace_recording(t.recording_id, t.name, t.duration_s, chunks, FakeEmbedder(index.dim).encode_documents(texts), texts)
 
 
-# ---- index
 def test_index_replace_and_remove(tmp_path):
     index = LibraryIndex(tmp_path / "i.sqlite", dim=64)
     first, second = transcript(), transcript("b" * 16, ("Solar cells are an idea.",))
@@ -71,7 +72,6 @@ def test_failed_write_changes_nothing(tmp_path):
     assert index.bm25_search("budget")
 
 
-# ---- citations
 def test_playback_starts_at_the_supporting_line():
     lines = supporting_lines(transcript(), 0, 60, "Why is the case cheap?", "The case is cheap because it is plastic.")
     assert [line.text for line in lines] == ["Plastic makes the case cheap."]
@@ -92,7 +92,6 @@ def test_playback_on_a_real_meeting():
     assert abs(lines[0].start - target.start) < 20
 
 
-# ---- time estimate
 def test_estimate_counts_down_and_learns():
     now = [0.0]
     e = Estimator({"asr": 0.01}, clock=lambda: now[0])
@@ -111,7 +110,6 @@ def test_estimate_counts_down_and_learns():
     assert e.learned_costs()["asr"] > 0.01
 
 
-# ---- database
 def test_database_refuses_a_newer_library(tmp_path):
     path = tmp_path / "app.sqlite"
     Database(path)
@@ -119,7 +117,7 @@ def test_database_refuses_a_newer_library(tmp_path):
     db = sqlite3.connect(path)
     db.execute("PRAGMA user_version=99")
     db.close()
-    with pytest.raises(RuntimeError, match="newer version"):
+    with pytest.raises(StartError, match="newer version"):
         Database(path)
 
 
@@ -141,7 +139,6 @@ def test_refusal_reasons(reason, outcome):
     assert outcome_of(reason) == outcome
 
 
-# ---- models
 class FakeSpeechModel:
     name = "fake"
 
@@ -193,8 +190,8 @@ needs_ffmpeg = pytest.mark.skipif(__import__("shutil").which("ffmpeg") is None, 
 
 @needs_ffmpeg
 def test_speech_models_are_never_loaded_together(host, wav):
-    (t, peaks), stages = run(host, wav)
-    assert t.segments[0].text == "hello" and max(peaks) == 1.0
+    (t, peaks, warning), stages = run(host, wav)
+    assert t.segments[0].text == "hello" and max(peaks) == 1.0 and warning is None
     assert tuple(stages) == STAGES
     log = host.log
     assert log.index("asr unload") < log.index("diarizer load")
@@ -228,7 +225,6 @@ def test_peaks_of_silence():
     assert loudness_peaks(np.zeros(0, dtype=np.float32)) == []
 
 
-# ---- graphics card
 def test_graphics_card_check():
     card = Gpu("GPU-1", "NVIDIA GeForce RTX 4070 Laptop GPU", 8188, "620")
     small = Gpu("GPU-2", "NVIDIA GeForce GTX 1650", 4096, "620")
@@ -243,7 +239,6 @@ def test_graphics_card_list(monkeypatch):
     assert gpu_check.list_gpus() == [Gpu("GPU-1", "RTX 4070", 8188, "620.85")]
 
 
-# ---- downloads
 class Response:
     def __init__(self, data, status=200):
         self.data, self.status, self.headers = data, status, {"Content-Length": str(len(data))}
@@ -282,6 +277,18 @@ def test_download_continues_and_checks_the_file(tmp_path, monkeypatch):
     assert not archive.exists()
 
 
+def add_tokenizer(folder):
+    for name in ("tokenizer.json", "tokenizer_config.json"):
+        (folder / name).write_text("{}")
+
+
+def test_speaker_model_needs_no_tokenizer(tmp_path):
+    for name in ("config.json", "processor_config.json", "model.safetensors"):
+        (tmp_path / name).touch()
+    assert downloads._snapshot_complete(tmp_path, downloads.NEEDED_FILES["speakers"])
+    assert not downloads._snapshot_complete(tmp_path, downloads.NEEDED_FILES["speech"])
+
+
 def test_repository_is_ready_only_when_all_weights_are_there(tmp_path):
     (tmp_path / "config.json").write_text("{}")
     assert not downloads._snapshot_complete(tmp_path)
@@ -289,6 +296,8 @@ def test_repository_is_ready_only_when_all_weights_are_there(tmp_path):
     (tmp_path / "1.safetensors").touch()
     assert not downloads._snapshot_complete(tmp_path)
     (tmp_path / "2.safetensors").touch()
+    assert not downloads._snapshot_complete(tmp_path)
+    add_tokenizer(tmp_path)
     assert downloads._snapshot_complete(tmp_path)
 
 
@@ -303,6 +312,8 @@ def test_model_in_the_cache_is_found_without_a_network(tmp_path, paths, monkeypa
     (folder / "config.json").write_text("{}")
     assert not downloads.repository_ready(paths, "search")
     (folder / "model.safetensors").touch()
+    assert not downloads.repository_ready(paths, "search")
+    add_tokenizer(folder)
     assert downloads.repository_ready(paths, "search")
     downloads._marker(paths, downloads.repositories()["search"]).touch()
     assert not downloads.repository_ready(paths, "search")
@@ -331,7 +342,6 @@ def test_own_answer_server_does_not_collect_memory(paths, monkeypatch):
     assert started["LLAMA_ARG_CACHE_RAM"] == "0"
 
 
-# ---- start, stop, menu entry
 def test_no_server_runs(paths):
     assert service.running_url(paths) is None
     (paths.state / "server.json").write_text(json.dumps({"url": "http://127.0.0.1:9", "instance": "x"}))
@@ -364,10 +374,7 @@ def test_menu_entry(paths, tmp_path, monkeypatch):
     assert not entry.exists()
 
 
-# ---- size of the prompt
 class WordTokenizer:
-    """One token for each word."""
-
     @staticmethod
     def encode(text, add_special_tokens=True):
         return text.split()
@@ -383,7 +390,6 @@ class KeepOrder:
 
 @pytest.fixture
 def asking(paths, monkeypatch):
-    """``ask(texts of one speaker for each recording)`` and the requests that reached the answer model."""
     monkeypatch.setattr(ollama, "load_model", lambda host: None)
     host = ModelHost(paths)
     host._embedder, host._reranker = FakeEmbedder(host.index.dim), KeepOrder()
@@ -399,10 +405,10 @@ def asking(paths, monkeypatch):
     def ask(*word_counts):
         ids = [str(i) * 16 for i in range(len(word_counts))]
         for rid, count in zip(ids, word_counts, strict=True):
-            t = Transcript(rid, "Talk.wav", 60.0, [Segment(f"{rid}-0", "SPEAKER_00", 0, 60, " ".join(["budget"] * count), [])])
-            chunks = CHUNKERS["turn500_o2"](t.segments, rid)
-            texts = [with_header(c, t.name) for c in chunks]
-            host.index.replace_recording(rid, t.name, t.duration_s, chunks, host._embedder.encode_documents(texts), texts)
+            text = " ".join(["budget"] * count)
+            chunks = [Chunk(rid, 0, 0, 60, text, [{"speaker": "SPEAKER_00", "start": 0, "end": 60, "text": text, "segment_id": None}])]
+            texts = [with_header(c, "Talk.wav") for c in chunks]
+            host.index.replace_recording(rid, "Talk.wav", 60.0, chunks, host._embedder.encode_documents(texts), texts)
         return host.ask("What about the budget?", ids, {}, "http://127.0.0.1:1", lambda stage: None)
 
     return ask, requests
@@ -434,7 +440,6 @@ def test_prompt_limit_leaves_room_for_the_answer():
         check.on_chat_model_start({}, [[HumanMessage("w " * (limit + 1))]])
 
 
-# ---- full disk
 def test_full_disk_is_explained(tmp_path, monkeypatch):
     db = sqlite3.connect(tmp_path / "small.sqlite")
     db.execute("CREATE TABLE t(x)")
@@ -464,3 +469,162 @@ def test_full_disk_in_the_model_process_is_explained(tmp_path):
     ours.close()
     thread.join(timeout=5)
     assert not thread.is_alive()
+
+
+def test_library_that_cannot_be_opened_is_explained(tmp_path):
+    assert "disk is full" in library_message(OSError(errno.ENOSPC, "No space left on device"), tmp_path)
+    assert str(tmp_path) in library_message(PermissionError("denied"), tmp_path)
+
+
+def test_old_library_gets_the_new_column(tmp_path):
+    from audioqa.app.database import MIGRATIONS
+
+    path = tmp_path / "app.sqlite"
+    db = sqlite3.connect(path)
+    db.executescript(f"BEGIN; {MIGRATIONS[0]} PRAGMA user_version=1; COMMIT;")
+    db.execute("INSERT INTO recordings VALUES ('a','Old.wav',5,1,'[]',x'00')")
+    db.commit()
+    db.close()
+    assert Database(path).recordings()[0]["warning"] is None
+
+
+@needs_ffmpeg
+def test_full_card_while_speakers_are_found_does_not_repeat_the_transcription(host, wav):
+    def full(audio):
+        raise RuntimeError("CUDA out of memory")
+
+    host.transcriber.diarizer.diarize = full
+    with pytest.raises(JobError, match="ran out of memory"):
+        run(host, wav)
+    assert host.log.count("asr load") == 1
+    assert host.settings.asr_batch_size == 8
+
+
+def test_index_finds_recordings_that_need_new_passages(tmp_path):
+    index = LibraryIndex(tmp_path / "index.sqlite", dim=1024)
+    current, old = transcript(), transcript("b" * 16)
+    fill(index, current)
+    text = " ".join(["word"] * 501)
+    chunk = Chunk(old.recording_id, 0, 0, 60, text, [])
+    index.replace_recording(old.recording_id, old.name, 60.0, [chunk], FakeEmbedder(1024).encode_documents([text]), [text])
+    assert index.is_current(current.recording_id)
+    assert not index.is_current(old.recording_id)
+    assert not index.is_current("c" * 16)
+    assert index.recording_ids() == {current.recording_id, old.recording_id}
+    index.close()
+
+
+class FakeEmbedding(FakeEmbedder):
+    fail_above = None
+
+    def __init__(self, spec, *_):
+        super().__init__(spec.dim)
+
+    def encode_documents(self, texts, batch_size=16):
+        if self.fail_above is not None and batch_size > self.fail_above:
+            raise RuntimeError("CUDA out of memory")
+        return super().encode_documents(texts)
+
+    def unload(self):
+        return None
+
+
+@pytest.mark.parametrize("fail_above", [None, 1])
+def test_transcript_is_indexed(paths, monkeypatch, fail_above):
+    monkeypatch.setattr(models, "HFEmbedder", FakeEmbedding)
+    monkeypatch.setattr(FakeEmbedding, "fail_above", fail_above)
+    host = ModelHost(paths)
+    t = transcript()
+    host.index_transcript(t, None)
+    assert host.index.is_current(t.recording_id)
+
+
+def test_index_with_a_full_card_is_explained(paths, monkeypatch):
+    monkeypatch.setattr(models, "HFEmbedder", FakeEmbedding)
+    monkeypatch.setattr(FakeEmbedding, "fail_above", 0)
+    with pytest.raises(JobError, match="ran out of memory"):
+        ModelHost(paths).index_transcript(transcript(), None)
+
+
+def test_question_models_load_once_and_report_a_failure(paths, monkeypatch):
+    loads = []
+    monkeypatch.setattr(models, "QuestionEmbedder", lambda on_start: loads.append("embedder"))
+    monkeypatch.setattr(models, "StreamedReranker", lambda on_done: loads.append("reranker") or object())
+    monkeypatch.setattr(ollama, "load_model", lambda host: loads.append("answers"))
+    host = ModelHost(paths)
+    host._embedder = object()
+    host.prepare_answers("http://127.0.0.1:1")
+    host.prepare_answers("http://127.0.0.1:1")
+    assert loads.count("reranker") == 1 and "embedder" not in loads
+
+    def broken(host):
+        raise JobError("The answer model did not respond. Try again.")
+
+    monkeypatch.setattr(ollama, "load_model", broken)
+    with pytest.raises(JobError, match="did not respond"):
+        host.prepare_answers("http://127.0.0.1:1")
+
+
+@pytest.fixture
+def browser(tmp_path, monkeypatch):
+    seen = tmp_path / "seen.html"
+    script = tmp_path / "browser.py"
+    script.write_text("import pathlib, sys, urllib.request\n"
+                      f"pathlib.Path({str(seen)!r}).write_bytes(urllib.request.urlopen(sys.argv[1]).read())\n")
+    monkeypatch.setattr("webbrowser.open", lambda url: subprocess.Popen([sys.executable, str(script), url]) is not None)
+    return seen
+
+
+def test_failed_start_from_the_menu_is_shown_in_the_browser(paths, browser, monkeypatch, capsys):
+    from audioqa.app import cli
+
+    Database(paths.database)
+    db = sqlite3.connect(paths.database)
+    db.execute("PRAGMA user_version=99")
+    db.close()
+    monkeypatch.setenv("AUDIOQA_HOME", str(paths.root))
+    monkeypatch.setenv("PYTHONPATH", str(ROOT))
+    with pytest.raises(SystemExit) as done:
+        cli.main(["open"])
+    assert done.value.code == 1
+    assert "made by a newer version" in capsys.readouterr().err
+    wait_for(browser.exists)
+    assert "made by a newer version" in wait_for(browser.read_text)
+
+
+def test_library_folder_that_cannot_be_made_is_explained(tmp_path, browser, monkeypatch):
+    from audioqa.app import cli
+
+    (tmp_path / "file").touch()
+    monkeypatch.setenv("AUDIOQA_HOME", str(tmp_path / "file" / "library"))
+    with pytest.raises(SystemExit) as done:
+        cli.main(["open"])
+    assert done.value.code == 1
+    assert "cannot use its library" in wait_for(lambda: browser.exists() and browser.read_text())
+
+
+def solo(rid, minutes, fact=""):
+    words = []
+    for name in ("EN2002a", "TS3003a", "ES2004a", "IS1009a"):
+        words += [w.text for w in Transcript.from_json((ROOT / f"eval/results/transcripts/{name}.json").read_text()).words]
+    words = (words * 4)[: minutes * 170]
+    at = int(len(words) * 0.03)
+    words[at:at] = fact.split()
+    step = minutes * 60 / len(words)
+    timed = [Word(t, i * step, (i + 0.9) * step, "SPEAKER_00") for i, t in enumerate(words)]
+    return Transcript(rid, "Lecture.mp3", minutes * 60.0, build_segments(timed, rid))
+
+
+@pytest.mark.parametrize("minutes", [[36], [60], [10] * 6, [240]])
+def test_prompt_fits_for_every_length_and_scope(paths, monkeypatch, minutes):
+    monkeypatch.setattr(models, "HFEmbedder", FakeEmbedding)
+    monkeypatch.setattr(FakeEmbedding, "fail_above", None)
+    host = ModelHost(paths)
+    talks = [solo(f"{i:016x}", m, "The parking code is 4417.") for i, m in enumerate(minutes)]
+    for talk in talks:
+        host.index_transcript(talk, None)
+    chat, recorder = fake_chat(json.dumps({"answer": "x", "citations": [1], "answerable": True}), num_ctx=ollama.CONTEXT_TOKENS)
+    Pipeline(host.index, FakeEmbedder(host.index.dim), chat).ask("What is the parking code?", [t.recording_id for t in talks])
+    prompt = " ".join(m["content"] for m in recorder.calls[0]["messages"])
+    assert "parking code is 4417" in prompt
+    assert len(prompt.split()) * 1.35 + 512 <= ollama.CONTEXT_TOKENS

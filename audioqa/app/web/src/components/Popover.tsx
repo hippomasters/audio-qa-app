@@ -8,7 +8,6 @@ interface Props {
   children: ReactNode;
 }
 
-/** A button that opens a panel. Escape, a click outside, or a choice in the menu closes the panel. */
 export function Popover({ label, name, className = "button", align = "start", children }: Props) {
   const id = useId();
   const button = useRef<HTMLButtonElement>(null);

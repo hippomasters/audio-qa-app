@@ -1,5 +1,3 @@
-# Install or update Audio Q&A on Windows:
-#   powershell -ExecutionPolicy ByPass -c "irm https://github.com/hippomasters/audio-qa-app/releases/latest/download/install.ps1 | iex"
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
@@ -10,7 +8,7 @@
     $minGpuMiB = 7600
     $library = if ($env:AUDIOQA_HOME) { $env:AUDIOQA_HOME } else { Join-Path $env:LOCALAPPDATA 'audio-qa' }
     $minDiskGB = if ($env:AUDIOQA_MIN_DISK_GB) { [int]$env:AUDIOQA_MIN_DISK_GB }
-        elseif (Test-Path (Join-Path $library 'app.sqlite')) { 10 }  # an update does not download the models again
+        elseif (Test-Path (Join-Path $library 'app.sqlite')) { 10 }
         else { 30 }
 
     function Test-Computer {
@@ -39,7 +37,6 @@
     }
 
     function Invoke-Checked([string]$message, [string]$program, [string[]]$arguments) {
-        # Native programs write progress to the error stream; only the exit code tells whether they failed.
         $ErrorActionPreference = 'Continue'
         & $program @arguments
         if ($LASTEXITCODE -ne 0) { throw $message }

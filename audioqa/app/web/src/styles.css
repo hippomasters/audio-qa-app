@@ -84,7 +84,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(400px, 40%);
   }
 
-  /* Shared parts */
   .row {
     display: flex;
     align-items: center;
@@ -225,7 +224,6 @@
     transition: transform 500ms linear;
   }
 
-  /* Header */
   .header {
     height: 64px;
     flex: none;
@@ -356,7 +354,6 @@
     background: color-mix(in srgb, var(--bg) 92%, transparent);
   }
 
-  /* Full pages */
   .screen,
   .welcome {
     width: min(640px, 100% - 48px);
@@ -406,7 +403,6 @@
     margin-top: 4px;
   }
 
-  /* Questions and answers */
   .conversation {
     min-height: 0;
     display: flex;
@@ -580,7 +576,6 @@
     cursor: default;
   }
 
-  /* Transcript */
   .transcript {
     min-width: 0;
     min-height: 0;

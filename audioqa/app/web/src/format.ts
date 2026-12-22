@@ -23,7 +23,6 @@ export function speakerName(speakers: Speaker[], id: string): string {
   return speakers[index]?.name ?? `Speaker ${index < 0 ? "?" : index + 1}`;
 }
 
-/** Colour number of a speaker: 0 to 3, then again from the start. */
 export function speakerColor(speakers: Speaker[], id: string): number {
   return (
     Math.max(
@@ -41,7 +40,6 @@ export interface Turn {
 
 const LONG_TURN_S = 45;
 
-/** Join lines of one speaker into paragraphs. A long monologue gets a new paragraph about every 45 s. */
 export function turns(segments: Segment[]): Turn[] {
   const out: Turn[] = [];
   for (const segment of segments) {
@@ -52,7 +50,6 @@ export function turns(segments: Segment[]): Turn[] {
   return out;
 }
 
-/** Index of the last item that starts at or before `time`, or 0. */
 export function indexAt(items: { start: number }[], time: number): number {
   let low = 0;
   let high = items.length - 1;
@@ -64,7 +61,6 @@ export function indexAt(items: { start: number }[], time: number): number {
   return low;
 }
 
-/** Reduce the loudness values to `count` bars; each bar shows the loudest value of its part. */
 export function bars(peaks: number[], count: number): number[] {
   if (peaks.length <= count) return peaks;
   return Array.from({ length: count }, (_, i) => {

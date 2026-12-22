@@ -1,9 +1,3 @@
-"""Acceptance check with the real models on a computer with a graphics card.
-
-``python tests/app/check_models.py RECORDING "Question one?" "Question two?"``
-Adds the recording to an empty temporary library, asks the questions, and prints times and sources. No server is started.
-"""
-
 import subprocess
 import sys
 import tempfile
@@ -36,7 +30,6 @@ def gpu_memory_mib() -> int:
 
 
 def main_memory_mib() -> int:
-    """Main memory of the application without files that the system can drop (Linux)."""
     total = 0
     for process in [psutil.Process(), *psutil.Process().children(recursive=True)]:
         try:

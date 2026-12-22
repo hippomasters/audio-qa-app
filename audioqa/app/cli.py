@@ -1,5 +1,3 @@
-"""Command line: ``audio-qa open | serve | stop | status | shortcut | uninstall``."""
-
 from __future__ import annotations
 
 import argparse
@@ -7,7 +5,7 @@ import shutil
 import sys
 import webbrowser
 
-from . import __version__, gpu_check, service, shortcut
+from . import __version__, error_page, gpu_check, service, shortcut
 from .paths import Paths
 
 
@@ -78,7 +76,9 @@ def main(argv: list[str] | None = None) -> None:
         sys.exit(args.run(Paths.default(), args))
     except service.StartError as exc:
         print(exc, file=sys.stderr)
-        sys.exit(1)
+        if args.run is _open and not (sys.stderr and sys.stderr.isatty()):
+            error_page.show(str(exc))
+        sys.exit(service.EXPLAINED if args.run is _serve else 1)
 
 
 if __name__ == "__main__":

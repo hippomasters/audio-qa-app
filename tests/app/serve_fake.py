@@ -1,5 +1,3 @@
-"""Serve the application with fake models for the browser tests: ``python tests/app/serve_fake.py PORT [setup]``."""
-
 import sys
 import tempfile
 from pathlib import Path

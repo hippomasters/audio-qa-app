@@ -24,12 +24,11 @@ function refresh(client: QueryClient, event: ServerEvent) {
       break;
     case "problem":
       client.setQueryData<AppState>(["state"], (old) => old && { ...old, problem: event.problem });
-      if (event.problem === null) void client.invalidateQueries(); // requests may have failed in the meantime
+      if (event.problem === null) void client.invalidateQueries();
       break;
   }
 }
 
-/** Follow the events of the server and keep all queries up to date. */
 export function useLive(onAdded: (event: Added) => void) {
   const client = useQueryClient();
   const [connection, setConnection] = useState<Connection>("connecting");

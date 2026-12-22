@@ -44,7 +44,6 @@ export function AddButton({ onFiles, primary = false }: { onFiles: (files: File[
   );
 }
 
-/** Seconds that remain, counted down between two messages of the server. */
 function useCountdown(progress: LiveProgress | null): number | null {
   const [now, setNow] = useState(() => Date.now());
   const remaining = progress && "remaining_s" in progress ? progress.remaining_s : null;

@@ -1,13 +1,4 @@
 #!/usr/bin/env python3
-"""Keep MAP.md in step with the code. Needs only Python 3.12 and git.
-
-    python scripts/code_map.py          refresh line numbers, add new functions, drop deleted ones, rebuild docs/MAP_TESTS_EVAL.md
-    python scripts/code_map.py --check  change nothing; exit 1 when the map is wrong, and list descriptions to review
-    python scripts/code_map.py --find X print only the lines of the map that name X
-
-Descriptions in MAP.md are written by hand and are kept. A new function gets TODO until somebody describes it.
-"""
-
 from __future__ import annotations
 
 import ast
@@ -36,7 +27,6 @@ def files() -> list[str]:
     return [f for f in git("ls-files", "-co", "--exclude-standard").splitlines() if (ROOT / f).is_file()]
 
 
-# ---- find the functions of a file: (name, line, web address, text of the body)
 def python_symbols(text: str) -> list[tuple[str, int, str, str]]:
     out = []
 
@@ -97,9 +87,7 @@ def symbols(path: str, text: str | None = None) -> list[tuple[str, int, str, str
     return [s for s in found if s[0] != "Props"]
 
 
-# ---- the hand-written map
 def refresh(text: str) -> tuple[str, list[str]]:
-    """New text of MAP.md and the problems that a person or agent must solve."""
     head, _, rest = text.partition("<!-- files -->\n")
     order, purpose, described, current = [], {}, {}, None
     sections: dict[str, str] = {}
@@ -149,7 +137,6 @@ def refresh(text: str) -> tuple[str, list[str]]:
 
 
 def to_review() -> list[str]:
-    """Functions whose code changed after MAP.md was committed the last time."""
     commit = git("log", "-1", "--format=%H", "--", "MAP.md").strip()
     if not commit:
         return []
@@ -161,7 +148,6 @@ def to_review() -> list[str]:
     return out
 
 
-# ---- tests and evaluation scripts: made from names and docstrings only
 def generated() -> str:
     out = ["# Map of tests and evaluation scripts", "", "Made by `scripts/code_map.py`. Do not edit. The text comes from names and docstrings, so check the code "
            "before you rely on it. The application and the pipeline are in [MAP.md](../MAP.md).", ""]
@@ -176,7 +162,7 @@ def generated() -> str:
             out += [f"### `{f}`", "", "; ".join(entries), ""]
             continue
         tree = ast.parse(text)
-        first = lambda node: " ".join((ast.get_docstring(node) or "").split("\n\n")[0].split())  # noqa: E731
+        first = lambda node: " ".join((ast.get_docstring(node) or "").split("\n\n")[0].split())
         entries = []
         for node in tree.body:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):

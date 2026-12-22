@@ -7,14 +7,12 @@ const subscribe = (listener: () => void) => {
   return () => window.removeEventListener("hashchange", listener);
 };
 
-/** Put the recording that is shown into the address without a new entry in the browser history. */
 export function pinSelection(id: string) {
   if (id === read()) return;
   window.history.replaceState(null, "", `#/recording/${id}`);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
-/** The selected recording is a part of the address, so that reload and the back button work. */
 export function useSelection() {
   const selected = useSyncExternalStore(subscribe, read);
   const select = useCallback((next: string | ((current: string | null) => string)) => {

@@ -100,7 +100,6 @@ function DropArea({ onFiles, children }: { onFiles: (files: File[]) => void; chi
   const hasFiles = (e: DragEvent) => e.dataTransfer.types.includes("Files");
 
   useEffect(() => {
-    // A file that misses the drop area must not replace the page.
     const block = (e: globalThis.DragEvent) => e.preventDefault();
     window.addEventListener("dragover", block);
     window.addEventListener("drop", block);

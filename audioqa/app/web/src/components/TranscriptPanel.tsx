@@ -53,8 +53,6 @@ function Lines({ recording, view }: { recording: RecordingDetail; view: Transcri
   const state = usePlayer();
   const active = state.recordingId === recording.id ? state.time : null;
   const activeRow = active === null ? -1 : indexAt(rows, active);
-  // The virtual list keeps its own mutable state, which the React compiler rule cannot follow.
-  // eslint-disable-next-line react-hooks/incompatible-library
   const list = useVirtualizer({
     count: rows.length,
     getScrollElement: () => scroller.current,

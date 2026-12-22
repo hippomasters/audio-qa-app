@@ -1,5 +1,3 @@
-"""Where the application keeps its files. ``AUDIOQA_HOME`` moves everything to another directory."""
-
 from __future__ import annotations
 
 import os
@@ -29,7 +27,6 @@ class Paths:
 
     @property
     def media(self) -> Path:
-        """``Settings.cache_dir`` of the pipeline: ingest writes ``wav/<recording id>.wav`` below it."""
         return self.root / "media"
 
     @property
@@ -46,7 +43,6 @@ class Paths:
 
     @property
     def state(self) -> Path:
-        """Small run-time files: instance lock, address of the running server, download markers."""
         return self.root / "state"
 
     def audio(self, recording_id: str) -> Path:

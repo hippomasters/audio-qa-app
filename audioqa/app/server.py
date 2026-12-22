@@ -1,5 +1,3 @@
-"""HTTP interface for the web page. It listens on this computer only."""
-
 from __future__ import annotations
 
 import logging
@@ -38,15 +36,13 @@ SECURITY_HEADERS = [
 
 def cache_rule(path: str) -> bytes:
     if path.startswith("/assets/"):
-        return b"public, max-age=31536000, immutable"  # the build puts a hash of the content in the name
+        return b"public, max-age=31536000, immutable"
     if path.startswith("/api/"):
-        return b"no-store"  # recordings and answers stay out of the browser cache
+        return b"no-store"
     return b"no-cache"
 
 
 class LocalOnly:
-    """Refuse requests from other web sites: a page on the internet can also send requests to localhost."""
-
     def __init__(self, app: ASGIApp, port: int):
         self.app = app
         self.hosts = {f"{name}:{port}" for name in LOCAL_NAMES}
@@ -129,7 +125,6 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
         bus.close()
         quit_()
 
-    # ---- library
     @app.get("/api/library")
     def library() -> dict:
         return {"recordings": db.recordings(), "imports": db.imports()}
@@ -204,7 +199,6 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
             raise HTTPException(404, "The audio of this recording is missing.")
         return FileResponse(path, media_type="audio/wav")
 
-    # ---- questions
     @app.get("/api/recordings/{recording_id}/questions")
     def questions(recording_id: str) -> list[dict]:
         recording_or_404(recording_id)
@@ -217,6 +211,10 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
         for other in scope:
             recording_or_404(other)
         return {"id": engine.add_question(recording_id, body.question, scope)}
+
+    @app.post("/api/questions/{question_id}/retry", status_code=202)
+    def retry_question(question_id: str) -> None:
+        engine.retry_question(question_id)
 
     @app.delete("/api/questions/{question_id}", status_code=204)
     def remove_question(question_id: str) -> None:

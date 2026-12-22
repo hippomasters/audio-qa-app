@@ -1,8 +1,3 @@
-"""Application database: recordings, transcripts, speaker names, imports, questions and answers.
-
-Every operation opens its own connection, so any thread may call any method. SQLite runs in WAL mode.
-"""
-
 from __future__ import annotations
 
 import json
@@ -15,6 +10,8 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from audioqa.transcript import Transcript
+
+from .errors import StartError
 
 MIGRATIONS = [
     """
@@ -43,6 +40,7 @@ MIGRATIONS = [
       PRIMARY KEY(question_id, position));
     CREATE TABLE stage_costs(stage TEXT PRIMARY KEY, cost REAL NOT NULL);
     """,
+    "ALTER TABLE recordings ADD COLUMN warning TEXT;",
 ]
 
 
@@ -53,7 +51,7 @@ class Database:
             db.execute("PRAGMA journal_mode=WAL")
             version = db.execute("PRAGMA user_version").fetchone()[0]
             if version > len(MIGRATIONS):
-                raise RuntimeError("The library was made by a newer version of Audio Q&A. Install the latest version to open it.")
+                raise StartError("The library was made by a newer version of Audio Q&A. Install the latest version to open it.")
             for number, script in enumerate(MIGRATIONS[version:], start=version + 1):
                 db.executescript(f"BEGIN; {script} PRAGMA user_version={number}; COMMIT;")
 
@@ -68,25 +66,25 @@ class Database:
         finally:
             db.close()
 
-    # ---- recordings
     def add_recording(self, transcript: Transcript, peaks: list[float], costs: dict[str, float] | None = None,
-                      import_id: str | None = None) -> None:
-        """Store a finished recording. In the same step its import disappears and the learned stage costs are saved."""
+                      import_id: str | None = None, warning: str | None = None) -> None:
         blob = zlib.compress(transcript.to_json(indent=None).encode())
         with self._connect() as db:
-            db.execute("INSERT OR IGNORE INTO recordings VALUES (?,?,?,?,?,?)",
-                       (transcript.recording_id, transcript.name, transcript.duration_s, time.time(), json.dumps(peaks), blob))
+            db.execute("INSERT OR IGNORE INTO recordings(id, name, duration_s, created_at, peaks, transcript, warning) "
+                       "VALUES (?,?,?,?,?,?,?)",
+                       (transcript.recording_id, transcript.name, transcript.duration_s, time.time(), json.dumps(peaks), blob, warning))
             db.executemany("INSERT OR REPLACE INTO stage_costs VALUES (?,?)", list((costs or {}).items()))
             db.execute("DELETE FROM imports WHERE id=?", (import_id,))
 
     def recordings(self) -> list[dict]:
         with self._connect() as db:
-            rows = db.execute("SELECT id, name, duration_s, created_at FROM recordings ORDER BY created_at DESC, id").fetchall()
+            rows = db.execute("SELECT id, name, duration_s, created_at, warning FROM recordings ORDER BY created_at DESC, id").fetchall()
         return [dict(r) for r in rows]
 
     def recording(self, recording_id: str) -> dict | None:
         with self._connect() as db:
-            row = db.execute("SELECT id, name, duration_s, created_at, peaks FROM recordings WHERE id=?", (recording_id,)).fetchone()
+            row = db.execute("SELECT id, name, duration_s, created_at, peaks, warning FROM recordings WHERE id=?",
+                             (recording_id,)).fetchone()
         return {**dict(row), "peaks": json.loads(row["peaks"])} if row else None
 
     def transcript(self, recording_id: str) -> Transcript | None:
@@ -95,7 +93,6 @@ class Database:
         return Transcript.from_json(zlib.decompress(row["transcript"]).decode()) if row else None
 
     def delete_recording(self, recording_id: str) -> None:
-        """Delete the recording, every question about it, every answer that cites it and every open question that includes it."""
         with self._connect() as db:
             db.execute("DELETE FROM questions WHERE id IN (SELECT question_id FROM citations WHERE recording_id=?)", (recording_id,))
             db.execute("DELETE FROM questions WHERE status!='done' AND id IN (SELECT question_id FROM question_scope WHERE recording_id=?)",
@@ -108,14 +105,12 @@ class Database:
         return {r["speaker"]: r["name"] for r in rows}
 
     def set_speaker_name(self, recording_id: str, speaker: str, name: str) -> None:
-        """An empty name restores the default label."""
         with self._connect() as db:
             if name:
                 db.execute("INSERT OR REPLACE INTO speaker_names VALUES (?,?,?)", (recording_id, speaker, name))
             else:
                 db.execute("DELETE FROM speaker_names WHERE recording_id=? AND speaker=?", (recording_id, speaker))
 
-    # ---- imports
     def add_import(self, import_id: str, name: str, path: Path) -> None:
         with self._connect() as db:
             db.execute("INSERT INTO imports VALUES (?,?,?,'queued',NULL,?)", (import_id, name, str(path), time.time()))
@@ -147,7 +142,6 @@ class Database:
             row = db.execute("SELECT * FROM imports WHERE status='queued' ORDER BY created_at, id LIMIT 1").fetchone()
         return dict(row) if row else None
 
-    # ---- questions
     def add_question(self, recording_id: str, question: str, scope: list[str]) -> str:
         question_id = uuid.uuid4().hex
         with self._connect() as db:
@@ -199,9 +193,7 @@ class Database:
         with self._connect() as db:
             db.execute("DELETE FROM questions WHERE id=?", (question_id,))
 
-    # ---- service state
     def requeue_interrupted(self) -> None:
-        """Work that was running when the application stopped starts again."""
         with self._connect() as db:
             db.execute("UPDATE imports SET status='queued' WHERE status='running'")
             db.execute("UPDATE questions SET status='queued' WHERE status='running'")

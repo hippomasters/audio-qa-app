@@ -1,9 +1,3 @@
-"""The models in GPU memory. Speech models and the answer model do not fit together, so they take turns.
-
-While questions are answered, the answer model stays completely on the graphics card. The question embedder runs
-on the processor, and the reranker streams its weights from main memory, one layer at a time.
-"""
-
 from __future__ import annotations
 
 import functools
@@ -29,12 +23,12 @@ from audioqa.transcript import Transcript
 from . import ollama
 from .downloads import RERANKER
 from .errors import GPU_FULL, JobError
-from .index import EMBEDDER, LibraryIndex
+from .index import CHUNKER, EMBEDDER, LibraryIndex
 from .paths import Paths
 
 log = logging.getLogger(__name__)
 PEAK_BINS = 1000
-CHAT_FORMAT_TOKENS = 128  # what Ollama adds around the messages: at most 67 in 1,478 saved prompts of the answer model
+CHAT_FORMAT_TOKENS = 128
 TOO_LONG = ("The text that was found for this question is too long for the answer model. This happens when one person speaks for a long "
             "time without a break.")
 TOO_LONG_MANY = "The text that was found for this question is too long for the answer model. Select fewer recordings and ask again."
@@ -45,7 +39,6 @@ def is_out_of_memory(exc: BaseException) -> bool:
 
 
 def loudness_peaks(audio: np.ndarray, bins: int = PEAK_BINS) -> list[float]:
-    """Loudness of the recording in ``bins`` equal parts, 0 to 1, for the waveform."""
     if not len(audio):
         return []
     level = np.array([np.sqrt(np.mean(part**2)) for part in np.array_split(audio, min(bins, len(audio)))])
@@ -54,12 +47,6 @@ def loudness_peaks(audio: np.ndarray, bins: int = PEAK_BINS) -> list[float]:
 
 
 class StreamedReranker(QwenReranker):
-    """The pipeline's reranker with its weights in main memory. Each layer moves to the graphics card when it runs.
-
-    Needs about 0.6 GB on the card for a moment instead of 1.8 GB all the time. The weights load in half precision
-    directly: the constructor of the pipeline loads full precision on the processor, which needs 2 GB more main memory.
-    """
-
     BATCHES = (10, 4, 1)
 
     def __init__(self, on_done: Callable[[], None]):
@@ -92,8 +79,6 @@ class StreamedReranker(QwenReranker):
 
 
 class QuestionEmbedder(HFEmbedder):
-    """The pipeline's embedder on the processor in half precision: 2 GB less main memory, about 0.2 s more for a question."""
-
     def __init__(self, on_start: Callable[[], None]):
         import torch
         from transformers import AutoModel, AutoTokenizer
@@ -109,12 +94,7 @@ class QuestionEmbedder(HFEmbedder):
 
 
 class PromptSizeCheck(BaseCallbackHandler):
-    """Refuse a prompt that does not fit in the context. Ollama may cut it without a message, and the answer is then wrong.
-
-    ``tokenizer`` is the one of the reranker: it counts almost the same as the answer model, which has no tokenizer here.
-    """
-
-    raise_error = True  # without this LangChain only logs the error and sends the prompt
+    raise_error = True
 
     def __init__(self, tokenizer, limit: int, message: str):
         self.tokenizer, self.limit, self.message = tokenizer, limit, message
@@ -135,19 +115,21 @@ class ModelHost:
         self._reranker: StreamedReranker | None = None
         self._stage: Callable[[str], None] = lambda stage: None
 
-    # ---- a new recording
     def transcribe(self, path: Path, name: str, host: str | None, progress: Callable[[str, float], None],
-                   on_audio: Callable[[str, float], bool]) -> tuple[Transcript, list[float]] | None:
-        """Transcribe and index one file. ``on_audio(id, seconds)`` returns False to stop: the library has the recording."""
+                   on_audio: Callable[[str, float], bool]) -> tuple[Transcript, list[float], str | None] | None:
         progress("ingest", 0.0)
         recording = ingest(path, self.settings, name)
         if not on_audio(recording.id, recording.duration_s):
             return None
         peaks = loudness_peaks(read_wav(recording.wav_path)[0])
 
+        current = "load"
+
         def on_stage(stage: str, fraction: float) -> None:
+            nonlocal current
             if stage == "ingest":
                 return
+            current = stage
             if stage == "diarize" and fraction == 0.0:
                 self.transcriber.asr.unload()
                 self.transcriber.diarizer.load()
@@ -157,6 +139,7 @@ class ModelHost:
             ollama.unload_models(host)
         while True:
             try:
+                current = "load"
                 progress("load", 0.0)
                 self.transcriber.asr.load()
                 transcript = self.transcriber.transcribe(path, on_stage, name)
@@ -164,7 +147,7 @@ class ModelHost:
             except RuntimeError as exc:
                 if not is_out_of_memory(exc):
                     raise
-                if self.settings.asr_batch_size == 1:
+                if self.settings.asr_batch_size == 1 or current not in ("load", "asr"):
                     raise JobError(GPU_FULL) from exc
                 self.settings.asr_batch_size //= 2
                 log.warning("speech models: out of GPU memory, batch size is now %d", self.settings.asr_batch_size)
@@ -175,10 +158,15 @@ class ModelHost:
         progress("index", 0.0)
         self._add_to_index(transcript)
         progress("index", 1.0)
-        return transcript, peaks
+        return transcript, peaks, recording.warning
+
+    def index_transcript(self, transcript: Transcript, host: str | None) -> None:
+        if host:
+            ollama.unload_models(host)
+        self._add_to_index(transcript)
 
     def _add_to_index(self, transcript: Transcript) -> None:
-        chunks = CHUNKERS["turn500_o2"](transcript.segments, transcript.recording_id)
+        chunks = CHUNKERS[CHUNKER](transcript.segments, transcript.recording_id)
         texts = [with_header(c, transcript.name) for c in chunks]
         embedder = HFEmbedder(EMBEDDER, "cuda", 1024)
         try:
@@ -187,14 +175,17 @@ class ModelHost:
             if not is_out_of_memory(exc):
                 raise
             free_gpu()
-            vectors = embedder.encode_documents(texts, 1)
+            try:
+                vectors = embedder.encode_documents(texts, 1)
+            except RuntimeError as again:
+                if is_out_of_memory(again):
+                    raise JobError(GPU_FULL) from again
+                raise
         finally:
             embedder.unload()
         self.index.replace_recording(transcript.recording_id, transcript.name, transcript.duration_s, chunks, vectors, texts)
 
-    # ---- questions
     def prepare_answers(self, host: str) -> None:
-        """Load everything that a question needs. Returns at once when it is loaded."""
         failure: list[BaseException] = []
 
         def load_answer_model() -> None:

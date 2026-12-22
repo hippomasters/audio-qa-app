@@ -29,7 +29,6 @@ export function Header(props: Props) {
   const [quitting, setQuitting] = useState(false);
   const client = useQueryClient();
 
-  /** The recording disappears at once. If the server cannot delete it, the refreshed library shows it again. */
   async function remove(id: string) {
     const queryKey = ["library"];
     await client.cancelQueries({ queryKey });

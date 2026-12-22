@@ -2,7 +2,6 @@ import { useCallback, useRef, useState } from "react";
 import { upload } from "./api";
 import type { Upload } from "./components/Imports";
 
-/** Files on their way to the server, one after the other. The server lists them as imports when they arrive. */
 export function useUploads(onError: (e: unknown) => void) {
   const [uploads, setUploads] = useState<Upload[]>([]);
   const queue = useRef<Promise<void>>(Promise.resolve());

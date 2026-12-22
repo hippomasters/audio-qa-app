@@ -7,4 +7,5 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.strict,
   reactHooks.configs.flat["recommended-latest"],
+  { files: ["src/components/Transcript*.tsx"], rules: { "react-hooks/incompatible-library": "off" } },
 );

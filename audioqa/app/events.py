@@ -1,5 +1,3 @@
-"""Events from the engine threads to the browser connections."""
-
 from __future__ import annotations
 
 import asyncio
@@ -24,10 +22,9 @@ class EventBus:
             try:
                 loop.call_soon_threadsafe(queue.put_nowait, event)
             except RuntimeError:
-                continue  # the event loop is closed: the server is stopping
+                continue
 
     def close(self) -> None:
-        """End all streams."""
         self.publish({"type": "closed"})
 
     async def stream(self) -> AsyncIterator[dict]:

@@ -1,15 +1,17 @@
-"""Errors with a message that the user can read."""
-
 import errno
 import shutil
 import sqlite3
 from pathlib import Path
 
-FULL_BYTES = 2**20  # with less free space SQLite cannot work
+FULL_BYTES = 2**20
+
+
+class StartError(RuntimeError):
+    pass
 
 
 class JobError(Exception):
-    """The job failed. The message says what happened and what to do."""
+    pass
 
 
 UNEXPECTED = "Something went wrong in Audio Q&A. Try again. If it happens again, the log file has the details."
@@ -25,12 +27,16 @@ def no_space(folder: Path) -> bool:
 
 
 def is_disk_full(exc: BaseException, folder: Path) -> bool:
-    """SQLite often reports a full disk as "disk I/O error", so the free space of ``folder`` is checked too."""
     if getattr(exc, "errno", None) == errno.ENOSPC or "disk is full" in str(exc):
         return True
     return isinstance(exc, OSError | sqlite3.Error) and no_space(folder)
 
 
 def job_message(exc: BaseException, folder: Path) -> str:
-    """What the user reads when a job stops because of an error that nobody expected."""
     return DISK_FULL if is_disk_full(exc, folder) else UNEXPECTED
+
+
+def library_message(exc: BaseException, folder: Path) -> str:
+    if is_disk_full(exc, folder):
+        return "The disk is full. Free some disk space and open Audio Q&A again."
+    return f"Audio Q&A cannot use its library in {folder}. The system says: {exc}"

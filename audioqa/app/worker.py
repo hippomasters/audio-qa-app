@@ -1,9 +1,3 @@
-"""Worker processes. All model code runs here, so that a job can be cancelled by stopping the process.
-
-``models_main`` runs jobs that use the graphics card. ``download_main`` runs one download.
-Both get a pipe. They send ``progress`` messages, and one ``done`` or ``failed`` message for each job.
-"""
-
 from __future__ import annotations
 
 import logging
@@ -19,7 +13,7 @@ from .paths import Paths
 log = logging.getLogger(__name__)
 
 CPU_THREADS = 12
-PRIVACY = {  # nothing about the user's recordings leaves the computer
+PRIVACY = {
     "HF_HUB_DISABLE_TELEMETRY": "1", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "DO_NOT_TRACK": "1",
     "LANGSMITH_TRACING": "false", "LANGCHAIN_TRACING_V2": "false", "TOKENIZERS_PARALLELISM": "false",
 }
@@ -80,8 +74,13 @@ def run_model_job(host, job: dict, pipe: Connection) -> dict:
                                  lambda stage, fraction: pipe.send({"type": "progress", "stage": stage, "fraction": fraction}), on_audio)
         if result is None:
             return {"duplicate": True}
-        transcript, peaks = result
-        return {"duplicate": False, "transcript": transcript.to_dict(), "peaks": peaks}
+        transcript, peaks, warning = result
+        return {"duplicate": False, "transcript": transcript.to_dict(), "peaks": peaks, "warning": warning}
+    if job["type"] == "index":
+        from audioqa.transcript import Transcript
+
+        host.index_transcript(Transcript.from_dict(job["transcript"]), job["host"])
+        return {}
     raise ValueError(f"unknown job {job['type']!r}")
 
 
@@ -107,7 +106,6 @@ def download_main(pipe: Connection, root: str, _gpu_uuid: str | None) -> None:
 
 
 def serve(pipe: Connection, run, folder: Path) -> None:
-    """Run the jobs that arrive. ``folder`` is where they write."""
     from audioqa.ingest import IngestError
 
     while True:

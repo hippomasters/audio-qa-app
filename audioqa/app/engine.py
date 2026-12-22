@@ -1,16 +1,13 @@
-"""One background thread that runs all jobs, one at a time: the graphics card has room for one large model.
-
-Questions go before waiting recordings. A running recording is not interrupted by a question.
-"""
-
 from __future__ import annotations
 
 import functools
 import logging
+import sqlite3
 import threading
 import time
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
+from contextlib import closing
 from pathlib import Path
 
 from audioqa.transcript import Transcript
@@ -26,19 +23,20 @@ from .paths import Paths
 from .process import WorkerProcess
 
 log = logging.getLogger(__name__)
-IDLE_S = 30 * 60  # release the graphics card after this time without work (Ollama uses the same time)
-RETRY_S = 5       # pause after an error of the job thread itself, for example a full disk
+IDLE_S = 30 * 60
+RETRY_S = 5
+ANSWER_LIMIT_S = 120
 
 NOT_FOUND = "The recording does not contain the answer to this question."
 NOT_FOUND_MANY = "The selected recordings do not contain the answer to this question."
 UNSUPPORTED = "No passage was found that supports an answer, so none is shown."
 PROBLEM_DISK = "The disk is full, so Audio Q&A cannot save its work. Free some disk space. The work then continues by itself."
 PROBLEM = "Audio Q&A cannot use its library at the moment. It tries again every few seconds. If this message stays, restart Audio Q&A."
+TOO_SLOW = "The answer model did not finish in 2 minutes, so the question was stopped. Try again."
 UNUSABLE = "The answer model did not give a usable answer. Try again or ask in other words."
 
 
 def outcome_of(reason: str | None) -> str:
-    """Translate the refusal reasons of ``audioqa.verify``."""
     if reason is None:
         return "answered"
     if reason in ("model_flag", "no_evidence"):
@@ -52,7 +50,7 @@ class Engine:
     def __init__(self, paths: Paths, database: Database, bus: EventBus, models_target: Callable = worker.models_main,
                  download_target: Callable = worker.download_main, runtime: ollama.OllamaRuntime | None = None,
                  gpu: gpu_check.GpuStatus | None = None, find_missing: Callable | None = None, idle_s: float = IDLE_S,
-                 retry_s: float = RETRY_S):
+                 retry_s: float = RETRY_S, answer_limit_s: float = ANSWER_LIMIT_S):
         self.paths, self.db, self.bus = paths, database, bus
         self.runtime = runtime or ollama.OllamaRuntime(paths)
         self.gpu = gpu or gpu_check.check()
@@ -61,27 +59,27 @@ class Engine:
         self._models = WorkerProcess(models_target, paths.root, best.uuid if best else None)
         self._downloads = WorkerProcess(download_target, paths.root)
         self._find_missing = find_missing or (lambda: downloads.missing(paths, self.runtime))
-        self._idle_s, self._retry_s = idle_s, retry_s
+        self._idle_s, self._retry_s, self._answer_limit_s = idle_s, retry_s, answer_limit_s
+        self._to_index: list[str] = []
         self._wake = threading.Condition()
         self._stopping = False
-        self._current: str | None = None        # id of the running import or question
+        self._current: str | None = None
         self._cancelled: set[str] = set()
         self._prepare = False
         self._setup_requested = False
         self._setup = {"status": "checking", "error": None, "items": []}
-        self._progress: dict | None = None      # last progress event, for browsers that connect later
-        self._owed: list[Callable[[], None]] = []  # results of finished jobs that are not saved yet
-        self._problem: str | None = None        # why the thread cannot work now
+        self._progress: dict | None = None
+        self._owed: list[Callable[[], None]] = []
+        self._problem: str | None = None
         self._thread = threading.Thread(target=self._loop, name="engine", daemon=True)
 
-    # ---- control
     def start(self) -> None:
         self.db.requeue_interrupted()
         self._remove_stray_uploads()
+        self._owed += [self._remove_strays, self._find_unindexed]
         self._thread.start()
 
     def _remove_stray_uploads(self) -> None:
-        """Files of uploads that were interrupted: no import points at them."""
         wanted = {Path(p) for p in self.db.import_paths()}
         for path in self.paths.uploads.glob("*"):
             if path not in wanted:
@@ -101,13 +99,11 @@ class Engine:
             self._wake.notify_all()
 
     def prepare(self) -> None:
-        """Load the question models before the first question, because somebody opened the application."""
         with self._wake:
             self._prepare = True
             self._wake.notify_all()
 
     def cancel(self, job_id: str) -> None:
-        """Stop a job if it runs now. The caller changes the database entry."""
         with self._wake:
             if self._current != job_id:
                 return
@@ -133,7 +129,6 @@ class Engine:
     def cancel_setup(self) -> None:
         self.cancel("setup")
 
-    # ---- loop
     def _loop(self) -> None:
         if self.gpu.supported:
             self._check_setup()
@@ -142,11 +137,10 @@ class Engine:
                 self._settle()
                 if job := self._wait_for_job():
                     self._run(*job)
-            except Exception as exc:  # this thread does all the work: no error may end it
+            except Exception as exc:
                 self._pause(exc)
 
     def _wait_for_job(self) -> tuple[str, dict] | None:
-        """The next job, or None when the application stops."""
         idle_since = time.monotonic()
         with self._wake:
             while not self._stopping:
@@ -176,13 +170,11 @@ class Engine:
                 self._wake.notify_all()
 
     def _settle(self) -> None:
-        """Save what finished jobs still owe. An entry that fails stays in the list, and no new job starts before it is saved."""
         while self._owed:
             self._owed[0]()
             del self._owed[0]
 
     def _pause(self, exc: Exception) -> None:
-        """Tell the user why no work is done, then wait before the next try."""
         problem = PROBLEM_DISK if is_disk_full(exc, self.paths.root) else PROBLEM
         if problem != self._problem:
             log.error("the job thread cannot work", exc_info=exc)
@@ -205,6 +197,8 @@ class Engine:
             return "question", question
         if waiting := self.db.next_import():
             return "import", waiting
+        if self._to_index:
+            return "index", {"id": "index", "recording_id": self._to_index.pop(0)}
         if self._prepare:
             self._prepare = False
             if self.db.recordings():
@@ -232,7 +226,6 @@ class Engine:
         self._progress = event
         self.bus.publish(event)
 
-    # ---- setup
     def _set_setup(self, **changes) -> None:
         self._setup = {**self._setup, **changes}
         self.bus.publish({"type": "setup", "setup": self._setup})
@@ -269,14 +262,13 @@ class Engine:
     def _item_progress(self, item_id: str, done: int, total: int) -> None:
         self._set_setup(items=[{**i, "done": done, "size": total} if i["id"] == item_id else i for i in self._setup["items"]])
 
-    # ---- recordings
     def add_import(self, name: str, path: Path) -> str:
         import_id = uuid.uuid4().hex
         self.db.add_import(import_id, name, path)
         self.bus.publish({"type": "library"})
         with self._wake:
             if self._current == "prepare":
-                self._cancelled.add("prepare")  # the speech models need the graphics card now
+                self._cancelled.add("prepare")
             self._wake.notify_all()
         return import_id
 
@@ -285,8 +277,7 @@ class Engine:
         self.db.set_import(job_id, "running")
         self.bus.publish({"type": "library"})
         estimator = Estimator(self.db.stage_costs())
-        recording_id = None
-        result = None
+        recording_id = result = None
         try:
             job = {"type": "transcribe", "path": str(path), "name": item["name"], "host": self.runtime.find()}
             for message in self._models.run(job, self._is_cancelled(job_id)):
@@ -300,37 +291,75 @@ class Engine:
                                   "fraction": estimator.overall_fraction(), "remaining_s": estimator.remaining_s()})
                 else:
                     result = message
-            if result is None:  # cancelled
+            if result is None:
                 return
             if result["duplicate"]:
                 self.db.delete_import(job_id)
             else:
-                self.db.add_recording(Transcript.from_dict(result["transcript"]), result["peaks"], estimator.learned_costs(), job_id)
+                self.db.add_recording(Transcript.from_dict(result["transcript"]), result["peaks"], estimator.learned_costs(), job_id,
+                                      result["warning"])
         except JobError as exc:
             self._fail("import", job_id, str(exc))
             return
         finally:
-            self._owed.insert(0, functools.partial(self._discard, recording_id))  # first: on a full disk it makes space
+            self._owed.insert(0, self._remove_strays)
         path.unlink(missing_ok=True)
         self.bus.publish({"type": "library"})
         self.bus.publish({"type": "added", "import_id": job_id, "recording_id": recording_id, "duplicate": result["duplicate"],
                           "name": item["name"]})
         self.prepare()
 
-    def _discard(self, recording_id: str | None) -> None:
-        """Remove what an unfinished import left behind."""
-        if recording_id and self.db.recording(recording_id) is None:
-            self._remove_files(recording_id)
+    def _remove_strays(self) -> None:
+        known = {r["id"] for r in self.db.recordings()}
+        for path in (self.paths.media / "wav").glob("*"):
+            if path.name.split(".")[0] not in known:
+                path.unlink(missing_ok=True)
+        self._with_index(lambda index: [index.remove_recording(i) for i in index.recording_ids() - known])
 
     def _remove_files(self, recording_id: str) -> None:
         try:
             self.paths.audio(recording_id).unlink(missing_ok=True)
         finally:
-            index = LibraryIndex(self.paths.index)
-            try:
+            with closing(LibraryIndex(self.paths.index)) as index:
                 index.remove_recording(recording_id)
-            finally:
-                index.close()
+
+    def _with_index(self, action: Callable):
+        try:
+            with closing(LibraryIndex(self.paths.index)) as index:
+                return action(index)
+        except sqlite3.OperationalError:
+            raise
+        except sqlite3.DatabaseError:
+            log.exception("the search index is damaged and is made again")
+        self._models.stop()
+        for path in self.paths.root.glob(f"{self.paths.index.name}*"):
+            path.unlink()
+        with closing(LibraryIndex(self.paths.index)) as index:
+            return action(index)
+
+    def _unindexed(self, recording_ids: Iterable[str]) -> list[str]:
+        return self._with_index(lambda index: [i for i in recording_ids if not index.is_current(i)])
+
+    def _find_unindexed(self) -> None:
+        self._to_index = self._unindexed(r["id"] for r in self.db.recordings())
+
+    def _run_index(self, item: dict) -> None:
+        try:
+            self._index_again([item["recording_id"]], self._is_cancelled(item["id"]))
+        except JobError as exc:
+            log.warning("could not prepare the search of a recording: %s", exc)
+
+    def _index_again(self, recording_ids: list[str], cancelled: Callable[[], bool]) -> None:
+        unindexed = self._unindexed(recording_ids)
+        if unindexed:
+            self._models.stop()
+        for recording_id in unindexed:
+            transcript = self.db.transcript(recording_id)
+            if transcript is None or cancelled():
+                continue
+            job = {"type": "index", "transcript": transcript.to_dict(), "host": self.runtime.find()}
+            for _ in self._models.run(job, cancelled):
+                pass
 
     def remove_import(self, import_id: str) -> None:
         item = self.db.import_(import_id)
@@ -358,7 +387,6 @@ class Engine:
         self._remove_files(recording_id)
         self.bus.publish({"type": "library"})
 
-    # ---- questions
     def _run_prepare(self, _: dict) -> None:
         try:
             for _message in self._models.run({"type": "prepare", "host": self.runtime.ensure_running()}, self._is_cancelled("prepare")):
@@ -371,6 +399,13 @@ class Engine:
         self.bus.publish({"type": "questions", "recording_id": recording_id})
         self.wake()
         return question_id
+
+    def retry_question(self, question_id: str) -> None:
+        question = self.db.question(question_id)
+        if question and question["status"] == "failed":
+            self.db.set_question(question_id, "queued")
+            self.bus.publish({"type": "questions", "recording_id": question["recording_id"]})
+            self.wake()
 
     def remove_question(self, question_id: str) -> None:
         question = self.db.question(question_id)
@@ -386,19 +421,31 @@ class Engine:
         self.db.set_question(job_id, "running")
         self.bus.publish({"type": "questions", "recording_id": home})
         names = {r["id"]: r["name"] for r in self.db.recordings() if r["id"] in scope}
+        cancelled = self._is_cancelled(job_id)
+        deadline = [float("inf")]
         result = None
         try:
+            if self._unindexed(scope):
+                self._report({"type": "progress", "question_id": job_id, "stage": "index"})
+                self._index_again(scope, cancelled)
+            if cancelled():
+                return
             job = {"type": "ask", "question": item["question"], "recording_ids": scope, "names": names,
                    "host": self.runtime.ensure_running()}
-            for message in self._models.run(job, self._is_cancelled(job_id)):
+            for message in self._models.run(job, lambda: cancelled() or time.monotonic() > deadline[0]):
                 if message["type"] == "progress":
+                    if message["stage"] != "load":
+                        deadline[0] = min(deadline[0], time.monotonic() + self._answer_limit_s)
                     self._report({"type": "progress", "question_id": job_id, "stage": message["stage"]})
                 else:
                     result = message
         except JobError as exc:
             self._fail("question", job_id, str(exc))
             return
-        if result is None:  # cancelled
+        if result is None:
+            if not cancelled():
+                self.runtime.stop()
+                self._fail("question", job_id, TOO_SLOW)
             return
         outcome = outcome_of(result["refusal_reason"])
         if outcome == "unusable":

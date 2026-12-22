@@ -1,9 +1,3 @@
-"""Find the lines inside a cited passage that support an answer, so that playback starts at the right moment.
-
-The pipeline cites passages of about 500 words. On the project's own 189 labelled citations, the start of the
-passage is 68 s (median) away from the supporting line. The line chosen here is 4 s away.
-"""
-
 from __future__ import annotations
 
 import math
@@ -13,9 +7,9 @@ from collections import Counter
 from audioqa.retrieval.store import STOPWORDS
 from audioqa.transcript import SENTENCE_END, Segment, Transcript
 
-WINDOW = 3   # consecutive transcript lines that are scored together
-EDGE = 0.25  # first and last lines with less than this share of the best score are left out
-FINISH = 2   # lines that may be added so that the quote ends with a full sentence
+WINDOW = 3
+EDGE = 0.25
+FINISH = 2
 
 
 def _words(text: str) -> set[str]:
@@ -23,7 +17,6 @@ def _words(text: str) -> set[str]:
 
 
 def supporting_lines(transcript: Transcript, start: float, end: float, question: str, answer: str) -> list[Segment]:
-    """Up to ``WINDOW`` consecutive lines between ``start`` and ``end`` that share the most informative words with the answer."""
     inside = [s for s in transcript.segments if s.end >= start and s.start <= end]
     if not inside:
         return []

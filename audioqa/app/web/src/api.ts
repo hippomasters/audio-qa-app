@@ -78,7 +78,6 @@ export interface AppState {
   gpu: { supported: boolean; name: string | null; message: string | null };
   setup: Setup;
   progress: Progress | null;
-  /** Why no job can run now, for example a full disk. */
   problem: string | null;
 }
 
@@ -106,14 +105,17 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return (text ? JSON.parse(text) : null) as T;
 }
 
-async function errorMessage(response: Response): Promise<string> {
+function detailOf(body: string): string | null {
   try {
-    const { detail } = (await response.json()) as { detail: unknown };
-    if (typeof detail === "string") return detail;
+    const { detail } = JSON.parse(body) as { detail: unknown };
+    return typeof detail === "string" ? detail : null;
   } catch {
-    // The body is not JSON: use the general message below.
+    return null;
   }
-  return `The request failed (${response.status}). Try again.`;
+}
+
+async function errorMessage(response: Response): Promise<string> {
+  return detailOf(await response.text()) ?? `The request failed (${response.status}). Try again.`;
 }
 
 const json = (method: string, body: unknown): RequestInit => ({
@@ -140,7 +142,6 @@ export const api = {
   removeQuestion: (id: string) => call<null>(`/api/questions/${id}`, { method: "DELETE" }),
 };
 
-/** Send one file. XMLHttpRequest, because fetch does not report upload progress. */
 export function upload(file: File, onProgress: (fraction: number) => void): Promise<void> {
   return new Promise((resolve, reject) => {
     const request = new XMLHttpRequest();
@@ -151,14 +152,7 @@ export function upload(file: File, onProgress: (fraction: number) => void): Prom
     request.onerror = () => reject(new ApiError(OFFLINE));
     request.onload = () => {
       if (request.status === 201) return resolve();
-      let message = `The file could not be added (${request.status}).`;
-      try {
-        const { detail } = JSON.parse(request.responseText) as { detail: unknown };
-        if (typeof detail === "string") message = detail;
-      } catch {
-        // The body is not JSON: keep the general message.
-      }
-      reject(new ApiError(message));
+      reject(new ApiError(detailOf(request.responseText) ?? `The file could not be added (${request.status}).`));
     };
     request.send(file);
   });

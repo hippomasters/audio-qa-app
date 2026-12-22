@@ -1,5 +1,3 @@
-"""Start, find and stop the one running copy of the application."""
-
 from __future__ import annotations
 
 import json
@@ -7,6 +5,7 @@ import logging
 import os
 import signal
 import socket
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -16,6 +15,7 @@ import uuid
 import filelock
 import psutil
 
+from .errors import StartError, library_message
 from .ollama import request
 from .paths import Paths
 
@@ -23,10 +23,7 @@ log = logging.getLogger(__name__)
 PORT = 47821
 START_TIMEOUT_S = 60
 STOP_TIMEOUT_S = 60
-
-
-class StartError(RuntimeError):
-    pass
+EXPLAINED = 3
 
 
 def _address_file(paths: Paths):
@@ -34,7 +31,6 @@ def _address_file(paths: Paths):
 
 
 def running_url(paths: Paths) -> str | None:
-    """Address of the running application, or None."""
     try:
         address = json.loads(_address_file(paths).read_text())
         health = request(address["url"], "/api/health", timeout=3)
@@ -44,7 +40,6 @@ def running_url(paths: Paths) -> str | None:
 
 
 def _listen() -> socket.socket:
-    """The usual port, or a free one if another program uses it."""
     for port in (PORT, 0):
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         if os.name == "posix":
@@ -60,7 +55,13 @@ def _listen() -> socket.socket:
 
 
 def serve(paths: Paths) -> None:
-    """Run the application in this process until it is stopped."""
+    try:
+        _serve(paths)
+    except (OSError, sqlite3.Error) as exc:
+        raise StartError(library_message(exc, paths.root)) from exc
+
+
+def _serve(paths: Paths) -> None:
     import uvicorn
 
     from .database import Database
@@ -100,16 +101,19 @@ def serve(paths: Paths) -> None:
 
 
 def start_in_background(paths: Paths) -> str:
-    """Start the application if it does not run. Returns its address."""
     url = running_url(paths)
     if url:
         return url
-    paths.create()
+    try:
+        paths.create()
+        output = open(paths.logs / "start.log", "wb")
+    except OSError as exc:
+        raise StartError(library_message(exc, paths.root)) from exc
     if os.name == "nt":
         flags = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.CREATE_NO_WINDOW}
     else:
         flags = {"start_new_session": True}
-    with open(paths.logs / "start.log", "wb") as output:
+    with output:
         process = subprocess.Popen([sys.executable, "-m", "audioqa.app", "serve"], stdin=subprocess.DEVNULL, stdout=output,
                                    stderr=output, cwd=paths.root, **flags)
     threading.Thread(target=process.wait, daemon=True).start()
@@ -118,16 +122,17 @@ def start_in_background(paths: Paths) -> str:
         if url := running_url(paths):
             return url
         if process.poll() not in (None, 0):
-            time.sleep(1)  # another copy can have started at the same moment
+            time.sleep(1)
             if url := running_url(paths):
                 return url
             break
         time.sleep(0.2)
+    if process.poll() == EXPLAINED:
+        raise StartError((paths.logs / "start.log").read_text(encoding="utf-8", errors="replace").strip())
     raise StartError(f"Audio Q&A could not start. Details are in {paths.logs}")
 
 
 def stop(paths: Paths) -> bool:
-    """Stop the running application and wait until its process ends. Returns False when it did not run."""
     url = running_url(paths)
     if url is None:
         return False
@@ -140,7 +145,6 @@ def stop(paths: Paths) -> bool:
 
 
 def _server_processes(pid: int) -> list[psutil.Process]:
-    """The server, and on Windows also the small Python launcher that started it: it keeps the start log open."""
     try:
         server = psutil.Process(pid)
         parent = server.parent()
@@ -154,6 +158,5 @@ def _server_processes(pid: int) -> list[psutil.Process]:
 
 
 def ignore_hangup() -> None:
-    """Keep the server alive when the terminal that started it closes."""
     if hasattr(signal, "SIGHUP"):
         signal.signal(signal.SIGHUP, signal.SIG_IGN)

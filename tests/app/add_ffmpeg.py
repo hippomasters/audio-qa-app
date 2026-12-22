@@ -1,5 +1,3 @@
-"""CI: put the ffmpeg of the application's own dependency on the PATH of the next steps."""
-
 import os
 import shutil
 from pathlib import Path

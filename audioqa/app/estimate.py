@@ -1,12 +1,9 @@
-"""Time that remains for a recording. The cost of each stage is learned from earlier recordings on this computer."""
-
 from __future__ import annotations
 
 import time
 
 STAGES = ("ingest", "load", "asr", "diarize", "align", "index")
 PER_AUDIO_SECOND = frozenset({"ingest", "asr", "diarize", "align"})
-# Start values: laptop RTX 4070, eval/results/final/ttfc.json. Seconds, or seconds per second of audio.
 INITIAL_COSTS = {"ingest": 0.0003, "load": 3.6, "asr": 0.0068, "diarize": 0.0021, "align": 0.00001, "index": 2.2}
 LEARNING_RATE = 0.4
 
@@ -33,7 +30,6 @@ class Estimator:
         return self.costs[stage] * (self.duration_s if stage in PER_AUDIO_SECOND else 1.0)
 
     def remaining_s(self) -> float | None:
-        """None until the length of the recording is known."""
         if self.duration_s is None or self._stage is None:
             return None
         elapsed = self._clock() - self._started
@@ -54,7 +50,6 @@ class Estimator:
         return min((done + current * inside) / total, 1.0)
 
     def learned_costs(self) -> dict[str, float]:
-        """New costs after a finished recording."""
         if self._stage is not None:
             self._measured[self._stage] = self._clock() - self._started
         out = dict(self.costs)

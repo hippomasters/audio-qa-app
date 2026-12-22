@@ -1,15 +1,20 @@
-"""The HTTP interface with a real engine thread and a real worker process; only the models are fakes."""
-
 import shutil
+import subprocess
 import time
 
+import numpy as np
 import pytest
+
+from audioqa.ingest import read_wav
 
 import fake_models
 from app_helpers import wait_for
 from conftest_tone import write_tone
 
 pytestmark = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
+
+
+needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="ffmpeg not installed")
 
 
 def upload(client, data, name="Budget meeting.wav"):
@@ -210,3 +215,80 @@ def test_own_page_is_accepted(client):
 
 def test_tone_helper_makes_different_files(tmp_path):
     assert write_tone(tmp_path / "a.wav", 1).read_bytes() != write_tone(tmp_path / "b.wav", 1, 500).read_bytes()
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("extension", ["wav", "flac", "m4a", "mkv", "webm"])
+def test_half_a_file_is_added_with_a_warning(client, tmp_path, extension):
+    source = tmp_path / f"a.{extension}"
+    options = ["-movflags", "+faststart"] if extension == "m4a" else []
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=duration=120", *options, str(source)], check=True)
+    data = source.read_bytes()
+    rid = add_recording(client, data[: len(data) // 2], f"cut.{extension}")
+    warning = client.get(f"/api/recordings/{rid}").json()["warning"]
+    assert "incomplete" in warning
+    assert library(client)["recordings"][0]["warning"] == warning
+
+
+@needs_ffmpeg
+def test_complete_file_has_no_warning(client, tone):
+    assert client.get(f"/api/recordings/{add_recording(client, tone())}").json()["warning"] is None
+
+
+@needs_ffmpeg
+def test_file_names_keep_other_alphabets(client, tone):
+    for i, name in enumerate(("बैठक.wav", "मीटिंग.wav")):
+        add_recording(client, tone(6 + i), name)
+    assert {r["name"] for r in library(client)["recordings"]} == {"बैठक.wav", "मीटिंग.wav"}
+
+
+@needs_ffmpeg
+def test_all_audio_tracks_are_mixed(client, tmp_path, paths):
+    source = tmp_path / "screen.mkv"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=300:duration=10", "-f", "lavfi", "-i",
+                    "sine=frequency=2000:duration=10", "-map", "0:a", "-map", "1:a", str(source)], check=True)
+    audio, rate = read_wav(paths.audio(add_recording(client, source.read_bytes(), "screen.mkv")))
+    strength = np.abs(np.fft.rfft(audio))
+    hz = np.fft.rfftfreq(len(audio), 1 / rate)
+    first, second = (strength[(hz > f - 20) & (hz < f + 20)].max() for f in (300, 2000))
+    assert 0.5 < second / first < 2
+
+
+@needs_ffmpeg
+def test_cancel_while_the_file_is_read_leaves_nothing(client, tmp_path, paths):
+    source = tmp_path / "long.flac"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anoisesrc=duration=5400:sample_rate=48000:amplitude=0.1",
+                    "-ac", "2", str(source)], check=True)
+    job = upload(client, source.read_bytes(), "long.flac")
+    folder = paths.media / "wav"
+    wait_for(lambda: folder.exists() and list(folder.glob("*.part")), 60)
+    client.delete(f"/api/imports/{job}")
+    assert list(folder.iterdir()) == []
+
+
+def test_answer_without_a_valid_citation_is_not_shown(client, tone):
+    rid = add_recording(client, tone())
+    question = finished(client, rid, ask(client, rid, "an unsupported answer"))
+    assert question["outcome"] == "unsupported" and "none is shown" in question["answer"]
+    assert question["citations"] == []
+
+
+def test_delete_a_recording_while_a_question_about_it_runs(client, tone, paths):
+    rid = add_recording(client, tone())
+    ask(client, rid, "a slow question")
+    wait_for(lambda: client.get(f"/api/recordings/{rid}/questions").json()[0]["status"] == "running")
+    assert client.delete(f"/api/recordings/{rid}").status_code == 204
+    assert library(client) == {"recordings": [], "imports": []}
+    assert list((paths.media / "wav").iterdir()) == []
+    add_recording(client, tone(7))
+
+
+def test_try_a_failed_question_again(client, tone):
+    rid = add_recording(client, tone())
+    first = ask(client, rid, "What about the budget?")
+    finished(client, rid, first)
+    failed = ask(client, rid, "unusable once")
+    assert finished(client, rid, failed)["status"] == "failed"
+    assert client.post(f"/api/questions/{failed}/retry").status_code == 202
+    assert finished(client, rid, failed)["status"] == "done"
+    assert [q["id"] for q in client.get(f"/api/recordings/{rid}/questions").json()] == [first, failed]

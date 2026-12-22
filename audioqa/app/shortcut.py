@@ -1,5 +1,3 @@
-"""The entry in the applications menu (Linux) or the Start menu (Windows)."""
-
 from __future__ import annotations
 
 import os
@@ -25,7 +23,6 @@ Keywords=transcript;meeting;recording;audio;
 
 
 def program() -> Path:
-    """The start program without a console window. It is next to the Python program of this installation."""
     folder = Path(sys.executable).parent
     return folder / ("audio-qa-app.exe" if os.name == "nt" else "audio-qa-app")
 

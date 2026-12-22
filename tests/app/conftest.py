@@ -19,7 +19,6 @@ import fake_models
 PORT = 47999
 
 
-
 @pytest.fixture
 def paths(tmp_path):
     p = Paths(tmp_path / "library")

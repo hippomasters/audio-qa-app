@@ -1,8 +1,7 @@
-"""The files that the application needs before first use: what is missing, and how to get it."""
-
 from __future__ import annotations
 
 import hashlib
+import http.client
 import json
 import shutil
 import threading
@@ -14,25 +13,38 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+import httpx2
+
 from audioqa.asr import resolve_model_path
 from audioqa.config import Settings
 
 from . import ollama
-from .errors import JobError
+from .errors import DISK_FULL, JobError, is_disk_full
 from .index import EMBEDDER
 from .paths import Paths
 
-Progress = Callable[[int, int], None]  # bytes done, bytes in total
-MODEL_FILES = ["*.json", "*.jinja", "*.safetensors", "*.yaml", "*.bin", "*.npz", "*.txt", "*.model"]  # as in audioqa.asr
+Progress = Callable[[int, int], None]
+MODEL_FILES = ["*.json", "*.jinja", "*.safetensors", "*.yaml", "*.bin", "*.npz", "*.txt", "*.model"]
 RERANKER = "Qwen/Qwen3-Reranker-0.6B"
 FREE_SPACE_MARGIN = 3_000_000_000
+STOPPED = "The download stopped. Check the internet connection and continue; finished parts are kept."
+NETWORK_ERRORS = (OSError, httpx2.HTTPError, http.client.HTTPException)
+TOKENIZER_FILES = ("config.json", "tokenizer.json", "tokenizer_config.json")
+NEEDED_FILES = {
+    "speech": (*TOKENIZER_FILES, "processor_config.json"),
+    "speakers": ("config.json", "processor_config.json"),
+}
+
+
+def _stopped(exc: Exception, folder: Path) -> JobError:
+    return JobError(DISK_FULL if is_disk_full(exc, folder) else STOPPED)
 
 
 @dataclass(frozen=True)
 class Item:
     id: str
     label: str
-    size: int  # bytes, for the display before the download starts
+    size: int
 
 
 def items() -> list[Item]:
@@ -52,31 +64,30 @@ def repositories() -> dict[str, str]:
     return {"speech": settings.cohere_model, "speakers": settings.nemotron_model, "search": EMBEDDER.hf_id, "ranking": RERANKER}
 
 
-# ---- what is present
 def _marker(paths: Paths, repo: str) -> Path:
     return paths.state / f"{repo.replace('/', '--')}.incomplete"
 
 
-def _snapshot_complete(folder: Path) -> bool:
+def _snapshot_complete(folder: Path, needed: tuple[str, ...] = TOKENIZER_FILES) -> bool:
     index = folder / "model.safetensors.index.json"
     if index.is_file():
         weights = set(json.loads(index.read_text())["weight_map"].values())
     else:
         weights = {"model.safetensors"}
-    return (folder / "config.json").is_file() and all((folder / w).is_file() for w in weights)
+    return all((folder / name).is_file() for name in (*needed, *weights))
 
 
 def repository_ready(paths: Paths, key: str) -> bool:
-    """True when the pipeline can load the model without a network."""
     from huggingface_hub import try_to_load_from_cache
 
     repo = repositories()[key]
     config = try_to_load_from_cache(repo, "config.json")
-    if _marker(paths, repo).exists() or not isinstance(config, str) or not _snapshot_complete(Path(config).parent):
+    if _marker(paths, repo).exists() or not isinstance(config, str) or not _snapshot_complete(
+            Path(config).parent, NEEDED_FILES.get(key, TOKENIZER_FILES)):
         return False
     if key in ("speech", "speakers"):
         try:
-            resolve_model_path(repo, offline=True)  # the pipeline finds these two models with this function
+            resolve_model_path(repo, offline=True)
         except (OSError, ValueError):
             return False
     return True
@@ -106,9 +117,7 @@ def check_space(paths: Paths, needed: int) -> None:
                            f"and the disk has {free / 1e9:.0f} GB free.")
 
 
-# ---- downloads
 def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
-    """Download one model repository. An interrupted download continues where it stopped."""
     from huggingface_hub import HfApi, snapshot_download
     from huggingface_hub.constants import HF_HUB_CACHE
     from huggingface_hub.utils import filter_repo_objects
@@ -132,8 +141,8 @@ def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
         finally:
             finished.set()
             watcher.join()
-    except OSError as exc:
-        raise JobError("The download stopped. Check the internet connection and continue; finished parts are kept.") from exc
+    except NETWORK_ERRORS as exc:
+        raise _stopped(exc, Path(HF_HUB_CACHE)) from exc
     marker.unlink()
     progress(total, total)
 
@@ -144,7 +153,7 @@ def _folder_size(folder: Path) -> int:
         try:
             size += f.stat().st_size
         except OSError:
-            continue  # the file was renamed between the listing and the read
+            continue
     return size
 
 
@@ -180,11 +189,13 @@ def _download(download: ollama.Download, archive: Path, progress: Progress) -> N
                     if time.monotonic() - reported > 0.5:
                         reported = time.monotonic()
                         progress(done, total)
+            if done < total:
+                raise ConnectionError("the server closed the connection early")
     except urllib.error.HTTPError as exc:
-        if exc.code != 416:  # 416: the file is already complete
+        if exc.code != 416:
             raise JobError("The answer engine could not be downloaded. Try again later.") from exc
-    except OSError as exc:
-        raise JobError("The download stopped. Check the internet connection and continue; finished parts are kept.") from exc
+    except NETWORK_ERRORS as exc:
+        raise _stopped(exc, archive.parent) from exc
     with open(archive, "rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     if digest != download.sha256:
@@ -211,10 +222,15 @@ def fetch_answer_model(host: str, expected: int, progress: Progress) -> None:
     body = json.dumps({"model": ollama.ANSWER_MODEL, "stream": True}).encode()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     reported = 0.0
+    finished = False
     try:
         with opener.open(urllib.request.Request(host + "/api/pull", data=body), timeout=600) as response:
             for line in response:
-                event = json.loads(line)
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    break
+                finished = event.get("status") == "success"
                 if "error" in event:
                     raise JobError(f"The answer model could not be downloaded. Ollama says: {event['error']}")
                 if "total" in event:
@@ -223,5 +239,7 @@ def fetch_answer_model(host: str, expected: int, progress: Progress) -> None:
                     reported = time.monotonic()
                     done, total = (sum(v) for v in zip(*layers.values(), strict=True))
                     progress(done, max(total, expected))
-    except OSError as exc:
-        raise JobError("The download stopped. Check the internet connection and continue; finished parts are kept.") from exc
+    except NETWORK_ERRORS as exc:
+        raise JobError(STOPPED) from exc
+    if not finished:
+        raise JobError(STOPPED)

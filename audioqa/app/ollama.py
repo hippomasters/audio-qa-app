@@ -1,9 +1,3 @@
-"""The Ollama runtime that serves the answer model.
-
-An Ollama that already runs on this computer is used as it is. If there is none, the application starts its own
-on a private port: the ``ollama`` program of the user if it is installed, else the copy that setup downloaded.
-"""
-
 from __future__ import annotations
 
 import json
@@ -51,7 +45,6 @@ def download_for_this_computer() -> Download | None:
 
 
 def request(host: str, path: str, body: dict | None = None, timeout: float = 10) -> dict:
-    """One JSON call. The proxy settings of the system are not used: the server is on this computer."""
     data = json.dumps(body).encode() if body is not None else None
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with opener.open(urllib.request.Request(host + path, data=data, headers={"Content-Type": "application/json"}), timeout=timeout) as r:
@@ -73,7 +66,6 @@ def has_model(host: str, model: str = ANSWER_MODEL) -> bool:
 
 
 def load_model(host: str) -> None:
-    """Load the answer model with the context size that the pipeline uses; another size makes Ollama load it again."""
     try:
         request(host, "/api/generate", {"model": ANSWER_MODEL, "keep_alive": "30m", "options": {"num_ctx": CONTEXT_TOKENS}}, timeout=300)
     except urllib.error.HTTPError as exc:
@@ -84,7 +76,6 @@ def load_model(host: str) -> None:
 
 
 def unload_models(host: str) -> None:
-    """Free the graphics card before the speech models load."""
     try:
         loaded = [m["name"] for m in request(host, "/api/ps")["models"]]
         for name in loaded:
@@ -93,12 +84,10 @@ def unload_models(host: str) -> None:
         while loaded and request(host, "/api/ps")["models"] and time.monotonic() < deadline:
             time.sleep(0.1)
     except (OSError, ValueError, KeyError):
-        return  # no server: nothing is loaded
+        return
 
 
 class OllamaRuntime:
-    """Finds, starts and stops the server. Only a server that this class started is stopped."""
-
     def __init__(self, paths: Paths):
         self.paths = paths
         self._pid_file = paths.state / "ollama.pid"
@@ -117,17 +106,19 @@ class OllamaRuntime:
         return self.program() is not None or self.find() is not None
 
     def find(self) -> str | None:
-        return next((h for h in (DEFAULT_HOST, PRIVATE_HOST) if responds(h)), None)
+        running = [h for h in (DEFAULT_HOST, PRIVATE_HOST) if responds(h)]
+        return next((h for h in running if has_model(h)), running[0] if running else None)
 
     def ensure_running(self) -> str:
         host = self.find()
-        if host:
+        own_copy_can_help = self.managed_program.is_file() and not responds(PRIVATE_HOST)
+        if host and (has_model(host) or not own_copy_can_help):
             return host
         program = self.program()
         if not program:
             raise JobError("The program that runs the answer model is missing. Open Audio Q&A setup to download it.")
         env = {**os.environ, "OLLAMA_HOST": f"127.0.0.1:{PRIVATE_PORT}", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1",
-               "LLAMA_ARG_CACHE_RAM": "0"}  # the prompt cache grows by about 220 MB of main memory with each question, up to 8 GB
+               "LLAMA_ARG_CACHE_RAM": "0"}
         if program == str(self.managed_program):
             env["OLLAMA_MODELS"] = str(self.paths.ollama / "models")
         flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
@@ -155,7 +146,6 @@ class OllamaRuntime:
 
 
 def stop_process_tree(process: psutil.Process, grace_s: float = 5) -> None:
-    """Stop a process and everything it started."""
     try:
         family = [*process.children(recursive=True), process]
     except psutil.NoSuchProcess:

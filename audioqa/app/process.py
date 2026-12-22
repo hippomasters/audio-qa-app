@@ -1,5 +1,3 @@
-"""Start a worker process, talk to it, and stop it."""
-
 from __future__ import annotations
 
 import multiprocessing
@@ -35,10 +33,6 @@ class WorkerProcess:
         child.close()
 
     def run(self, job: dict, cancelled: Callable[[], bool]) -> Iterator[dict]:
-        """Yield the messages of one job; the last one has type ``done``. Raises JobError if the job fails.
-
-        When ``cancelled()`` becomes true the process is stopped and the iterator ends without a ``done`` message.
-        """
         if not self.running:
             self.stop()
             self._start()
@@ -54,7 +48,7 @@ class WorkerProcess:
                     continue
                 message = self._pipe.recv()
                 if message["type"] == "failed":
-                    if message.get("restart"):  # for example a graphics driver that lost its state while the computer slept
+                    if message.get("restart"):
                         self.stop()
                     raise JobError(message["message"])
                 yield message
@@ -68,7 +62,7 @@ class WorkerProcess:
         process.join(timeout=5)
         killed = os.name == "posix" and process.exitcode == -signal.SIGKILL
         self.stop()
-        if no_space(self._root):  # the models cannot even open the search index
+        if no_space(self._root):
             return DISK_FULL
         return KILLED if killed else CRASHED
 

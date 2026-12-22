@@ -1,5 +1,3 @@
-"""Does this computer have a graphics card that can run the models?"""
-
 from __future__ import annotations
 
 import os
@@ -7,7 +5,7 @@ import shutil
 import subprocess
 from dataclasses import asdict, dataclass
 
-MIN_MEMORY_MIB = 7600  # cards that are sold as 8 GB report 7.9 to 8.0 GiB; some reserve a part for the system
+MIN_MEMORY_MIB = 7600
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,3 @@
-"""Log files. They hold events and errors, not questions, answers or transcripts."""
-
 from __future__ import annotations
 
 import logging

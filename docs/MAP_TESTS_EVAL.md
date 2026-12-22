@@ -6,7 +6,7 @@ Made by `scripts/code_map.py`. Do not edit. The text comes from names and docstr
 
 ### `audioqa/app/web/e2e/app.spec.ts`
 
-L38 add a recording, ask, check the source and play it; L63 say clearly that the answer is not in the recording; L70 open at the newest answer; L80 rename a speaker everywhere; L92 play from a line of the transcript; L104 ask about several recordings; L116 cancel a recording and a question; L131 explain a file that cannot be used; L137 fit on a small screen; L146 show a recording again when it cannot be deleted; L161 say when the library cannot be used, and continue by itself; L183 delete a recording and quit; L198 download the models at first start
+L37 add a recording, ask, check the source and play it; L62 say clearly that the answer is not in the recording; L69 open at the newest answer; L79 rename a speaker everywhere; L91 play from a line of the transcript; L103 ask about several recordings; L115 cancel a recording and a question; L130 explain a file that cannot be used; L136 fit on a small screen; L145 show a recording again when it cannot be deleted; L160 say when the library cannot be used, and continue by itself; L182 delete a recording and quit; L197 download the models at first start
 
 ### `audioqa/app/web/src/format.test.ts`
 
@@ -55,6 +55,58 @@ L16 `f`; L20 `row`
 Stage 4 scoring: non-LLM metrics + judge scores -> eval/results/answer/scores.json (all numbers of ANSWER.md).
 
 L26 `pct`; L31 `mean`; L36 `load_judge`; L48 `per_question`; L73 `refusal_stats`; L84 `choose_floor` (Choose the floor on half A: maximise refusal decision accuracy (ties: the lowest floor)); L100 `judge_stats` (Judge means over all answerable questions (refused = 0 for correctness) and over answered ones); L130 `main`
+
+### `eval/answer_v2/build.py`
+
+Build complete prompts for the Kaggle runner. One line per (question, context); arms are (model, context, prompt).
+
+L26 `lines`; L30 `questions`; L34 `question_set`; L42 `hit`; L46 `transcript`; L52 `top_blocks`; L56 `fit_blocks` (The full recordings when they fit, else the best passages of the pool up to the budget); L65 `contexts`; L70 `main`
+
+### `eval/answer_v2/launch.py`
+
+Host: upload one run, start its Kaggle kernels, wait, download. Usage: launch.py <run name> [kernel parts, default AB]
+
+L16 `call`; L28 `safe` (Kaggle errors can repeat credentials: never log long opaque strings); L33 `slug`
+
+### `eval/answer_v2/long_turns.py`
+
+Check the cut of long turns: prompt size and evidence for talks with one speaker, and keyword search on the 60 meetings.
+
+L29 `solo` (Real transcript segments of several meetings, all given to one speaker, 170 words a minute); L43 `prompt_tokens`; L66 `places_of`
+
+### `eval/answer_v2/prompts.py`
+
+Prompt candidates for the answer step.
+
+L26 `schema`; L33 `user`
+
+### `eval/answer_v2/score.py`
+
+Free measures, blinded judge packs and paired scores.
+
+L29 `lines`; L33 `questions`; L37 `parse`; L45 `check` (Same rules as audioqa/verify.py: a valid answer needs the flag, one existing citation and text); L60 `baseline_rows` (The current pipeline and its earlier best variant, on the same questions (Kaggle runs of 18 Dec, same Ollama version)); L73 `load`; L92 `stems`; L96 `group`; L101 `paired`; L110 `show`; L114 `free`; L131 `signature`; L135 `judge`; L198 `final`
+
+### `eval/answer_v2/speaker_official.py`
+
+Official speech metrics (eval/speech_eval.py) on the 60 library transcripts, before and after audioqa.align.repair_sentences.
+
+L17 `score`
+
+### `eval/answer_v2/speaker_repair.py`
+
+Test sentence-based speaker repair on the 60 library transcripts: words with the right speaker, before and after.
+
+L18 `norm`; L22 `sentences`; L34 `majority`; L47 `edges` (Only the first or last n words of a sentence move, and only to the speaker who has the rest of it); L65 `score`
+
+### `eval/answer_v2/tokens.py`
+
+Check the token estimate of audioqa/context.py against a real tokenizer on all library transcripts.
+
+### `eval/answer_v2/worker.py`
+
+Kaggle runner: sends ready prompts to Ollama. Two graphics cards, one Ollama server and one list of arms for each.
+
+L18 `api`; L24 `ask`; L35 `valid`; L43 `lane`; L76 `main`
 
 ### `eval/audit_batch_reviewer.py`
 
@@ -378,27 +430,21 @@ L21 `load`; L38 `interval`; L42 `main`
 
 ### `tests/app/add_ffmpeg.py`
 
-CI: put the ffmpeg of the application's own dependency on the PATH of the next steps.
-
 ### `tests/app/app_helpers.py`
 
-L4 `wait_for` (Return the first true value of ``condition()``)
+L4 `wait_for`
 
 ### `tests/app/check_install.py`
 
-Run the real installer on a clean computer without a graphics card (CI), then start, check, stop and remove the application.
-
-L23 `fake_card`; L34 `install`; L43 `main`
+L17 `fake_card`; L28 `install`; L37 `main`
 
 ### `tests/app/check_models.py`
 
-Acceptance check with the real models on a computer with a graphics card.
-
-L21 `PrintingBus`; L33 `gpu_memory_mib`; L38 `main_memory_mib` (Main memory of the application without files that the system can drop (Linux)); L50 `wait`; L58 `main`
+L15 `PrintingBus`; L27 `gpu_memory_mib`; L32 `main_memory_mib`; L43 `wait`; L51 `main`
 
 ### `tests/app/conftest.py`
 
-L24 `paths`; L31 `make_engine`; L40 `client`; L46 `tone`
+L23 `paths`; L30 `make_engine`; L39 `client`; L45 `tone`
 
 ### `tests/app/conftest_tone.py`
 
@@ -406,33 +452,27 @@ L7 `write_tone`
 
 ### `tests/app/fake_models.py`
 
-Worker process with fake models: real ingest, search index, question chain and citation check; no graphics card.
-
-L31 `FakeHost`; L83 `models_main`; L94 `download_main`; L107 `FakeRuntime`
+L29 `FakeHost`; L93 `models_main`; L104 `download_main`; L117 `FakeRuntime`
 
 ### `tests/app/serve_fake.py`
 
-Serve the application with fake models for the browser tests: ``python tests/app/serve_fake.py PORT [setup]``.
+L9 `main`
 
-L11 `main`
+### `tests/app/test_downloads.py`
+
+L19 `serve`; L51 `fake_ollama`; L55 `test_a_second_ollama_without_the_model_does_not_block_the_library`; L62 `test_a_download_without_a_network_says_so`; L74 `test_an_answer_model_download_that_ends_early_is_an_error`; L80 `test_a_model_without_tokenizer_files_is_not_complete`; L86 `test_own_copy_starts_when_the_other_server_has_no_model`; L107 `test_answer_model_download_that_finishes`
 
 ### `tests/app/test_engine.py`
 
-Setup, restart, idle behaviour and errors of the engine.
-
-L21 `enough_disk_space`; L26 `started`; L40 `missing_from`; L44 `test_setup_downloads_what_is_missing`; L53 `test_failed_setup_can_continue`; L64 `test_unsupported_computer_runs_no_jobs`; L73 `test_interrupted_import_starts_again`; L91 `test_new_recording_does_not_wait_for_early_loading`; L103 `test_worker_process_stops`; L111 `add_file`; L118 `test_database_error_pauses_the_work_and_does_not_end_it`; L135 `test_full_disk_fails_the_recording_and_the_work_continues` (Nothing can be saved when a recording is ready, not even that it failed); L165 `test_question_fails_when_its_answer_cannot_be_saved`; L179 `test_engine_stops_while_it_waits_for_the_library`; L192 `test_crash_on_a_full_disk_is_explained`
+L19 `enough_disk_space`; L24 `started`; L38 `missing_from`; L42 `test_setup_downloads_what_is_missing`; L51 `test_failed_setup_can_continue`; L62 `test_unsupported_computer_runs_no_jobs`; L71 `test_interrupted_import_starts_again`; L89 `test_new_recording_does_not_wait_for_early_loading`; L101 `test_worker_process_stops`; L109 `add_file`; L116 `test_database_error_pauses_the_work_and_does_not_end_it`; L133 `test_full_disk_fails_the_recording_and_the_work_continues`; L162 `test_question_fails_when_its_answer_cannot_be_saved`; L176 `test_engine_stops_while_it_waits_for_the_library`; L189 `test_crash_on_a_full_disk_is_explained`; L197 `test_answer_that_takes_too_long_is_stopped`; L211 `test_search_index_is_made_again`; L235 `test_search_index_is_made_again_without_a_question`; L248 `test_search_index_that_disappears_while_the_application_runs`; L260 `test_files_that_no_recording_uses_are_removed`; L269 `test_setup_can_pause_and_continue`
 
 ### `tests/app/test_parts.py`
 
-Parts of the application without a server or a process.
-
-L35 `transcript`; L40 `fill`; L47 `test_index_replace_and_remove`; L64 `test_failed_write_changes_nothing`; L75 `test_playback_starts_at_the_supporting_line`; L81 `test_quote_ends_with_a_full_sentence`; L88 `test_playback_on_a_real_meeting`; L96 `test_estimate_counts_down_and_learns`; L115 `test_database_refuses_a_newer_library`; L126 `test_deleting_a_recording_deletes_open_questions_about_it`; L140 `test_refusal_reasons`; L145 `FakeSpeechModel`; L167 `host`; L178 `run`; L185 `wav`; L195 `test_speech_models_are_never_loaded_together`; L205 `test_smaller_batches_after_out_of_memory`; L215 `test_file_without_speech`; L221 `test_out_of_memory_detection`; L226 `test_peaks_of_silence`; L232 `test_graphics_card_check`; L240 `test_graphics_card_list`; L247 `Response`; L262 `test_download_continues_and_checks_the_file`; L285 `test_repository_is_ready_only_when_all_weights_are_there`; L295 `test_model_in_the_cache_is_found_without_a_network`; L311 `test_not_enough_disk_space`; L316 `test_own_answer_server_does_not_collect_memory`; L335 `test_no_server_runs`; L342 `test_start_stop_and_remove`; L357 `test_menu_entry`; L368 `WordTokenizer` (One token for each word); L376 `KeepOrder`; L385 `asking` (``ask(texts of one speaker for each recording)`` and the requests that reached the answer model); L411 `test_prompt_that_fits_is_sent`; L418 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L425 `test_prompt_limit_leaves_room_for_the_answer`; L438 `test_full_disk_is_explained`; L454 `test_full_disk_in_the_model_process_is_explained`
+L37 `transcript`; L42 `fill`; L48 `test_index_replace_and_remove`; L65 `test_failed_write_changes_nothing`; L75 `test_playback_starts_at_the_supporting_line`; L81 `test_quote_ends_with_a_full_sentence`; L88 `test_playback_on_a_real_meeting`; L95 `test_estimate_counts_down_and_learns`; L113 `test_database_refuses_a_newer_library`; L124 `test_deleting_a_recording_deletes_open_questions_about_it`; L138 `test_refusal_reasons`; L142 `FakeSpeechModel`; L164 `host`; L175 `run`; L182 `wav`; L192 `test_speech_models_are_never_loaded_together`; L202 `test_smaller_batches_after_out_of_memory`; L212 `test_file_without_speech`; L218 `test_out_of_memory_detection`; L223 `test_peaks_of_silence`; L228 `test_graphics_card_check`; L236 `test_graphics_card_list`; L242 `Response`; L257 `test_download_continues_and_checks_the_file`; L280 `add_tokenizer`; L285 `test_speaker_model_needs_no_tokenizer`; L292 `test_repository_is_ready_only_when_all_weights_are_there`; L304 `test_model_in_the_cache_is_found_without_a_network`; L322 `test_not_enough_disk_space`; L327 `test_own_answer_server_does_not_collect_memory`; L345 `test_no_server_runs`; L352 `test_start_stop_and_remove`; L367 `test_menu_entry`; L377 `WordTokenizer`; L383 `KeepOrder`; L392 `asking`; L417 `test_prompt_that_fits_is_sent`; L424 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L431 `test_prompt_limit_leaves_room_for_the_answer`; L443 `test_full_disk_is_explained`; L459 `test_full_disk_in_the_model_process_is_explained`; L474 `test_library_that_cannot_be_opened_is_explained`; L479 `test_old_library_gets_the_new_column`; L492 `test_full_card_while_speakers_are_found_does_not_repeat_the_transcription`; L503 `test_index_finds_recordings_that_need_new_passages`; L517 `FakeEmbedding`; L533 `test_transcript_is_indexed`; L542 `test_index_with_a_full_card_is_explained`; L549 `test_question_models_load_once_and_report_a_failure`; L569 `browser`; L578 `test_failed_start_from_the_menu_is_shown_in_the_browser`; L595 `test_library_folder_that_cannot_be_made_is_explained`; L606 `solo`; L619 `test_prompt_fits_for_every_length_and_scope`
 
 ### `tests/app/test_server.py`
 
-The HTTP interface with a real engine thread and a real worker process; only the models are fakes.
-
-L15 `upload`; L21 `library`; L25 `add_recording`; L31 `ask`; L37 `finished`; L45 `test_add_ask_and_play`; L67 `test_answer_that_is_not_in_the_recording`; L74 `test_broken_model_output_is_an_error_not_a_refusal`; L80 `test_same_file_is_added_once`; L87 `test_question_goes_before_waiting_recordings`; L99 `test_cancel_running_recording_leaves_nothing_behind`; L109 `test_cancel_running_question`; L118 `test_worker_crash_fails_the_job_and_the_next_job_works`; L128 `test_out_of_memory_is_explained`; L134 `test_broken_graphics_driver_state_does_not_fail_later_jobs`; L141 `test_unreadable_file_can_be_removed`; L148 `test_bad_uploads_are_refused`; L153 `test_file_names_never_become_paths`; L160 `test_rename_speaker`; L170 `test_ask_about_several_recordings_and_delete_one`; L186 `test_question_needs_known_recordings`; L200 `test_other_web_sites_are_refused`; L205 `test_own_page_is_accepted`; L211 `test_tone_helper_makes_different_files`
+L20 `upload`; L26 `library`; L30 `add_recording`; L36 `ask`; L42 `finished`; L50 `test_add_ask_and_play`; L72 `test_answer_that_is_not_in_the_recording`; L79 `test_broken_model_output_is_an_error_not_a_refusal`; L85 `test_same_file_is_added_once`; L92 `test_question_goes_before_waiting_recordings`; L104 `test_cancel_running_recording_leaves_nothing_behind`; L114 `test_cancel_running_question`; L123 `test_worker_crash_fails_the_job_and_the_next_job_works`; L133 `test_out_of_memory_is_explained`; L139 `test_broken_graphics_driver_state_does_not_fail_later_jobs`; L146 `test_unreadable_file_can_be_removed`; L153 `test_bad_uploads_are_refused`; L158 `test_file_names_never_become_paths`; L165 `test_rename_speaker`; L175 `test_ask_about_several_recordings_and_delete_one`; L191 `test_question_needs_known_recordings`; L205 `test_other_web_sites_are_refused`; L210 `test_own_page_is_accepted`; L216 `test_tone_helper_makes_different_files`; L222 `test_half_a_file_is_added_with_a_warning`; L234 `test_complete_file_has_no_warning`; L239 `test_file_names_keep_other_alphabets`; L246 `test_all_audio_tracks_are_mixed`; L258 `test_cancel_while_the_file_is_read_leaves_nothing`; L269 `test_answer_without_a_valid_citation_is_not_shown`; L276 `test_delete_a_recording_while_a_question_about_it_runs`; L286 `test_try_a_failed_question_again`
 
 ### `tests/conftest.py`
 
@@ -446,11 +486,15 @@ L5 `Recorder` (Stands in for the ollama client inside ChatOllama: records each r
 
 ### `tests/test_align.py`
 
-L5 `W`; L9 `speakers`; L13 `test_word_takes_speaker_with_most_overlap`; L19 `test_overlap_rule_exact`; L25 `test_overlapped_speech_uses_total_overlap_per_speaker`; L31 `test_long_early_turn_still_found`; L37 `test_word_in_gap_takes_nearest_turn_within_limit`; L43 `test_word_far_from_any_turn_copies_previous_speaker`; L49 `test_far_first_word_takes_next_label`; L54 `test_no_turns_uses_default_speaker`; L58 `test_zero_length_word_inside_turn`; L62 `test_input_words_are_not_changed`; L68 `test_relabel_in_order_of_first_word`; L73 `test_segments_break_on_speaker_change_pause_and_cap`; L85 `test_segment_breaks_after_sentence_end_only_when_long_enough`; L95 `test_align_end_to_end_every_word_has_speaker_and_time`
+L5 `W`; L9 `speakers`; L13 `test_word_takes_speaker_with_most_overlap`; L19 `test_overlap_rule_exact`; L25 `test_overlapped_speech_uses_total_overlap_per_speaker`; L31 `test_long_early_turn_still_found`; L37 `test_word_in_gap_takes_nearest_turn_within_limit`; L43 `test_word_far_from_any_turn_copies_previous_speaker`; L49 `test_far_first_word_takes_next_label`; L54 `test_no_turns_uses_default_speaker`; L58 `test_zero_length_word_inside_turn`; L62 `test_input_words_are_not_changed`; L68 `test_relabel_in_order_of_first_word`; L73 `test_segments_break_on_speaker_change_pause_and_cap`; L85 `test_segment_breaks_after_sentence_end_only_when_long_enough`; L95 `test_align_end_to_end_every_word_has_speaker_and_time`; L105 `spoken`; L109 `test_late_border_goes_back_to_the_speaker_of_the_sentence`; L114 `test_early_border_and_stray_word_inside_a_sentence`; L119 `test_sentence_without_a_clear_main_speaker_does_not_change`; L124 `test_short_reply_and_long_pause_keep_their_speaker`; L130 `test_repair_keeps_every_word_and_time`
 
 ### `tests/test_answer.py`
 
 L13 `hit`; L18 `FakeReranker`; L26 `test_parse_json_variants`; L36 `test_parse_citation_forms`; L49 `test_verify_keeps_valid_drops_invalid`; L60 `test_verify_refusals`; L74 `test_verify_score_floor`; L82 `test_prompt_numbers_chunks_and_marks_data`; L90 `make_store`; L104 `test_pipeline_answer_with_citation_and_timings`; L119 `test_pipeline_refuses_when_model_says_so_and_on_bad_citation`; L129 `test_pipeline_no_hits_skips_llm`; L136 `test_pipeline_reranker_floor_and_order`
+
+### `tests/test_context.py`
+
+L9 `turn`; L13 `solo_hits` (A talk with one speaker, 170 words a minute, as search results in time order); L21 `test_sixty_minutes_of_one_speaker_give_text_inside_the_budget`; L28 `test_a_passage_over_the_budget_is_an_error_and_not_an_empty_context`; L35 `test_overlapping_passages_do_not_repeat_text`; L42 `test_blocks_name_the_speaker_and_use_the_name_of_the_user`; L48 `test_listener_sounds_go_but_a_reply_to_a_question_stays`
 
 ### `tests/test_diarizer_option.py`
 
@@ -462,7 +506,7 @@ L9 `Capture`; L19 `test_evidence_is_requested_before_answer_in_one_call`; L32 `t
 
 ### `tests/test_ingest.py`
 
-L24 `test_safe_filename`; L28 `test_safe_filename_never_has_separator_or_is_empty`; L34 `test_safe_filename_length_keeps_extension`; L39 `test_extension_check`; L47 `test_recording_id_format`; L56 `test_hash_depends_on_content_not_name`; L64 `test_rejects_missing_empty_and_wrong_type`; L77 `test_rejects_file_over_size_limit`; L84 `test_ffmpeg_missing_gives_clear_error`; L93 `test_converts_to_16k_mono_and_caches`; L108 `test_hostile_name_is_not_used_as_path_or_option`; L118 `test_garbage_with_audio_extension_is_rejected_and_leaves_no_file`; L127 `test_duration_limit`
+L37 `test_safe_filename`; L41 `test_safe_filename_never_has_separator_or_is_empty`; L47 `test_safe_filename_length_keeps_extension`; L53 `test_extension_check`; L61 `test_recording_id_format`; L70 `test_hash_depends_on_content_not_name`; L78 `test_rejects_missing_empty_and_wrong_type`; L91 `test_rejects_file_over_size_limit`; L98 `test_ffmpeg_missing_gives_clear_error`; L107 `test_converts_to_16k_mono_and_caches`; L122 `test_hostile_name_is_not_used_as_path_or_option`; L132 `test_garbage_with_audio_extension_is_rejected_and_leaves_no_file`; L141 `test_duration_limit`; L149 `ffmpeg`; L162 `make`; L169 `big`; L176 `test_a_good_file_has_no_warning`; L183 `test_half_a_file_is_read_with_a_warning`; L196 `test_a_damaged_middle_gives_a_warning`; L206 `test_harmless_oddities_give_no_warning`; L223 `test_a_video_that_is_longer_than_its_sound_gives_no_warning`; L231 `test_a_full_disk_is_not_a_damaged_file`; L245 `strength`; L253 `test_all_tracks_are_mixed_and_keep_their_start`; L266 `test_loud_tracks_do_not_clip`; L275 `test_a_track_that_cannot_be_mixed_leaves_the_other_one_with_a_warning`; L284 `test_file_names_that_the_system_cannot_print_do_not_stop_the_import`
 
 ### `tests/test_lc.py`
 
@@ -484,7 +528,7 @@ L8 `have_normaliser`; L19 `test_edit_counts`; L28 `test_normalisation_removes_fi
 
 ### `tests/test_retrieval.py`
 
-L25 `segs`; L35 `test_segment_chunks_one_per_segment_with_turn`; L42 `test_merge_turns_joins_same_speaker`; L48 `test_turn_window_limit_and_overlap`; L64 `test_turn_window_without_overlap_has_no_repeats`; L70 `test_turn_window_large_turn_stays_one_chunk`; L75 `test_fixed_window_sizes_overlap_and_times`; L87 `test_fixed_window_rejects_bad_overlap`; L92 `test_fixed_window_without_word_times`; L98 `test_header_text`; L104 `test_fts_query_is_safe`; L110 `build_store`; L119 `test_store_counts_and_bm25_filter`; L131 `test_dense_search_and_partition_filter`; L143 `test_rrf_math_and_order`; L158 `test_rrf_weights_change_order`; L167 `test_search_global_methods`; L176 `test_per_recording_merge_modes`; L195 `test_dim_mismatch_rejected`; L203 `test_rerank_with_scorer_orders_by_score`
+L25 `segs`; L35 `test_segment_chunks_one_per_segment_with_turn`; L42 `test_merge_turns_joins_same_speaker`; L48 `test_turn_window_limit_and_overlap`; L64 `test_turn_window_without_overlap_has_no_repeats`; L70 `talk`; L74 `test_long_turn_is_cut_and_keeps_every_word_and_the_times`; L85 `test_one_segment_longer_than_the_limit_is_cut`; L94 `test_turns_below_the_limit_do_not_change`; L100 `test_fixed_window_sizes_overlap_and_times`; L112 `test_fixed_window_rejects_bad_overlap`; L117 `test_fixed_window_without_word_times`; L123 `test_header_text`; L129 `test_fts_query_is_safe`; L135 `build_store`; L144 `test_store_counts_and_bm25_filter`; L156 `test_dense_search_and_partition_filter`; L168 `test_rrf_math_and_order`; L183 `test_rrf_weights_change_order`; L192 `test_search_global_methods`; L201 `test_per_recording_merge_modes`; L220 `test_dim_mismatch_rejected`; L228 `test_rerank_with_scorer_orders_by_score`
 
 ### `tests/test_retrieval_eval.py`
 
