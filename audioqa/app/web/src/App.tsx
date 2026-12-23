@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { type MouseEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { api, ApiError, type NewNote, type Recording } from "./api";
 import { ClipCutter } from "./components/ClipCutter";
 import { Conversation } from "./components/Conversation";
@@ -54,8 +55,8 @@ export function App() {
   const toggleNotes = () => setSide((v) => (v?.tab === "notes" ? null : { tab: "notes" }));
   useShortcuts(currentId !== undefined, {
     "/": () => {
-      setPage(null);
-      setTimeout(() => document.querySelector<HTMLElement>("[data-question]")?.focus());
+      flushSync(() => setPage(null));
+      document.querySelector<HTMLElement>("[data-question]")?.focus();
     },
     " ": () => player.pauseOrResume(),
     t: toggleTranscript,

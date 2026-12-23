@@ -637,12 +637,12 @@ Starts React. Data never goes stale by time; events make it load again.
 
 Decides which screen shows, and joins header, conversation and transcript.
 
-- L23 `Page` — Which page covers the answers.
-- L25 `App` — State of the page: chosen recording, open page (transcript or search), side panel, settings, message.
-- L55 `App.useShortcuts` — Keys: / space T N Ctrl+K Esc.
-- L80 `App.keep` — Save a note and open the notes.
-- L89 `App.show` — Open the transcript of a recording at a time.
-- L94 `App.chooseWord` — Click on a word of a quote: open its word trail.
+- L24 `Page` — Which page covers the answers.
+- L26 `App` — State of the page: chosen recording, open page (transcript or search), side panel, settings, message.
+- L56 `App.useShortcuts` — Keys: / space T N Ctrl+K Esc.
+- L81 `App.keep` — Save a note and open the notes.
+- L90 `App.show` — Open the transcript of a recording at a time.
+- L95 `App.chooseWord` — Click on a word of a quote: open its word trail.
 
 ### `audioqa/app/web/src/api.ts`
 

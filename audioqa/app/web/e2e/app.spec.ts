@@ -218,7 +218,14 @@ test("rename a recording, and use the keyboard", async ({ page }) => {
   await page.keyboard.press("t");
   await expect(page.getByRole("region", { name: "Full transcript" })).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.keyboard.press("/");
+  await expect(page.getByRole("region", { name: "Full transcript" })).toHaveCount(0);
+  await page.keyboard.press("t");
+  await expect(page.getByRole("region", { name: "Full transcript" })).toBeVisible();
+  const focused = await page.evaluate(() => {
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true }));
+    return document.activeElement?.hasAttribute("data-question");
+  });
+  expect(focused).toBe(true);
   await page.keyboard.type("n t /");
   await expect(page.getByLabel("Question", { exact: true })).toHaveValue("n t /");
   await expect(page.getByRole("region", { name: "Full transcript" })).toHaveCount(0);
