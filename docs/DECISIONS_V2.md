@@ -70,3 +70,8 @@ qwen3.5:9b via Ollama, top-5 chunks, refusal = the model's own answerable flag o
 - Features: hear the proof, marks for words that were said, context of a quote, word trail, clips, notes, closest lines for a refusal, full transcript with search, corrections, search in all recordings, exports, suggested questions, tray icon, start with the computer (on by default, with a switch), installable page, light and dark.
 - "Ask only what one person said" is added only after a test shows that answers do not get worse.
 - Code of the application has no comments.
+
+## 2026-12-23 Open points of the second version (Aditya)
+- "Ask only what one person said" waits for the result of the speaker label test of the pipeline (`eval/answer_v2/PLAN.md`).
+- The comments in the pipeline and evaluation files stay. The code of the application has none.
+- Aditya tries the application first. The public release is prepared after that.
