@@ -6,11 +6,19 @@ Made by `scripts/code_map.py`. Do not edit. The text comes from names and docstr
 
 ### `audioqa/app/web/e2e/app.spec.ts`
 
-L37 add a recording, ask, check the source and play it; L62 say clearly that the answer is not in the recording; L69 open at the newest answer; L79 rename a speaker everywhere; L91 play from a line of the transcript; L103 ask about several recordings; L115 cancel a recording and a question; L130 explain a file that cannot be used; L136 fit on a small screen; L145 show a recording again when it cannot be deleted; L160 say when the library cannot be used, and continue by itself; L182 delete a recording and quit; L197 download the models at first start
+L37 add a recording, ask, check the source and play it; L58 a phrase of the answer leads to the words behind it; L76 say clearly that the answer is not in the recording; L85 open at the newest answer; L95 what came before and after a quote; L104 name a voice at the table; L117 find every time a word was said; L131 keep notes, cut a clip and save both; L169 read, search and play the full transcript; L186 show a quote in the transcript; L192 correct a line that was misheard; L206 rename a recording, and use the keyboard; L226 choose the colours and keep them; L237 start with the computer can be switched off; L251 the installed page explains when the application does not run; L264 an incomplete file keeps its warning; L279 sources that cannot load say so; L289 a failed retry keeps the question; L303 ask about several recordings; L315 cancel a recording and a question; L330 explain a file that cannot be used; L336 fit on a small screen; L345 show a recording again when it cannot be deleted; L360 say when the library cannot be used, and continue by itself; L382 delete a recording and quit; L397 download the models at first start
 
 ### `audioqa/app/web/src/format.test.ts`
 
 L7 shows times; L11 shows sizes; L15 names speakers; L25 joins lines of one speaker and breaks long monologues; L35 finds the line at a time; L41 reduces loudness values and keeps the loudest; L46 describes the scope
+
+### `audioqa/app/web/src/proof.test.ts`
+
+L9 compares words without endings and signs; L13 keeps the answer text complete; L19 marks words of the quotes, and words that only the app uses; L25 points to the quote with the most matching words; L33 splits a phrase when the words come from different places; L38 gives times to words when the transcript has none; L46 works without quotes
+
+### `audioqa/app/web/src/spoken.test.ts`
+
+L23 finds the line and word at a time, and the newer line when two overlap; L27 keeps the earlier long line while a short one inside it has ended; L31 finds the lines of a citation; L38 measures how much each person speaks; L44 collects the sound of one person; L50 counts a word in every form
 
 ## bench
 
@@ -432,7 +440,7 @@ L21 `load`; L38 `interval`; L42 `main`
 
 ### `tests/app/app_helpers.py`
 
-L4 `wait_for`
+L6 `wait_for`
 
 ### `tests/app/check_install.py`
 
@@ -444,7 +452,7 @@ L15 `PrintingBus`; L27 `gpu_memory_mib`; L32 `main_memory_mib`; L43 `wait`; L51 
 
 ### `tests/app/conftest.py`
 
-L23 `paths`; L30 `make_engine`; L39 `client`; L45 `tone`
+L22 `paths`; L29 `make_engine`; L38 `client`; L44 `tone`
 
 ### `tests/app/conftest_tone.py`
 
@@ -452,11 +460,15 @@ L7 `write_tone`
 
 ### `tests/app/fake_models.py`
 
-L29 `FakeHost`; L93 `models_main`; L104 `download_main`; L117 `FakeRuntime`
+L29 `timed`; L35 `FakeHost`; L103 `models_main`; L114 `download_main`; L127 `FakeRuntime`
 
 ### `tests/app/serve_fake.py`
 
 L9 `main`
+
+### `tests/app/test_desktop.py`
+
+L18 `config`; L26 `systemctl`; L44 `test_autostart_uses_a_user_service_where_the_session_has_one`; L58 `test_autostart_uses_the_folder_elsewhere`; L69 `test_autostart_command`; L79 `test_autostart_on_windows`; L86 `test_autostart_through_the_page`; L101 `test_no_tray_does_not_stop_the_application`; L107 `session_bus`; L116 `Desktop`; L155 `test_tray_icon_and_menu`
 
 ### `tests/app/test_downloads.py`
 
@@ -464,15 +476,15 @@ L19 `serve`; L51 `fake_ollama`; L55 `test_a_second_ollama_without_the_model_does
 
 ### `tests/app/test_engine.py`
 
-L19 `enough_disk_space`; L24 `started`; L38 `missing_from`; L42 `test_setup_downloads_what_is_missing`; L51 `test_failed_setup_can_continue`; L62 `test_unsupported_computer_runs_no_jobs`; L71 `test_interrupted_import_starts_again`; L89 `test_new_recording_does_not_wait_for_early_loading`; L101 `test_worker_process_stops`; L109 `add_file`; L116 `test_database_error_pauses_the_work_and_does_not_end_it`; L133 `test_full_disk_fails_the_recording_and_the_work_continues`; L162 `test_question_fails_when_its_answer_cannot_be_saved`; L176 `test_engine_stops_while_it_waits_for_the_library`; L189 `test_crash_on_a_full_disk_is_explained`; L197 `test_answer_that_takes_too_long_is_stopped`; L211 `test_search_index_is_made_again`; L235 `test_search_index_is_made_again_without_a_question`; L248 `test_search_index_that_disappears_while_the_application_runs`; L260 `test_files_that_no_recording_uses_are_removed`; L269 `test_setup_can_pause_and_continue`
+L20 `enough_disk_space`; L25 `started`; L39 `missing_from`; L43 `test_setup_downloads_what_is_missing`; L52 `test_failed_setup_can_continue`; L63 `test_unsupported_computer_runs_no_jobs`; L72 `test_interrupted_import_starts_again`; L90 `test_new_recording_does_not_wait_for_early_loading`; L102 `test_worker_process_stops`; L110 `add_file`; L117 `test_database_error_pauses_the_work_and_does_not_end_it`; L134 `test_full_disk_fails_the_recording_and_the_work_continues`; L163 `test_question_fails_when_its_answer_cannot_be_saved`; L177 `test_engine_stops_while_it_waits_for_the_library`; L190 `test_crash_on_a_full_disk_is_explained`; L198 `test_answer_that_takes_too_long_is_stopped`; L212 `test_search_index_is_made_again`; L236 `test_search_index_is_made_again_without_a_question`; L249 `test_search_index_that_disappears_while_the_application_runs`; L261 `test_files_that_no_recording_uses_are_removed`; L270 `test_setup_can_pause_and_continue`; L284 `test_only_questions_with_an_answer_are_suggested`; L298 `test_correction_during_indexing_is_not_lost`; L323 `test_stop_while_questions_are_suggested_keeps_them_for_later`
 
 ### `tests/app/test_parts.py`
 
-L37 `transcript`; L42 `fill`; L48 `test_index_replace_and_remove`; L65 `test_failed_write_changes_nothing`; L75 `test_playback_starts_at_the_supporting_line`; L81 `test_quote_ends_with_a_full_sentence`; L88 `test_playback_on_a_real_meeting`; L95 `test_estimate_counts_down_and_learns`; L113 `test_database_refuses_a_newer_library`; L124 `test_deleting_a_recording_deletes_open_questions_about_it`; L138 `test_refusal_reasons`; L142 `FakeSpeechModel`; L164 `host`; L175 `run`; L182 `wav`; L192 `test_speech_models_are_never_loaded_together`; L202 `test_smaller_batches_after_out_of_memory`; L212 `test_file_without_speech`; L218 `test_out_of_memory_detection`; L223 `test_peaks_of_silence`; L228 `test_graphics_card_check`; L236 `test_graphics_card_list`; L242 `Response`; L257 `test_download_continues_and_checks_the_file`; L280 `add_tokenizer`; L285 `test_speaker_model_needs_no_tokenizer`; L292 `test_repository_is_ready_only_when_all_weights_are_there`; L304 `test_model_in_the_cache_is_found_without_a_network`; L322 `test_not_enough_disk_space`; L327 `test_own_answer_server_does_not_collect_memory`; L345 `test_no_server_runs`; L352 `test_start_stop_and_remove`; L367 `test_menu_entry`; L377 `WordTokenizer`; L383 `KeepOrder`; L392 `asking`; L417 `test_prompt_that_fits_is_sent`; L424 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L431 `test_prompt_limit_leaves_room_for_the_answer`; L443 `test_full_disk_is_explained`; L459 `test_full_disk_in_the_model_process_is_explained`; L474 `test_library_that_cannot_be_opened_is_explained`; L479 `test_old_library_gets_the_new_column`; L492 `test_full_card_while_speakers_are_found_does_not_repeat_the_transcription`; L503 `test_index_finds_recordings_that_need_new_passages`; L517 `FakeEmbedding`; L533 `test_transcript_is_indexed`; L542 `test_index_with_a_full_card_is_explained`; L549 `test_question_models_load_once_and_report_a_failure`; L569 `browser`; L578 `test_failed_start_from_the_menu_is_shown_in_the_browser`; L595 `test_library_folder_that_cannot_be_made_is_explained`; L606 `solo`; L619 `test_prompt_fits_for_every_length_and_scope`
+L40 `transcript`; L45 `fill`; L51 `test_index_replace_and_remove`; L68 `test_failed_write_changes_nothing`; L78 `test_playback_starts_at_the_supporting_line`; L84 `test_quote_ends_with_a_full_sentence`; L91 `test_playback_on_a_real_meeting`; L98 `test_estimate_counts_down_and_learns`; L116 `test_database_refuses_a_newer_library`; L127 `test_deleting_a_recording_deletes_open_questions_about_it`; L141 `test_refusal_reasons`; L145 `FakeSpeechModel`; L167 `host`; L178 `run`; L185 `wav`; L195 `test_speech_models_are_never_loaded_together`; L205 `test_smaller_batches_after_out_of_memory`; L215 `test_file_without_speech`; L221 `test_out_of_memory_detection`; L226 `test_peaks_of_silence`; L231 `test_graphics_card_check`; L239 `test_graphics_card_list`; L245 `Response`; L260 `test_download_continues_and_checks_the_file`; L283 `add_tokenizer`; L288 `test_speaker_model_needs_no_tokenizer`; L295 `test_repository_is_ready_only_when_all_weights_are_there`; L307 `test_model_in_the_cache_is_found_without_a_network`; L325 `test_not_enough_disk_space`; L330 `test_own_answer_server_does_not_collect_memory`; L348 `test_no_server_runs`; L355 `test_start_stop_and_remove`; L371 `test_menu_entry`; L381 `WordTokenizer`; L387 `KeepOrder`; L396 `asking`; L421 `test_prompt_that_fits_is_sent`; L428 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L435 `test_prompt_limit_leaves_room_for_the_answer`; L447 `test_full_disk_is_explained`; L463 `test_full_disk_in_the_model_process_is_explained`; L478 `test_library_that_cannot_be_opened_is_explained`; L483 `test_old_library_gets_the_new_column`; L499 `test_full_card_while_speakers_are_found_does_not_repeat_the_transcription`; L510 `test_index_finds_recordings_that_need_new_passages`; L524 `FakeEmbedding`; L540 `test_transcript_is_indexed`; L549 `test_index_with_a_full_card_is_explained`; L556 `test_question_models_load_once_and_report_a_failure`; L576 `browser`; L585 `test_failed_start_from_the_menu_is_shown_in_the_browser`; L602 `test_library_folder_that_cannot_be_made_is_explained`; L613 `solo`; L626 `test_prompt_fits_for_every_length_and_scope`; L640 `spoken`; L651 `test_corrected_words_keep_their_times`; L661 `test_corrected_line_without_word_times`; L666 `test_lines_of_an_old_library_can_be_searched`; L675 `test_sample_covers_the_whole_recording`
 
 ### `tests/app/test_server.py`
 
-L20 `upload`; L26 `library`; L30 `add_recording`; L36 `ask`; L42 `finished`; L50 `test_add_ask_and_play`; L72 `test_answer_that_is_not_in_the_recording`; L79 `test_broken_model_output_is_an_error_not_a_refusal`; L85 `test_same_file_is_added_once`; L92 `test_question_goes_before_waiting_recordings`; L104 `test_cancel_running_recording_leaves_nothing_behind`; L114 `test_cancel_running_question`; L123 `test_worker_crash_fails_the_job_and_the_next_job_works`; L133 `test_out_of_memory_is_explained`; L139 `test_broken_graphics_driver_state_does_not_fail_later_jobs`; L146 `test_unreadable_file_can_be_removed`; L153 `test_bad_uploads_are_refused`; L158 `test_file_names_never_become_paths`; L165 `test_rename_speaker`; L175 `test_ask_about_several_recordings_and_delete_one`; L191 `test_question_needs_known_recordings`; L205 `test_other_web_sites_are_refused`; L210 `test_own_page_is_accepted`; L216 `test_tone_helper_makes_different_files`; L222 `test_half_a_file_is_added_with_a_warning`; L234 `test_complete_file_has_no_warning`; L239 `test_file_names_keep_other_alphabets`; L246 `test_all_audio_tracks_are_mixed`; L258 `test_cancel_while_the_file_is_read_leaves_nothing`; L269 `test_answer_without_a_valid_citation_is_not_shown`; L276 `test_delete_a_recording_while_a_question_about_it_runs`; L286 `test_try_a_failed_question_again`
+L24 `upload`; L30 `library`; L34 `add_recording`; L40 `ask`; L46 `finished`; L54 `test_add_ask_and_play`; L76 `test_answer_that_is_not_in_the_recording`; L83 `test_broken_model_output_is_an_error_not_a_refusal`; L89 `test_same_file_is_added_once`; L96 `test_question_goes_before_waiting_recordings`; L108 `test_cancel_running_recording_leaves_nothing_behind`; L118 `test_cancel_running_question`; L127 `test_worker_crash_fails_the_job_and_the_next_job_works`; L137 `test_out_of_memory_is_explained`; L143 `test_broken_graphics_driver_state_does_not_fail_later_jobs`; L150 `test_unreadable_file_can_be_removed`; L157 `test_bad_uploads_are_refused`; L162 `test_file_names_never_become_paths`; L169 `test_rename_speaker`; L179 `test_ask_about_several_recordings_and_delete_one`; L195 `test_question_needs_known_recordings`; L209 `test_other_web_sites_are_refused`; L214 `test_own_page_is_accepted`; L220 `test_tone_helper_makes_different_files`; L226 `test_half_a_file_is_added_with_a_warning`; L238 `test_complete_file_has_no_warning`; L243 `test_file_names_keep_other_alphabets`; L250 `test_all_audio_tracks_are_mixed`; L262 `test_cancel_while_the_file_is_read_leaves_nothing`; L273 `test_answer_without_a_valid_citation_is_not_shown`; L280 `test_delete_a_recording_while_a_question_about_it_runs`; L290 `test_try_a_failed_question_again`; L301 `test_rename_a_recording`; L308 `test_correct_a_line_changes_transcript_search_and_later_answers`; L327 `test_search_in_all_recordings`; L339 `test_notes_and_exports`; L357 `test_save_a_piece_of_sound`; L367 `test_question_without_an_answer_shows_the_closest_lines`; L376 `test_words_have_times`
 
 ### `tests/conftest.py`
 

@@ -32,7 +32,7 @@ def python_symbols(text: str) -> list[tuple[str, int, str, str]]:
 
     def route(node) -> str:
         for d in node.decorator_list:
-            if isinstance(d, ast.Call) and isinstance(d.func, ast.Attribute) and d.args and d.func.attr in ("get", "post", "put", "delete"):
+            if isinstance(d, ast.Call) and isinstance(d.func, ast.Attribute) and d.args and d.func.attr in ("get", "post", "put", "patch", "delete"):
                 return f"{d.func.attr.upper()} {ast.literal_eval(d.args[0])}"
         return ""
 

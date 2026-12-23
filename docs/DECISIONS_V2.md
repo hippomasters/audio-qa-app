@@ -62,3 +62,11 @@ qwen3.5:9b via Ollama, top-5 chunks, refusal = the model's own answerable flag o
 - Incomplete or damaged files: add them with a visible warning.
 - Frozen answer model: stop an answer after 120 s.
 - Files with several audio tracks: mix all tracks.
+
+## 2026-12-22 Second version of the application (Aditya)
+- Layout: the meeting table on the left, the answer in the middle, notes on demand. Chosen from four rounds of clickable prototypes.
+- Look: calm poster style. White or dark background, bold type, yellow only as a marker, one colour for each voice.
+- A line from a phrase of the answer to the words behind it appears on hover or click, not all the time.
+- Features: hear the proof, marks for words that were said, context of a quote, word trail, clips, notes, closest lines for a refusal, full transcript with search, corrections, search in all recordings, exports, suggested questions, tray icon, start with the computer (on by default, with a switch), installable page, light and dark.
+- "Ask only what one person said" is added only after a test shows that answers do not get worse.
+- Code of the application has no comments.

@@ -155,6 +155,14 @@ test("keep notes, cut a clip and save both", async ({ page }) => {
   const file = page.waitForEvent("download");
   await notes.getByRole("link", { name: "Save as Markdown" }).click();
   expect((await file).suggestedFilename()).toBe("Budget meeting.md");
+  await page.evaluate(() => (window.print = () => document.body.setAttribute("data-printed", "yes")));
+  await notes.getByRole("button", { name: "Save as PDF" }).click();
+  await expect(page.locator("body")).toHaveAttribute("data-printed", "yes");
+  await page.emulateMedia({ media: "print" });
+  await expect(notes.getByText("Budget meeting.wav")).toBeVisible();
+  await expect(notes.getByText("They changed it to plastic")).toBeVisible();
+  await expect(page.locator(".main")).toBeHidden();
+  await page.emulateMedia({ media: null });
   await notes.getByRole("button", { name: /^Remove/ }).last().click();
   await expect(notes.getByRole("listitem")).toHaveCount(1);
 });

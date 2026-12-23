@@ -490,4 +490,58 @@
       display: none;
     }
   }
+  .print-only {
+    display: none;
+  }
+  @media print {
+    :root {
+      color-scheme: light !important;
+    }
+    .drop-area,
+    .app,
+    .app.with-side {
+      display: block;
+      height: auto;
+    }
+    .room,
+    .main,
+    .side-head,
+    .banner,
+    .notice,
+    .side .button,
+    .side .link,
+    .side .lead {
+      display: none;
+    }
+    .side {
+      position: static;
+      width: auto;
+      display: block;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .side-body {
+      display: block;
+      overflow: visible;
+      padding: 0;
+    }
+    .side-body h2 {
+      font-size: 28px;
+      line-height: 34px;
+    }
+    .print-only {
+      display: block;
+    }
+    .notes {
+      display: block;
+      margin-top: 20px;
+    }
+    .note {
+      break-inside: avoid;
+      margin-bottom: 14px;
+      box-shadow: none;
+      border: 1px solid #b9bcc6;
+    }
+  }
 }

@@ -15,6 +15,18 @@ Ask questions about a meeting recording. Each answer cites who said it and when.
 5. **Answer:** a local model through Ollama, run as a LangChain chain with structured output, writes the answer with citations.
 6. **Check:** each citation must match a retrieved passage, so every answer points to a real moment in the recording.
 
+## What you can do with it
+
+<p align="center"><img src="docs/images/app.png" width="900" alt="The application with a meeting: the people around a table on the left, and an answer in large type with the quotes that support it."></p>
+
+- **Check every answer in seconds.** Words that people really said are marked. Click a phrase to hear it, or play all quotes behind the answer.
+- **See who is in the room.** Each voice sits at the table. Listen to it, give it a name, or play only that person.
+- **Keep what matters.** Select any spoken words to cut a clip, collect notes, and save them as Markdown or PDF. Export the transcript or subtitles.
+- **Find any moment.** Search one recording or all of them, and see each time a word was said.
+- **Correct mistakes.** Fix a misheard line, and later answers use the corrected words.
+
+The meeting in the picture is ES2003d from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/) (CC BY 4.0).
+
 ## Results
 
 Speech scores on four AMI meetings; search on 60 AMI meetings and 1,037 held-out questions.

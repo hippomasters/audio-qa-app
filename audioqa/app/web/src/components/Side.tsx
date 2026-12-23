@@ -59,6 +59,7 @@ function Notes({ recording, onError }: { recording: Recording; onError: (e: unkn
   return (
     <>
       <h2>Your notes</h2>
+      <p className="print-only">{recording.name}</p>
       <p className="lead">Every note keeps its sound.</p>
       <ul className="notes">
         {notes.data.map((n) => (
@@ -69,6 +70,9 @@ function Notes({ recording, onError }: { recording: Recording; onError: (e: unkn
         <a className="button primary" href={exportUrl(recording.id, "md")} download>
           Save as Markdown
         </a>
+        <button className="button" onClick={() => window.print()}>
+          Save as PDF
+        </button>
         <PlayButton owner="all notes" pieces={() => notes.data.flatMap((n) => piecesOf(n.clips))}>
           Play all
         </PlayButton>
@@ -96,6 +100,9 @@ function NoteItem({ note, detail, onRemove }: { note: Note; detail: RecordingDet
         </button>
       </div>
       <p>{note.text}</p>
+      {pieces.length > 0 && (
+        <span className="print-only">{pieces.map((p) => clock(p.start)).join(", ")}</span>
+      )}
       {pieces.length > 0 && (
         <PlayButton owner={`note ${note.id}`} className="button small" pieces={() => pieces}>
           {clock(Math.max(1, Math.round(lengthOf(pieces))))}
