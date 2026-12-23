@@ -8,13 +8,14 @@ interface Props {
   recording: Recording;
   recordings: Recording[];
   names: Map<string, string>;
+  suggestions: string[];
   onAsk: (question: string, scope: string[]) => Promise<void>;
   onError: (e: unknown) => void;
 }
 
 const MAX_LENGTH = 1000;
 
-export function AskBox({ recording, recordings, names, onAsk, onError }: Props) {
+export function AskBox({ recording, recordings, names, suggestions, onAsk, onError }: Props) {
   const [text, setText] = useState("");
   const [chosen, setChosen] = useState<string[]>([recording.id]);
   const [sending, setSending] = useState(false);
@@ -22,19 +23,22 @@ export function AskBox({ recording, recordings, names, onAsk, onError }: Props) 
   const scope = existing.length > 0 ? existing : [recording.id];
   const everything = scope.length === recordings.length;
 
-  async function submit(e?: FormEvent) {
-    e?.preventDefault();
-    const question = text.trim();
+  async function send(question: string, where: string[]) {
     if (!question || sending) return;
     setSending(true);
     try {
-      await onAsk(question, scope);
-      setText("");
+      await onAsk(question, where);
+      if (question === text.trim()) setText("");
     } catch (error) {
       onError(error);
     } finally {
       setSending(false);
     }
+  }
+
+  function submit(e?: FormEvent) {
+    e?.preventDefault();
+    void send(text.trim(), scope);
   }
 
   function toggle(id: string) {
@@ -43,19 +47,30 @@ export function AskBox({ recording, recordings, names, onAsk, onError }: Props) 
   }
 
   return (
-    <form className="ask" onSubmit={(e) => void submit(e)}>
+    <div className="ask-area">
+      {suggestions.length > 0 && (
+        <ul className="suggestions" aria-label="Suggested questions">
+          {suggestions.map((s) => (
+            <li key={s}>
+              <button onClick={() => void send(s, [recording.id])}>{s}</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="ask" onSubmit={submit}>
       <textarea
         rows={1}
         value={text}
         maxLength={MAX_LENGTH}
         autoFocus
         aria-label="Question"
+        data-question
         placeholder={scope.length === 1 ? "Ask about this recording" : "Ask about these recordings"}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
             e.preventDefault();
-            void submit();
+            submit();
           }
         }}
       />
@@ -96,6 +111,7 @@ export function AskBox({ recording, recordings, names, onAsk, onError }: Props) 
           <ArrowUp className="icon" />
         </button>
       </div>
-    </form>
+      </form>
+    </div>
   );
 }

@@ -1,10 +1,10 @@
-import { CircleSlash, RotateCcw, X } from "lucide-react";
-import type { Question } from "../api";
+import { RotateCcw, X } from "lucide-react";
+import type { NewNote, Question } from "../api";
 import { scopeLabel } from "../format";
-import { Evidence } from "./Evidence";
-import type { TranscriptView } from "./TranscriptPanel";
+import { Answer } from "./Answer";
 
 const STAGES: Record<string, string> = {
+  index: "Preparing the search",
   load: "Starting the answer model",
   search: "Searching the transcript",
   write: "Writing the answer",
@@ -15,12 +15,14 @@ interface Props {
   names: Map<string, string>;
   waitingFor: string | null;
   stage: string | null;
-  onShow: (view: TranscriptView) => void;
+  onKeep: (note: NewNote) => void;
+  onShow: (recordingId: string, time: number) => void;
   onRemove: () => void;
   onRetry: () => void;
+  onError: (e: unknown) => void;
 }
 
-export function QuestionItem({ question: q, names, waitingFor, stage, onShow, onRemove, onRetry }: Props) {
+export function QuestionItem({ question: q, names, waitingFor, stage, onRemove, onRetry, ...rest }: Props) {
   const working = q.status === "queued" || q.status === "running";
   const others = q.scope.some((id) => id !== q.recording_id);
   const status = q.status === "queued" && waitingFor ? `Waiting until ${waitingFor} is ready` : (stage && STAGES[stage]) || "Starting";
@@ -42,19 +44,7 @@ export function QuestionItem({ question: q, names, waitingFor, stage, onShow, on
           </button>
         </div>
       )}
-      {q.status === "done" && q.outcome === "answered" && (
-        <>
-          <p className="answer">{q.answer}</p>
-          {q.citations.map((c, i) => (
-            <Evidence key={`${c.recording_id} ${c.passage_start}`} citation={c} first={i === 0} onShow={onShow} />
-          ))}
-        </>
-      )}
-      {q.status === "done" && q.outcome !== "answered" && (
-        <p className="refusal">
-          <CircleSlash className="icon" /> {q.answer}
-        </p>
-      )}
+      {q.status === "done" && <Answer question={q} {...rest} />}
     </article>
   );
 }

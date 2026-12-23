@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import type { ReactNode } from "react";
+import { Dialog } from "./Dialog";
 
 interface Props {
   title: string;
@@ -9,26 +10,27 @@ interface Props {
 }
 
 export function Confirm({ title, action, children, onConfirm, onClose }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => dialog.current?.showModal(), []);
   return (
-    <dialog ref={dialog} className="dialog" onClose={onClose} aria-labelledby="confirm-title">
-      <h2 id="confirm-title">{title}</h2>
-      <p>{children}</p>
-      <div className="row end">
-        <button className="button" onClick={() => dialog.current?.close()}>
-          Cancel
-        </button>
-        <button
-          className="button primary"
-          onClick={() => {
-            onConfirm();
-            dialog.current?.close();
-          }}
-        >
-          {action}
-        </button>
-      </div>
-    </dialog>
+    <Dialog title={title} onClose={onClose}>
+      {(close) => (
+        <>
+          <p>{children}</p>
+          <div className="row end">
+            <button className="button" onClick={close}>
+              Cancel
+            </button>
+            <button
+              className="button primary"
+              onClick={() => {
+                onConfirm();
+                close();
+              }}
+            >
+              {action}
+            </button>
+          </div>
+        </>
+      )}
+    </Dialog>
   );
 }

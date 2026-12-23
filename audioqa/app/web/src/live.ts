@@ -16,6 +16,7 @@ function refresh(client: QueryClient, event: ServerEvent) {
       void client.invalidateQueries({ queryKey: ["questions"] });
       break;
     case "questions":
+    case "notes":
     case "recording":
       void client.invalidateQueries({ queryKey: [event.type, event.recording_id] });
       break;

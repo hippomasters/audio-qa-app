@@ -23,18 +23,21 @@ export function speakerName(speakers: Speaker[], id: string): string {
   return speakers[index]?.name ?? `Speaker ${index < 0 ? "?" : index + 1}`;
 }
 
+const COLORS = 8;
+
 export function speakerColor(speakers: Speaker[], id: string): number {
   return (
     Math.max(
       0,
       speakers.findIndex((s) => s.id === id),
-    ) % 4
+    ) % COLORS
   );
 }
 
 export interface Turn {
   speaker: string;
   start: number;
+  first: number;
   segments: Segment[];
 }
 
@@ -42,10 +45,10 @@ const LONG_TURN_S = 45;
 
 export function turns(segments: Segment[]): Turn[] {
   const out: Turn[] = [];
-  for (const segment of segments) {
+  for (const [first, segment] of segments.entries()) {
     const last = out.at(-1);
     if (last?.speaker === segment.speaker && segment.start - last.start < LONG_TURN_S) last.segments.push(segment);
-    else out.push({ speaker: segment.speaker, start: segment.start, segments: [segment] });
+    else out.push({ speaker: segment.speaker, start: segment.start, first, segments: [segment] });
   }
   return out;
 }
@@ -74,4 +77,13 @@ export function scopeLabel(scope: string[], names: Map<string, string>): string 
   const [only] = scope;
   if (scope.length === 1 && only !== undefined) return names.get(only) ?? "1 recording";
   return scope.length === names.size ? "All recordings" : `${scope.length} recordings`;
+}
+
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .map((word) => word[0] ?? "")
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 }

@@ -21,12 +21,12 @@ const STAGES: Record<string, string> = {
 
 const TYPES = ".mp3,.wav,.flac,.m4a,.aac,.ogg,.oga,.opus,.wma,.webm,.mp4,.mkv,.mov,.avi,.m4v,.mpeg,.mpg,.3gp";
 
-export function AddButton({ onFiles, primary = false }: { onFiles: (files: File[]) => void; primary?: boolean }) {
+export function AddButton({ onFiles, primary = false, wide = false }: { onFiles: (files: File[]) => void; primary?: boolean; wide?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   return (
     <>
-      <button className={primary ? "button primary" : "button"} onClick={() => input.current?.click()}>
-        <Plus className="icon" /> <span>Add recording</span>
+      <button className={primary ? "button primary" : "button"} aria-label="Add recording" onClick={() => input.current?.click()}>
+        <Plus className="icon" /> <span>{wide ? "Add recording" : "Add"}</span>
       </button>
       <input
         ref={input}
@@ -144,7 +144,7 @@ export function Welcome({ onFiles, ...list }: ImportListProps & { onFiles: (file
       </p>
       {busy && <ImportList {...list} />}
       <div className="row">
-        <AddButton onFiles={onFiles} primary={!busy} />
+        <AddButton onFiles={onFiles} primary={!busy} wide />
         <span className="meta">or drop audio and video files here</span>
       </div>
     </main>

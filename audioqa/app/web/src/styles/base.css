@@ -1,0 +1,332 @@
+@layer reset, app;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul,
+  dl,
+  fieldset {
+    list-style: none;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  h1,
+  h2,
+  h3 {
+    font-size: inherit;
+    font-weight: 700;
+  }
+}
+
+@layer app {
+  :root {
+    color-scheme: light dark;
+    --ink: light-dark(#15161a, #f2f2ef);
+    --soft-ink: light-dark(#565a66, #a8acb7);
+    --line: light-dark(#dcdee4, #31343c);
+    --edge: light-dark(#8b909c, #6b707d);
+    --bg: light-dark(#ffffff, #17181c);
+    --card: light-dark(#ffffff, #1e2025);
+    --room: light-dark(#f1f2f5, #101114);
+    --wash: light-dark(#f1f2f5, #2a2d34);
+    --wash-strong: light-dark(#e4e6eb, #363a43);
+    --press: light-dark(#34363e, #d5d5d0);
+    --mark: light-dark(#ffe277, #6d5a10);
+    --own: light-dark(#858994, #858994);
+    --on-color: light-dark(#ffffff, #15161a);
+    --danger: light-dark(#b3261e, #ff9a90);
+    --tint: 7%;
+    --shadow: 0 10px 30px light-dark(rgb(21 22 26 / 0.18), rgb(0 0 0 / 0.55));
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  .color-0 {
+    --c: light-dark(#1746d1, #8fabff);
+  }
+  .color-1 {
+    --c: light-dark(#b04200, #ffa36b);
+  }
+  .color-2 {
+    --c: light-dark(#c4124f, #ff8db2);
+  }
+  .color-3 {
+    --c: light-dark(#6a22c9, #c7a6ff);
+  }
+  .color-4 {
+    --c: light-dark(#7d5700, #f0c04f);
+  }
+  .color-5 {
+    --c: light-dark(#0b6485, #7fd0f0);
+  }
+  .color-6 {
+    --c: light-dark(#9a1a90, #f59aee);
+  }
+  .color-7 {
+    --c: light-dark(#4b5568, #b9c2d4);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      400 16px/24px "Familjen Grotesk Variable",
+      system-ui,
+      sans-serif;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #ffd34d;
+    color: #15161a;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .row.wrap {
+    flex-wrap: wrap;
+  }
+  .row.end {
+    justify-content: flex-end;
+  }
+  .spacer {
+    flex: 1;
+  }
+  .icon {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+    flex: none;
+  }
+  .icon.solid {
+    fill: currentColor;
+    width: 16px;
+    height: 16px;
+  }
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .meta {
+    color: var(--soft-ink);
+    font-size: 15px;
+  }
+  .time,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+  .error {
+    color: var(--danger);
+    font-weight: 500;
+  }
+  .lead {
+    color: var(--soft-ink);
+    max-width: 62ch;
+  }
+  .speaker {
+    color: var(--c);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .speaker time {
+    color: var(--soft-ink);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .button {
+    min-height: 42px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
+    font-weight: 600;
+    border-radius: 9px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1.5px var(--line);
+  }
+  .button:hover {
+    box-shadow: inset 0 0 0 1.5px var(--edge);
+  }
+  .button.primary,
+  .button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: none;
+  }
+  .button.primary:hover {
+    background: var(--press);
+  }
+  .button.small {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  .button.soft {
+    justify-content: flex-start;
+    background: var(--wash);
+    box-shadow: none;
+  }
+  .button.soft:hover {
+    background: var(--wash-strong);
+  }
+  .button.plain {
+    background: none;
+    box-shadow: none;
+    color: var(--soft-ink);
+    font-weight: 500;
+  }
+  .button.plain:hover {
+    background: var(--wash-strong);
+  }
+  .icon-button {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--soft-ink);
+  }
+  .icon-button:hover {
+    background: var(--wash-strong);
+    color: var(--ink);
+  }
+  .link {
+    color: var(--soft-ink);
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .link:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .face {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--on-color);
+  }
+  .face.small {
+    width: 30px;
+    height: 30px;
+  }
+  .face.plain {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .face.live,
+  .face.playing {
+    box-shadow:
+      0 0 0 3px var(--bg),
+      0 0 0 6px var(--c);
+  }
+  .switch {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--wash-strong);
+  }
+  .switch button,
+  .switch span {
+    display: flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--soft-ink);
+    cursor: pointer;
+  }
+  .switch [aria-pressed="true"],
+  .switch input:checked + span {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+  }
+  .switch input:focus-visible + span {
+    outline: 2.5px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--wash-strong);
+    overflow: hidden;
+  }
+  .bar > div {
+    height: 100%;
+    background: var(--ink);
+    transform-origin: left;
+    transition: transform 500ms linear;
+  }
+  .warning {
+    display: flex;
+    gap: 9px;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: var(--mark);
+    font-size: 15px;
+    line-height: 21px;
+  }
+  .banner {
+    padding: 10px 24px;
+    background: var(--mark);
+    font-weight: 500;
+  }
+}

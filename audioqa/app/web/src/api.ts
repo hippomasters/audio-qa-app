@@ -3,6 +3,7 @@ export interface Recording {
   name: string;
   duration_s: number;
   created_at: number;
+  warning: string | null;
 }
 
 export interface Import {
@@ -17,11 +18,14 @@ export interface Library {
   imports: Import[];
 }
 
+export type TimedWord = [text: string, start: number, end: number];
+
 export interface Segment {
   speaker: string;
   start: number;
   end: number;
   text: string;
+  words?: TimedWord[];
 }
 
 export interface Speaker {
@@ -33,7 +37,36 @@ export interface RecordingDetail extends Recording {
   peaks: number[];
   speakers: Speaker[];
   segments: Segment[];
+  suggestions: string[];
 }
+
+export interface NoteClip {
+  recording_id: string;
+  start: number;
+  end: number;
+}
+
+export interface NewNote {
+  question: string | null;
+  speaker: string | null;
+  text: string;
+  clips: NoteClip[];
+}
+
+export interface Note extends NewNote {
+  id: string;
+}
+
+export interface SearchHit {
+  recording_id: string;
+  recording: string;
+  start: number;
+  speaker: string;
+  speaker_name: string;
+  text: string;
+}
+
+export type ExportKind = "txt" | "srt" | "md";
 
 export interface Citation {
   recording_id: string;
@@ -85,7 +118,7 @@ export type ServerEvent =
   | { type: "hello" | "library" | "closed" }
   | { type: "setup"; setup: Setup }
   | { type: "problem"; problem: string | null }
-  | { type: "questions" | "recording"; recording_id: string }
+  | { type: "questions" | "recording" | "notes"; recording_id: string }
   | { type: "added"; import_id: string; recording_id: string; duplicate: boolean; name: string }
   | Progress;
 
@@ -139,6 +172,13 @@ export const api = {
   questions: (id: string) => call<Question[]>(`/api/recordings/${id}/questions`),
   ask: (id: string, question: string, recordingIds: string[]) =>
     call<{ id: string }>(`/api/recordings/${id}/questions`, json("POST", { question, recording_ids: recordingIds })),
+  retryQuestion: (id: string) => call<null>(`/api/questions/${id}/retry`, { method: "POST" }),
+  renameRecording: (id: string, name: string) => call<null>(`/api/recordings/${id}`, json("PATCH", { name })),
+  correctLine: (id: string, line: number, text: string) => call<null>(`/api/recordings/${id}/lines/${line}`, json("PUT", { text })),
+  notes: (id: string) => call<Note[]>(`/api/recordings/${id}/notes`),
+  addNote: (id: string, note: NewNote) => call<{ id: string }>(`/api/recordings/${id}/notes`, json("POST", note)),
+  removeNote: (id: string) => call<null>(`/api/notes/${id}`, { method: "DELETE" }),
+  search: (text: string) => call<SearchHit[]>(`/api/search?q=${encodeURIComponent(text)}`),
   removeQuestion: (id: string) => call<null>(`/api/questions/${id}`, { method: "DELETE" }),
 };
 
@@ -157,3 +197,7 @@ export function upload(file: File, onProgress: (fraction: number) => void): Prom
     request.send(file);
   });
 }
+
+export const exportUrl = (id: string, kind: ExportKind) => `/api/recordings/${id}/export?kind=${kind}`;
+export const clipUrl = (id: string, start: number, end: number) =>
+  `/api/recordings/${id}/clip?start=${start.toFixed(3)}&end=${end.toFixed(3)}`;

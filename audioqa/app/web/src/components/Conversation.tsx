@@ -1,73 +1,56 @@
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import { api, type Import, type Recording } from "../api";
+import { type RefObject, useEffect, useMemo, useRef } from "react";
+import { api, type Import, type NewNote, type Recording } from "../api";
 import type { LiveProgress } from "../live";
 import { AskBox } from "./AskBox";
 import { QuestionItem } from "./QuestionItem";
-import type { TranscriptView } from "./TranscriptPanel";
 
 interface Props {
   recording: Recording;
   recordings: Recording[];
   imports: Import[];
   progress: LiveProgress | null;
-  onShow: (view: TranscriptView) => void;
+  onKeep: (note: NewNote) => void;
+  onShow: (recordingId: string, time: number) => void;
   onError: (e: unknown) => void;
 }
 
-const NEAR_END_PX = 48;
+const USER_MOVES = ["wheel", "touchmove", "pointerdown", "keydown"];
 
-function useStickToEnd() {
-  const scroller = useRef<HTMLDivElement>(null);
-  const content = useRef<HTMLDivElement>(null);
-  const stick = useRef(true);
-  const toEnd = useCallback(() => {
-    stick.current = true;
-    scroller.current?.scrollTo(0, scroller.current.scrollHeight);
-  }, []);
-
+function useNewestInView(list: RefObject<HTMLDivElement | null>, newest: string | undefined) {
   useEffect(() => {
-    const box = scroller.current;
-    const inner = content.current;
-    if (!box || !inner) return;
-    let top = box.scrollTop;
-    const onScroll = () => {
-      if (box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX) stick.current = true;
-      else if (box.scrollTop < top) stick.current = false;
-      top = box.scrollTop;
-    };
-    const observer = new ResizeObserver(() => {
-      if (stick.current) box.scrollTo(0, box.scrollHeight);
-    });
-    observer.observe(inner);
-    box.addEventListener("scroll", onScroll);
+    const element = list.current;
+    if (!element || !newest) return;
+    const show = () => element.querySelector("article:last-of-type")?.scrollIntoView({ block: "start" });
+    const observer = new ResizeObserver(show);
+    const stop = () => observer.disconnect();
+    show();
+    observer.observe(element);
+    for (const event of USER_MOVES) window.addEventListener(event, stop, { passive: true, once: true });
     return () => {
-      observer.disconnect();
-      box.removeEventListener("scroll", onScroll);
+      stop();
+      for (const event of USER_MOVES) window.removeEventListener(event, stop);
     };
-  }, []);
-  return { scroller, content, toEnd };
+  }, [list, newest]);
 }
 
-export function Conversation({ recording, recordings, imports, progress, onShow, onError }: Props) {
+export function Conversation({ recording, recordings, imports, progress, onKeep, onShow, onError }: Props) {
   const questions = useQuery({ queryKey: ["questions", recording.id], queryFn: () => api.questions(recording.id) });
+  const detail = useQuery({ queryKey: ["recording", recording.id], queryFn: () => api.recording(recording.id) });
   const names = useMemo(() => new Map(recordings.map((r) => [r.id, r.name])), [recordings]);
-  const { scroller, content, toEnd } = useStickToEnd();
-  const lastId = questions.data?.at(-1)?.id;
-  useEffect(toEnd, [toEnd, lastId]);
-
-  async function ask(question: string, scope: string[]) {
-    await api.ask(recording.id, question, scope);
-  }
+  const list = useRef<HTMLDivElement>(null);
+  useNewestInView(list, questions.data?.at(-1)?.id);
+  const asked = new Set(questions.data?.map((q) => q.question));
+  const suggestions = questions.data ? (detail.data?.suggestions.filter((s) => !asked.has(s)) ?? []) : [];
 
   return (
-    <main className="conversation">
-      <div ref={scroller} className="questions">
-        <div ref={content} aria-live="polite" aria-busy={questions.isPending}>
+    <div className="conversation">
+      <div className="questions">
+        <div ref={list} aria-live="polite" aria-busy={questions.isPending}>
           {questions.data?.length === 0 && (
             <div className="hint">
-              <h1>{recording.name}</h1>
-              <p className="lead">The transcript is ready. Ask a question to get an answer with the words it comes from.</p>
+              <h2>What do you want to know?</h2>
+              <p className="lead">The transcript is ready. Every answer shows the words it comes from, and you can hear them.</p>
             </div>
           )}
           {questions.isError && <p className="error">{questions.error.message}</p>}
@@ -78,19 +61,23 @@ export function Conversation({ recording, recordings, imports, progress, onShow,
               names={names}
               waitingFor={imports.find((i) => i.status === "running")?.name ?? null}
               stage={progress && "question_id" in progress && progress.question_id === q.id ? progress.stage : null}
+              onKeep={onKeep}
               onShow={onShow}
               onRemove={() => void api.removeQuestion(q.id).catch(onError)}
-              onRetry={() =>
-                void api
-                  .removeQuestion(q.id)
-                  .then(() => ask(q.question, q.scope))
-                  .catch(onError)
-              }
+              onRetry={() => void api.retryQuestion(q.id).catch(onError)}
+              onError={onError}
             />
           ))}
         </div>
       </div>
-      <AskBox recording={recording} recordings={recordings} names={names} onAsk={ask} onError={onError} />
-    </main>
+      <AskBox
+        recording={recording}
+        recordings={recordings}
+        names={names}
+        suggestions={suggestions}
+        onAsk={async (question, scope) => void (await api.ask(recording.id, question, scope))}
+        onError={onError}
+      />
+    </div>
   );
 }

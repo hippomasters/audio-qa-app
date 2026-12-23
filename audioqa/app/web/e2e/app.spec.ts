@@ -25,8 +25,6 @@ function tone(seconds: number, frequency: number): Buffer {
 const add = (page: Page, name: string, frequency: number, seconds = 60) =>
   page.getByLabel("Recording files").setInputFiles({ name, mimeType: "audio/wav", buffer: tone(seconds, frequency) });
 
-const audioTime = (page: Page) => page.getByRole("slider").first().getAttribute("aria-valuenow").then(Number);
-
 async function ask(page: Page, question: string) {
   await page.getByLabel("Question", { exact: true }).fill(question);
   await page.keyboard.press("Enter");
@@ -34,6 +32,8 @@ async function ask(page: Page, question: string) {
 }
 
 test.describe.configure({ mode: "serial" });
+
+const playing = (page: Page) => page.locator(".w.on");
 
 test("add a recording, ask, check the source and play it", async ({ page }) => {
   const errors: string[] = [];
@@ -48,57 +48,222 @@ test("add a recording, ask, check the source and play it", async ({ page }) => {
   const answer = await ask(page, "How did the team get back under budget?");
   await expect(answer.getByText("They changed it to plastic")).toBeVisible();
   await expect(answer.locator("blockquote").first()).toContainText("plastic");
-
-  await answer.getByRole("button", { name: "Play from 0:30" }).click();
-  await expect(answer.getByRole("button", { name: "Pause" })).toBeVisible();
-  await expect.poll(() => audioTime(page)).toBeGreaterThanOrEqual(32);
-  await answer.getByRole("button", { name: "Pause" }).click();
-
-  await answer.getByRole("button", { name: "Show in transcript" }).click();
-  const transcript = page.getByRole("complementary", { name: "Transcript" });
-  await expect(transcript.locator("mark").first()).toBeVisible();
+  await answer.getByRole("button", { name: /^Play Speaker 1 at 0:[23]/ }).first().click();
+  await expect(playing(page)).toHaveCount(1);
+  await expect(page.locator(".seat.talking")).toHaveCount(1);
+  await answer.getByRole("button", { name: "Stop" }).first().click();
+  await expect(playing(page)).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test("a phrase of the answer leads to the words behind it", async ({ page }) => {
+  await page.goto("/");
+  const answer = page.getByRole("article").first();
+  const phrase = answer.locator(".answer .said").last();
+  await phrase.hover();
+  await expect(answer.locator(".proof-line path")).toHaveAttribute("d", /^M\d/);
+  await expect(answer.locator("blockquote .hit").first()).toBeVisible();
+  await page.mouse.move(1, 1);
+  await expect(answer.locator(".proof-line")).toHaveCount(0);
+  await phrase.focus();
+  await page.keyboard.press("Enter");
+  await expect(playing(page)).toHaveCount(1);
+  await expect(playing(page)).toHaveCount(0, { timeout: 20_000 });
+  await answer.getByRole("button", { name: /^Hear the proof/ }).click();
+  await expect(playing(page)).toHaveCount(1);
+  await answer.getByRole("button", { name: "Stop" }).first().click();
 });
 
 test("say clearly that the answer is not in the recording", async ({ page }) => {
   await page.goto("/");
-  const answer = await ask(page, "Which TV company is the buyer?");
+  const answer = await ask(page, "Which TV company pays for the prototype?");
   await expect(answer.getByText("The recording does not contain the answer to this question.")).toBeVisible();
-  await expect(answer.getByRole("button", { name: /Play/ })).toHaveCount(0);
+  await expect(answer.getByText("These are the closest things that were said.")).toBeVisible();
+  await expect(answer.locator("blockquote").first()).toContainText("prototype");
+  await expect(answer.getByRole("button", { name: /^Hear the proof/ })).toHaveCount(0);
 });
 
 test("open at the newest answer", async ({ page }) => {
-  await page.setViewportSize({ width: 1000, height: 500 });
+  await page.setViewportSize({ width: 1000, height: 600 });
   await page.goto("/");
-  await expect(page.locator(".evidence blockquote").first()).toBeAttached();
-  await expect(page.getByRole("article").last()).toBeInViewport({ ratio: 1 });
-  await page.mouse.move(500, 200);
-  await page.mouse.wheel(0, -2000);
+  await expect(page.locator(".quote blockquote").first()).toBeAttached();
+  await expect(page.getByRole("article").last().getByRole("heading")).toBeInViewport();
+  await page.mouse.move(700, 300);
+  await page.mouse.wheel(0, -3000);
   await expect(page.getByRole("article").first().getByRole("heading")).toBeInViewport();
 });
 
-test("rename a speaker everywhere", async ({ page }) => {
+test("what came before and after a quote", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Transcript", exact: true }).click();
-  await page.getByRole("button", { name: "Rename Speaker 1" }).click();
-  await page.getByLabel("Name of Speaker 1").fill("Sarah");
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Rename Sarah" })).toBeVisible();
-  await expect(page.locator(".evidence .speaker").first()).toHaveText("Sarah");
-  await page.reload();
-  await expect(page.locator(".evidence .speaker").first()).toHaveText("Sarah");
+  const quote = page.locator(".quote").first();
+  const lines = await quote.locator("[data-line]").count();
+  await quote.getByRole("button", { name: "What came before" }).click();
+  await expect.poll(() => quote.locator("[data-line]").count()).toBeGreaterThan(lines);
+  await expect(quote.locator(".context").first()).toBeVisible();
 });
 
-test("play from a line of the transcript", async ({ page }) => {
+test("name a voice at the table", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Transcript", exact: true }).click();
-  const transcript = page.getByRole("complementary", { name: "Transcript" });
-  await transcript.getByRole("button", { name: "Play from 0:40" }).click();
-  await expect(transcript.locator("mark.now")).toBeVisible();
+  await page.getByRole("button", { name: /^Speaker 1, \d+% of the talking/ }).click();
+  await page.getByRole("button", { name: "Hear this voice" }).click();
+  await expect(page.locator(".seat.talking")).toHaveCount(1);
+  await page.getByLabel("Name of Speaker 1").fill("Sarah");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: /^Sarah, \d+%/ })).toBeVisible();
+  await expect(page.locator(".quote .speaker").first()).toContainText("Sarah");
+  await page.reload();
+  await expect(page.locator(".quote .speaker").first()).toContainText("Sarah");
+});
+
+test("find every time a word was said", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".quote .w", { hasText: "design" }).first().click();
+  const side = page.getByRole("complementary", { name: "Word trail" });
+  await expect(side.getByText("Said 2 times")).toBeVisible();
+  await side.getByLabel("Word", { exact: true }).fill("budget");
+  await page.keyboard.press("Enter");
+  await expect(side.getByText("Said 1 time")).toBeVisible();
+  await side.getByRole("button", { name: /^Play every mention/ }).click();
+  await expect(page.locator(".seat.talking")).toHaveCount(1);
+  await side.getByRole("button", { name: "Close" }).click();
+  await expect(side).toHaveCount(0);
+});
+
+test("keep notes, cut a clip and save both", async ({ page }) => {
+  await page.goto("/");
+  const answer = page.getByRole("article").first();
+  await answer.getByRole("button", { name: "Keep in notes" }).click();
+  const notes = page.getByRole("complementary", { name: "Notes" });
+  await expect(notes.getByRole("listitem")).toHaveCount(1);
+
+  const words = answer.locator("blockquote").first().locator(".w");
+  const from = await words.nth(0).boundingBox();
+  const to = await words.nth(3).boundingBox();
+  if (!from || !to) throw new Error("the words are not on the page");
+  await page.mouse.move(from.x + 1, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + to.width - 1, to.y + to.height / 2, { steps: 6 });
+  await page.mouse.up();
+  const cutter = page.getByRole("toolbar", { name: "Selected words" });
+  const sound = page.waitForEvent("download");
+  await cutter.getByRole("link", { name: "Save the sound" }).click();
+  expect((await sound).suggestedFilename()).toMatch(/^Budget meeting .*\.wav$/);
+  await cutter.getByRole("button", { name: "Keep this clip" }).click();
+  await expect(notes.getByRole("listitem")).toHaveCount(2);
+  await expect(cutter).toHaveCount(0);
+
+  const file = page.waitForEvent("download");
+  await notes.getByRole("link", { name: "Save as Markdown" }).click();
+  expect((await file).suggestedFilename()).toBe("Budget meeting.md");
+  await notes.getByRole("button", { name: /^Remove/ }).last().click();
+  await expect(notes.getByRole("listitem")).toHaveCount(1);
+});
+
+test("read, search and play the full transcript", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Full transcript" }).click();
+  const transcript = page.getByRole("region", { name: "Full transcript" });
+  await expect(transcript.locator(".line.cited").first()).toBeVisible();
+  await transcript.getByLabel("Search what was said").fill("comfortable");
+  await expect(transcript.getByText("1 of 1")).toBeVisible();
+  await transcript.locator(".line.current").click();
+  await expect(transcript.locator(".w.on")).toHaveCount(1);
   await transcript.getByRole("button", { name: "Pause the recording" }).click();
   await transcript.getByRole("slider").focus();
   await page.keyboard.press("ArrowLeft");
   await expect(transcript.getByRole("slider")).toHaveAttribute("aria-valuetext", /^0:3\d of 1:00$/);
+  await page.keyboard.press("Escape");
+  await expect(transcript).toHaveCount(0);
+});
+
+test("show a quote in the transcript", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".quote").first().getByRole("button", { name: "Show in transcript" }).click();
+  await expect(page.locator(".line.cited").first()).toBeInViewport();
+});
+
+test("correct a line that was misheard", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Full transcript" }).click();
+  await page.getByRole("button", { name: "Correct" }).click();
+  await page.locator(".line", { hasText: "ergonomics" }).click();
+  await page.getByLabel("Corrected line").fill("The prototype showed us the economics of the design.");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".line", { hasText: "economics" })).toBeVisible();
+  await page.keyboard.press("Control+k");
+  await page.getByLabel("Search in all recordings").fill("economics of the");
+  await page.getByRole("button", { name: /economics of the design/ }).click();
+  await expect(page.locator(".line", { hasText: "economics" })).toBeInViewport();
+});
+
+test("rename a recording, and use the keyboard", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Rename this recording" }).click();
+  await page.getByLabel("Name of the recording").fill("Budget");
+  await page.keyboard.press("Enter");
+  const picker = page.getByRole("button", { name: "Choose a recording" });
+  await expect(picker).toHaveText("Budget");
+  await picker.focus();
+  await page.keyboard.press("n");
+  await expect(page.getByRole("complementary", { name: "Notes" })).toBeVisible();
+  await page.keyboard.press("t");
+  await expect(page.getByRole("region", { name: "Full transcript" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("/");
+  await page.keyboard.type("n t /");
+  await expect(page.getByLabel("Question", { exact: true })).toHaveValue("n t /");
+  await expect(page.getByRole("region", { name: "Full transcript" })).toHaveCount(0);
+});
+
+test("choose the colours and keep them", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByText("Dark", { exact: true }).click();
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.reload();
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(23, 24, 28)");
+});
+
+test("an incomplete file keeps its warning", async ({ page }) => {
+  await page.goto("/");
+  const whole = tone(60, 900);
+  await page.getByLabel("Recording files").setInputFiles({ name: "cut.wav", mimeType: "audio/wav", buffer: whole.subarray(0, whole.length / 2) });
+  await page.getByRole("button", { name: "Choose a recording" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "cut.wav" }).click();
+  await expect(page.getByRole("note")).toContainText("This file is incomplete or damaged.");
+  await page.reload();
+  await expect(page.getByRole("note")).toBeVisible();
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("button", { name: "Delete this recording" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
+  await expect(page.getByRole("note")).toHaveCount(0);
+});
+
+test("sources that cannot load say so", async ({ page }) => {
+  await page.route(/\/api\/recordings\/[0-9a-f]{16}$/, (route) => route.fulfill({ status: 500, body: "" }));
+  await page.goto("/");
+  const answer = page.getByRole("article").first();
+  await expect(answer.getByText("The sources of this answer could not be loaded.")).toBeVisible({ timeout: 10_000 });
+  await page.unrouteAll();
+  await answer.getByRole("button", { name: "Try again" }).click();
+  await expect(answer.locator("blockquote").first()).toBeVisible();
+});
+
+test("a failed retry keeps the question", async ({ page }) => {
+  await page.goto("/");
+  const question = await ask(page, "unusable reply");
+  await expect(question.getByRole("button", { name: "Try again" })).toBeVisible();
+  await page.route(/\/retry$/, (route) => route.fulfill({ status: 500, body: "" }));
+  await question.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.unrouteAll();
+  await page.reload();
+  await expect(question).toHaveCount(1);
+  await question.getByRole("button", { name: "Delete this question" }).click();
+  await expect(question).toHaveCount(0);
 });
 
 test("ask about several recordings", async ({ page }) => {
@@ -106,7 +271,7 @@ test("ask about several recordings", async ({ page }) => {
   await add(page, "Second meeting.wav", 500);
   await expect(page.getByRole("button", { name: "Recordings in progress" })).toHaveCount(0);
   await page.getByRole("button", { name: "Recordings to search" }).click();
-  await page.getByLabel("All recordings").check();
+  await page.getByRole("checkbox", { name: "All recordings" }).check();
   await page.keyboard.press("Escape");
   const answer = await ask(page, "What about the budget in both?");
   await expect(answer.getByText("Searched in: All recordings")).toBeVisible();
@@ -138,8 +303,8 @@ test("fit on a small screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto("/");
   await page.getByRole("button", { name: "Choose a recording" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Budget meeting.wav" }).click();
-  await expect(page.locator(".evidence").first()).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Budget", exact: false }).first().click();
+  await expect(page.locator(".quote").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 

@@ -1,0 +1,227 @@
+@layer app {
+  .drop-area {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .app {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 356px minmax(0, 1fr);
+  }
+  .app.with-side {
+    grid-template-columns: 356px minmax(0, 1fr) 340px;
+  }
+  .corner {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+  }
+
+  .room {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    overflow: auto;
+    background: var(--room);
+    border-right: 1px solid var(--line);
+  }
+  .room-head {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .brand {
+    flex: 1;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .library {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .picker {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .status {
+    justify-content: flex-start;
+    min-height: 34px;
+    padding: 0 8px;
+  }
+  .room-foot {
+    margin-top: auto;
+    flex: none;
+  }
+
+  .table {
+    position: relative;
+    width: 312px;
+    height: 430px;
+    flex: none;
+    margin: 0 auto;
+  }
+  .table-top {
+    position: absolute;
+    inset: 126px 84px 92px;
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    padding: 10px;
+    text-align: center;
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+    transition: box-shadow 200ms;
+  }
+  .table-top[class*="color-"] {
+    box-shadow: 0 0 0 3px var(--c);
+  }
+  .table-top h1,
+  .table-top p {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 23px;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .table-top h1 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    overflow: hidden;
+  }
+  .table-top small {
+    color: var(--soft-ink);
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .table.crowded .table-top {
+    inset: 138px 98px 104px;
+  }
+  .seat {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--on-color);
+    font-weight: 700;
+  }
+  .seat::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 3px solid var(--c);
+    opacity: 0;
+    transform: scale(var(--level, 1));
+  }
+  .seat.talking::before {
+    opacity: 1;
+  }
+  .seat.unnamed {
+    background: var(--room);
+    color: var(--c);
+    border: 2.5px dashed var(--c);
+  }
+  .seat[aria-pressed="true"] {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .seat-name {
+    position: absolute;
+    transform: translateX(-50%);
+    max-width: 118px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    pointer-events: none;
+  }
+  .table.crowded .seat-name {
+    display: none;
+  }
+  .tip {
+    color: var(--soft-ink);
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .person {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .person .icon {
+    color: var(--c);
+  }
+  .person label {
+    display: grid;
+    gap: 5px;
+    font-size: 15px;
+    color: var(--soft-ink);
+  }
+  .person input,
+  .rename input,
+  .word-form input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1.5px var(--edge);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--soft-ink);
+    opacity: 1;
+  }
+
+  @media (max-width: 1180px) {
+    .app {
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+    .app.with-side {
+      grid-template-columns: 300px minmax(0, 1fr);
+    }
+    .room {
+      padding: 16px 14px;
+    }
+    .room .table {
+      zoom: 0.85;
+    }
+  }
+  @media (max-width: 760px) {
+    .drop-area {
+      height: auto;
+      min-height: 100dvh;
+    }
+    .app,
+    .app.with-side {
+      display: block;
+    }
+    .room {
+      border: 0;
+    }
+    .room .table {
+      zoom: 1;
+    }
+  }
+}
