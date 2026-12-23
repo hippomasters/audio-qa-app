@@ -47,14 +47,19 @@ def _quoted(value: Path) -> str:
     return "'" + str(value).replace("'", "''") + "'"
 
 
+def create_link(paths: Paths, link: Path, command: str) -> None:
+    icon = _copy_icon(paths, "audio-qa.ico")
+    link.parent.mkdir(parents=True, exist_ok=True)
+    script = (f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut({_quoted(link)});$s.TargetPath={_quoted(program())};"
+              f"$s.Arguments='{command}';$s.IconLocation={_quoted(icon)};$s.Save()")
+    subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], check=True, capture_output=True)
+
+
 def install(paths: Paths) -> Path:
     paths.create()
     if os.name == "nt":
-        link, icon = _windows_link(), _copy_icon(paths, "audio-qa.ico")
-        script = (f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut({_quoted(link)});$s.TargetPath={_quoted(program())};"
-                  f"$s.Arguments='open';$s.IconLocation={_quoted(icon)};$s.Save()")
-        subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", script], check=True, capture_output=True)
-        return link
+        create_link(paths, _windows_link(), "open")
+        return _windows_link()
     entry, icon = _linux_entry(), _copy_icon(paths, "audio-qa.svg")
     entry.parent.mkdir(parents=True, exist_ok=True)
     entry.write_text(DESKTOP_ENTRY.format(program=program(), icon=icon))

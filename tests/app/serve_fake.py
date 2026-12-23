@@ -9,7 +9,7 @@ sys.path[:0] = [str(HERE.parents[1]), str(HERE.parent), str(HERE)]
 def main() -> None:
     import uvicorn
 
-    from audioqa.app import downloads
+    from audioqa.app import autostart, downloads
     from audioqa.app.database import Database
     from audioqa.app.engine import Engine
     from audioqa.app.events import EventBus
@@ -29,6 +29,9 @@ def main() -> None:
             return [i for i in downloads.items() if i.id in ("speech", "answers") and not (paths.state / f"{i.id}.fake").exists()]
 
         downloads.check_space = lambda *_: None
+        login = {"on": True}
+        autostart.enabled = lambda: login["on"]
+        autostart.switch = lambda _, on: login.update(on=on)
         engine = Engine(paths, Database(paths.database), EventBus(), fake_models.models_main, fake_models.download_main,
                         fake_models.FakeRuntime(), fake_models.GPU, missing, suggest="suggest" in sys.argv)
 

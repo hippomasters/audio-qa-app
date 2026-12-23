@@ -6,7 +6,7 @@ TORCH_BACKEND="${AUDIOQA_TORCH_BACKEND:-auto}"
 UV_VERSION=0.14.0
 MIN_GPU_MIB=7600
 LIBRARY="${AUDIOQA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/audio-qa}"
-if [ -f "$LIBRARY/app.sqlite" ]; then MIN_DISK_GB=10; else MIN_DISK_GB=30; fi
+if [ -f "$LIBRARY/app.sqlite" ]; then FIRST=no; MIN_DISK_GB=10; else FIRST=yes; MIN_DISK_GB=30; fi
 MIN_DISK_GB="${AUDIOQA_MIN_DISK_GB:-$MIN_DISK_GB}"
 
 say() { printf '%s\n' "$*"; }
@@ -70,6 +70,7 @@ main() {
     fail "The installation failed. The messages above show the reason."
 
   "$program" shortcut >/dev/null
+  if [ "$FIRST" = yes ]; then "$program" autostart on >/dev/null || say "Audio Q&A will not start with the computer. You can change this in its settings."; fi
   say "Audio Q&A is installed. You can open it from the applications menu."
   "$program" open
 }

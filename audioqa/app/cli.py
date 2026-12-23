@@ -5,7 +5,7 @@ import shutil
 import sys
 import webbrowser
 
-from . import __version__, error_page, gpu_check, service, shortcut
+from . import __version__, autostart, error_page, gpu_check, service, shortcut
 from .paths import Paths
 
 
@@ -13,6 +13,17 @@ def _open(paths: Paths, _: argparse.Namespace) -> int:
     url = service.start_in_background(paths)
     if not webbrowser.open(url):
         print(f"Open this address in your browser: {url}")
+    return 0
+
+
+def _start(paths: Paths, _: argparse.Namespace) -> int:
+    service.start_in_background(paths)
+    return 0
+
+
+def _autostart(paths: Paths, args: argparse.Namespace) -> int:
+    autostart.switch(paths, args.state == "on")
+    print(f"Start with the computer: {'on' if autostart.enabled() else 'off'}")
     return 0
 
 
@@ -45,6 +56,7 @@ def _shortcut(paths: Paths, _: argparse.Namespace) -> int:
 def _uninstall(paths: Paths, args: argparse.Namespace) -> int:
     service.stop(paths)
     shortcut.remove()
+    autostart.disable()
     if args.delete_library:
         try:
             if paths.root.exists():
@@ -64,6 +76,10 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", metavar="command")
     parser.set_defaults(run=_open)
     commands.add_parser("open", help="start the application and open it in the browser (default)").set_defaults(run=_open)
+    commands.add_parser("start", help="start the application without the browser").set_defaults(run=_start)
+    login = commands.add_parser("autostart", help="start with the computer: on or off")
+    login.add_argument("state", choices=("on", "off"))
+    login.set_defaults(run=_autostart)
     commands.add_parser("serve", help="run the application in this terminal").set_defaults(run=_serve)
     commands.add_parser("stop", help="stop the application").set_defaults(run=_stop)
     commands.add_parser("status", help="show the version, the graphics card and the location of the files").set_defaults(run=_status)

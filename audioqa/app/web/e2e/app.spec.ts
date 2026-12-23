@@ -227,6 +227,33 @@ test("choose the colours and keep them", async ({ page }) => {
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(23, 24, 28)");
 });
 
+test("start with the computer can be switched off", async ({ page }) => {
+  const open = async () => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "More" }).click();
+    await page.getByRole("button", { name: "Settings" }).click();
+    return page.getByRole("checkbox", { name: /^Start with the computer/ });
+  };
+  const box = await open();
+  await expect(box).toBeChecked();
+  await box.click();
+  await expect(box).not.toBeChecked();
+  await expect(await open()).not.toBeChecked();
+});
+
+test("the installed page explains when the application does not run", async ({ page, request }) => {
+  const manifest = (await (await request.get("/manifest.webmanifest")).json()) as { icons: { src: string }[] };
+  for (const icon of manifest.icons) expect((await request.get(icon.src)).ok()).toBe(true);
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.context().setOffline(true);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Audio Q&A does not run" })).toBeVisible();
+  await page.context().setOffline(false);
+  await expect(page.getByRole("button", { name: "Choose a recording" })).toBeVisible({ timeout: 15_000 });
+});
+
 test("an incomplete file keeps its warning", async ({ page }) => {
   await page.goto("/");
   const whole = tone(60, 900);

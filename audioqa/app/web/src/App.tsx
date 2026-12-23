@@ -166,7 +166,7 @@ export function App() {
           <Welcome imports={imports} uploads={uploads} progress={progress} onFiles={add} onError={showError} />
         </>
       )}
-      {settings && <Settings state={state.data} onClose={() => setSettings(false)} />}
+      {settings && <Settings state={state.data} onClose={() => setSettings(false)} onError={showError} />}
       {notice && <Notice message={notice} onClose={() => setNotice(null)} />}
     </DropArea>
   );

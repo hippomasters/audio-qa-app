@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import subprocess
 import uuid
 from collections.abc import AsyncIterable, Callable
 from contextlib import asynccontextmanager
@@ -19,7 +20,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from audioqa.config import Settings
 from audioqa.ingest import IngestError, check_extension, safe_filename
 
-from . import __version__, exports
+from . import __version__, autostart, exports
 from .engine import Engine
 
 log = logging.getLogger(__name__)
@@ -67,6 +68,10 @@ class LocalOnly:
             await send(message)
 
         await self.app(scope, receive, send_with_headers)
+
+
+class Autostart(BaseModel):
+    on: bool
 
 
 class RecordingName(BaseModel):
@@ -128,7 +133,8 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
 
     @app.get("/api/state")
     def state() -> dict:
-        return {"version": __version__, "gpu": engine.gpu.to_dict(), "logs": str(engine.paths.logs), **engine.snapshot}
+        return {"version": __version__, "gpu": engine.gpu.to_dict(), "logs": str(engine.paths.logs),
+                "autostart": autostart.enabled(), **engine.snapshot}
 
     @app.get("/api/events", response_class=EventSourceResponse)
     async def events() -> AsyncIterable[ServerSentEvent]:
@@ -137,6 +143,14 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
         yield ServerSentEvent(data={"type": "hello"})
         async for event in bus.stream():
             yield ServerSentEvent(data=event)
+
+    @app.put("/api/autostart", status_code=204)
+    def set_autostart(body: Autostart) -> None:
+        try:
+            autostart.switch(engine.paths, body.on)
+        except (OSError, subprocess.SubprocessError) as exc:
+            log.exception("could not change the autostart")
+            raise HTTPException(500, "The setting could not be changed. The log file has the details.") from exc
 
     @app.post("/api/setup", status_code=202)
     def start_setup() -> None:

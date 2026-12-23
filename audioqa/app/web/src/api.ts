@@ -108,6 +108,7 @@ export type Progress =
 export interface AppState {
   version: string;
   logs: string;
+  autostart: boolean;
   gpu: { supported: boolean; name: string | null; message: string | null };
   setup: Setup;
   progress: Progress | null;
@@ -162,6 +163,7 @@ export const api = {
   startSetup: () => call<null>("/api/setup", { method: "POST" }),
   cancelSetup: () => call<null>("/api/setup", { method: "DELETE" }),
   quit: () => call<null>("/api/quit", { method: "POST" }),
+  setAutostart: (on: boolean) => call<null>("/api/autostart", json("PUT", { on })),
   library: () => call<Library>("/api/library"),
   recording: (id: string) => call<RecordingDetail>(`/api/recordings/${id}`),
   deleteRecording: (id: string) => call<null>(`/api/recordings/${id}`, { method: "DELETE" }),

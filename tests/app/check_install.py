@@ -64,6 +64,9 @@ def main() -> None:
             with urllib.request.urlopen(f"{address}/api/state") as response:
                 state = json.load(response)
             assert state["gpu"]["supported"], state
+            assert state["autostart"] is (run == "first installation"), state
+            off = urllib.request.Request(f"{address}/api/autostart", b'{"on": false}', {"Content-Type": "application/json"}, method="PUT")
+            urllib.request.urlopen(off).close()
             with urllib.request.urlopen(address) as response:
                 assert b"Audio Q&amp;A" in response.read()
 

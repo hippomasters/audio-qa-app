@@ -1,4 +1,6 @@
-import type { AppState } from "../api";
+import { useQueryClient } from "@tanstack/react-query";
+import { api, type AppState } from "../api";
+import { install, useCanInstall } from "../install";
 import { player, usePlayer } from "../player";
 import { setTheme, type Theme, useTheme } from "../settings";
 import { Dialog } from "./Dialog";
@@ -18,7 +20,15 @@ const SHORTCUTS = [
   ["Esc", "Go back to the answers"],
 ];
 
-export function Settings({ state, onClose }: { state: AppState; onClose: () => void }) {
+interface Props {
+  state: AppState;
+  onClose: () => void;
+  onError: (e: unknown) => void;
+}
+
+export function Settings({ state, onClose, onError }: Props) {
+  const client = useQueryClient();
+  const canInstall = useCanInstall();
   const theme = useTheme();
   const rate = usePlayer((s) => s.rate);
   return (
@@ -46,6 +56,33 @@ export function Settings({ state, onClose }: { state: AppState; onClose: () => v
               ))}
             </select>
           </label>
+          <label className="setting">
+            <span>
+              Start with the computer
+              <small>Audio Q&amp;A waits in the background and uses no graphics memory until you open it.</small>
+            </span>
+            <input
+              type="checkbox"
+              checked={state.autostart}
+              onChange={(e) =>
+                void api
+                  .setAutostart(e.target.checked)
+                  .catch(onError)
+                  .finally(() => void client.invalidateQueries({ queryKey: ["state"] }))
+              }
+            />
+          </label>
+          {canInstall && (
+            <div className="setting">
+              <span>
+                Own window
+                <small>Use Audio Q&amp;A like a program, without the browser around it.</small>
+              </span>
+              <button className="button" onClick={() => void install()}>
+                Install
+              </button>
+            </div>
+          )}
           <section aria-labelledby="shortcuts">
             <h3 id="shortcuts">Keyboard</h3>
             <dl className="shortcuts">

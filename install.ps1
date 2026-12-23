@@ -7,9 +7,10 @@
     $uvVersion = '0.14.0'
     $minGpuMiB = 7600
     $library = if ($env:AUDIOQA_HOME) { $env:AUDIOQA_HOME } else { Join-Path $env:LOCALAPPDATA 'audio-qa' }
+    $first = -not (Test-Path (Join-Path $library 'app.sqlite'))
     $minDiskGB = if ($env:AUDIOQA_MIN_DISK_GB) { [int]$env:AUDIOQA_MIN_DISK_GB }
-        elseif (Test-Path (Join-Path $library 'app.sqlite')) { 10 }
-        else { 30 }
+        elseif ($first) { 30 }
+        else { 10 }
 
     function Test-Computer {
         if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Audio Q&A needs a computer with an x86-64 processor. Nothing was installed.' }
@@ -77,6 +78,7 @@
             '--constraints', (Join-Path $folder 'constraints.txt'), (Join-Path $folder $wheel))
 
         Invoke-Checked 'The Start menu entry could not be added.' $program @('shortcut')
+        if ($first) { Invoke-Checked 'The start with the computer could not be set.' $program @('autostart', 'on') }
         Write-Host 'Audio Q&A is installed. You can open it from the Start menu.'
         Invoke-Checked 'Audio Q&A could not start.' $program @('open')
     }

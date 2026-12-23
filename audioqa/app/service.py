@@ -69,6 +69,7 @@ def _serve(paths: Paths) -> None:
     from .events import EventBus
     from .logs import configure
     from .server import create_app
+    from .tray import start as start_tray
 
     paths.create()
     configure(paths.logs / "server.log")
@@ -87,11 +88,19 @@ def _serve(paths: Paths) -> None:
             def quit_() -> None:
                 server.should_exit = True
 
+            def quit_from_tray() -> None:
+                engine.bus.close()
+                quit_()
+
             app = create_app(engine, port, instance, quit_)
             server = uvicorn.Server(uvicorn.Config(app, log_config=None, access_log=False, timeout_graceful_shutdown=3))
             _address_file(paths).write_text(json.dumps({"url": f"http://127.0.0.1:{port}", "instance": instance, "pid": os.getpid()}))
             log.info("listening on port %d", port)
-            server.run(sockets=[listener])
+            stop_tray = start_tray(paths, f"http://127.0.0.1:{port}", quit_from_tray)
+            try:
+                server.run(sockets=[listener])
+            finally:
+                stop_tray()
         except Exception:
             log.exception("the server stopped with an error")
             raise

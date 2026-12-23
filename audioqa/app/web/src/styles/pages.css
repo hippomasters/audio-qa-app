@@ -370,6 +370,19 @@
   .setting select {
     font-weight: 500;
   }
+  .setting small {
+    display: block;
+    color: var(--soft-ink);
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 400;
+  }
+  .setting input {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    accent-color: var(--ink);
+  }
   .shortcuts {
     display: grid;
     gap: 4px;

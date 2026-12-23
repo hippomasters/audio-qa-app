@@ -358,6 +358,7 @@ def test_start_stop_and_remove(paths, monkeypatch, capsys):
     monkeypatch.setenv("AUDIOQA_HOME", str(paths.root))
     monkeypatch.setenv("PYTHONPATH", str(ROOT))
     monkeypatch.setattr(shortcut, "remove", lambda: None)
+    monkeypatch.setattr("audioqa.app.autostart.disable", lambda: None)
     url = service.start_in_background(paths)
     assert service.start_in_background(paths) == url == service.running_url(paths)
     with pytest.raises(SystemExit) as done:
