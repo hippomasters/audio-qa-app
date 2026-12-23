@@ -31,7 +31,7 @@ Files are in `~/.local/share/audio-qa` (Linux) or `%LOCALAPPDATA%\audio-qa` (Win
 ## Behaviour that is easy to miss
 
 - The marks in an answer compare words, not meaning. They help to check an answer, but they do not prove it.
-- Suggested questions: the answer model writes six, and the application asks each one. Only questions with an answer are shown, at most three. This runs only while the page is open and nothing else waits.
+- Suggested questions: the answer model writes six, and the application asks each one. A question must not claim that something happened or name a person. Only questions with an answer are shown, at most three. This runs only while the page is open and nothing else waits.
 - A corrected line changes the transcript and the word search at once. The search for answers is prepared again after 20 seconds, or before the next question.
 - Recordings without current passages (older version, lost index) are indexed again from the saved transcript.
 - Start with the computer: Linux sessions that use `graphical-session.target` get a systemd user service. Other sessions get an entry in the autostart folder, because each kind ignores the other one.

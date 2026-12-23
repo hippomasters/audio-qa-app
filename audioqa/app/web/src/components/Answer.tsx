@@ -5,7 +5,7 @@ import { api, type NewNote, type Question, type RecordingDetail } from "../api";
 import { clock, speakerColor, speakerName } from "../format";
 import { player, usePlayer } from "../player";
 import { explain } from "../proof";
-import { type Clip, clipOf, lengthOf, pieceOf } from "../spoken";
+import { type Clip, clipOf, joinOverlaps, lengthOf, pieceOf } from "../spoken";
 import { PlayButton } from "./PlayButton";
 import { ProofLine } from "./ProofLine";
 import { Quote } from "./Quote";
@@ -37,15 +37,14 @@ function useSources(question: Question) {
 }
 
 function sourcesOf(question: Question, details: RecordingDetail[]): Source[] {
-  const seen = new Set<string>();
-  return question.citations.flatMap((citation) => {
-    const recording = details.find((d) => d.id === citation.recording_id);
-    if (!recording) return [];
-    const clip = clipOf(citation, recording.segments);
-    const key = `${clip.recordingId} ${clip.first} ${clip.last}`;
-    if (seen.has(key)) return [];
-    seen.add(key);
-    return [{ clip, recording }];
+  const byId = new Map(details.map((d) => [d.id, d]));
+  const clips = question.citations.flatMap((citation) => {
+    const recording = byId.get(citation.recording_id);
+    return recording ? [clipOf(citation, recording.segments)] : [];
+  });
+  return joinOverlaps(clips).flatMap((clip) => {
+    const recording = byId.get(clip.recordingId);
+    return recording ? [{ clip, recording }] : [];
   });
 }
 

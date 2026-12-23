@@ -45,6 +45,16 @@ export function clipOf(citation: Citation, segments: Segment[]): Clip {
   return { recordingId: citation.recording_id, first, last: Math.max(first, indexAt(segments, to + 0.01)) };
 }
 
+export function joinOverlaps(clips: Clip[]): Clip[] {
+  return clips.reduce<Clip[]>((kept, clip) => {
+    const touching = kept.filter((k) => k.recordingId === clip.recordingId && k.first <= clip.last && clip.first <= k.last);
+    if (touching.length === 0) return [...kept, clip];
+    const all = [...touching, clip];
+    const whole = { ...clip, first: Math.min(...all.map((c) => c.first)), last: Math.max(...all.map((c) => c.last)) };
+    return kept.flatMap((k) => (k === touching[0] ? [whole] : touching.includes(k) ? [] : [k]));
+  }, []);
+}
+
 export function shares(recording: RecordingDetail): number[] {
   const seconds = recording.speakers.map((s) => recording.segments.reduce((sum, line) => sum + (line.speaker === s.id ? line.end - line.start : 0), 0));
   const total = seconds.reduce((a, b) => a + b, 0) || 1;

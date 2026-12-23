@@ -690,3 +690,9 @@ def test_sample_covers_the_whole_recording():
     assert len(sample.split()) < 2200
     assert "line0 " in sample and "line160 " in sample
     assert sample_of(transcript(texts=["short"])) == "short"
+
+
+def test_suggested_questions_claim_nothing():
+    asked = ["Why was the LCD removed?", "What did they decide about the LCD? ", "How much is it?", "How did they save money?",
+             "What about it", "What did they decide about the LCD?", "Which color did the speaker prefer?"]
+    assert models.neutral_questions(asked) == ["What did they decide about the LCD?", "How much is it?"]

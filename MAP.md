@@ -537,26 +537,27 @@ Time that remains for a recording, learned from earlier ones.
 
 Everything that uses the graphics card, in the model process. Speech models and answer model take turns.
 
-- L39 `is_out_of_memory` — Is this error a full graphics card?
-- L43 `loudness_peaks` — 1000 loudness values for the waveform.
-- L51 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
-- L54 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
-- L66 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
-- L83 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
-- L84 `QuestionEmbedder.__init__` — Load in half precision.
-- L93 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
-- L98 `Suggestions` — Reply format for suggested questions.
-- L115 `PromptSizeCheck` — LangChain callback that stops a prompt that is too long before it goes to Ollama.
-- L118 `PromptSizeCheck.__init__` — Tokenizer of the reranker, limit in tokens, text for the user.
-- L121 `PromptSizeCheck.on_chat_model_start` — Count the tokens of all messages; raises `JobError` above the limit.
-- L128 `ModelHost` — Holds the models of this process between jobs.
-- L129 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
-- L137 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card during transcription only.
-- L182 `ModelHost.index_transcript` — Free the card and index a saved transcript again.
-- L187 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
-- L207 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
-- L228 `ModelHost.suggest` — Let the answer model write questions about a sample of the transcript.
-- L236 `ModelHost.ask` — Prepare, then run the pipeline for one question, with a `PromptSizeCheck` on the chat model. Gets recording names, not speaker names.
+- L40 `is_out_of_memory` — Is this error a full graphics card?
+- L44 `loudness_peaks` — 1000 loudness values for the waveform.
+- L52 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
+- L55 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
+- L67 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
+- L84 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
+- L85 `QuestionEmbedder.__init__` — Load in half precision.
+- L94 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
+- L103 `Suggestions` — Reply format for suggested questions.
+- L124 `neutral_questions` — Keep questions that claim nothing: a neutral first word, a question mark, not about "the speaker".
+- L129 `PromptSizeCheck` — LangChain callback that stops a prompt that is too long before it goes to Ollama.
+- L132 `PromptSizeCheck.__init__` — Tokenizer of the reranker, limit in tokens, text for the user.
+- L135 `PromptSizeCheck.on_chat_model_start` — Count the tokens of all messages; raises `JobError` above the limit.
+- L142 `ModelHost` — Holds the models of this process between jobs.
+- L143 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
+- L151 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card during transcription only.
+- L196 `ModelHost.index_transcript` — Free the card and index a saved transcript again.
+- L201 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
+- L221 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
+- L242 `ModelHost.suggest` — Let the answer model write questions about a sample of the transcript.
+- L250 `ModelHost.ask` — Prepare, then run the pipeline for one question, with a `PromptSizeCheck` on the chat model. Gets recording names, not speaker names.
 
 ### `audioqa/app/ollama.py`
 
@@ -825,12 +826,13 @@ Lines, words and pieces of sound.
 - L28 `wordAt` — Word at a time.
 - L35 `pieceOf` — Sound of some lines.
 - L41 `clipOf` — Lines of a citation.
-- L48 `shares` — Share of the talking for each speaker.
-- L54 `voiceSample` — Up to 8 s of the longest line of a speaker.
-- L61 `partsOf` — Everything one speaker says.
-- L73 `lengthOf` — Seconds.
-- L75 `Mention` — Line and count.
-- L80 `mentions` — Lines that contain a word in any form.
+- L48 `joinOverlaps` — Make one quote of quotes that share lines, so that no sound plays two times.
+- L58 `shares` — Share of the talking for each speaker.
+- L64 `voiceSample` — Up to 8 s of the longest line of a speaker.
+- L71 `partsOf` — Everything one speaker says.
+- L83 `lengthOf` — Seconds.
+- L85 `Mention` — Line and count.
+- L90 `mentions` — Lines that contain a word in any form.
 
 ## Web page: components
 
@@ -935,11 +937,11 @@ Answer or refusal with its quotes.
 
 - L20 `Source` — Quote and its recording.
 - L27 `useSources` — Load the recordings of all quotes.
-- L39 `sourcesOf` — Quotes without repeats.
-- L52 `linesOf` — Lines of a quote.
-- L54 `asText` — Text for the clipboard.
-- L65 `Answer` — Phrases, buttons, quotes and the proof line.
-- L85 `Answer.copy` — Copy with sources.
+- L39 `sourcesOf` — Quotes of an answer, without shared lines.
+- L51 `linesOf` — Lines of a quote.
+- L53 `asText` — Text for the clipboard.
+- L64 `Answer` — Phrases, buttons, quotes and the proof line.
+- L84 `Answer.copy` — Copy with sources.
 
 ### `audioqa/app/web/src/components/ProofLine.tsx`
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RecordingDetail, Segment } from "./api";
-import { clipOf, lineAt, mentions, partsOf, pieceOf, shares, voiceSample, wordAt } from "./spoken";
+import { clipOf, joinOverlaps, lineAt, mentions, partsOf, pieceOf, shares, voiceSample, wordAt } from "./spoken";
 
 const line = (speaker: string, start: number, end: number, text = "one two three"): Segment => ({ speaker, start, end, text });
 const segments = [line("a", 0, 4), line("a", 4.2, 5), line("b", 4.8, 9, "The LCD display"), line("a", 20, 32, "an LCD, and LCDs")];
@@ -34,6 +34,13 @@ describe("spoken", () => {
     expect(clipOf(citation, segments)).toEqual({ recordingId: "r", first: 1, last: 2 });
     expect(pieceOf("r", segments, 1, 2)).toEqual({ recordingId: "r", start: 4.1000000000000005, end: 9.15 });
     expect(pieceOf("r", segments, 0).start).toBe(0);
+  });
+
+  it("joins quotes that share lines and keeps the others apart", () => {
+    const clip = (first: number, last: number, recordingId = "r") => ({ recordingId, first, last });
+    expect(joinOverlaps([clip(5, 6), clip(6, 8), clip(1, 2), clip(5, 6, "s")])).toEqual([clip(5, 8), clip(1, 2), clip(5, 6, "s")]);
+    expect(joinOverlaps([clip(1, 2), clip(9, 9), clip(4, 5), clip(2, 4)])).toEqual([clip(1, 5), clip(9, 9)]);
+    expect(joinOverlaps([clip(1, 2), clip(3, 4), clip(1, 2)])).toEqual([clip(1, 2), clip(3, 4)]);
   });
 
   it("measures how much each person speaks", () => {
