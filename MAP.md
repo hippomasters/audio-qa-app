@@ -525,11 +525,11 @@ Time that remains for a recording, learned from earlier ones.
 
 - L13 `LibraryIndex` — Keeps a copy of each indexed text, because the keyword index needs it to delete an entry.
 - L14 `LibraryIndex.__init__` — Open the file and add the extra table.
-- L21 `LibraryIndex.recording_ids` — All recordings in the index.
-- L24 `LibraryIndex.is_current` — Has passages, and none is longer than 500 words.
-- L29 `LibraryIndex._remove` — Delete one recording from all index tables.
-- L39 `LibraryIndex.remove_recording` — The same in its own transaction.
-- L43 `LibraryIndex.replace_recording` — Delete and write one recording in one transaction.
+- L27 `LibraryIndex.recording_ids` — All recordings in the index.
+- L30 `LibraryIndex.is_current` — Has passages, and none is longer than 500 words.
+- L35 `LibraryIndex._remove` — Delete one recording from all index tables.
+- L45 `LibraryIndex.remove_recording` — The same in its own transaction.
+- L49 `LibraryIndex.replace_recording` — Delete and write one recording in one transaction.
 
 ## App: models and downloads
 

@@ -12,11 +12,17 @@ PASSAGE_WORDS = 500
 
 class LibraryIndex(Store):
     def __init__(self, path: Path | str, dim: int = EMBEDDER.dim):
-        super().__init__(str(path), dim)
-        self.db.execute("PRAGMA busy_timeout=30000")
-        self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.execute("CREATE TABLE IF NOT EXISTS indexed_texts(chunk_id TEXT PRIMARY KEY, text TEXT NOT NULL)")
-        self.db.commit()
+        self.db = None
+        try:
+            super().__init__(str(path), dim)
+            self.db.execute("PRAGMA busy_timeout=30000")
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("CREATE TABLE IF NOT EXISTS indexed_texts(chunk_id TEXT PRIMARY KEY, text TEXT NOT NULL)")
+            self.db.commit()
+        except Exception:
+            if self.db is not None:
+                self.db.close()
+            raise
 
     def recording_ids(self) -> set[str]:
         return {r[0] for r in self.db.execute("SELECT id FROM recordings UNION SELECT recording_id FROM chunks")}

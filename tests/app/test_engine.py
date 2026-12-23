@@ -1,5 +1,6 @@
 import shutil
 import sqlite3
+import sys
 
 import pytest
 
@@ -246,6 +247,7 @@ def test_search_index_is_made_again_without_a_question(make_engine, started, pat
 
 
 @needs_ffmpeg
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows does not delete a file that is open")
 def test_search_index_that_disappears_while_the_application_runs(started, paths, tone):
     engine = started()
     add_file(engine, paths, "a.wav", tone())
@@ -289,7 +291,8 @@ def test_only_questions_with_an_answer_are_suggested(started, paths, tone, monke
     assert engine.db.suggestions(recording["id"]) == []
     monkeypatch.setattr(EventBus, "listeners", 1)
     engine.wake()
-    wait_for(lambda: engine.db.next_suggestion() is None and engine.db.next_without_suggestions() is None and engine._current is None)
+    wait_for(lambda: len(engine.db.suggestions(recording["id"])) == 2 and engine._current is None)
+    assert engine.db.next_suggestion() is None and engine.db.next_without_suggestions() is None
     assert engine.db.suggestions(recording["id"]) == ["Why did the team change the case to plastic?",
                                                       "How many euros over budget were they?"]
 

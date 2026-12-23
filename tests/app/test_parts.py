@@ -507,6 +507,18 @@ def test_full_card_while_speakers_are_found_does_not_repeat_the_transcription(ho
     assert host.settings.asr_batch_size == 8
 
 
+def test_damaged_index_is_not_kept_open(tmp_path, monkeypatch):
+    path = tmp_path / "index.sqlite"
+    path.write_bytes(b"this is not a database" * 1000)
+    opened = []
+    real = sqlite3.connect
+    monkeypatch.setattr(sqlite3, "connect", lambda *a, **k: opened.append(real(*a, **k)) or opened[-1])
+    with pytest.raises(sqlite3.DatabaseError, match="not a database"):
+        LibraryIndex(path)
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        opened[0].execute("SELECT 1")
+
+
 def test_index_finds_recordings_that_need_new_passages(tmp_path):
     index = LibraryIndex(tmp_path / "index.sqlite", dim=1024)
     current, old = transcript(), transcript("b" * 16)
