@@ -6,7 +6,7 @@ import sqlite3
 import time
 import uuid
 import zlib
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -57,6 +57,28 @@ MIGRATIONS = [
 ]
 SUGGESTIONS = 3
 SEARCH_LIMIT = 200
+CLEANED = 1
+
+
+def empty_log(db: sqlite3.Connection) -> bool:
+    try:
+        return not db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]
+    except sqlite3.OperationalError:
+        return False
+
+
+def clean_once(db: sqlite3.Connection, rebuild: Callable[[sqlite3.Connection], None]) -> None:
+    if db.execute("PRAGMA application_id").fetchone()[0] != CLEANED:
+        with db:
+            rebuild(db)
+        db.execute("VACUUM")
+        if empty_log(db):
+            db.execute(f"PRAGMA application_id={CLEANED}")
+    empty_log(db)
+
+
+def rebuild_lines(db: sqlite3.Connection) -> None:
+    db.execute("INSERT INTO lines(lines) VALUES ('rebuild')")
 
 
 class Database:
@@ -76,11 +98,20 @@ class Database:
         db = sqlite3.connect(self.path, timeout=30)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
+        db.execute("PRAGMA secure_delete=ON")
         try:
             with db:
                 yield db
         finally:
             db.close()
+
+    def clean(self) -> None:
+        with self._connect() as db:
+            clean_once(db, rebuild_lines)
+
+    def _empty_log(self) -> None:
+        with self._connect() as db:
+            empty_log(db)
 
     def add_recording(self, transcript: Transcript, peaks: list[float], costs: dict[str, float] | None = None,
                       import_id: str | None = None, warning: str | None = None) -> None:
@@ -151,6 +182,8 @@ class Database:
                        (recording_id,))
             db.execute("DELETE FROM lines WHERE recording_id=?", (recording_id,))
             db.execute("DELETE FROM recordings WHERE id=?", (recording_id,))
+            rebuild_lines(db)
+        self._empty_log()
 
     def speaker_names(self, recording_id: str) -> dict[str, str]:
         with self._connect() as db:
@@ -189,6 +222,7 @@ class Database:
     def delete_import(self, import_id: str) -> None:
         with self._connect() as db:
             db.execute("DELETE FROM imports WHERE id=?", (import_id,))
+        self._empty_log()
 
     def next_import(self) -> dict | None:
         with self._connect() as db:
@@ -245,6 +279,7 @@ class Database:
     def delete_question(self, question_id: str) -> None:
         with self._connect() as db:
             db.execute("DELETE FROM questions WHERE id=?", (question_id,))
+        self._empty_log()
 
     def requeue_interrupted(self) -> None:
         with self._connect() as db:
@@ -272,6 +307,7 @@ class Database:
         with self._connect() as db:
             row = db.execute("SELECT recording_id FROM notes WHERE id=?", (note_id,)).fetchone()
             db.execute("DELETE FROM notes WHERE id=?", (note_id,))
+        self._empty_log()
         return row["recording_id"] if row else None
 
     def suggestions(self, recording_id: str) -> list[str]:

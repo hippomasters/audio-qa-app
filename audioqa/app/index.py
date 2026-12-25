@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import sqlite3
 from pathlib import Path
 
 from audioqa.retrieval import Chunk, Store
 from audioqa.retrieval.embed import SPECS
+
+from .database import clean_once, empty_log
 
 EMBEDDER = SPECS["harrier-0.6b"]
 CHUNKER = "turn500_o2"
@@ -17,6 +20,7 @@ class LibraryIndex(Store):
             super().__init__(str(path), dim)
             self.db.execute("PRAGMA busy_timeout=30000")
             self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA secure_delete=ON")
             self.db.execute("CREATE TABLE IF NOT EXISTS indexed_texts(chunk_id TEXT PRIMARY KEY, text TEXT NOT NULL)")
             self.db.commit()
         except Exception:
@@ -42,9 +46,19 @@ class LibraryIndex(Store):
         self.db.execute("DELETE FROM chunks WHERE recording_id=?", (recording_id,))
         self.db.execute("DELETE FROM recordings WHERE id=?", (recording_id,))
 
+    def _rebuild_keywords(self, db: sqlite3.Connection) -> None:
+        db.execute("INSERT INTO chunks_fts(chunks_fts) VALUES ('delete-all')")
+        db.execute("INSERT INTO chunks_fts(rowid, text) SELECT c.rowid, coalesce(t.text, c.text) FROM chunks c "
+                   "LEFT JOIN indexed_texts t ON t.chunk_id=c.id")
+
+    def clean(self) -> None:
+        clean_once(self.db, self._rebuild_keywords)
+
     def remove_recording(self, recording_id: str) -> None:
         with self.db:
             self._remove(recording_id)
+            self._rebuild_keywords(self.db)
+        empty_log(self.db)
 
     def replace_recording(self, recording_id: str, name: str, duration_s: float, chunks: list[Chunk], embeddings, texts: list[str]) -> None:
         with self.db:
