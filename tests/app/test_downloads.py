@@ -49,7 +49,8 @@ def serve():
 
 
 def fake_ollama(*names):
-    return {"/api/version": b'{"version": "1"}', "/api/tags": json.dumps({"models": [{"name": n} for n in names]}).encode()}
+    models = {"models": [{"name": n} for n in names]}
+    return {"/api/version": json.dumps({"version": ollama.VERSION}).encode(), "/api/tags": json.dumps(models).encode()}
 
 
 def test_a_second_ollama_without_the_model_does_not_block_the_library(paths, serve, monkeypatch):

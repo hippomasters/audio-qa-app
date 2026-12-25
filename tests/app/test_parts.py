@@ -365,6 +365,7 @@ def test_own_answer_server_does_not_collect_memory(paths, monkeypatch):
     monkeypatch.setattr(runtime, "program", lambda: "ollama")
     monkeypatch.setattr(ollama.subprocess, "Popen", Process)
     monkeypatch.setattr(ollama, "responds", lambda host: bool(started))
+    monkeypatch.setattr(ollama, "usable", lambda host: bool(started))
     monkeypatch.setattr(runtime, "find", lambda: None)
     assert runtime.ensure_running() == ollama.PRIVATE_HOST
     assert started["LLAMA_ARG_CACHE_RAM"] == "0"

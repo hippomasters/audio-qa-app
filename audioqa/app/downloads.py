@@ -98,8 +98,10 @@ def missing(paths: Paths, runtime: ollama.OllamaRuntime) -> list[Item]:
     if runtime.installed():
         ready.add("runtime")
         try:
-            if ollama.has_model(runtime.ensure_running()):
+            host = runtime.ensure_running()
+            if ollama.has_model(host):
                 ready.add("answers")
+                ollama.warn_if_untested(host)
         except JobError:
             ready.discard("runtime")
     return [i for i in items() if i.id not in ready]

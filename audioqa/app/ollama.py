@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import platform
+import re
 import shutil
 import subprocess
 import time
@@ -16,12 +18,15 @@ import psutil
 from .errors import JobError
 from .paths import Paths
 
+log = logging.getLogger(__name__)
 DEFAULT_HOST = "http://127.0.0.1:11434"
 PRIVATE_PORT = 47822
 PRIVATE_HOST = f"http://127.0.0.1:{PRIVATE_PORT}"
 ANSWER_MODEL = "qwen3.5:9b"
 CONTEXT_TOKENS = 8192
 VERSION = "0.40.25"
+MIN_VERSION = "0.40.11"
+TESTED_DIGEST = "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90"
 
 
 @dataclass(frozen=True)
@@ -51,11 +56,39 @@ def request(host: str, path: str, body: dict | None = None, timeout: float = 10)
         return json.loads(r.read() or b"{}")
 
 
-def responds(host: str) -> bool:
-    try:
-        return "version" in request(host, "/api/version", timeout=2)
-    except (OSError, ValueError):
+def recent(version: str | None) -> bool:
+    found = re.match(r"(\d+)\.(\d+)\.(\d+)(-rc)?", version or "")
+    if not found:
         return False
+    *numbers, candidate = found.groups()
+    return (*map(int, numbers), not candidate) >= (*map(int, MIN_VERSION.split(".")), True)
+
+
+def server_version(host: str) -> str | None:
+    try:
+        return str(request(host, "/api/version", timeout=2)["version"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def program_version(program: str) -> str | None:
+    flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
+    try:
+        result = subprocess.run([program, "--version"], env={**os.environ, "OLLAMA_HOST": "127.0.0.1:9"}, stdin=subprocess.DEVNULL,
+                                capture_output=True, text=True, errors="replace", timeout=10, **flags)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    output = result.stdout + result.stderr
+    found = re.search(r"client version is (\S+)", output) or re.search(r"version is (\S+)", output)
+    return found[1] if found else None
+
+
+def responds(host: str) -> bool:
+    return server_version(host) is not None
+
+
+def usable(host: str) -> bool:
+    return recent(server_version(host))
 
 
 def has_model(host: str, model: str = ANSWER_MODEL) -> bool:
@@ -63,6 +96,15 @@ def has_model(host: str, model: str = ANSWER_MODEL) -> bool:
         return any(m["name"] == model for m in request(host, "/api/tags")["models"])
     except (OSError, ValueError, KeyError):
         return False
+
+
+def warn_if_untested(host: str) -> None:
+    try:
+        digest = next(m.get("digest") for m in request(host, "/api/tags")["models"] if m["name"] == ANSWER_MODEL)
+    except (OSError, ValueError, KeyError, StopIteration):
+        return
+    if digest != TESTED_DIGEST:
+        log.warning("the installed answer model %s is not the tested one (digest %s, tested %s)", ANSWER_MODEL, digest, TESTED_DIGEST)
 
 
 def load_model(host: str) -> None:
@@ -100,16 +142,19 @@ class OllamaRuntime:
     def program(self) -> str | None:
         if self.managed_program.is_file():
             return str(self.managed_program)
-        return shutil.which("ollama")
+        found = shutil.which("ollama")
+        return found if found and recent(program_version(found)) else None
 
     def installed(self) -> bool:
         return self.program() is not None or self.find() is not None
 
     def find(self) -> str | None:
-        running = [h for h in (DEFAULT_HOST, PRIVATE_HOST) if responds(h)]
+        running = [h for h in (DEFAULT_HOST, PRIVATE_HOST) if usable(h)]
         return next((h for h in running if has_model(h)), running[0] if running else None)
 
     def ensure_running(self) -> str:
+        if responds(PRIVATE_HOST) and not usable(PRIVATE_HOST):
+            self.stop()
         host = self.find()
         own_copy_can_help = self.managed_program.is_file() and not responds(PRIVATE_HOST)
         if host and (has_model(host) or not own_copy_can_help):
@@ -117,6 +162,8 @@ class OllamaRuntime:
         program = self.program()
         if not program:
             raise JobError("The program that runs the answer model is missing. Open Audio Q&A setup to download it.")
+        if responds(PRIVATE_HOST) and not usable(PRIVATE_HOST):
+            raise JobError("Another program uses the network port of the answer engine. Restart the computer and try again.")
         env = {**os.environ, "OLLAMA_HOST": f"127.0.0.1:{PRIVATE_PORT}", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1",
                "LLAMA_ARG_CACHE_RAM": "0"}
         if program == str(self.managed_program):
@@ -127,7 +174,7 @@ class OllamaRuntime:
         self._pid_file.write_text(str(process.pid))
         deadline = time.monotonic() + 60
         while time.monotonic() < deadline:
-            if responds(PRIVATE_HOST):
+            if usable(PRIVATE_HOST):
                 return PRIVATE_HOST
             if process.poll() is not None:
                 break
@@ -138,7 +185,7 @@ class OllamaRuntime:
     def stop(self) -> None:
         try:
             process = psutil.Process(int(self._pid_file.read_text()))
-            if "ollama" in process.name().lower():
+            if "ollama" in process.name().lower() and process.environ().get("OLLAMA_HOST") == f"127.0.0.1:{PRIVATE_PORT}":
                 stop_process_tree(process)
         except (OSError, ValueError, psutil.Error):
             pass
