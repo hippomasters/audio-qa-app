@@ -16,7 +16,7 @@ from pathlib import Path
 import httpx2
 
 from audioqa.asr import resolve_model_path
-from audioqa.config import Settings
+from audioqa.config import REVISIONS, Settings
 
 from . import ollama
 from .errors import DISK_FULL, JobError, is_disk_full
@@ -81,7 +81,7 @@ def repository_ready(paths: Paths, key: str) -> bool:
     from huggingface_hub import try_to_load_from_cache
 
     repo = repositories()[key]
-    config = try_to_load_from_cache(repo, "config.json")
+    config = try_to_load_from_cache(repo, "config.json", revision=REVISIONS.get(repo))
     if _marker(paths, repo).exists() or not isinstance(config, str) or not _snapshot_complete(
             Path(config).parent, NEEDED_FILES.get(key, TOKENIZER_FILES)):
         return False
@@ -127,7 +127,7 @@ def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
     marker = _marker(paths, repo)
     marker.touch()
     try:
-        files = HfApi().model_info(repo, files_metadata=True).siblings or []
+        files = HfApi().model_info(repo, revision=REVISIONS.get(repo), files_metadata=True).siblings or []
         total = sum(f.size or 0 for f in filter_repo_objects(files, allow_patterns=MODEL_FILES, key=lambda f: f.rfilename))
         blobs = Path(HF_HUB_CACHE) / f"models--{repo.replace('/', '--')}" / "blobs"
         finished = threading.Event()
@@ -139,7 +139,7 @@ def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
         watcher = threading.Thread(target=watch, daemon=True)
         watcher.start()
         try:
-            snapshot_download(repo, allow_patterns=MODEL_FILES)
+            snapshot_download(repo, revision=REVISIONS.get(repo), allow_patterns=MODEL_FILES)
         finally:
             finished.set()
             watcher.join()

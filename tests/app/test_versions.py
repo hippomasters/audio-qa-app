@@ -1,11 +1,17 @@
 import json
+import sys
+from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 from test_downloads import serve
 
-from audioqa.app import downloads, ollama
+from audioqa.app import downloads, models, ollama
 from audioqa.app.errors import JobError
+from audioqa.app.index import EMBEDDER
+from audioqa.asr import resolve_model_path
+from audioqa.retrieval.embed import HFEmbedder
 
 __all__ = ["serve"]
 NOBODY = "http://127.0.0.1:9"
@@ -151,3 +157,83 @@ def test_another_answer_model_gives_one_warning_and_no_block(paths, serve, monke
     monkeypatch.setattr(downloads, "repository_ready", lambda *_: True)
     assert downloads.missing(paths, ollama.OllamaRuntime(paths)) == []
     assert len([r for r in caplog.records if "not the tested one" in r.getMessage()]) == warnings
+
+
+PINNED = {
+    "speech": ("CohereLabs/cohere-transcribe-2.0", "e7a14c47621a0b2f905fe22e42f601ac0e218201"),
+    "speakers": ("nvidia/Nemotron-3-Diarization", "52a432672732425e4c19765b9fec9b5810e6f4ba"),
+    "search": ("microsoft/harrier-oss-v1-0.6b", "f9b9dc8d367d443f2479d27aa5d8d2850c0774ee"),
+    "ranking": ("Qwen/Qwen3-Reranker-0.6B", "e61197ed45024b0ed8a2d74b80b4d909f1255473"),
+}
+
+
+def snapshot(cache, key, commit=None):
+    repo, pinned = PINNED[key]
+    folder = cache / f"models--{repo.replace('/', '--')}" / "snapshots" / (commit or pinned)
+    folder.mkdir(parents=True)
+    for name in ("config.json", "processor_config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors"):
+        (folder / name).write_text("{}")
+    return folder
+
+
+@pytest.fixture
+def cache(tmp_path, monkeypatch):
+    monkeypatch.setattr("huggingface_hub.constants.HF_HUB_CACHE", str(tmp_path / "hub"))
+    return tmp_path / "hub"
+
+
+@pytest.mark.parametrize("key", PINNED)
+def test_only_the_pinned_revision_is_ready(paths, cache, key):
+    other = "b" * 40
+    snapshot(cache, key, other)
+    refs = cache / f"models--{PINNED[key][0].replace('/', '--')}" / "refs"
+    refs.mkdir()
+    (refs / "main").write_text(other)
+    assert not downloads.repository_ready(paths, key)
+    snapshot(cache, key)
+    assert downloads.repository_ready(paths, key)
+
+
+@pytest.mark.parametrize("key", ["speech", "speakers"])
+def test_speech_models_load_the_pinned_revision_offline(cache, key):
+    snapshot(cache, key, "b" * 40)
+    folder = snapshot(cache, key)
+    assert Path(resolve_model_path(PINNED[key][0], offline=True)) == folder
+
+
+@pytest.mark.parametrize("key", PINNED)
+def test_size_and_download_ask_for_the_pinned_revision(paths, cache, monkeypatch, key):
+    repo, commit = PINNED[key]
+    asked = []
+
+    def model_info(self, name, revision=None, **_):
+        asked.append((name, revision))
+        return SimpleNamespace(siblings=[])
+
+    monkeypatch.setattr("huggingface_hub.HfApi.model_info", model_info)
+    monkeypatch.setattr("huggingface_hub.snapshot_download", lambda name, revision=None, **_: asked.append((name, revision)))
+    downloads.fetch_repository(paths, repo, lambda *_: None)
+    assert asked == [(repo, commit), (repo, commit)]
+
+
+def test_search_and_ranking_load_the_pinned_revision(monkeypatch):
+    loaded = []
+
+    def from_pretrained(name, revision=None, local_files_only=False, **_):
+        loaded.append((name, revision, local_files_only))
+        return MagicMock()
+
+    loader = SimpleNamespace(from_pretrained=from_pretrained)
+    transformers = SimpleNamespace(AutoModel=loader, AutoModelForCausalLM=loader, AutoTokenizer=loader)
+    for name, module in (("torch", MagicMock()), ("transformers", transformers), ("accelerate", MagicMock())):
+        monkeypatch.setitem(sys.modules, name, module)
+    models.QuestionEmbedder(lambda: None)
+    models.StreamedReranker(lambda: None)
+    HFEmbedder(EMBEDDER, revision=models.REVISIONS[EMBEDDER.hf_id])
+    index = SimpleNamespace(replace_recording=lambda *_: None)
+    monkeypatch.setattr(HFEmbedder, "encode_documents", lambda self, *_: [])
+    monkeypatch.setattr(HFEmbedder, "unload", lambda self: None)
+    transcript = SimpleNamespace(segments=[], recording_id="r", name="n", duration_s=1.0)
+    models.ModelHost._add_to_index(SimpleNamespace(index=index), transcript)
+    search, ranking = PINNED["search"], PINNED["ranking"]
+    assert loaded == [(*search, True)] * 2 + [(*ranking, True)] * 2 + [(*search, True)] * 4

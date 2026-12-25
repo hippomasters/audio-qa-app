@@ -28,14 +28,15 @@ SPECS = {
 class HFEmbedder:
     """Loads a model on `device`. Use `unload()` before loading another model on the GPU."""
 
-    def __init__(self, spec: EmbedderSpec, device: str = "cpu", max_length: int = 512, offline: bool = True):
+    def __init__(self, spec: EmbedderSpec, device: str = "cpu", max_length: int = 512, offline: bool = True,
+                 revision: str | None = None):
         import torch
         from transformers import AutoModel, AutoTokenizer
 
         self.spec, self.device, self.max_length = spec, device, max_length
         self.dtype = torch.float16 if device.startswith("cuda") else torch.float32
-        self.tok = AutoTokenizer.from_pretrained(spec.hf_id, padding_side="left", local_files_only=offline)
-        self.model = AutoModel.from_pretrained(spec.hf_id, dtype=self.dtype, local_files_only=offline).to(device).eval()
+        self.tok = AutoTokenizer.from_pretrained(spec.hf_id, padding_side="left", revision=revision, local_files_only=offline)
+        self.model = AutoModel.from_pretrained(spec.hf_id, dtype=self.dtype, revision=revision, local_files_only=offline).to(device).eval()
 
     def unload(self) -> None:
         import gc
