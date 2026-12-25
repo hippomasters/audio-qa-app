@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import unicodedata
 from dataclasses import dataclass
 
 import numpy as np
@@ -32,10 +33,49 @@ class Hit:
     scores: dict | None = None  # per-method scores for fused hits
 
 
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+         "eighteen nineteen").split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+_NUMBERS = {w: n for n, w in enumerate(_ONES)} | {w: 10 * n for n, w in enumerate(_TENS, 2)}
+
+
+def _number_forms(tokens: list[str]) -> list[str]:
+    """The other spelling of the numbers 10 to 99: "twenty five" -> "25", "25" -> "twenty five".
+
+    The speech model writes both forms ("€25", "twenty five Euros"). Smaller numbers stay words in the transcripts.
+    """
+    out, i = [], 0
+    while i < len(tokens):
+        n = _NUMBERS.get(tokens[i])
+        if n is not None:
+            if n >= 20 and i + 1 < len(tokens) and 0 < _NUMBERS.get(tokens[i + 1], 0) < 10:
+                i += 1
+                n += _NUMBERS[tokens[i]]
+            if n >= 10:
+                out.append(str(n))
+        elif re.fullmatch(r"[1-9][0-9]", tokens[i]):
+            n = int(tokens[i])
+            out.append(_ONES[n] if n < 20 else _TENS[n // 10 - 2] + (f" {_ONES[n % 10]}" if n % 10 else ""))
+        i += 1
+    return out
+
+
+def query_words(question: str) -> list[str]:
+    """Words of the question in any script, without possessive endings and contractions ("don't", "they're")."""
+    text = re.sub(r"[\u2019\u02bc`]", "'", unicodedata.normalize("NFC", question).lower())
+    raw = re.findall(r"[^\W_]+(?:'[^\W_]+)*", text)
+    return [re.sub(r"'(s|re|ve|ll|d|m)$", "", w) for w in raw if not w.endswith("n't")]
+
+
 def fts_query(question: str) -> str | None:
-    """Build a safe FTS5 query: content words joined by OR. None when no word remains."""
-    raw = [re.sub(r"'s$", "", w).replace("'", "") for w in re.findall(r"[A-Za-z0-9']+", question.lower())]
-    words = [w for w in dict.fromkeys(raw) if w and w not in STOPWORDS and w not in ("s", "t")]
+    """Build a safe FTS5 query: content words joined by OR. None when no word remains.
+
+    A name such as O'Brien stays one quoted string: FTS5 splits it at the apostrophe as in the index and searches the
+    parts as a phrase.
+    """
+    tokens = query_words(question)
+    words = [w for w in dict.fromkeys(tokens) if w not in STOPWORDS and w not in ("s", "t")]
+    words += [n for n in dict.fromkeys(_number_forms(tokens)) if n not in words]
     return " OR ".join(f'"{w}"' for w in words) if words else None
 
 

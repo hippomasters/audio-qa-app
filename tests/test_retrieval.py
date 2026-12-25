@@ -4,7 +4,7 @@ pytest.importorskip("sqlite_vec")
 import numpy as np  # noqa: E402
 
 from audioqa.retrieval import (  # noqa: E402
-    Store, fixed_window_chunks, fts_query, merge_turns, rrf, search_global, search_per_recording,
+    Chunk, Store, fixed_window_chunks, fts_query, merge_turns, rrf, search_global, search_per_recording,
     segment_chunks, split_long_turns, turn_window_chunks, with_header,
 )
 from audioqa.retrieval.embed import FakeEmbedder  # noqa: E402
@@ -127,9 +127,36 @@ def test_header_text():
 
 
 def test_fts_query_is_safe():
-    assert fts_query("What's the 'selling price' (twenty-five)?") == '"selling" OR "price" OR "twenty" OR "five"'
+    assert fts_query("What's the 'selling price' (twenty-five)?") == '"selling" OR "price" OR "twenty" OR "five" OR "25"'
     assert fts_query("what is the") is None
     assert fts_query('" OR 1=1 --') is not None and "--" not in fts_query('" OR 1=1 --')
+
+
+@pytest.mark.parametrize(("question", "found"), [
+    ("Is the price twenty five Euros?", True), ("Is the price 25 euros?", True), ("Is it 52?", False)])
+def test_keyword_search_finds_both_spellings_of_a_number(question, found):
+    for text in ("It sells at €25, they said.", "We sell it at twenty five."):
+        st = Store(":memory:", 4)
+        st.add_recording("r1", "r1")
+        st.add_chunks([Chunk("r1", 0, 0, 9, text, [])])
+        assert bool(st.bm25_search(question)) is found
+
+
+def test_small_numbers_add_no_words():
+    assert fts_query("Which three versions?") == '"three" OR "versions"'
+    assert fts_query("ninety or 12 or 40") == '"ninety" OR "12" OR "40" OR "90" OR "twelve" OR "forty"'
+
+
+@pytest.mark.parametrize("question", ["What did José say?", "What did JOSE do?", "José’s plan"])
+def test_keyword_search_finds_names_with_accents(question):
+    st = Store(":memory:", 4)
+    st.add_recording("r1", "r1")
+    st.add_chunks([Chunk("r1", 0, 0, 9, "José agreed.", []), Chunk("r1", 1, 9, 19, "Nobody else spoke.", [])])
+    assert [h.text for h in st.bm25_search(question)] == ["José agreed."]
+
+
+def test_contractions_are_not_search_words():
+    assert fts_query("Why don't they think we've time at two o'clock?") == '"think" OR "time" OR "two" OR "o\'clock"'
 
 
 def build_store(emb, dim=64):
@@ -256,3 +283,21 @@ def test_a_long_prompt_keeps_the_end_that_is_scored():
     end = WordTokenizer()(SUFFIX)["input_ids"]
     assert len(long) == 60 and long[-len(end):] == end and long[-len(end) - 1] == "word"
     assert [t for t in short if t] == [t for t in WordTokenizer()(f"{PREFIX}a b {SUFFIX}")["input_ids"] if t]
+
+
+@pytest.mark.parametrize("said, asked", [
+    ("José presents the plan.", "And José?"),
+    ("Müller agrees.", "Müller?"),
+    ("Müller agrees.", "Mu\u0308ller?"),
+    ("Patrick O'Brien pays.", "What about O'Brien?"),
+    ("Patrick O'Brien pays.", "What about O\u2019Brien's part?"),
+])
+def test_names_with_accents_or_apostrophes_are_found(said, asked):
+    st = Store(":memory:", 8)
+    st.add_chunks(segment_chunks(segs("r", [("A", said), ("B", "The case is plastic."), ("A", "Lunch is at noon.")]), "r"))
+    assert [h.text for h in st.bm25_search(asked)] == [said]
+
+
+def test_contractions_are_not_content_words():
+    assert fts_query("Why don't they're we'll it\u2019s I'm didn\u2019t") is None
+    assert fts_query("What's the team's budget?") == '"team" OR "budget"'
