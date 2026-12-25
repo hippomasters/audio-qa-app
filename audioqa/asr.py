@@ -43,16 +43,17 @@ def merge_unaligned(chunks: list[dict], unaligned: list[dict], chunk_end: float)
 
     ``chunks``: ``{"text", "timestamp": (start, end)}`` in order. ``unaligned``: ``{"text", "index"}``
     where ``index`` is the position among timed and unaligned words together.
+    A position that is taken or too high moves to the nearest free one, so that no word is lost.
     Times of unaligned words are spread evenly between the neighbouring timed words.
     """
     total = len(chunks) + len(unaligned)
     slots: list[tuple[str, float, float] | None] = [None] * total
     texts_unaligned: dict[int, str] = {}
-    for u in unaligned:
-        idx = min(max(int(u["index"]), 0), total - 1)
-        while idx in texts_unaligned:
-            idx += 1
+    free_from = 0
+    for left, u in zip(range(len(unaligned), 0, -1), sorted(unaligned, key=lambda u: int(u["index"]))):
+        idx = min(max(int(u["index"]), free_from), total - left)
         texts_unaligned[idx] = u["text"]
+        free_from = idx + 1
     timed = iter(chunks)
     for i in range(total):
         if i not in texts_unaligned:
