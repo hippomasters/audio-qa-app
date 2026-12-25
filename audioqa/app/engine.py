@@ -100,7 +100,7 @@ class Engine:
     def start(self) -> None:
         self.db.requeue_interrupted()
         self._remove_stray_uploads()
-        self._owed += [self._remove_strays, self._find_unindexed]
+        self._owed += [self._remove_strays, self._clean_library, self._find_unindexed]
         self._thread.start()
 
     def _remove_stray_uploads(self) -> None:
@@ -345,6 +345,13 @@ class Engine:
                 path.unlink(missing_ok=True)
         self._with_index(lambda index: [index.remove_recording(i) for i in index.recording_ids() - known])
 
+    def _clean_library(self) -> None:
+        for clean in (self.db.clean, functools.partial(self._with_index, LibraryIndex.clean)):
+            try:
+                clean()
+            except (OSError, sqlite3.Error):
+                log.warning("could not remove the remains of deleted text, the next start tries again", exc_info=True)
+
     def _remove_files(self, recording_id: str) -> None:
         try:
             self.paths.audio(recording_id).unlink(missing_ok=True)
@@ -387,8 +394,13 @@ class Engine:
             if transcript is None or cancelled():
                 continue
             job = {"type": "index", "transcript": transcript.to_dict(), "host": self.runtime.find()}
-            for _ in self._models.run(job, cancelled):
-                pass
+            try:
+                for _ in self._models.run(job, cancelled):
+                    pass
+            finally:
+                if self.db.recording(recording_id) is None:
+                    with closing(LibraryIndex(self.paths.index)) as index:
+                        index.remove_recording(recording_id)
 
     def remove_import(self, import_id: str) -> None:
         item = self.db.import_(import_id)
