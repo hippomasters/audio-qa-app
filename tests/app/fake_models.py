@@ -81,7 +81,7 @@ class FakeHost:
     def suggest(self, text, count, host):
         return ["Why did the team change the case to plastic?", "Which TV company is the buyer?", "How many euros over budget were they?"]
 
-    def ask(self, question, recording_ids, names, host, stage):
+    def ask(self, question, recording_ids, names, host, stage, people=None):
         from fake_chat import fake_chat
 
         for name in ("load", "search", "write"):
@@ -97,7 +97,9 @@ class FakeHost:
         if "once" in question:
             self.asked.add(question)
         text = "no json" if unusable else json.dumps(reply)
-        return Pipeline(self.index, FakeEmbedder(self.index.dim), fake_chat(text)[0], names=names).ask(question, recording_ids)
+        (self.settings.cache_dir / "people.json").write_text(json.dumps(people), encoding="utf-8")
+        pipeline = Pipeline(self.index, FakeEmbedder(self.index.dim), fake_chat(text)[0], names=names, people=people)
+        return pipeline.ask(question, recording_ids)
 
 
 def models_main(pipe, root, gpu_uuid):

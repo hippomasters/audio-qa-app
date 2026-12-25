@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .answer import SYSTEM_PROMPT, LLMResult, build_user_prompt, fmt_time
 from .retrieval.rerank import rerank_with
 from .retrieval.search import hybrid
+from .retrieval.speakers import top_with_speaker
 from .verify import verify
 
 
@@ -132,6 +133,7 @@ class TranscriptRetriever(BaseRetriever):
     embedder: Any
     pool: int = 20
     recording_ids: list[str] | None = None
+    speakers: dict[str, dict[str, str]] | None = None
     timings: dict = Field(default_factory=dict)
 
     def _get_relevant_documents(self, query: str, *, run_manager: CallbackManagerForRetrieverRun) -> list[Document]:
@@ -139,7 +141,7 @@ class TranscriptRetriever(BaseRetriever):
         qvec = self.embedder.encode_queries([query])[0]
         self.timings["embed"] = time.perf_counter() - t
         t = time.perf_counter()
-        hits = hybrid(self.store, query, qvec, k=self.pool, recording_ids=self.recording_ids or None)
+        hits = hybrid(self.store, query, qvec, k=self.pool, recording_ids=self.recording_ids or None, speakers=self.speakers)
         self.timings["search"] = time.perf_counter() - t
         return [to_doc(h) for h in hits]
 
@@ -154,7 +156,7 @@ class HitReranker(BaseDocumentCompressor):
 
     def compress_documents(self, documents, query, callbacks=None):
         t = time.perf_counter()
-        out = rerank_with(self.scorer, query, [d.metadata["hit"] for d in documents], self.top_k)
+        out = top_with_speaker(rerank_with(self.scorer, query, [d.metadata["hit"] for d in documents]), self.top_k)
         self.timings["rerank"] = time.perf_counter() - t
         return [to_doc(h) for h in out]
 
@@ -167,14 +169,18 @@ class TopK(BaseDocumentCompressor):
 
     def compress_documents(self, documents, query, callbacks=None):
         t = time.perf_counter()
-        out = list(documents)[: self.top_k]
+        out = top_with_speaker([d.metadata["hit"] for d in documents], self.top_k)
         self.timings["rerank"] = time.perf_counter() - t
-        return out
+        return [to_doc(h) for h in out]
 
 
 def retriever(store, embedder, scorer, top_k: int = 5, pool: int = 20,
-              recording_ids: list[str] | None = None) -> ContextualCompressionRetriever:
-    """Hybrid search for `pool` chunks, then the reranker (or a plain top-k cut) keeps `top_k`."""
-    base = TranscriptRetriever(store=store, embedder=embedder, pool=pool, recording_ids=recording_ids)
+              recording_ids: list[str] | None = None,
+              speakers: dict[str, dict[str, str]] | None = None) -> ContextualCompressionRetriever:
+    """Hybrid search for `pool` chunks, then the reranker (or a plain top-k cut) keeps `top_k`.
+
+    A question that names one of `speakers` can get up to `speakers.ADDED` passages more (retrieval/speakers.py).
+    """
+    base = TranscriptRetriever(store=store, embedder=embedder, pool=pool, recording_ids=recording_ids, speakers=speakers)
     step = HitReranker(scorer=scorer, top_k=top_k) if scorer is not None else TopK(top_k=top_k)
     return ContextualCompressionRetriever(base_compressor=step, base_retriever=base)

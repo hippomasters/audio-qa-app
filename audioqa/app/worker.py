@@ -70,7 +70,7 @@ def run_model_job(host, job: dict, pipe: Connection) -> dict:
         from dataclasses import asdict
 
         answer = host.ask(job["question"], job["recording_ids"], job["names"], job["host"],
-                          lambda stage: pipe.send({"type": "progress", "stage": stage}))
+                          lambda stage: pipe.send({"type": "progress", "stage": stage}), job["people"])
         return {"answer": answer.answer, "refusal_reason": answer.refusal_reason, "timings": answer.timings,
                 "closest": [{"recording_id": h.recording_id, "start": h.start, "end": h.end} for h in answer.hits[:CLOSEST]],
                 "citations": [asdict(c) for c in answer.citations]}

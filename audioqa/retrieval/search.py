@@ -7,6 +7,7 @@ from typing import Callable
 
 import numpy as np
 
+from .speakers import join_speaker, speaker_search
 from .store import Hit, Store
 
 RRF_K = 60
@@ -41,10 +42,13 @@ def dense(store: Store, question: str, qvec: np.ndarray, k: int = 10, recording_
     return store.dense_search(qvec, k, recording_ids)
 
 
-def hybrid(store: Store, question: str, qvec: np.ndarray, k: int = 10, recording_ids=None, pool: int = 50, **_) -> list[Hit]:
+def hybrid(store: Store, question: str, qvec: np.ndarray, k: int = 10, recording_ids=None, pool: int = 50,
+           speakers: dict[str, dict[str, str]] | None = None, **_) -> list[Hit]:
+    """Dense and BM25. A question that names one of `speakers` (recording -> label -> name) adds hits after the `k` normal ones."""
     a = store.dense_search(qvec, pool, recording_ids)
     b = store.bm25_search(question, pool, recording_ids)
-    return rrf([a, b], k, names=["dense", "bm25"])
+    hits = rrf([a, b], k, names=["dense", "bm25"])
+    return join_speaker(hits, speaker_search(store, question, speakers, recording_ids, pool)) if speakers else hits
 
 
 METHODS: dict[str, Callable] = {"bm25": bm25, "dense": dense, "hybrid": hybrid}

@@ -255,7 +255,8 @@ class ModelHost:
         parsed = chain.invoke({"text": text, "count": count})["parsed"]
         return neutral_questions(parsed.questions) if parsed else []
 
-    def ask(self, question: str, recording_ids: list[str], names: dict[str, str], host: str, stage: Callable[[str], None]) -> Answer:
+    def ask(self, question: str, recording_ids: list[str], names: dict[str, str], host: str, stage: Callable[[str], None],
+            people: dict[str, dict[str, str]] | None = None) -> Answer:
         self._stage = stage
         stage("load")
         self.prepare_answers(host)
@@ -264,5 +265,5 @@ class ModelHost:
         tokenizer = self._reranker.tok
         chat.callbacks = [PromptSizeCheck(tokenizer, limit, TOO_LONG)]
         pipeline = Pipeline(self.index, self._embedder, chat, self._reranker, names=names,
-                            fits=lambda messages: prompt_size(tokenizer, messages) <= limit)
+                            fits=lambda messages: prompt_size(tokenizer, messages) <= limit, people=people)
         return pipeline.ask(question, recording_ids)

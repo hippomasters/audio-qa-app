@@ -448,7 +448,7 @@ class Engine:
         good = False
         try:
             self._index_again([recording_id], self._is_cancelled(item["id"]))
-            job = {"type": "ask", "question": item["question"], "recording_ids": [recording_id], "names": {},
+            job = {"type": "ask", "question": item["question"], "recording_ids": [recording_id], "names": {}, "people": {},
                    "host": self.runtime.ensure_running()}
             for message in self._models.run(job, self._with_limit(self._is_cancelled(item["id"]))):
                 good = message["type"] == "done" and message["refusal_reason"] is None
@@ -524,6 +524,7 @@ class Engine:
             if cancelled():
                 return
             job = {"type": "ask", "question": item["question"], "recording_ids": scope, "names": names,
+                   "people": {i: self.db.speaker_names(i) for i in scope},
                    "host": self.runtime.ensure_running()}
             for message in self._models.run(job, lambda: cancelled() or time.monotonic() > deadline[0]):
                 if message["type"] == "progress":

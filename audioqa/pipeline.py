@@ -8,6 +8,7 @@ Embedder, reranker and chat model are passed in, so tests can use fakes.
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -18,6 +19,7 @@ from . import lc
 from .verify import REFUSAL_TEXT, Citation, check_answer
 
 log = logging.getLogger(__name__)
+NOT_A_NAME = re.compile(r"Speaker \d+", re.IGNORECASE)
 
 
 @dataclass
@@ -37,17 +39,20 @@ class Answer:
 
 class Pipeline:
     def __init__(self, store, embedder, llm, reranker=None, top_k: int = 5, pool: int = 20, rerank_floor: float | None = None,
-                 names: dict[str, str] | None = None, fits: Callable[[list], bool] | None = None):
+                 names: dict[str, str] | None = None, fits: Callable[[list], bool] | None = None,
+                 people: dict[str, dict[str, str]] | None = None):
         """`llm` is a LangChain chat model, normally `lc.make_chat(...)` (ChatOllama).
 
         `fits(messages)` says if a prompt is short enough. The last passages are left out until it is.
+        `people` (recording id -> speaker id -> name) are the speakers that the user named. The search uses the names.
         """
         self.store, self.embedder, self.llm, self.reranker = store, embedder, llm, reranker
         self.top_k, self.pool, self.rerank_floor = top_k, pool, rerank_floor
         self.names, self.fits = names or {}, fits
+        self.people = {rid: {s: n for s, n in named.items() if not NOT_A_NAME.fullmatch(n.strip())} for rid, named in (people or {}).items()}
 
     def retrieve(self, question: str, recording_ids: list[str] | None, timings: dict[str, float]) -> list:
-        ret = lc.retriever(self.store, self.embedder, self.reranker, self.top_k, self.pool, recording_ids or None)
+        ret = lc.retriever(self.store, self.embedder, self.reranker, self.top_k, self.pool, recording_ids or None, self.people)
         docs = ret.invoke(question)
         timings.update({"embed": 0.0, "search": 0.0, "rerank": 0.0}, **ret.base_retriever.timings, **ret.base_compressor.timings)
         return [d.metadata["hit"] for d in docs]

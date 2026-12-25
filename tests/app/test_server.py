@@ -1,3 +1,4 @@
+import json
 import shutil
 import sqlite3
 import subprocess
@@ -190,6 +191,15 @@ def test_ask_about_several_recordings_and_delete_one(client, tone, paths):
     remaining = client.get(f"/api/recordings/{kept}/questions").json()
     assert all(c["recording_id"] == kept for q in remaining for c in q["citations"])
     assert finished(client, kept, ask(client, kept, "budget"))["citations"][0]["recording_id"] == kept
+
+
+def test_the_search_gets_the_speaker_names_of_the_user(client, tone, paths):
+    first = add_recording(client, tone(), "First.wav")
+    second = add_recording(client, tone(7), "Second.wav")
+    assert client.put(f"/api/recordings/{first}/speakers/SPEAKER_00", json={"name": "Sarah"}).status_code == 204
+    asked = finished(client, first, ask(client, first, "What did Sarah say about the budget?", [first, second]))
+    assert asked["status"] == "done"
+    assert json.loads((paths.media / "people.json").read_text(encoding="utf-8")) == {first: {"SPEAKER_00": "Sarah"}, second: {}}
 
 
 def test_question_needs_known_recordings(client, tone):
