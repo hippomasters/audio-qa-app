@@ -7,13 +7,17 @@ Embedder, reranker and chat model are passed in, so tests can use fakes.
 
 from __future__ import annotations
 
+import logging
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from langchain_core.runnables import RunnableLambda
 
 from . import lc
 from .verify import REFUSAL_TEXT, Citation, verify
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -33,11 +37,14 @@ class Answer:
 
 class Pipeline:
     def __init__(self, store, embedder, llm, reranker=None, top_k: int = 5, pool: int = 20, rerank_floor: float | None = None,
-                 names: dict[str, str] | None = None):
-        """`llm` is a LangChain chat model, normally `lc.make_chat(...)` (ChatOllama)."""
+                 names: dict[str, str] | None = None, fits: Callable[[list], bool] | None = None):
+        """`llm` is a LangChain chat model, normally `lc.make_chat(...)` (ChatOllama).
+
+        `fits(messages)` says if a prompt is short enough. The last passages are left out until it is.
+        """
         self.store, self.embedder, self.llm, self.reranker = store, embedder, llm, reranker
         self.top_k, self.pool, self.rerank_floor = top_k, pool, rerank_floor
-        self.names = names or {}
+        self.names, self.fits = names or {}, fits
 
     def retrieve(self, question: str, recording_ids: list[str] | None, timings: dict[str, float]) -> list:
         ret = lc.retriever(self.store, self.embedder, self.reranker, self.top_k, self.pool, recording_ids or None)
@@ -52,8 +59,13 @@ class Pipeline:
         def answer_step(x):
             if not x["hits"]:
                 return {**x, "raw": None, "res": None}
-            raw, res = lc.generate_structured(self.llm, x["question"], x["hits"], self.names)
-            return {**x, "raw": raw, "res": res}
+            hits = x["hits"]
+            if self.fits:
+                hits = lc.fitting_hits(x["question"], hits, self.names, self.fits)
+                if len(hits) < len(x["hits"]):
+                    log.info("the prompt has room for %d of %d passages", len(hits), len(x["hits"]))
+            raw, res = lc.generate_structured(self.llm, x["question"], hits, self.names)
+            return {**x, "hits": hits, "raw": raw, "res": res}
 
         # Plain sequence steps: a parallel LCEL step would run the search in another thread, and the
         # SQLite connection may only be used in the thread that opened it.

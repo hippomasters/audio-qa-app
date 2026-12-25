@@ -9,6 +9,7 @@ against the code it replaced. pipeline.py joins the parts into one LCEL chain.
 from __future__ import annotations
 
 import time
+from collections.abc import Callable
 from typing import Any
 
 from langchain_classic.retrievers import ContextualCompressionRetriever
@@ -51,6 +52,13 @@ def prompt_vars(question: str, hits: list, names: dict[str, str] | None = None) 
     parts = [f"[{i}] recording: {names.get(h.recording_id, h.recording_id)} | time: {fmt_time(h.start)}-{fmt_time(h.end)}\n{h.text}"
              for i, h in enumerate(hits, start=1)]
     return {"passages": "\n\n".join(parts) if parts else "(no passages)", "question": question}
+
+
+def fitting_hits(question: str, hits: list, names: dict[str, str] | None, fits: Callable[[list], bool]) -> list:
+    """Drop the lowest-ranked passages until `fits(messages)`. The first passage always stays."""
+    while len(hits) > 1 and not fits(ANSWER_PROMPT.format_messages(**prompt_vars(question, hits, names))):
+        hits = hits[:-1]
+    return hits
 
 
 def parse_with_langchain(text: str) -> dict | None:

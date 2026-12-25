@@ -27,7 +27,7 @@ from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
 from audioqa.app.locate import supporting_lines
-from audioqa.app.models import TOO_LONG, TOO_LONG_MANY, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
+from audioqa.app.models import TOO_LONG, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.config import REVISIONS
 from audioqa.gpu import SmallestStepFull
 from audioqa.pipeline import Pipeline
@@ -518,10 +518,19 @@ def test_prompt_that_fits_is_sent(asking):
     assert len(requests) == 1
 
 
-@pytest.mark.parametrize(("word_counts", "message"), [((8000,), TOO_LONG), ((3000, 3000, 3000), TOO_LONG_MANY)])
-def test_prompt_that_is_too_long_is_an_error_and_is_not_sent(asking, word_counts, message):
+def test_passages_that_do_not_fit_are_left_out_from_the_last_one(asking):
     ask, requests = asking
-    with pytest.raises(JobError, match=message[:60]):
+    answer = ask(3000, 3000, 3000)
+    assert answer.answer == "x" and len(answer.hits) == 2 and len(requests) == 1
+    prompt = requests[0]["messages"][1]["content"]
+    assert "[2] recording" in prompt and "[3] recording" not in prompt
+    assert [c.chunk_id for c in answer.citations] == [answer.hits[0].chunk_id]
+
+
+@pytest.mark.parametrize("word_counts", [(8000,), (8000, 8000)])
+def test_prompt_that_is_too_long_is_an_error_and_is_not_sent(asking, word_counts):
+    ask, requests = asking
+    with pytest.raises(JobError, match=TOO_LONG[:60]):
         ask(*word_counts)
     assert requests == []
 

@@ -35,7 +35,6 @@ CHAT_FORMAT_TOKENS = 128
 PASSAGE_BATCHES = (16, 4, 1)
 TOO_LONG = ("The text that was found for this question is too long for the answer model. This happens when one person speaks for a long "
             "time without a break.")
-TOO_LONG_MANY = "The text that was found for this question is too long for the answer model. Select fewer recordings and ask again."
 
 
 def loudness_peaks(audio: np.ndarray, bins: int = PEAK_BINS) -> list[float]:
@@ -125,6 +124,10 @@ def neutral_questions(questions: list[str]) -> list[str]:
     return [q for q in cleaned if q.endswith("?") and q.lower().startswith(NEUTRAL_STARTS) and not THE_SPEAKER.search(q)]
 
 
+def prompt_size(tokenizer, messages) -> int:
+    return sum(len(tokenizer.encode(m.content, add_special_tokens=False)) for m in messages)
+
+
 class PromptSizeCheck(BaseCallbackHandler):
     raise_error = True
 
@@ -132,7 +135,7 @@ class PromptSizeCheck(BaseCallbackHandler):
         self.tokenizer, self.limit, self.message = tokenizer, limit, message
 
     def on_chat_model_start(self, serialized, messages, **kwargs) -> None:
-        size = sum(len(self.tokenizer.encode(m.content, add_special_tokens=False)) for batch in messages for m in batch)
+        size = sum(prompt_size(self.tokenizer, batch) for batch in messages)
         if size > self.limit:
             log.warning("the prompt has %d tokens, the limit is %d", size, self.limit)
             raise JobError(self.message)
@@ -258,5 +261,8 @@ class ModelHost:
         self.prepare_answers(host)
         chat = lc.make_chat(ollama.ANSWER_MODEL, host, num_ctx=ollama.CONTEXT_TOKENS)
         limit = chat.num_ctx - chat.num_predict - CHAT_FORMAT_TOKENS
-        chat.callbacks = [PromptSizeCheck(self._reranker.tok, limit, TOO_LONG if len(recording_ids) == 1 else TOO_LONG_MANY)]
-        return Pipeline(self.index, self._embedder, chat, self._reranker, names=names).ask(question, recording_ids)
+        tokenizer = self._reranker.tok
+        chat.callbacks = [PromptSizeCheck(tokenizer, limit, TOO_LONG)]
+        pipeline = Pipeline(self.index, self._embedder, chat, self._reranker, names=names,
+                            fits=lambda messages: prompt_size(tokenizer, messages) <= limit)
+        return pipeline.ask(question, recording_ids)
