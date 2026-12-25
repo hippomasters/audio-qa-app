@@ -1,5 +1,7 @@
 import shutil
 import sqlite3
+import threading
+import time
 import zlib
 from contextlib import closing
 
@@ -177,6 +179,66 @@ def clean(paths):
 def marked(path):
     with closing(sqlite3.connect(path)) as db:
         return db.execute("PRAGMA application_id").fetchone()[0]
+
+
+def orphans(index):
+    return [index.db.execute(f"SELECT count(*) FROM {table} WHERE {key} NOT IN (SELECT {column} FROM chunks)").fetchone()[0]
+            for table, key, column in (("indexed_texts", "chunk_id", "id"), ("chunks_vec", "rowid", "rowid"))]
+
+
+@pytest.mark.parametrize("second", ["remove", "replace"])
+def test_index_changes_at_the_same_moment_wait_for_each_other(paths, library, monkeypatch, second):
+    _, worker = library
+    kept, changed = meeting("b" * 16, KEPT, lines=60, seed=2), meeting("a" * 16, SECRET, lines=60)
+    fill(worker, kept, 2)
+    real, writing, errors = worker.add_chunks, threading.Event(), []
+
+    def slow(*args):
+        writing.set()
+        time.sleep(0.5)
+        return real(*args)
+
+    def other():
+        writing.wait(10)
+        try:
+            with closing(LibraryIndex(paths.index)) as index:
+                if second == "remove":
+                    index.remove_recording(changed.recording_id)
+                else:
+                    fill(index, changed, 3)
+        except Exception as e:
+            errors.append(e)
+
+    monkeypatch.setattr(worker, "add_chunks", slow)
+    thread = threading.Thread(target=other)
+    thread.start()
+    fill(worker, changed, 1)
+    thread.join()
+    monkeypatch.undo()
+    assert errors == []
+    assert orphans(worker) == [0, 0]
+    assert (worker.count(changed.recording_id) == 0) == (second == "remove")
+    if second == "remove":
+        assert holding(paths.root, SECRET) == []
+    fill(worker, meeting("c" * 16, KEPT, lines=60, seed=5), 5)
+
+
+def test_cleaning_repairs_an_index_with_rows_that_lost_their_passage(paths, library):
+    db, index = library
+    gone, kept = meeting("a" * 16, SECRET, lines=60), meeting("b" * 16, KEPT, lines=60, seed=2)
+    vectors = add(db, index, kept, 2)
+    fill(index, gone, 1)
+    with index.db:
+        index.db.execute("DELETE FROM chunks WHERE recording_id=?", (gone.recording_id,))
+        index.db.execute("DELETE FROM recordings WHERE id=?", (gone.recording_id,))
+    assert min(orphans(index)) > 0
+    with pytest.raises(sqlite3.Error):
+        fill(index, gone, 1)
+    index.clean()
+    assert orphans(index) == [0, 0]
+    assert holding(paths.root, SECRET) == []
+    assert_searchable(db, index, kept, vectors)
+    fill(index, gone, 1)
 
 
 def test_old_library_is_cleaned_once(paths, monkeypatch):

@@ -51,17 +51,26 @@ class LibraryIndex(Store):
         db.execute("INSERT INTO chunks_fts(rowid, text) SELECT c.rowid, coalesce(t.text, c.text) FROM chunks c "
                    "LEFT JOIN indexed_texts t ON t.chunk_id=c.id")
 
+    def _repair(self, db: sqlite3.Connection) -> None:
+        db.execute("DELETE FROM indexed_texts WHERE chunk_id NOT IN (SELECT id FROM chunks)")
+        known = {r[0] for r in db.execute("SELECT rowid FROM chunks")}
+        lost = [r for r in db.execute("SELECT rowid FROM chunks_vec").fetchall() if r[0] not in known]
+        db.executemany("DELETE FROM chunks_vec WHERE rowid=?", lost)
+        self._rebuild_keywords(db)
+
     def clean(self) -> None:
-        clean_once(self.db, self._rebuild_keywords)
+        clean_once(self.db, self._repair)
 
     def remove_recording(self, recording_id: str) -> None:
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             self._remove(recording_id)
             self._rebuild_keywords(self.db)
         empty_log(self.db)
 
     def replace_recording(self, recording_id: str, name: str, duration_s: float, chunks: list[Chunk], embeddings, texts: list[str]) -> None:
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             self._remove(recording_id)
             self.add_recording(recording_id, name, duration_s)
             self.db.executemany("INSERT INTO indexed_texts VALUES (?,?)", [(c.id, t) for c, t in zip(chunks, texts, strict=True)])
