@@ -1,4 +1,4 @@
-from audioqa.align import Turn, align, assign_speakers, relabel_speakers, repair_sentences
+from audioqa.align import Turn, align, assign_speakers, relabel_speakers, repair_sentences, settle_overlaps
 from audioqa.transcript import Word, build_segments
 
 
@@ -137,3 +137,39 @@ def test_nearest_turn_is_found_behind_many_short_turns():
     turns = [Turn("A", 0.0, 100.0)] + [Turn("B", 10.0 + i, 10.5 + i) for i in range(60)] + [Turn("C", 200.0, 201.0)]
     out = assign_speakers([W("x", 69.1, 69.3), W("y", 100.2, 100.4)], turns)
     assert speakers(out) == ["B", "A"]
+
+
+def settled(words, turns):
+    return speakers(settle_overlaps(assign_speakers(words, turns), turns))
+
+
+def test_word_inside_two_turns_goes_to_the_speaker_of_the_sentence():
+    words = spoken("we should do that in a similar way.", [None] * 8)
+    turns = [Turn("A", 0.0, 2.4), Turn("B", 1.15, 1.75)]  # B talks during the whole of "in" and "a"
+    assert speakers(assign_speakers(words, turns)) == list("AAAABBAA")
+    assert settled(words, turns) == list("AAAAAAAA")
+
+
+def test_short_reply_inside_a_long_turn_stays_with_the_person_who_replies():
+    words = spoken("we should do that. Yeah. in a similar way.", [None] * 9)
+    turns = [Turn("A", 0.0, 3.0), Turn("B", 1.15, 1.45)]
+    assert settled(words, turns) == list("AAAABAAAA")
+
+
+def test_word_that_one_speaker_covers_longer_does_not_change():
+    words = spoken("we should do that.", [None] * 4)
+    turns = [Turn("A", 0.0, 0.4), Turn("A", 0.6, 1.2), Turn("B", 0.3, 0.5)]
+    assert settled(words, turns) == ["A", "B", "A", "A"]
+
+
+def test_equal_sentence_keeps_the_first_choice():
+    words = spoken("one two three.", [None] * 3)
+    turns = [Turn("A", 0.0, 0.55), Turn("B", 0.29, 0.9)]
+    before = speakers(assign_speakers(words, turns))
+    assert before == ["A", "B", "B"] and settled(words, turns) == before
+
+
+def test_align_uses_the_sentence_for_overlapped_words():
+    words = spoken("I want to add three more things to it in the future.", [None] * 12)
+    turns = [Turn("S1", 0.0, 3.6), Turn("S2", 0.88, 2.35)]
+    assert [(s.speaker, len(s.words)) for s in align(words, turns, "r")] == [("SPEAKER_00", 12)]
