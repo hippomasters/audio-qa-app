@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from langchain_core.runnables import RunnableLambda
 
 from . import lc
-from .verify import REFUSAL_TEXT, Citation, verify
+from .verify import REFUSAL_TEXT, Citation, check_answer
 
 log = logging.getLogger(__name__)
 
@@ -85,7 +85,7 @@ class Pipeline:
             timings["ttft"] = res.ttft_s
         t = time.perf_counter()
         top = hits[0].score if self.reranker is not None else None
-        v = verify(out["raw"], hits, self.rerank_floor, top)
+        v = check_answer(out["raw"], hits, self.rerank_floor, top)
         timings["verify"] = time.perf_counter() - t
         timings["total"] = time.perf_counter() - t0
         return Answer(question, v.answer, v.answerable, v.citations, v.refusal_reason, timings, hits, out["raw"], v.dropped,

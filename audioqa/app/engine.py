@@ -43,7 +43,7 @@ UNUSABLE = "The answer model did not give a usable answer. Try again or ask in o
 def outcome_of(reason: str | None) -> str:
     if reason is None:
         return "answered"
-    if reason in ("model_flag", "no_evidence"):
+    if reason in ("model_flag", "no_evidence", "says_absent"):
         return "not_found"
     if reason in ("invalid_output", "empty_answer"):
         return "unusable"

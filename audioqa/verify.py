@@ -8,9 +8,23 @@ maps the rest to recording, speaker and time, and decides to refuse.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 REFUSAL_TEXT = "The recording does not contain the answer to this question."
+# These two say nothing about the recording: the check failed, which does not show that the answer is missing.
+UNUSABLE_TEXT = "The answer model did not give a usable answer."
+UNSUPPORTED_TEXT = "No passage was found that supports an answer, so none is shown."
+
+_SOURCE = r"(?:(?:provided|given|numbered|cited|meeting|transcript) )*(?:passages?|transcripts?|recordings?|excerpts?|context)"
+_STATE = r"(?:mention|state|say|contain|specify|provide|include|indicate|give|name|discuss|describe|reveal)"
+_NOUN = r"(?:explicit |specific |direct |clear )?(?:mentions?|information|indication|evidence|discussions?|statements?|references?|details?)"
+_ABSENT = re.compile(rf"(?:no\s*[,.:;]\s*)?(?:(?:the |these )?{_SOURCE} (?:do|does|did)(?: not|n't) (?:\w+ly )?{_STATE}\b"
+                     rf"|(?:there (?:is|are|was|were) )?no {_NOUN}\b)", re.I)
+
+
+def says_absent(answer: str) -> bool:
+    """True when the answer opens with a statement that the recording does not contain the asked information."""
+    return bool(_ABSENT.match(answer.replace("\u2019", "'").strip()))
 
 
 @dataclass
@@ -63,7 +77,7 @@ def verify(raw: dict | None, hits: list, rerank_floor: float | None = None, top_
     the answer text is empty, or (optional rule) the best reranker score is below ``rerank_floor``.
     """
     if not isinstance(raw, dict):
-        return Verified(REFUSAL_TEXT, False, [], refusal_reason="invalid_output")
+        return Verified(UNUSABLE_TEXT, False, [], refusal_reason="invalid_output")
     ids = [h.chunk_id for h in hits]
     cites: list[Citation] = []
     dropped: list = []
@@ -89,12 +103,25 @@ def verify(raw: dict | None, hits: list, rerank_floor: float | None = None, top_
     answer = str(raw.get("answer") or "").strip()
     flag = raw.get("answerable")
     answerable = flag is True or (isinstance(flag, str) and flag.strip().lower() == "true")
+    if flag is None:
+        return Verified(UNUSABLE_TEXT, False, [], dropped, "invalid_output")
     if not answerable:
         return Verified(REFUSAL_TEXT, False, [], dropped, "model_flag")
     if not cites:
-        return Verified(REFUSAL_TEXT, False, [], dropped, "no_valid_citation")
+        return Verified(UNSUPPORTED_TEXT, False, [], dropped, "no_valid_citation")
     if not answer:
-        return Verified(REFUSAL_TEXT, False, [], dropped, "empty_answer")
+        return Verified(UNUSABLE_TEXT, False, [], dropped, "empty_answer")
     if rerank_floor is not None and top_score is not None and top_score < rerank_floor:
-        return Verified(REFUSAL_TEXT, False, [], dropped, "score_floor")
+        return Verified(UNSUPPORTED_TEXT, False, [], dropped, "score_floor")
     return Verified(answer, True, cites, dropped, None)
+
+
+def check_answer(raw: dict | None, hits: list, rerank_floor: float | None = None, top_score: float | None = None) -> Verified:
+    """``verify``, and ``says_absent`` for an answer without a citation: the reason is then not a missing source.
+
+    The live path uses this. The evaluation scripts use ``verify``. No accepted answer changes.
+    """
+    v = verify(raw, hits, rerank_floor, top_score)
+    if v.refusal_reason == "no_valid_citation" and says_absent(str(raw.get("answer") or "")):
+        return replace(v, answer=REFUSAL_TEXT, refusal_reason="says_absent")
+    return v
