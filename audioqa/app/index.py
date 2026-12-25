@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import sqlite3
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from audioqa.retrieval.embed import SPECS
 
 from .database import clean_once, empty_log
 
+log = logging.getLogger(__name__)
 EMBEDDER = SPECS["harrier-0.6b"]
 CHUNKER = "turn500_o2"
 PASSAGE_WORDS = 500
@@ -23,10 +25,29 @@ class LibraryIndex(Store):
             self.db.execute("PRAGMA secure_delete=ON")
             self.db.execute("CREATE TABLE IF NOT EXISTS indexed_texts(chunk_id TEXT PRIMARY KEY, text TEXT NOT NULL)")
             self.db.commit()
+            self._shrink_vectors()
         except Exception:
             if self.db is not None:
                 self.db.close()
             raise
+
+    def _has_large_blocks(self) -> bool:
+        return "chunk_size" not in self.db.execute("SELECT sql FROM sqlite_master WHERE name='chunks_vec'").fetchone()[0]
+
+    def _shrink_vectors(self) -> None:
+        if not self._has_large_blocks():
+            return
+        try:
+            with self.db:
+                self.db.execute("BEGIN IMMEDIATE")
+                if self._has_large_blocks():
+                    rows = self.db.execute("SELECT rowid, recording_id, embedding FROM chunks_vec "
+                                           "WHERE rowid IN (SELECT rowid FROM chunks)").fetchall()
+                    self.db.execute("DROP TABLE chunks_vec")
+                    self._create_vectors()
+                    self.db.executemany("INSERT INTO chunks_vec(rowid, recording_id, embedding) VALUES (?,?,?)", rows)
+        except sqlite3.OperationalError:
+            log.warning("the vectors of the search index keep their old layout", exc_info=True)
 
     def recording_ids(self) -> set[str]:
         return {r[0] for r in self.db.execute("SELECT id FROM recordings UNION SELECT recording_id FROM chunks")}

@@ -72,3 +72,13 @@ def test_merge_unaligned_at_the_end_uses_chunk_end():
 def test_merge_unaligned_all_unaligned():
     out = merge_unaligned([], [{"text": "x", "index": 0}], chunk_end=2.0)
     assert out == [("x", 0.0, 2.0)]
+
+
+def test_merge_unaligned_keeps_every_word_when_the_positions_are_wrong():
+    chunks = [{"text": "a", "timestamp": (0.0, 1.0)}]
+    for positions in ([2, 2], [0, 9], [-3, -3], [1, 1]):
+        unaligned = [{"text": t, "index": i} for t, i in zip("bc", positions)]
+        out = merge_unaligned(chunks, unaligned, chunk_end=3.0)
+        assert sorted(w[0] for w in out) == ["a", "b", "c"]
+        assert [w[0] for w in out if w[0] != "a"] == ["b", "c"]
+        assert all(x[2] <= y[1] for x, y in zip(out, out[1:]))

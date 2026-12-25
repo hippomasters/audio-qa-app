@@ -20,7 +20,7 @@ import struct
 import subprocess
 import unicodedata
 import wave
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import SAMPLE_RATE, Settings
@@ -32,9 +32,12 @@ ALLOWED_EXTENSIONS = frozenset({
 _RECORDING_ID = re.compile(r"^[0-9a-f]{16}$")
 _JOINERS = "\u200c\u200d"  # not printable, but some alphabets need them inside a word
 _AUDIO_STREAM = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: (\S+)", re.M)
+_CHANNELS = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: [^\n]*?\b(\d+) channels", re.M)  # so many channels, no names for them
 _VIDEO_STREAM = re.compile(r"^  Stream #0:\d+[^\n]*?: Video: (?![^\n]*\(attached pic\))", re.M)
 _DURATION = re.compile(r"^  Duration: (\d+):(\d+):(\d+\.\d+)", re.M)
+_STEREO = re.compile(r"^  Stream #0:\d+[^\n]*?: Audio: [^\n]*?, stereo\b", re.M)
 _READ_STOPPED = ("Error during demuxing", "File ended prematurely", ": partial file")
+CANCELLED_LEVEL = 0.003  # -50 dB; a stereo file whose mix is below this can have two opposite channels
 MAX_BAD_PACKETS = 20    # about half a second of sound; good files can have some bad packets at the start or the end
 _ASF_FILE = bytes.fromhex("3026b2758e66cf11a6d900aa0062ce6c")        # WMA: start of the file, then the block with its size
 _ASF_PROPERTIES = bytes.fromhex("a1dcab8c47a9cf118ee400c00c205365")
@@ -59,6 +62,8 @@ class Probe:
     tracks: list[int]           # stream numbers of the audio tracks that FFmpeg can decode
     duration_s: float | None    # length of the audio in the file header; None when unknown or only estimated
     is_mp3: bool = False
+    microphones: dict[int, int] = field(default_factory=dict)  # track -> channels, for 3 or more channels without names
+    is_stereo: bool = False     # one audio track with two channels
 
 
 def safe_filename(name: str, max_len: int = 120) -> str:
@@ -118,11 +123,14 @@ def _run_ffmpeg(args: list[str], timeout: float) -> tuple[int, str]:
 
 def probe(src: Path) -> Probe:
     """Audio tracks and length as the file header gives them."""
-    _, text = _run_ffmpeg(["-i", str(src)], timeout=120)
+    _, text = _run_ffmpeg(["-guess_layout_max", "2", "-i", str(src)], timeout=120)  # name no more than two channels
     tracks = list(dict.fromkeys(int(n) for n, codec in _AUDIO_STREAM.findall(text) if codec.rstrip(",") != "none"))
     m = _DURATION.search(text)
     known = m and "Estimating duration" not in text and not _VIDEO_STREAM.search(text)  # a video can be longer than its sound
-    return Probe(tracks, int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if known else None, "\nInput #0, mp3," in "\n" + text)
+    unnamed = {int(n): int(count) for n, count in _CHANNELS.findall(text)}
+    stereo = len(tracks) == 1 and (unnamed.get(tracks[0]) == 2 or bool(_STEREO.search(text)))
+    return Probe(tracks, int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if known else None, "\nInput #0, mp3," in "\n" + text,
+                 {n: count for n, count in unnamed.items() if count > 2 and n in tracks}, stereo)
 
 
 def ends_early(src: Path) -> bool:
@@ -173,9 +181,25 @@ def _missing_part(src: Path, info: Probe, duration: float, code: int, messages: 
     return None
 
 
-def _mix(tracks: list[int]) -> list[str]:
+def _all_microphones(count: int) -> str:
+    """Filter for the mean of all channels.
+
+    For channels without names FFmpeg guesses a cinema layout. Then it drops the bass channel, which is the third
+    microphone of a 3-channel file and the fourth of a 6- or 8-channel file, and it lowers others.
+    """
+    return "pan=mono|c0<" + "+".join(f"c{i}" for i in range(count))
+
+
+def _level(path: Path) -> float:
+    """Root mean square of a 16 kHz mono WAV, 0 to 1."""
+    audio, _ = read_wav(path)
+    return float((audio @ audio / max(len(audio), 1)) ** 0.5)
+
+
+def _mix(tracks: list[int], microphones: dict[int, int]) -> list[str]:
     """Add all tracks. Each one starts at its own time in the file. The limiter prevents clipping."""
-    each = ";".join(f"[0:{n}]aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
+    first = {n: _all_microphones(count) + "," for n, count in microphones.items()}
+    each = ";".join(f"[0:{n}]{first.get(n, '')}aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
     joined = "".join(f"[t{n}]" for n in tracks)
     return ["-filter_complex", f"{each};{joined}amix=inputs={len(tracks)}:duration=longest:normalize=0,alimiter=limit=0.95:level=0[mix]", "-map", "[mix]"]
 
@@ -195,7 +219,7 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
     tmp = dst.with_name(dst.name + ".part")
     limit = ["-t", f"{max_seconds:.3f}"] if max_seconds else []
 
-    def decode(select: list[str]) -> tuple[int, str, float]:
+    def decode(select: list[str], tmp: Path = tmp) -> tuple[int, str, float]:
         code, messages = _run_ffmpeg(["-loglevel", "repeat+error", "-y", "-i", str(src), *select, "-ac", "1", "-ar", str(SAMPLE_RATE),
                                       "-c:a", "pcm_s16le", *limit, "-f", "wav", str(tmp)], timeout)
         if "No space left on device" in messages:
@@ -206,10 +230,16 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
             return code, messages, 0.0
 
     one_track = ["-vn", "-sn", "-dn"]
+    left = tmp.with_name(tmp.name + ".left")
     try:
         info = probe(src)
         warning = None
-        code, messages, duration = decode(_mix(info.tracks) if len(info.tracks) > 1 else one_track)
+        if len(info.tracks) == 1 and info.microphones:
+            one_track += ["-af", _all_microphones(info.microphones[info.tracks[0]])]
+        code, messages, duration = decode(_mix(info.tracks, info.microphones) if len(info.tracks) > 1 else one_track)
+        if info.is_stereo and duration > 0.1 and (level := _level(tmp)) < CANCELLED_LEVEL:
+            if decode([*one_track, "-af", "pan=mono|c0=c0"], left)[2] > 0.1 and _level(left) > 10 * level:
+                os.replace(left, tmp)
         if duration <= 0.1 and len(info.tracks) > 1:
             code, messages, duration = decode(one_track)
             warning = f"Only one of the {len(info.tracks)} audio tracks could be read."
@@ -227,6 +257,7 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
         raise IngestError("ffmpeg timed out while decoding the file") from exc
     finally:
         tmp.unlink(missing_ok=True)
+        left.unlink(missing_ok=True)
     return duration, warning
 
 
@@ -288,8 +319,13 @@ def read_wav(path: str | Path):
 
     with wave.open(str(path), "rb") as w:
         sr, channels = w.getframerate(), w.getnchannels()
-        frames = w.readframes(w.getnframes())
-    audio = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
-    if channels > 1:
-        audio = audio.reshape(-1, channels).mean(axis=1)
-    return audio, sr
+        audio = np.empty(w.getnframes(), dtype=np.float32)
+        done = 0
+        while frames := w.readframes(60 * sr):  # in parts: a file of 4 hours has 0.9 GB of samples
+            part = np.frombuffer(frames, dtype="<i2").astype(np.float32)
+            part /= 32768.0
+            if channels > 1:
+                part = part.reshape(-1, channels).mean(axis=1)
+            audio[done: done + len(part)] = part
+            done += len(part)
+    return audio[:done], sr

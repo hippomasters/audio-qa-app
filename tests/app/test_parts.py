@@ -7,6 +7,7 @@ import sys
 import threading
 import urllib.error
 import urllib.request
+import weakref
 import zlib
 from contextlib import closing
 from pathlib import Path
@@ -25,9 +26,10 @@ from audioqa.app.errors import DISK_FULL, JobError, StartError, job_message, lib
 from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
-from audioqa.app.locate import supporting_lines
-from audioqa.app.models import TOO_LONG, TOO_LONG_MANY, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
+from audioqa.app.locate import remaining_lines, shares_words, supporting_lines
+from audioqa.app.models import TOO_LONG, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.config import REVISIONS
+from audioqa.gpu import SmallestStepFull
 from audioqa.pipeline import Pipeline
 from audioqa.retrieval import CHUNKERS, Chunk, with_header
 from audioqa.retrieval.embed import FakeEmbedder
@@ -81,6 +83,49 @@ def test_playback_starts_at_the_supporting_line():
     lines = supporting_lines(transcript(), 0, 60, "Why is the case cheap?", "The case is cheap because it is plastic.")
     assert [line.text for line in lines] == ["Plastic makes the case cheap."]
     assert supporting_lines(transcript(), 100, 200, "x", "y") == []
+
+
+def test_quote_stays_inside_the_cited_passage():
+    t = transcript(texts=("The production cost is a cheap option.", "Yes, the cost is twelve.", "Lunch is at noon."))
+    t.segments[0].end = t.segments[1].start
+    assert [s.text for s in supporting_lines(t, 10, 19, "What is the production cost?", "A cheap twelve.")] == ["Yes, the cost is twelve."]
+
+
+def test_quote_without_a_shared_word_starts_at_the_passage():
+    t = transcript(texts=("Before.", "We start here.", "Then this.", "And that.", "Yeah."))
+    t.segments[0].end = t.segments[1].start
+    assert [s.start for s in supporting_lines(t, 10, 50, "Summarize", "")] == [10, 20, 30]
+
+
+def test_second_place_of_a_passage_is_shown():
+    texts = ("We take the rubber case.", *["Okay, go on."] * 6, "Next point.", "The lithium battery lasts five years.")
+    t = transcript(texts=texts)
+    answer = "They take a rubber case and a lithium battery that lasts five years."
+    first = supporting_lines(t, 0, 100, "What did they choose?", answer)
+    rest = remaining_lines(t, 0, 100, answer, first)
+    assert sorted(line.text for line in first + rest) == ["The lithium battery lasts five years.", "We take the rubber case."]
+    assert remaining_lines(t, 0, 100, "The lithium battery lasts five years.", first) == []
+    assert remaining_lines(t, 0, 100, "", first) == []
+    assert remaining_lines(t, 200, 300, answer, []) == []
+
+
+@pytest.mark.parametrize(("line", "question", "answer"), [
+    ("We sell it at \u20ac25.", "How much?", "25"),
+    ("Maybe 7% of them.", "How many?", "7 percent"),
+    ("We sell it at twenty five.", "How much?", "\u00a325"),
+    ("We sell it at 25.", "How much?", "Twenty-five."),
+    ("There are 5.", "How many?", "five"),
+    ("A TV has one.", "Which device?", "The TV."),
+])
+def test_short_answers_find_their_line(line, question, answer):
+    t = transcript(texts=("Good morning.", "Lunch is at noon.", "It is late.", "See you.", line))
+    assert line in [s.text for s in supporting_lines(t, 0, 60, question, answer)]
+    assert shares_words([t.segments[4]], answer)
+
+
+def test_different_numbers_do_not_match():
+    lines = transcript(texts=("We sell it at 25.",)).segments
+    assert not shares_words(lines, "20") and not shares_words(lines, "2.5") and not shares_words(lines, "five")
 
 
 def test_quote_ends_with_a_full_sentence():
@@ -211,6 +256,73 @@ def test_smaller_batches_after_out_of_memory(host, wav):
     host.transcriber.asr.fail_above = 0.5
     with pytest.raises(JobError, match="ran out of memory"):
         run(host, wav)
+
+
+@needs_ffmpeg
+def test_the_smaller_batch_holds_for_one_file_only(host, wav):
+    host.transcriber.asr.fail_above = 2
+    run(host, wav)
+    host.transcriber.asr.fail_above = 0
+    run(host, wav)
+    assert host.settings.asr_batch_size == 8
+
+
+@needs_ffmpeg
+def test_no_second_run_when_the_smallest_step_did_not_fit(host, wav):
+    calls = []
+
+    def full(audio, progress=None):
+        calls.append(1)
+        raise SmallestStepFull("out of memory")
+
+    host.transcriber.asr.transcribe = full
+    with pytest.raises(JobError, match="ran out of memory"):
+        run(host, wav)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("fits, sizes", [(16, [16]), (4, [16, 4]), (1, [16, 4, 1])])
+def test_passage_vectors_use_smaller_batches_on_a_full_card(paths, monkeypatch, fits, sizes):
+    seen = []
+
+    class Embedder:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def encode_documents(self, texts, batch_size):
+            seen.append(batch_size)
+            if batch_size > fits:
+                raise RuntimeError("CUDA out of memory")
+            return FakeEmbedder(1024).encode_documents(texts, batch_size)
+
+        def unload(self):
+            pass
+
+    monkeypatch.setattr(models, "HFEmbedder", Embedder)
+    segments = [Segment("r:0", "SPEAKER_00", 0.0, 1.0, "hello")]
+    ModelHost(paths)._add_to_index(Transcript("r", "a.wav", 1.0, segments, [], {}, {}))
+    assert seen == sizes
+
+
+def test_the_failed_reranker_batch_is_released_before_the_next_try(monkeypatch):
+    class Big:
+        pass
+
+    held, alive_at_cleanup = [], []
+
+    def score(self, question, docs, batch_size=4):
+        if batch_size > 1:
+            tensor = Big()
+            held.append(weakref.ref(tensor))
+            raise RuntimeError("CUDA out of memory")
+        return [0.0] * len(docs)
+
+    monkeypatch.setattr(models.QwenReranker, "score", score)
+    monkeypatch.setattr(models, "free_gpu", lambda: alive_at_cleanup.append(sum(ref() is not None for ref in held)))
+    reranker = object.__new__(models.StreamedReranker)
+    reranker.on_done = lambda: None
+    reranker.score("q", ["d"])
+    assert alive_at_cleanup and not any(alive_at_cleanup)
 
 
 @needs_ffmpeg
@@ -449,10 +561,19 @@ def test_prompt_that_fits_is_sent(asking):
     assert len(requests) == 1
 
 
-@pytest.mark.parametrize(("word_counts", "message"), [((8000,), TOO_LONG), ((3000, 3000, 3000), TOO_LONG_MANY)])
-def test_prompt_that_is_too_long_is_an_error_and_is_not_sent(asking, word_counts, message):
+def test_passages_that_do_not_fit_are_left_out_from_the_last_one(asking):
     ask, requests = asking
-    with pytest.raises(JobError, match=message[:60]):
+    answer = ask(3000, 3000, 3000)
+    assert answer.answer == "x" and len(answer.hits) == 2 and len(requests) == 1
+    prompt = requests[0]["messages"][1]["content"]
+    assert "[2] recording" in prompt and "[3] recording" not in prompt
+    assert [c.chunk_id for c in answer.citations] == [answer.hits[0].chunk_id]
+
+
+@pytest.mark.parametrize("word_counts", [(8000,), (8000, 8000)])
+def test_prompt_that_is_too_long_is_an_error_and_is_not_sent(asking, word_counts):
+    ask, requests = asking
+    with pytest.raises(JobError, match=TOO_LONG[:60]):
         ask(*word_counts)
     assert requests == []
 
@@ -542,6 +663,63 @@ def test_damaged_index_is_not_kept_open(tmp_path, monkeypatch):
         LibraryIndex(path)
     with pytest.raises(sqlite3.ProgrammingError, match="closed"):
         opened[0].execute("SELECT 1")
+
+
+def with_old_vectors(path):
+    index = LibraryIndex(path, dim=64)
+    index.db.execute("DROP TABLE chunks_vec")
+    index.db.execute("CREATE VIRTUAL TABLE chunks_vec USING vec0("
+                     "recording_id text partition key, embedding float[64] distance_metric=cosine)")
+    for i in range(6):
+        fill(index, transcript(f"{i:016x}", [f"Topic {i} has part {k}." for k in range(40)]))
+    return index
+
+
+def test_vectors_of_an_old_index_move_to_small_blocks(tmp_path):
+    path = tmp_path / "index.sqlite"
+    vector = FakeEmbedder(64).encode_queries(["Which part has topic 3?"])[0]
+    old = with_old_vectors(path)
+    ids = sorted(old.recording_ids())
+    wanted = [old.dense_search(vector, 20, scope) for scope in (None, ids, ids[2:3])]
+    space = "SELECT sum(length(vectors)) FROM chunks_vec_vector_chunks00"
+    before = old.db.execute(space).fetchone()[0]
+    with closing(LibraryIndex(path, dim=64)) as new:
+        assert new.db.execute(space).fetchone()[0] * 10 < before
+        assert [new.dense_search(vector, 20, scope) for scope in (None, ids, ids[2:3])] == wanted
+        assert all(new.is_current(i) for i in ids)
+        assert old.dense_search(vector, 20) == wanted[0]
+        old.remove_recording(ids[3])
+        assert ids[3] not in {h.recording_id for h in new.dense_search(vector, 20)}
+    old.close()
+
+
+def test_old_vectors_stay_when_the_index_is_busy(tmp_path, monkeypatch):
+    path = tmp_path / "index.sqlite"
+    vector = FakeEmbedder(64).encode_queries(["topic 3"])[0]
+    with closing(with_old_vectors(path)) as old:
+        wanted = old.dense_search(vector, 5)
+
+    real, calls = LibraryIndex._create_vectors, []
+
+    def busy_later(self):
+        calls.append(1)
+        if len(calls) > 1:
+            raise sqlite3.OperationalError("database is locked")
+        real(self)
+
+    monkeypatch.setattr(LibraryIndex, "_create_vectors", busy_later)
+    with closing(LibraryIndex(path, dim=64)) as index:
+        assert len(calls) == 2 and index.dense_search(vector, 5) == wanted
+
+
+def test_vectors_without_a_passage_are_not_converted(tmp_path):
+    path = tmp_path / "index.sqlite"
+    old = with_old_vectors(path)
+    old.db.execute("INSERT INTO chunks_vec(rowid, recording_id, embedding) VALUES (999999, ?, ?)", ("f" * 16, bytes(256)))
+    old.db.commit()
+    old.close()
+    with closing(LibraryIndex(path, dim=64)) as new:
+        assert new.db.execute("SELECT count(*) FROM chunks_vec").fetchone()[0] == new.count()
 
 
 def test_index_finds_recordings_that_need_new_passages(tmp_path):

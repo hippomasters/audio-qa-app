@@ -22,6 +22,12 @@ class QwenReranker:
         self.yes = self.tok.convert_tokens_to_ids("yes")
         self.no = self.tok.convert_tokens_to_ids("no")
 
+    def _encode(self, texts: list[str]):
+        """Token batch of at most `max_length`. A long prompt loses the end of the passage, never SUFFIX: its last position is scored."""
+        end = len(self.tok(SUFFIX)["input_ids"])
+        ids = [i if len(i) <= self.max_length else i[: self.max_length - end] + i[-end:] for i in self.tok(texts)["input_ids"]]
+        return self.tok.pad({"input_ids": ids}, return_tensors="pt")
+
     def score(self, question: str, docs: list[str], batch_size: int = 4) -> list[float]:
         import torch
 
@@ -29,7 +35,7 @@ class QwenReranker:
         with torch.inference_mode():
             for a in range(0, len(docs), batch_size):
                 texts = [f"{PREFIX}<Instruct>: {INSTRUCT}\n<Query>: {question}\n<Document>: {d}{SUFFIX}" for d in docs[a : a + batch_size]]
-                enc = self.tok(texts, padding=True, truncation=True, max_length=self.max_length, return_tensors="pt").to(self.device)
+                enc = self._encode(texts).to(self.device)
                 logits = self.model(**enc).logits[:, -1, :]
                 two = torch.stack([logits[:, self.no], logits[:, self.yes]], dim=1).float()
                 out += torch.softmax(two, dim=1)[:, 1].cpu().tolist()

@@ -7,7 +7,7 @@ from audioqa.pipeline import Pipeline
 from audioqa.retrieval.chunking import Chunk
 from audioqa.retrieval.embed import FakeEmbedder
 from audioqa.retrieval.store import Hit, Store
-from audioqa.verify import REFUSAL_TEXT, parse_citation, verify
+from audioqa.verify import REFUSAL_TEXT, UNSUPPORTED_TEXT, UNUSABLE_TEXT, check_answer, parse_citation, says_absent, verify
 
 
 def hit(i, rec="R1", text="hello", speakers=("A",), start=0.0, end=10.0, score=0.5):
@@ -59,16 +59,36 @@ def test_verify_keeps_valid_drops_invalid():
 
 def test_verify_refusals():
     hits = [hit(0)]
+    texts = {"invalid_output": UNUSABLE_TEXT, "empty_answer": UNUSABLE_TEXT, "no_valid_citation": UNSUPPORTED_TEXT, "model_flag": REFUSAL_TEXT}
     for raw, reason in [
         (None, "invalid_output"),
         ({"answer": "", "citations": [], "answerable": False}, "model_flag"),
         ({"answer": "x", "citations": [], "answerable": True}, "no_valid_citation"),
         ({"answer": "x", "citations": [9], "answerable": True}, "no_valid_citation"),
         ({"answer": "", "citations": [1], "answerable": True}, "empty_answer"),
-        ({"answer": "x", "citations": [1]}, "model_flag"),
+        ({"answer": "x", "citations": [1]}, "invalid_output"),
     ]:
         v = verify(raw, hits)
-        assert not v.answerable and v.answer == REFUSAL_TEXT and v.citations == [] and v.refusal_reason == reason, raw
+        assert not v.answerable and v.answer == texts[reason] and v.citations == [] and v.refusal_reason == reason, raw
+
+
+def test_says_absent_reads_only_the_opening_statement():
+    for text in ["The passages do not mention a warranty.", "No, the transcript doesn\u2019t explicitly state the price.",
+                 "There is no mention of smart home features.", "No discussions or proposals about voice control were mentioned."]:
+        assert says_absent(text), text
+    for text in ["The team did not decide on a colour.", "No, the group did not agree.", "The price is 25 euros. The passages do not state a date.",
+                 "No buttons are needed.", "The recording device does not work.", "Nobody mentioned it."]:
+        assert not says_absent(text), text
+
+
+def test_uncited_denial_is_not_a_missing_source():
+    raw = {"answer": "The passages do not state a brand name.", "citations": [], "answerable": True}
+    v = check_answer(raw, [hit(0)])
+    assert (v.answerable, v.answer, v.refusal_reason) == (False, REFUSAL_TEXT, "says_absent")
+    cited = check_answer({**raw, "citations": [1]}, [hit(0)])
+    assert cited.answerable and cited.answer == raw["answer"]
+    assert check_answer({**raw, "answer": "The brand is Real Reaction."}, [hit(0)]).refusal_reason == "no_valid_citation"
+    assert check_answer(None, [hit(0)]).refusal_reason == "invalid_output"
 
 
 def test_verify_score_floor():

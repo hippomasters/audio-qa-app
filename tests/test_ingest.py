@@ -118,6 +118,20 @@ def test_converts_to_16k_mono_and_caches(tmp_path, settings):
     assert not list((settings.cache_dir / "wav").glob("*.part"))
 
 
+@pytest.mark.parametrize("channels", [1, 2])
+def test_read_wav_in_parts_gives_every_sample(tmp_path, channels):
+    frames = np.random.default_rng(0).integers(-32768, 32767, (150 * 100 + 7) * channels, dtype=np.int16)
+    path = tmp_path / "a.wav"
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(channels)
+        w.setsampwidth(2)
+        w.setframerate(100)
+        w.writeframes(frames.tobytes())
+    audio, rate = read_wav(path)
+    expected = (frames.astype(np.float32) / 32768.0).reshape(-1, channels).mean(axis=1)
+    assert rate == 100 and audio.dtype == np.float32 and np.array_equal(audio, expected)
+
+
 @needs_ffmpeg
 def test_hostile_name_is_not_used_as_path_or_option(tmp_path, settings):
     src = write_tone_wav(tmp_path / "-i.wav", seconds=1.0)  # name looks like an FFmpeg option
@@ -285,3 +299,55 @@ def test_file_names_that_the_system_cannot_print_do_not_stop_the_import(tmp_path
     source = tmp_path / "बैठक é.wav"
     write_tone_wav(source, 1.0, 16000, 1)
     assert ingest(source, big).name == "बैठक é.wav"
+
+
+def write_channels(path, *channels, rate=16000):
+    """A WAV file without channel names; each argument is the loudness of a 440 Hz tone in one channel."""
+    tone = np.sin(2 * np.pi * 440 * np.arange(2 * rate) / rate)
+    data = (np.stack([c * tone for c in channels], axis=1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(len(channels))
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(data.tobytes())
+    return path
+
+
+def loudest(path):
+    return float(np.abs(read_wav(path)[0]).max())
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("count", [3, 4, 5, 6, 8])
+def test_every_microphone_of_a_multichannel_file_is_heard(tmp_path, count):
+    for i in range(count):
+        src = write_channels(tmp_path / f"{i}.wav", *[0.8 if k == i else 0 for k in range(count)])
+        ing.decode_to_wav(src, tmp_path / "out.wav")
+        assert loudest(tmp_path / "out.wav") == pytest.approx(0.8 / count, rel=0.05)
+
+
+@needs_ffmpeg
+def test_microphones_are_heard_in_a_file_with_several_tracks(tmp_path):
+    src = write_channels(tmp_path / "in.wav", 0, 0, 0.6)
+    two = tmp_path / "two.mkv"
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", src, "-i", src, "-map", "0:a", "-map", "1:a", "-c", "copy", two], check=True)
+    ing.decode_to_wav(two, tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") > 0.3
+
+
+@needs_ffmpeg
+def test_opposite_stereo_channels_do_not_become_silence(tmp_path):
+    ing.decode_to_wav(write_channels(tmp_path / "in.wav", 0.5, -0.5), tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") == pytest.approx(0.5, rel=0.05)
+    named = tmp_path / "in.flac"
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", tmp_path / "in.wav", named], check=True)
+    ing.decode_to_wav(named, tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") == pytest.approx(0.5, rel=0.05)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["in.flac", "in.wav", "out.wav"]
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("left, right, mix", [(0.5, 0.5, 0.5), (0, 0.5, 0.25), (0.5, 0, 0.25), (0, 0, 0), (0.002, 0.002, 0.002)])
+def test_normal_quiet_and_one_sided_stereo_keep_the_mean_of_both_channels(tmp_path, left, right, mix):
+    ing.decode_to_wav(write_channels(tmp_path / "in.wav", left, right), tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") == pytest.approx(mix, abs=0.01 * mix + 2 / 32768)

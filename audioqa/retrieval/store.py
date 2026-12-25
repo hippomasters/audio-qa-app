@@ -16,6 +16,7 @@ STOPWORDS = frozenset(
     "there they this to was we were what when where which who whom whose why will with would you your about into than then "
     "so if not no any".split()
 )
+VECTOR_BLOCK = 16  # sqlite-vec reserves whole blocks per recording and scans them; its default is 1,024 vectors
 
 
 @dataclass
@@ -59,10 +60,13 @@ class Store:
             CREATE INDEX IF NOT EXISTS chunks_rec ON chunks(recording_id);
             CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
               text, content='chunks', content_rowid='rowid', tokenize='porter unicode61');
-            CREATE VIRTUAL TABLE IF NOT EXISTS chunks_vec USING vec0(
-              recording_id text partition key, embedding float[{self.dim}] distance_metric=cosine);
             """
         )
+        self._create_vectors()
+
+    def _create_vectors(self) -> None:
+        self.db.execute(f"CREATE VIRTUAL TABLE IF NOT EXISTS chunks_vec USING vec0(recording_id text partition key, "
+                        f"embedding float[{self.dim}] distance_metric=cosine, chunk_size={VECTOR_BLOCK})")
 
     def close(self) -> None:
         self.db.close()

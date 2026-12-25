@@ -12,6 +12,7 @@ from __future__ import annotations
 import bisect
 from collections import Counter
 from dataclasses import dataclass
+from itertools import accumulate
 
 from .transcript import SENTENCE_END, Segment, Word, build_segments
 
@@ -29,11 +30,7 @@ def assign_speakers(words: list[Word], turns: list[Turn], max_gap: float = 1.0, 
         return [Word(w.text, w.start, w.end, default) for w in words]
     turns = sorted(turns, key=lambda t: (t.start, t.end))
     starts = [t.start for t in turns]
-    prefix_max_end: list[float] = []
-    running = float("-inf")
-    for t in turns:
-        running = max(running, t.end)
-        prefix_max_end.append(running)
+    latest_end = list(accumulate((t.end for t in turns), max))
 
     labels: list[str | None] = []
     for w in words:
@@ -41,7 +38,7 @@ def assign_speakers(words: list[Word], turns: list[Turn], max_gap: float = 1.0, 
         hi = bisect.bisect_left(starts, w1)  # turns[:hi] start before the word ends
         overlap: dict[str, float] = {}
         i = hi - 1
-        while i >= 0 and prefix_max_end[i] > w0:
+        while i >= 0 and latest_end[i] > w0:
             t = turns[i]
             ov = min(w1, t.end) - max(w0, t.start)
             if ov > 0:
@@ -52,7 +49,8 @@ def assign_speakers(words: list[Word], turns: list[Turn], max_gap: float = 1.0, 
             continue
         mid = (w0 + w1) / 2
         best, best_d = None, max_gap
-        for t in turns[max(0, hi - 50): hi + 50]:
+        first = bisect.bisect_left(latest_end, mid - max_gap)  # all turns before this one end too early
+        for t in turns[first:bisect.bisect_right(starts, mid + max_gap)]:
             d = 0.0 if t.start <= mid <= t.end else min(abs(mid - t.start), abs(mid - t.end))
             if d <= best_d:
                 best, best_d = t.speaker, d

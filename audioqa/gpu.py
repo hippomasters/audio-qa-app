@@ -65,6 +65,14 @@ class VramMonitor:
             self._lib.nvmlShutdown()
 
 
+class SmallestStepFull(RuntimeError):
+    """The GPU is out of memory and the work is already cut into the smallest steps. A retry of the whole job can not help."""
+
+
+def is_out_of_memory(exc: BaseException) -> bool:
+    return isinstance(exc, RuntimeError) and "out of memory" in str(exc).lower()
+
+
 def sync_cuda() -> None:
     try:
         import torch
