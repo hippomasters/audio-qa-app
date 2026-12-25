@@ -26,7 +26,7 @@ from audioqa.app.errors import DISK_FULL, JobError, StartError, job_message, lib
 from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
-from audioqa.app.locate import remaining_lines, supporting_lines
+from audioqa.app.locate import remaining_lines, shares_words, supporting_lines
 from audioqa.app.models import TOO_LONG, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.config import REVISIONS
 from audioqa.gpu import SmallestStepFull
@@ -107,6 +107,25 @@ def test_second_place_of_a_passage_is_shown():
     assert remaining_lines(t, 0, 100, "The lithium battery lasts five years.", first) == []
     assert remaining_lines(t, 0, 100, "", first) == []
     assert remaining_lines(t, 200, 300, answer, []) == []
+
+
+@pytest.mark.parametrize(("line", "question", "answer"), [
+    ("We sell it at \u20ac25.", "How much?", "25"),
+    ("Maybe 7% of them.", "How many?", "7 percent"),
+    ("We sell it at twenty five.", "How much?", "\u00a325"),
+    ("We sell it at 25.", "How much?", "Twenty-five."),
+    ("There are 5.", "How many?", "five"),
+    ("A TV has one.", "Which device?", "The TV."),
+])
+def test_short_answers_find_their_line(line, question, answer):
+    t = transcript(texts=("Good morning.", "Lunch is at noon.", "It is late.", "See you.", line))
+    assert line in [s.text for s in supporting_lines(t, 0, 60, question, answer)]
+    assert shares_words([t.segments[4]], answer)
+
+
+def test_different_numbers_do_not_match():
+    lines = transcript(texts=("We sell it at 25.",)).segments
+    assert not shares_words(lines, "20") and not shares_words(lines, "2.5") and not shares_words(lines, "five")
 
 
 def test_quote_ends_with_a_full_sentence():
