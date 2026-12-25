@@ -74,10 +74,10 @@ test("a phrase of the answer leads to the words behind it", async ({ page }) => 
   await answer.getByRole("button", { name: "Stop" }).first().click();
 });
 
-test("say clearly that the answer is not in the recording", async ({ page }) => {
+test("say clearly that no answer was found", async ({ page }) => {
   await page.goto("/");
   const answer = await ask(page, "Which TV company pays for the prototype?");
-  await expect(answer.getByText("The recording does not contain the answer to this question.")).toBeVisible();
+  await expect(answer.getByText("No answer was found in this recording.")).toBeVisible();
   await expect(answer.getByText("These are the closest things that were said.")).toBeVisible();
   await expect(answer.locator("blockquote").first()).toContainText("prototype");
   await expect(answer.getByRole("button", { name: /^Hear the proof/ })).toHaveCount(0);

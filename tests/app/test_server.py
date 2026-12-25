@@ -77,7 +77,7 @@ def test_answer_that_is_not_in_the_recording(client, tone):
     rid = add_recording(client, tone())
     q = finished(client, rid, ask(client, rid, "Which TV company is the buyer?"))
     assert (q["outcome"], q["citations"]) == ("not_found", [])
-    assert q["answer"] == "The recording does not contain the answer to this question."
+    assert q["answer"] == "No answer was found in this recording."
 
 
 def test_broken_model_output_is_an_error_not_a_refusal(client, tone):
@@ -371,6 +371,13 @@ def test_question_without_an_answer_shows_the_closest_lines(client, tone):
     assert "prototype" in question["citations"][0]["lines"][0]["text"]
     unrelated = finished(client, rid, ask(client, rid, "Which TV company?"))
     assert unrelated["citations"] == []
+
+
+def test_no_answer_in_several_recordings(client, tone):
+    first = add_recording(client, tone(), "First.wav")
+    second = add_recording(client, tone(7), "Second.wav")
+    question = finished(client, first, ask(client, first, "Which TV company pays for the prototype?", [first, second]))
+    assert (question["outcome"], question["answer"]) == ("not_found", "No answer was found in the selected recordings.")
 
 
 def test_words_have_times(client, tone):
