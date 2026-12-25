@@ -613,6 +613,63 @@ def test_damaged_index_is_not_kept_open(tmp_path, monkeypatch):
         opened[0].execute("SELECT 1")
 
 
+def with_old_vectors(path):
+    index = LibraryIndex(path, dim=64)
+    index.db.execute("DROP TABLE chunks_vec")
+    index.db.execute("CREATE VIRTUAL TABLE chunks_vec USING vec0("
+                     "recording_id text partition key, embedding float[64] distance_metric=cosine)")
+    for i in range(6):
+        fill(index, transcript(f"{i:016x}", [f"Topic {i} has part {k}." for k in range(40)]))
+    return index
+
+
+def test_vectors_of_an_old_index_move_to_small_blocks(tmp_path):
+    path = tmp_path / "index.sqlite"
+    vector = FakeEmbedder(64).encode_queries(["Which part has topic 3?"])[0]
+    old = with_old_vectors(path)
+    ids = sorted(old.recording_ids())
+    wanted = [old.dense_search(vector, 20, scope) for scope in (None, ids, ids[2:3])]
+    space = "SELECT sum(length(vectors)) FROM chunks_vec_vector_chunks00"
+    before = old.db.execute(space).fetchone()[0]
+    with closing(LibraryIndex(path, dim=64)) as new:
+        assert new.db.execute(space).fetchone()[0] * 10 < before
+        assert [new.dense_search(vector, 20, scope) for scope in (None, ids, ids[2:3])] == wanted
+        assert all(new.is_current(i) for i in ids)
+        assert old.dense_search(vector, 20) == wanted[0]
+        old.remove_recording(ids[3])
+        assert ids[3] not in {h.recording_id for h in new.dense_search(vector, 20)}
+    old.close()
+
+
+def test_old_vectors_stay_when_the_index_is_busy(tmp_path, monkeypatch):
+    path = tmp_path / "index.sqlite"
+    vector = FakeEmbedder(64).encode_queries(["topic 3"])[0]
+    with closing(with_old_vectors(path)) as old:
+        wanted = old.dense_search(vector, 5)
+
+    real, calls = LibraryIndex._create_vectors, []
+
+    def busy_later(self):
+        calls.append(1)
+        if len(calls) > 1:
+            raise sqlite3.OperationalError("database is locked")
+        real(self)
+
+    monkeypatch.setattr(LibraryIndex, "_create_vectors", busy_later)
+    with closing(LibraryIndex(path, dim=64)) as index:
+        assert len(calls) == 2 and index.dense_search(vector, 5) == wanted
+
+
+def test_vectors_without_a_passage_are_not_converted(tmp_path):
+    path = tmp_path / "index.sqlite"
+    old = with_old_vectors(path)
+    old.db.execute("INSERT INTO chunks_vec(rowid, recording_id, embedding) VALUES (999999, ?, ?)", ("f" * 16, bytes(256)))
+    old.db.commit()
+    old.close()
+    with closing(LibraryIndex(path, dim=64)) as new:
+        assert new.db.execute("SELECT count(*) FROM chunks_vec").fetchone()[0] == new.count()
+
+
 def test_index_finds_recordings_that_need_new_passages(tmp_path):
     index = LibraryIndex(tmp_path / "index.sqlite", dim=1024)
     current, old = transcript(), transcript("b" * 16)
