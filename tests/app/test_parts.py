@@ -26,7 +26,7 @@ from audioqa.app.errors import DISK_FULL, JobError, StartError, job_message, lib
 from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
-from audioqa.app.locate import supporting_lines
+from audioqa.app.locate import remaining_lines, supporting_lines
 from audioqa.app.models import TOO_LONG, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.config import REVISIONS
 from audioqa.gpu import SmallestStepFull
@@ -95,6 +95,18 @@ def test_quote_without_a_shared_word_starts_at_the_passage():
     t = transcript(texts=("Before.", "We start here.", "Then this.", "And that.", "Yeah."))
     t.segments[0].end = t.segments[1].start
     assert [s.start for s in supporting_lines(t, 10, 50, "Summarize", "")] == [10, 20, 30]
+
+
+def test_second_place_of_a_passage_is_shown():
+    texts = ("We take the rubber case.", *["Okay, go on."] * 6, "Next point.", "The lithium battery lasts five years.")
+    t = transcript(texts=texts)
+    answer = "They take a rubber case and a lithium battery that lasts five years."
+    first = supporting_lines(t, 0, 100, "What did they choose?", answer)
+    rest = remaining_lines(t, 0, 100, answer, first)
+    assert sorted(line.text for line in first + rest) == ["The lithium battery lasts five years.", "We take the rubber case."]
+    assert remaining_lines(t, 0, 100, "The lithium battery lasts five years.", first) == []
+    assert remaining_lines(t, 0, 100, "", first) == []
+    assert remaining_lines(t, 200, 300, answer, []) == []
 
 
 def test_quote_ends_with_a_full_sentence():

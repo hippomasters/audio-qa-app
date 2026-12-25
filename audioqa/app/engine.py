@@ -19,7 +19,7 @@ from .errors import JobError, is_disk_full, job_message
 from .estimate import Estimator
 from .events import EventBus
 from .index import LibraryIndex
-from .locate import shares_words, supporting_lines
+from .locate import remaining_lines, shares_words, supporting_lines
 from .paths import Paths
 from .process import WorkerProcess
 
@@ -548,21 +548,24 @@ class Engine:
         if outcome == "not_found":
             citations = [self._closest(c, item["question"]) for c in result["closest"]]
         else:
-            citations = [self._citation(c, item["question"], result["answer"]) for c in result["citations"]]
+            citations = [c for cited in result["citations"] for c in self._citations(cited, item["question"], result["answer"])]
         self.db.answer_question(job_id, outcome, texts[outcome], [c for c in citations if c], result["timings"])
         self.bus.publish({"type": "questions", "recording_id": home})
 
-    def _citation(self, cited: dict, question: str, answer: str) -> dict | None:
+    def _citations(self, cited: dict, question: str, answer: str) -> list[dict]:
         transcript = self.db.transcript(cited["recording_id"])
         if transcript is None:
-            return None
-        lines = supporting_lines(transcript, cited["start"], cited["end"], question, answer)
-        return {"recording_id": cited["recording_id"], "passage_start": cited["start"], "passage_end": cited["end"],
-                "play_from": lines[0].start if lines else cited["start"],
-                "lines": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text} for s in lines]}
+            return []
+        start, end = cited["start"], cited["end"]
+        lines = supporting_lines(transcript, start, end, question, answer)
+        rest = remaining_lines(transcript, start, end, answer, lines)
+        return [{"recording_id": cited["recording_id"], "passage_start": start, "passage_end": end,
+                 "play_from": shown[0].start if shown else start,
+                 "lines": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text} for s in shown]}
+                for shown in ([lines, rest] if rest else [lines])]
 
     def _closest(self, found: dict, question: str) -> dict | None:
-        citation = self._citation(found, question, "")
-        if citation is None or not shares_words([Segment("", **line) for line in citation["lines"]], question):
+        citations = self._citations(found, question, "")
+        if not citations or not shares_words([Segment("", **line) for line in citations[0]["lines"]], question):
             return None
-        return citation
+        return citations[0]
