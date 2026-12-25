@@ -1,11 +1,15 @@
-"""Long files and a full GPU in the speech stage, with fake models (no torch needed)."""
+"""Long files, a full GPU and progress in the speech stage, with fake models (no torch needed)."""
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from conftest import needs_ffmpeg, write_tone_wav
 
+from audioqa import Transcriber, Turn, Word
 from audioqa import asr as asr_module
+from audioqa import diarize as diarize_module
 from audioqa.asr import CohereASR
+from audioqa.diarize import NemotronDiarizer
 from audioqa.gpu import SmallestStepFull
 
 SR = 16000
@@ -79,3 +83,65 @@ def test_full_gpu_with_one_chunk_and_other_errors_end_the_job(monkeypatch):
     monkeypatch.setattr(model, "_decode", lambda *a: (_ for _ in ()).throw(RuntimeError("shape mismatch")))
     with pytest.raises(RuntimeError, match="shape"):
         model.transcribe(numbered(2))
+
+
+def diarizer(monkeypatch, whole_error=None, step_error=None):
+    d, calls = NemotronDiarizer(SimpleNamespace(nemotron_threshold=0.5)), []
+
+    def run(name, error):
+        def logits(audio, progress=None):
+            calls.append(name)
+            if error:
+                raise RuntimeError(error)
+            return name, None
+        return logits
+
+    monkeypatch.setattr(d, "logits", run("whole", whole_error))
+    monkeypatch.setattr(d, "logits_in_steps", run("steps", step_error))
+    monkeypatch.setattr(d, "turns_from_logits", lambda logits, mask: [Turn(logits, 0, 1)])
+    return d, calls
+
+
+def test_speakers_of_a_long_file_are_found_in_steps(monkeypatch):
+    monkeypatch.setattr(diarize_module, "WHOLE_S", 2)
+    d, calls = diarizer(monkeypatch)
+    d.diarize(np.zeros(2 * SR))
+    d.diarize(np.zeros(2 * SR + 1))
+    assert calls == ["whole", "steps"]
+
+
+def test_full_gpu_while_speakers_are_found_goes_on_in_steps(monkeypatch):
+    d, calls = diarizer(monkeypatch, whole_error="CUDA out of memory")
+    assert d.diarize(np.zeros(SR)) == [Turn("steps", 0, 1)] and calls == ["whole", "steps"]
+    d, _ = diarizer(monkeypatch, whole_error="CUDA out of memory", step_error="CUDA out of memory")
+    with pytest.raises(SmallestStepFull):
+        d.diarize(np.zeros(SR))
+    d, calls = diarizer(monkeypatch, whole_error="shape mismatch")
+    with pytest.raises(RuntimeError, match="shape"):
+        d.diarize(np.zeros(SR))
+    assert calls == ["whole"]
+
+
+@needs_ffmpeg
+def test_speaker_stage_reports_its_progress(tmp_path, settings):
+    class Model:
+        name = "fake"
+        reports_progress = True
+
+        def load(self):
+            pass
+
+        unload = load
+
+        def transcribe(self, audio, progress=None):
+            return [Word("hello", 0.1, 0.4)]
+
+        def diarize(self, audio, progress=None):
+            progress(0.5)
+            return [Turn("X", 0.0, 1.0)]
+
+    events = []
+    model = Model()
+    Transcriber(asr=model, diarizer=model, settings=settings).transcribe(
+        write_tone_wav(tmp_path / "a.wav", seconds=1.0), progress=lambda stage, f: events.append((stage, f)))
+    assert [f for stage, f in events if stage == "diarize"] == [0.0, 0.5, 1.0]
