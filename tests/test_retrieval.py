@@ -8,7 +8,7 @@ from audioqa.retrieval import (  # noqa: E402
     segment_chunks, split_long_turns, turn_window_chunks, with_header,
 )
 from audioqa.retrieval.embed import FakeEmbedder  # noqa: E402
-from audioqa.retrieval.rerank import rerank_with  # noqa: E402
+from audioqa.retrieval.rerank import PREFIX, SUFFIX, QwenReranker, rerank_with  # noqa: E402
 
 TEXTS = [
     ("A", "We should use lightweight plastic for the case."),
@@ -236,3 +236,23 @@ def test_rerank_with_scorer_orders_by_score():
 
     out = rerank_with(S(), "price", hits, k=2)
     assert "twenty five" in out[0].text and out[0].scores["rerank"] == 1.0 and len(out) == 2
+
+
+class WordTokenizer:
+    def __call__(self, texts):
+        one = isinstance(texts, str)
+        ids = [t.replace("\n", " \n ").split(" ") for t in ([texts] if one else texts)]
+        return {"input_ids": ids[0] if one else ids}
+
+    def pad(self, enc, return_tensors):
+        longest = max(len(i) for i in enc["input_ids"])
+        return [[""] * (longest - len(i)) + i for i in enc["input_ids"]]
+
+
+def test_a_long_prompt_keeps_the_end_that_is_scored():
+    reranker = object.__new__(QwenReranker)
+    reranker.tok, reranker.max_length = WordTokenizer(), 60
+    short, long = reranker._encode([f"{PREFIX}a b {SUFFIX}", PREFIX + "word " * 500 + SUFFIX])
+    end = WordTokenizer()(SUFFIX)["input_ids"]
+    assert len(long) == 60 and long[-len(end):] == end and long[-len(end) - 1] == "word"
+    assert [t for t in short if t] == [t for t in WordTokenizer()(f"{PREFIX}a b {SUFFIX}")["input_ids"] if t]
