@@ -217,11 +217,11 @@ def test_cleaning_that_stops_in_the_middle_loses_nothing(paths, monkeypatch, fil
 def test_engine_cleans_an_old_library_and_goes_on_when_the_disk_is_full(paths, monkeypatch, make_engine):
     kept = old_library(paths, monkeypatch)
 
-    def full(self):
+    def full():
         raise sqlite3.OperationalError("database or disk is full")
 
     engine = make_engine()
-    monkeypatch.setattr(engine.db, "clean", lambda: full(None))
+    monkeypatch.setattr(engine.db, "clean", full)
     engine.start()
     wait_for(lambda: not engine._owed)
     engine.stop()
