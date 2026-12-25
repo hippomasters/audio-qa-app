@@ -6,17 +6,26 @@ head; the time offset of each chunk is added so times are relative to the file s
 
 Words that the alignment head could not time ("unaligned") are kept. Their times are
 interpolated between the neighbouring timed words.
+
+A recording longer than ``BLOCK_S`` goes through the processor in blocks, because the features of 4 hours
+need more than 11 GB of RAM while they are computed. The chunks are the same as for the whole file. When the
+GPU is full, only the batch that failed is done again, with half the size.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
+import logging
+from collections.abc import Callable, Iterator
 
-from .config import REVISIONS, Settings
-from .gpu import free_gpu
+import numpy as np
+
+from .config import REVISIONS, SAMPLE_RATE, Settings
+from .gpu import SmallestStepFull, free_gpu, is_out_of_memory
 from .transcript import Word
 
+log = logging.getLogger(__name__)
 HOP_S = 0.01  # feature hop of the model (160 samples at 16 kHz)
+BLOCK_S = 3600  # longest audio whose features are computed at once
 
 
 def resolve_model_path(repo_id: str, offline: bool) -> str:
@@ -96,39 +105,71 @@ class CohereASR:
         self.processor = None
         free_gpu()
 
-    def transcribe(self, audio, progress: Callable[[float], None] | None = None) -> list[Word]:
-        """``audio``: float32 numpy array, 16 kHz mono. Returns words with file-relative times."""
+    def _blocks(self, audio) -> Iterator[tuple[dict, list[float], list[float]]]:
+        """Model inputs with the start and the length (s) of each row, one hour of audio at a time.
+
+        The processor cuts each chunk from the sound of the next 35 s only. So the chunks of a block are those of the
+        whole file, except the last one, which ends where the block ends. The next block starts there again.
+        """
+        start, block = 0, int(BLOCK_S * SAMPLE_RATE)
+        while start < len(audio):
+            end = min(start + block, len(audio))
+            batch = dict(self.processor.apply_transcription_request(audio[start:end], language="en", transcript_mode="verbatim"))
+            batch.pop("audio_chunk_index", None)
+            durations = (batch["attention_mask"].sum(-1) * HOP_S).tolist()
+            if end < len(audio) and len(durations) > 1:
+                durations.pop()
+            offsets = [start / SAMPLE_RATE]
+            for d in durations:
+                offsets.append(offsets[-1] + d)
+            yield batch, offsets[:-1], durations
+            start = round(offsets[-1] * SAMPLE_RATE) if end < len(audio) else end
+
+    def _decode(self, batch: dict, rows: list[int]) -> list[dict]:
+        """Text and word times of some rows. The GPU tensors are free again when this returns or fails."""
         import torch
 
+        with torch.inference_mode():
+            index = slice(rows[0], rows[-1] + 1) if rows[-1] - rows[0] + 1 == len(rows) else rows
+            part = {k: v[index].to(self.model.device) for k, v in batch.items()}
+            part["input_features"] = part["input_features"].to(self.model.dtype)
+            out = self.model.generate(**part, return_alignment_logits=True)
+            texts = self.processor.decode(out.sequences, skip_special_tokens=True)
+            return self.processor.align_word_timestamps(texts, out.alignment_logits, part["attention_mask"], language="en")
+
+    def transcribe(self, audio, progress: Callable[[float], None] | None = None) -> list[Word]:
+        """``audio``: float32 numpy array, 16 kHz mono. Returns words with file-relative times."""
         if self.model is None:
             self.load()
-        proc, model = self.processor, self.model
-        batch = proc.apply_transcription_request(audio, language="en", transcript_mode="verbatim")
-        tensor_keys = [k for k in batch.keys() if k != "audio_chunk_index"]
-        n_rows = batch["input_features"].shape[0]
-        mask = batch["attention_mask"]
-        durations = (mask.sum(-1) * HOP_S).tolist()
-        offsets = [0.0]
-        for d in durations[:-1]:
-            offsets.append(offsets[-1] + d)
-        bs = max(1, self.settings.asr_batch_size)
+        size = max(1, self.settings.asr_batch_size)
+        total_s = len(audio) / SAMPLE_RATE
         words: list[Word] = []
-        with torch.inference_mode():
-            for lo in range(0, n_rows, bs):
-                hi = min(lo + bs, n_rows)
-                part = {k: batch[k][lo:hi].to(model.device) for k in tensor_keys}
-                part["input_features"] = part["input_features"].to(model.dtype)
-                out = model.generate(**part, return_alignment_logits=True)
-                texts = proc.decode(out.sequences, skip_special_tokens=True)
-                aligned = proc.align_word_timestamps(texts, out.alignment_logits, part["attention_mask"], language="en")
-                for row, a in zip(range(lo, hi), aligned):
+        for batch, offsets, durations in self._blocks(audio):
+            rows = list(range(len(durations)))
+            lo = 0
+            while lo < len(rows):
+                part = rows[lo: lo + size]
+                try:
+                    aligned = self._decode(batch, part)
+                except RuntimeError as exc:
+                    if not is_out_of_memory(exc):
+                        raise
+                    if len(part) == 1:
+                        raise SmallestStepFull("speech model: out of memory with one chunk") from exc
+                    aligned = None
+                if aligned is None:  # outside of the except block: the exception keeps the GPU tensors alive
+                    free_gpu()
+                    size = max(1, len(part) // 2)
+                    log.warning("speech model: out of GPU memory, batch size is now %d", size)
+                    continue
+                for row, a in zip(part, aligned):
                     if not a["chunks"] and not a["unaligned_words"]:
                         continue
                     for text, s, e in merge_unaligned(a["chunks"], a["unaligned_words"], durations[row]):
                         if text.strip():
                             words.append(Word(text.strip(), round(offsets[row] + s, 3), round(offsets[row] + max(e, s), 3)))
-                del out, part
+                lo += len(part)
                 if progress:
-                    progress(hi / n_rows)
+                    progress(min(1.0, (offsets[part[-1]] + durations[part[-1]]) / total_s))
         words.sort(key=lambda w: (w.start, w.end))
         return words

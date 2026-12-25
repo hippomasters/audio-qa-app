@@ -7,6 +7,7 @@ import sys
 import threading
 import urllib.error
 import urllib.request
+import weakref
 import zlib
 from contextlib import closing
 from pathlib import Path
@@ -28,6 +29,7 @@ from audioqa.app.index import LibraryIndex
 from audioqa.app.locate import supporting_lines
 from audioqa.app.models import TOO_LONG, TOO_LONG_MANY, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.config import REVISIONS
+from audioqa.gpu import SmallestStepFull
 from audioqa.pipeline import Pipeline
 from audioqa.retrieval import CHUNKERS, Chunk, with_header
 from audioqa.retrieval.embed import FakeEmbedder
@@ -211,6 +213,73 @@ def test_smaller_batches_after_out_of_memory(host, wav):
     host.transcriber.asr.fail_above = 0.5
     with pytest.raises(JobError, match="ran out of memory"):
         run(host, wav)
+
+
+@needs_ffmpeg
+def test_the_smaller_batch_holds_for_one_file_only(host, wav):
+    host.transcriber.asr.fail_above = 2
+    run(host, wav)
+    host.transcriber.asr.fail_above = 0
+    run(host, wav)
+    assert host.settings.asr_batch_size == 8
+
+
+@needs_ffmpeg
+def test_no_second_run_when_the_smallest_step_did_not_fit(host, wav):
+    calls = []
+
+    def full(audio, progress=None):
+        calls.append(1)
+        raise SmallestStepFull("out of memory")
+
+    host.transcriber.asr.transcribe = full
+    with pytest.raises(JobError, match="ran out of memory"):
+        run(host, wav)
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("fits, sizes", [(16, [16]), (4, [16, 4]), (1, [16, 4, 1])])
+def test_passage_vectors_use_smaller_batches_on_a_full_card(paths, monkeypatch, fits, sizes):
+    seen = []
+
+    class Embedder:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def encode_documents(self, texts, batch_size):
+            seen.append(batch_size)
+            if batch_size > fits:
+                raise RuntimeError("CUDA out of memory")
+            return FakeEmbedder(1024).encode_documents(texts, batch_size)
+
+        def unload(self):
+            pass
+
+    monkeypatch.setattr(models, "HFEmbedder", Embedder)
+    segments = [Segment("r:0", "SPEAKER_00", 0.0, 1.0, "hello")]
+    ModelHost(paths)._add_to_index(Transcript("r", "a.wav", 1.0, segments, [], {}, {}))
+    assert seen == sizes
+
+
+def test_the_failed_reranker_batch_is_released_before_the_next_try(monkeypatch):
+    class Big:
+        pass
+
+    held, alive_at_cleanup = [], []
+
+    def score(self, question, docs, batch_size=4):
+        if batch_size > 1:
+            tensor = Big()
+            held.append(weakref.ref(tensor))
+            raise RuntimeError("CUDA out of memory")
+        return [0.0] * len(docs)
+
+    monkeypatch.setattr(models.QwenReranker, "score", score)
+    monkeypatch.setattr(models, "free_gpu", lambda: alive_at_cleanup.append(sum(ref() is not None for ref in held)))
+    reranker = object.__new__(models.StreamedReranker)
+    reranker.on_done = lambda: None
+    reranker.score("q", ["d"])
+    assert alive_at_cleanup and not any(alive_at_cleanup)
 
 
 @needs_ffmpeg

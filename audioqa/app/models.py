@@ -14,7 +14,7 @@ from pydantic import BaseModel
 
 from audioqa import lc
 from audioqa.config import REVISIONS, Settings
-from audioqa.gpu import free_gpu
+from audioqa.gpu import SmallestStepFull, free_gpu, is_out_of_memory
 from audioqa.ingest import ingest, read_wav
 from audioqa.pipeline import Answer, Pipeline
 from audioqa.retrieval import CHUNKERS, with_header
@@ -32,13 +32,10 @@ from .paths import Paths
 log = logging.getLogger(__name__)
 PEAK_BINS = 1000
 CHAT_FORMAT_TOKENS = 128
+PASSAGE_BATCHES = (16, 4, 1)
 TOO_LONG = ("The text that was found for this question is too long for the answer model. This happens when one person speaks for a long "
             "time without a break.")
 TOO_LONG_MANY = "The text that was found for this question is too long for the answer model. Select fewer recordings and ask again."
-
-
-def is_out_of_memory(exc: BaseException) -> bool:
-    return isinstance(exc, RuntimeError) and "out of memory" in str(exc).lower()
 
 
 def loudness_peaks(audio: np.ndarray, bins: int = PEAK_BINS) -> list[float]:
@@ -74,7 +71,7 @@ class StreamedReranker(QwenReranker):
                 if not is_out_of_memory(exc):
                     raise
                 log.warning("reranker: out of GPU memory at batch size %d", size)
-                free_gpu()
+            free_gpu()
         else:
             raise JobError(GPU_FULL)
         free_gpu()
@@ -144,6 +141,7 @@ class PromptSizeCheck(BaseCallbackHandler):
 class ModelHost:
     def __init__(self, paths: Paths):
         self.settings = Settings(cache_dir=paths.media, offline=True)
+        self._speech_batch = self.settings.asr_batch_size
         self.transcriber = Transcriber(settings=self.settings)
         self.index = LibraryIndex(paths.index)
         self._embedder: QuestionEmbedder | None = None
@@ -170,6 +168,7 @@ class ModelHost:
                 self.transcriber.diarizer.load()
             progress(stage, fraction)
 
+        self.settings.asr_batch_size = self._speech_batch
         if host:
             ollama.unload_models(host)
         while True:
@@ -182,7 +181,7 @@ class ModelHost:
             except RuntimeError as exc:
                 if not is_out_of_memory(exc):
                     raise
-                if self.settings.asr_batch_size == 1 or current not in ("load", "asr"):
+                if isinstance(exc, SmallestStepFull) or self.settings.asr_batch_size == 1 or current not in ("load", "asr"):
                     raise JobError(GPU_FULL) from exc
                 self.settings.asr_batch_size //= 2
                 log.warning("speech models: out of GPU memory, batch size is now %d", self.settings.asr_batch_size)
@@ -203,21 +202,25 @@ class ModelHost:
     def _add_to_index(self, transcript: Transcript) -> None:
         chunks = CHUNKERS[CHUNKER](transcript.segments, transcript.recording_id)
         texts = [with_header(c, transcript.name) for c in chunks]
-        embedder = HFEmbedder(EMBEDDER, "cuda", 1024, revision=REVISIONS[EMBEDDER.hf_id])
+        embedder = None
         try:
-            vectors = embedder.encode_documents(texts, 16)
+            embedder = HFEmbedder(EMBEDDER, "cuda", 1024, revision=REVISIONS[EMBEDDER.hf_id])
+            for size in PASSAGE_BATCHES:
+                try:
+                    vectors = embedder.encode_documents(texts, size)
+                    break
+                except RuntimeError as exc:
+                    if size == PASSAGE_BATCHES[-1] or not is_out_of_memory(exc):
+                        raise
+                    log.warning("embedder: out of GPU memory at batch size %d", size)
+                free_gpu()
         except RuntimeError as exc:
-            if not is_out_of_memory(exc):
-                raise
-            free_gpu()
-            try:
-                vectors = embedder.encode_documents(texts, 1)
-            except RuntimeError as again:
-                if is_out_of_memory(again):
-                    raise JobError(GPU_FULL) from again
-                raise
+            if is_out_of_memory(exc):
+                raise JobError(GPU_FULL) from exc
+            raise
         finally:
-            embedder.unload()
+            if embedder is not None:
+                embedder.unload()
         self.index.replace_recording(transcript.recording_id, transcript.name, transcript.duration_s, chunks, vectors, texts)
 
     def prepare_answers(self, host: str) -> None:
