@@ -26,6 +26,7 @@ from .transcript import Word
 log = logging.getLogger(__name__)
 HOP_S = 0.01  # feature hop of the model (160 samples at 16 kHz)
 BLOCK_S = 3600  # longest audio whose features are computed at once
+SILENCE = 2 / 32768  # largest sample of a chunk without any sound (decoders give +-1 step for digital silence)
 
 
 def resolve_model_path(repo_id: str, offline: bool) -> str:
@@ -76,6 +77,13 @@ def merge_unaligned(chunks: list[dict], unaligned: list[dict], chunk_end: float)
             out.append((texts_unaligned[i + k], left + k * step, left + (k + 1) * step))
         i = j
     return out
+
+
+def has_sound(audio, start_s: float, length_s: float) -> bool:
+    """False for a chunk of digital silence. The processor raises each chunk to the same level, so the model would get noise."""
+    lo = round(start_s * SAMPLE_RATE)
+    part = audio[lo: lo + round(length_s * SAMPLE_RATE)]
+    return bool(len(part)) and float(np.abs(part).max()) > SILENCE
 
 
 class CohereASR:
@@ -145,7 +153,7 @@ class CohereASR:
         total_s = len(audio) / SAMPLE_RATE
         words: list[Word] = []
         for batch, offsets, durations in self._blocks(audio):
-            rows = list(range(len(durations)))
+            rows = [r for r, (o, d) in enumerate(zip(offsets, durations)) if has_sound(audio, o, d)]
             lo = 0
             while lo < len(rows):
                 part = rows[lo: lo + size]

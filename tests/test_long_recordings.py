@@ -31,9 +31,9 @@ class FakeProcessor:
         return {"input_features": np.array([c[0] for c in chunks]), "attention_mask": mask, "audio_chunk_index": []}
 
 
-def numbered(chunks):
+def numbered(chunks, silent=()):
     """Audio whose samples hold the number of their chunk, so that a decoded word names the sound it comes from."""
-    return np.concatenate([np.full(CHUNK * SR, (i + 1) / 1000, dtype=np.float32) for i in range(chunks)])
+    return np.concatenate([np.full(CHUNK * SR, 0 if i in silent else (i + 1) / 1000, dtype=np.float32) for i in range(chunks)])
 
 
 def speech_model(monkeypatch, fits=99, batch=8):
@@ -83,6 +83,21 @@ def test_full_gpu_with_one_chunk_and_other_errors_end_the_job(monkeypatch):
     monkeypatch.setattr(model, "_decode", lambda *a: (_ for _ in ()).throw(RuntimeError("shape mismatch")))
     with pytest.raises(RuntimeError, match="shape"):
         model.transcribe(numbered(2))
+
+
+def test_chunks_of_digital_silence_do_not_reach_the_model(monkeypatch):
+    model = speech_model(monkeypatch)
+    words = model.transcribe(numbered(6, silent=(1, 2, 5)))
+    assert [w.text for w in words] == ["w1", "w4", "w5"] and [w.start for w in words] == [1.0, 31.0, 41.0]
+    assert speech_model(monkeypatch).transcribe(numbered(3, silent=(0, 1, 2))) == []
+
+
+def test_very_quiet_sound_reaches_the_model():
+    quiet = np.zeros(SR, dtype=np.float32)
+    quiet[500] = 3 / 32768
+    assert asr_module.has_sound(quiet, 0, 1.0)
+    quiet[500] = 1 / 32768
+    assert not asr_module.has_sound(quiet, 0, 1.0)
 
 
 def diarizer(monkeypatch, whole_error=None, step_error=None):
