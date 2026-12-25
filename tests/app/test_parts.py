@@ -85,6 +85,18 @@ def test_playback_starts_at_the_supporting_line():
     assert supporting_lines(transcript(), 100, 200, "x", "y") == []
 
 
+def test_quote_stays_inside_the_cited_passage():
+    t = transcript(texts=("The production cost is a cheap option.", "Yes, the cost is twelve.", "Lunch is at noon."))
+    t.segments[0].end = t.segments[1].start
+    assert [s.text for s in supporting_lines(t, 10, 19, "What is the production cost?", "A cheap twelve.")] == ["Yes, the cost is twelve."]
+
+
+def test_quote_without_a_shared_word_starts_at_the_passage():
+    t = transcript(texts=("Before.", "We start here.", "Then this.", "And that.", "Yeah."))
+    t.segments[0].end = t.segments[1].start
+    assert [s.start for s in supporting_lines(t, 10, 50, "Summarize", "")] == [10, 20, 30]
+
+
 def test_quote_ends_with_a_full_sentence():
     t = transcript(texts=("Without the display we could save ourselves", "Never mind.", "x"))
     t.segments[1].speaker = t.segments[0].speaker

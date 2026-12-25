@@ -28,7 +28,12 @@ def supporting_lines(transcript: Transcript, start: float, end: float, question:
     wanted = _words(answer) | _words(question)
     frequency = Counter(w for s in transcript.segments for w in _words(s.text))
     total = len(transcript.segments)
-    scores = [sum(math.log(1 + total / frequency[w]) for w in _words(s.text) & wanted) for s in inside]
+    cited = [s.end > start and s.start < end for s in inside]
+    if not any(cited):
+        cited = [True] * len(inside)
+    scores = [sum(math.log(1 + total / frequency[w]) for w in _words(s.text) & wanted) if c else 0.0 for s, c in zip(inside, cited, strict=True)]
+    if not any(scores):
+        return [s for s, c in zip(inside, cited, strict=True) if c][:WINDOW]
     first = max(range(len(inside)), key=lambda i: sum(scores[i:i + WINDOW]))
     last = min(first + WINDOW, len(inside))
     weak = EDGE * max(scores[first:last])
