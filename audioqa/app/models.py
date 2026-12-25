@@ -13,7 +13,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 
 from audioqa import lc
-from audioqa.config import Settings
+from audioqa.config import REVISIONS, Settings
 from audioqa.gpu import free_gpu
 from audioqa.ingest import ingest, read_wav
 from audioqa.pipeline import Answer, Pipeline
@@ -58,8 +58,9 @@ class StreamedReranker(QwenReranker):
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         self.device, self.max_length, self.on_done = "cuda", 1536, on_done
-        self.tok = AutoTokenizer.from_pretrained(RERANKER, padding_side="left", local_files_only=True)
-        self.model = AutoModelForCausalLM.from_pretrained(RERANKER, dtype=torch.float16, local_files_only=True).eval()
+        pinned = {"revision": REVISIONS[RERANKER], "local_files_only": True}
+        self.tok = AutoTokenizer.from_pretrained(RERANKER, padding_side="left", **pinned)
+        self.model = AutoModelForCausalLM.from_pretrained(RERANKER, dtype=torch.float16, **pinned).eval()
         self.yes, self.no = (self.tok.convert_tokens_to_ids(word) for word in ("yes", "no"))
         cpu_offload(self.model, execution_device=torch.device("cuda:0"))
         self.model.forward = functools.partial(self.model.forward, logits_to_keep=1, use_cache=False)
@@ -88,8 +89,9 @@ class QuestionEmbedder(HFEmbedder):
 
         self.spec, self.device, self.max_length, self.dtype = EMBEDDER, "cpu", 512, torch.bfloat16
         self.on_start = on_start
-        self.tok = AutoTokenizer.from_pretrained(EMBEDDER.hf_id, padding_side="left", local_files_only=True)
-        self.model = AutoModel.from_pretrained(EMBEDDER.hf_id, dtype=self.dtype, local_files_only=True).eval()
+        pinned = {"revision": REVISIONS[EMBEDDER.hf_id], "local_files_only": True}
+        self.tok = AutoTokenizer.from_pretrained(EMBEDDER.hf_id, padding_side="left", **pinned)
+        self.model = AutoModel.from_pretrained(EMBEDDER.hf_id, dtype=self.dtype, **pinned).eval()
 
     def encode_queries(self, questions: list[str], batch_size: int = 16) -> np.ndarray:
         self.on_start()
@@ -201,7 +203,7 @@ class ModelHost:
     def _add_to_index(self, transcript: Transcript) -> None:
         chunks = CHUNKERS[CHUNKER](transcript.segments, transcript.recording_id)
         texts = [with_header(c, transcript.name) for c in chunks]
-        embedder = HFEmbedder(EMBEDDER, "cuda", 1024)
+        embedder = HFEmbedder(EMBEDDER, "cuda", 1024, revision=REVISIONS[EMBEDDER.hf_id])
         try:
             vectors = embedder.encode_documents(texts, 16)
         except RuntimeError as exc:

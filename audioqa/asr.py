@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from .config import Settings
+from .config import REVISIONS, Settings
 from .gpu import free_gpu
 from .transcript import Word
 
@@ -23,7 +23,7 @@ def resolve_model_path(repo_id: str, offline: bool) -> str:
     from huggingface_hub import snapshot_download
 
     return snapshot_download(
-        repo_id, local_files_only=offline,
+        repo_id, revision=REVISIONS.get(repo_id), local_files_only=offline,
         allow_patterns=["*.json", "*.jinja", "*.safetensors", "*.yaml", "*.bin", "*.npz", "*.txt", "*.model"],
     )
 

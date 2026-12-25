@@ -27,6 +27,7 @@ from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
 from audioqa.app.locate import supporting_lines
 from audioqa.app.models import TOO_LONG, TOO_LONG_MANY, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
+from audioqa.config import REVISIONS
 from audioqa.pipeline import Pipeline
 from audioqa.retrieval import CHUNKERS, Chunk, with_header
 from audioqa.retrieval.embed import FakeEmbedder
@@ -331,10 +332,8 @@ def test_repository_is_ready_only_when_all_weights_are_there(tmp_path):
 
 def test_model_in_the_cache_is_found_without_a_network(tmp_path, paths, monkeypatch):
     cache = tmp_path / "models--microsoft--harrier-oss-v1-0.6b"
-    folder = cache / "snapshots" / ("a" * 40)
+    folder = cache / "snapshots" / REVISIONS["microsoft/harrier-oss-v1-0.6b"]
     folder.mkdir(parents=True)
-    (cache / "refs").mkdir()
-    (cache / "refs" / "main").write_text("a" * 40)
     monkeypatch.setattr("huggingface_hub.constants.HF_HUB_CACHE", str(tmp_path))
     assert not downloads.repository_ready(paths, "search")
     (folder / "config.json").write_text("{}")
@@ -365,6 +364,7 @@ def test_own_answer_server_does_not_collect_memory(paths, monkeypatch):
     monkeypatch.setattr(runtime, "program", lambda: "ollama")
     monkeypatch.setattr(ollama.subprocess, "Popen", Process)
     monkeypatch.setattr(ollama, "responds", lambda host: bool(started))
+    monkeypatch.setattr(ollama, "usable", lambda host: bool(started))
     monkeypatch.setattr(runtime, "find", lambda: None)
     assert runtime.ensure_running() == ollama.PRIVATE_HOST
     assert started["LLAMA_ARG_CACHE_RAM"] == "0"
@@ -561,7 +561,7 @@ def test_index_finds_recordings_that_need_new_passages(tmp_path):
 class FakeEmbedding(FakeEmbedder):
     fail_above = None
 
-    def __init__(self, spec, *_):
+    def __init__(self, spec, *_, **__):
         super().__init__(spec.dim)
 
     def encode_documents(self, texts, batch_size=16):

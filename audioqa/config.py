@@ -7,6 +7,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SAMPLE_RATE = 16_000
+# Tested commits of the Hugging Face models. A model that is not listed here loads its newest version.
+REVISIONS = {
+    "CohereLabs/cohere-transcribe-2.0": "e7a14c47621a0b2f905fe22e42f601ac0e218201",
+    "nvidia/Nemotron-3-Diarization": "52a432672732425e4c19765b9fec9b5810e6f4ba",
+    "microsoft/harrier-oss-v1-0.6b": "f9b9dc8d367d443f2479d27aa5d8d2850c0774ee",
+    "Qwen/Qwen3-Reranker-0.6B": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+}
 
 
 def _env_int(name: str, default: int) -> int:
