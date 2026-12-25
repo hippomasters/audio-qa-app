@@ -31,8 +31,8 @@ INDEX_DELAY_S = 20
 SUGGESTION_CANDIDATES = 6
 SAMPLE_PARTS, SAMPLE_WORDS = 5, 350
 
-NOT_FOUND = "The recording does not contain the answer to this question."
-NOT_FOUND_MANY = "The selected recordings do not contain the answer to this question."
+NOT_FOUND = "No answer was found in this recording."
+NOT_FOUND_MANY = "No answer was found in the selected recordings."
 UNSUPPORTED = "No passage was found that supports an answer, so none is shown."
 PROBLEM_DISK = "The disk is full, so Audio Q&A cannot save its work. Free some disk space. The work then continues by itself."
 PROBLEM = "Audio Q&A cannot use its library at the moment. It tries again every few seconds. If this message stays, restart Audio Q&A."

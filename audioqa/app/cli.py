@@ -1,12 +1,16 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sys
 import webbrowser
+from pathlib import Path
 
 from . import __version__, autostart, error_page, gpu_check, service, shortcut
 from .paths import Paths
+
+SYSTEM_OLLAMA_MODELS = (Path("/usr/share/ollama/.ollama/models"), Path("/var/lib/ollama"))
 
 
 def _open(paths: Paths, _: argparse.Namespace) -> int:
@@ -53,6 +57,58 @@ def _shortcut(paths: Paths, _: argparse.Namespace) -> int:
     return 0
 
 
+def _size(folder: Path) -> str:
+    def stop(error: OSError) -> None:
+        raise error
+
+    try:
+        total = sum(os.lstat(os.path.join(parent, name)).st_size
+                    for parent, _, names in os.walk(folder, onerror=stop) for name in names)
+    except OSError:
+        return "size unknown"
+    return f"{total / 1e9:.1f} GB"
+
+
+def _present(path: Path) -> bool:
+    try:
+        path.stat()
+    except FileNotFoundError:
+        return False
+    except OSError:
+        pass
+    return True
+
+
+def _list_models() -> None:
+    from huggingface_hub.constants import HF_HUB_CACHE
+
+    from . import downloads
+
+    folders = [Path(HF_HUB_CACHE).absolute() / f"models--{repo.replace('/', '--')}" for repo in downloads.repositories().values()]
+    folders = [folder for folder in folders if _present(folder)]
+    if folders:
+        print("These downloaded models stay on this computer. Other programs can use them. To remove one, delete its folder:")
+        for folder in folders:
+            print(f"  {folder} ({_size(folder)})")
+
+
+def _mention_ollama_model() -> None:
+    from . import ollama
+
+    name, tag = ollama.ANSWER_MODEL.split(":")
+    own = os.environ.get("OLLAMA_MODELS")
+    stores = [*([Path(own)] if own else []), Path.home() / ".ollama" / "models", *SYSTEM_OLLAMA_MODELS]
+    found = False
+    for store in stores:
+        try:
+            found = found or (store / "manifests" / "registry.ollama.ai" / "library" / name / tag).is_file()
+        except OSError:
+            continue
+    if found or shutil.which("ollama"):
+        start = "Your Ollama has" if found else "Your own Ollama can have"
+        print(f"{start} the answer model {ollama.ANSWER_MODEL}. To remove it, run: ollama rm {ollama.ANSWER_MODEL}")
+
+
 def _uninstall(paths: Paths, args: argparse.Namespace) -> int:
     service.stop(paths)
     shortcut.remove()
@@ -64,9 +120,13 @@ def _uninstall(paths: Paths, args: argparse.Namespace) -> int:
         except OSError as exc:
             raise service.StartError(f"Some files could not be deleted: {exc}. Delete this folder yourself: {paths.root}") from exc
         print("Deleted all recordings, transcripts and answers.")
-    else:
+    elif _present(paths.root):
         print(f"Your recordings and transcripts are still in {paths.root}")
+        if _present(paths.ollama):
+            print(f"The answer engine and answer model of Audio Q&A are in {paths.ollama} ({_size(paths.ollama)})")
     print("To remove the program, run: uv tool uninstall audio-qa")
+    _list_models()
+    _mention_ollama_model()
     return 0
 
 

@@ -4,6 +4,8 @@
 
 Ask questions about a meeting recording. Each answer cites who said it and when. Everything runs locally on your own GPU.
 
+**Only English recordings are supported.**
+
 **Answers can be wrong.** The app can also give an answer when the recording does not contain one. Check the quotes before you use an answer.
 
 ## How it works
@@ -31,20 +33,33 @@ The meeting in the picture is ES2003d from the [AMI Meeting Corpus](https://grou
 
 ## Results
 
-Speech scores on four AMI meetings; search on 60 AMI meetings and 1,037 held-out questions.
+Speech scores on four AMI meetings. Search and answer scores on 60 AMI meetings.
 
 | | Result |
 |---|---|
 | Transcription word error rate | **20.2 %**, against 27.1 % for Whisper + pyannote |
 | Words given the right speaker | **93.3 %**, against 88.6 % for Whisper + pyannote |
-| Right passage found in the top 5 | **94.7 %** |
+| Right passage found in the top 5, correct recording selected | **94.7 %** of 815 questions |
+| Right passage found in the top 5, search in all 60 meetings | **40.0 %** of 964 questions |
 | Answers that are fully correct | **23.5 %** of 827 questions. With half credit for partly correct answers: **51.0 %** |
 | Questions without an answer in the recording that the app answered | **106 of 210** (lower is better) |
-| Time from new recording to first answer (RTX 4070 Laptop) | **26 s** median for 11–31 minute meetings |
+| Time from new recording to first answer (RTX 4070 Laptop) | **26 s** median of 12 runs of the prototype, for 11–31 minute meetings |
 
-An AI model (GPT-6.3 Astra) gave the scores for the answers. Full evaluation: [eval/results/FINAL.md](eval/results/FINAL.md).
+The answer tests used 1,037 held-out questions. They searched only the correct recording, where the question had one. An AI model (GPT-6.3 Astra) gave the scores for the answers. Full evaluation: [eval/results/FINAL.md](eval/results/FINAL.md).
+
+The search in all meetings used a different question set: [eval/results/RETRIEVAL_LIBRARY.md](eval/results/RETRIEVAL_LIBRARY.md).
+
+## Known limits
+
+- Answers can be wrong.
+- A search in all recordings finds the right place less often. Select the recording.
+- The first question after an import sometimes takes about one minute, not about 10 seconds. This occurred 3 times in 39 runs on one Linux laptop.
+- On real hardware, the application is tested only on one Linux laptop with an RTX 4070. On Windows, it has only automatic tests without a graphics card.
+- The longest recording in the speech tests was 90 minutes. The application accepts 4 hours.
 
 ## Install
+
+The application supports only English recordings.
 
 You need Windows or Linux, an NVIDIA graphics card with 8 GB of memory, version 580 or newer of the NVIDIA driver, and 30 GB of free disk space. The installer checks this first. The application is tested on a computer with 16 GB of main memory. It uses about 4 GB of it, with the answer model. If the computer is not suitable, it installs nothing.
 
@@ -63,7 +78,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://github.com/hippomasters/audio
 The application opens in your browser and downloads its models one time (up to 15.5 GB). After that, open **Audio Q&A** from the applications menu. You do not need a terminal again.
 
 - **Update:** run the same command again.
-- **Remove:** run `audio-qa uninstall`. Add `--delete-library` to also delete your recordings.
+- **Remove:** run `audio-qa uninstall`. It stops the application and removes the menu entry. The program and the downloaded models stay. The command shows how to remove them. Add `--delete-library` to also delete your recordings and the answer engine that the application downloaded.
 
 Macs and AMD graphics cards are not supported yet.
 
