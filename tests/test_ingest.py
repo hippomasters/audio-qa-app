@@ -333,3 +333,21 @@ def test_microphones_are_heard_in_a_file_with_several_tracks(tmp_path):
     subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", src, "-i", src, "-map", "0:a", "-map", "1:a", "-c", "copy", two], check=True)
     ing.decode_to_wav(two, tmp_path / "out.wav")
     assert loudest(tmp_path / "out.wav") > 0.3
+
+
+@needs_ffmpeg
+def test_opposite_stereo_channels_do_not_become_silence(tmp_path):
+    ing.decode_to_wav(write_channels(tmp_path / "in.wav", 0.5, -0.5), tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") == pytest.approx(0.5, rel=0.05)
+    named = tmp_path / "in.flac"
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", tmp_path / "in.wav", named], check=True)
+    ing.decode_to_wav(named, tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") == pytest.approx(0.5, rel=0.05)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["in.flac", "in.wav", "out.wav"]
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("left, right, mix", [(0.5, 0.5, 0.5), (0, 0.5, 0.25), (0.5, 0, 0.25), (0, 0, 0), (0.002, 0.002, 0.002)])
+def test_normal_quiet_and_one_sided_stereo_keep_the_mean_of_both_channels(tmp_path, left, right, mix):
+    ing.decode_to_wav(write_channels(tmp_path / "in.wav", left, right), tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") == pytest.approx(mix, abs=0.01 * mix + 2 / 32768)
