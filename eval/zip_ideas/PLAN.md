@@ -45,3 +45,10 @@ Written on 2026-12-25, before any result. The tests use the code of the package 
 ## 5. Second look, new prompt, labels, presence penalty 0
 
 No decision here. Stored results are collected, and `eval/second_look_test.py` is the test for the laptop.
+
+## Change on 2026-12-25, after the results of 1 and 2 and before the results of 3 and 4
+
+- Result known at this time: the new keyword query changes 2 of 575 development questions, and no development question has a number from 10 to 99. The set can show harm, but it cannot show the use of the number and accent rules. The limit of idea 2 stays as it is and is not passed.
+- Added known-item test, reported beside it: each spoken number from 10 to 99 in the reference words of the 60 meetings gives one query, the number and the 4 nearest content words of the same speaker (at most 6 words away). It is asked with digits and with words. The right place is the time of the number. The same for words with accents or an inner apostrophe (not a contraction or a possessive) in the speech model text. Search over all 60 recordings, top 5 and top 20.
+- Reading: "works on its own case" when the top 5 interval is above zero. These are made queries and not questions of users, so this alone does not pass the limit for PORT. The owner decides.
+- Not planned, seen in the result of 1: `repair_sentences` after `settle_overlaps` is worse than `settle_overlaps` alone. This is reported and not ported, because it is not an idea of the package and it needs its own plan.
