@@ -131,3 +131,9 @@ def test_repair_keeps_every_word_and_time():
     words = spoken("one two three four. five six", "AAABAB")
     out = repair_sentences(words)
     assert [(w.text, w.start, w.end) for w in out] == [(w.text, w.start, w.end) for w in words]
+
+
+def test_nearest_turn_is_found_behind_many_short_turns():
+    turns = [Turn("A", 0.0, 100.0)] + [Turn("B", 10.0 + i, 10.5 + i) for i in range(60)] + [Turn("C", 200.0, 201.0)]
+    out = assign_speakers([W("x", 69.1, 69.3), W("y", 100.2, 100.4)], turns)
+    assert speakers(out) == ["B", "A"]
