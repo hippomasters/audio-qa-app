@@ -56,12 +56,14 @@ class LibraryIndex(Store):
 
     def remove_recording(self, recording_id: str) -> None:
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             self._remove(recording_id)
             self._rebuild_keywords(self.db)
         empty_log(self.db)
 
     def replace_recording(self, recording_id: str, name: str, duration_s: float, chunks: list[Chunk], embeddings, texts: list[str]) -> None:
         with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
             self._remove(recording_id)
             self.add_recording(recording_id, name, duration_s)
             self.db.executemany("INSERT INTO indexed_texts VALUES (?,?)", [(c.id, t) for c, t in zip(chunks, texts, strict=True)])
