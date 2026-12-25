@@ -288,8 +288,13 @@ def read_wav(path: str | Path):
 
     with wave.open(str(path), "rb") as w:
         sr, channels = w.getframerate(), w.getnchannels()
-        frames = w.readframes(w.getnframes())
-    audio = np.frombuffer(frames, dtype="<i2").astype(np.float32) / 32768.0
-    if channels > 1:
-        audio = audio.reshape(-1, channels).mean(axis=1)
-    return audio, sr
+        audio = np.empty(w.getnframes(), dtype=np.float32)
+        done = 0
+        while frames := w.readframes(60 * sr):  # in parts: a file of 4 hours has 0.9 GB of samples
+            part = np.frombuffer(frames, dtype="<i2").astype(np.float32)
+            part /= 32768.0
+            if channels > 1:
+                part = part.reshape(-1, channels).mean(axis=1)
+            audio[done: done + len(part)] = part
+            done += len(part)
+    return audio[:done], sr

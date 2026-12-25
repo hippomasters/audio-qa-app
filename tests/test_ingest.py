@@ -118,6 +118,20 @@ def test_converts_to_16k_mono_and_caches(tmp_path, settings):
     assert not list((settings.cache_dir / "wav").glob("*.part"))
 
 
+@pytest.mark.parametrize("channels", [1, 2])
+def test_read_wav_in_parts_gives_every_sample(tmp_path, channels):
+    frames = np.random.default_rng(0).integers(-32768, 32767, (150 * 100 + 7) * channels, dtype=np.int16)
+    path = tmp_path / "a.wav"
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(channels)
+        w.setsampwidth(2)
+        w.setframerate(100)
+        w.writeframes(frames.tobytes())
+    audio, rate = read_wav(path)
+    expected = (frames.astype(np.float32) / 32768.0).reshape(-1, channels).mean(axis=1)
+    assert rate == 100 and audio.dtype == np.float32 and np.array_equal(audio, expected)
+
+
 @needs_ffmpeg
 def test_hostile_name_is_not_used_as_path_or_option(tmp_path, settings):
     src = write_tone_wav(tmp_path / "-i.wav", seconds=1.0)  # name looks like an FFmpeg option
