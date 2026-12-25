@@ -2,7 +2,9 @@
 
 [![tests](https://github.com/hippomasters/audio-qa-app/actions/workflows/tests.yml/badge.svg)](https://github.com/hippomasters/audio-qa-app/actions/workflows/tests.yml)
 
-Ask questions about a meeting recording. Each answer cites who said it and when. If the recording does not contain the answer, the app says so instead of guessing. Everything runs locally on your own GPU.
+Ask questions about a meeting recording. Each answer cites who said it and when. Everything runs locally on your own GPU.
+
+**Answers can be wrong.** The app can also give an answer when the recording does not contain one. Check the quotes before you use an answer.
 
 ## How it works
 
@@ -36,13 +38,15 @@ Speech scores on four AMI meetings; search on 60 AMI meetings and 1,037 held-out
 | Transcription word error rate | **20.2 %**, against 27.1 % for Whisper + pyannote |
 | Words given the right speaker | **93.3 %**, against 88.6 % for Whisper + pyannote |
 | Right passage found in the top 5 | **94.7 %** |
+| Answers that are fully correct | **23.5 %** of 827 questions. With half credit for partly correct answers: **51.0 %** |
+| Questions without an answer in the recording that the app answered | **106 of 210** (lower is better) |
 | Time from new recording to first answer (RTX 4070 Laptop) | **26 s** median for 11–31 minute meetings |
 
-Full evaluation: [eval/results/FINAL.md](eval/results/FINAL.md).
+An AI model (GPT-6.3 Astra) gave the scores for the answers. Full evaluation: [eval/results/FINAL.md](eval/results/FINAL.md).
 
 ## Install
 
-You need Windows or Linux, an NVIDIA graphics card with 8 GB of memory, and 30 GB of free disk space. The installer checks this first. The application is tested on a computer with 16 GB of main memory. It uses about 4 GB of it, with the answer model. If the computer is not suitable, it installs nothing.
+You need Windows or Linux, an NVIDIA graphics card with 8 GB of memory, version 580 or newer of the NVIDIA driver, and 30 GB of free disk space. The installer checks this first. The application is tested on a computer with 16 GB of main memory. It uses about 4 GB of it, with the answer model. If the computer is not suitable, it installs nothing.
 
 **Linux**
 
@@ -84,4 +88,4 @@ The parts of the application, the tests and the release steps are in [docs/APP.m
 
 ## Licence
 
-The code has the [MIT licence](LICENSE). The models have their own licences: Cohere Transcribe 2.0, Qwen3-Reranker (Apache 2.0), Nemotron-3-Diarization (OpenMDW 1.1) and harrier-oss-v1 (MIT).
+The code has the [MIT licence](LICENSE). The models have their own licences: Cohere Transcribe 2.0, Qwen 3.5 9B, Qwen3-Reranker (Apache 2.0), Nemotron-3-Diarization (OpenMDW 1.1) and harrier-oss-v1 (MIT). The web page of the application contains other software and a font. Their licences are in `THIRD_PARTY_NOTICES.txt`, which is part of each release.

@@ -14,14 +14,17 @@ ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = os.name == "nt"
 
 
-def fake_card(folder: Path, memory: int) -> None:
+def fake_card(folder: Path, memory: int, driver: str = "620.85") -> None:
     if WINDOWS:
         (folder / "nvidia-smi.bat").write_text(
             "@echo off\n"
-            f'echo %* | findstr /C:"uuid,name" >nul && (echo GPU-1, Test card, {memory}, 620.85) || (echo {memory})\n')
+            f'echo %* | findstr /C:"uuid,name" >nul && (echo GPU-1, Test card, {memory}, {driver}& exit /b 0)\n'
+            f'echo %* | findstr /C:"driver_version" >nul && (echo {driver}& exit /b 0)\n'
+            f'echo {memory}\n')
         return
     script = folder / "nvidia-smi"
-    script.write_text(f'#!/bin/sh\ncase "$*" in *uuid,name*) echo "GPU-1, Test card, {memory}, 620.85";; *) echo {memory};; esac\n')
+    script.write_text(f'#!/bin/sh\ncase "$*" in *uuid,name*) echo "GPU-1, Test card, {memory}, {driver}";; '
+                      f'*driver_version*) echo {driver};; *) echo {memory};; esac\n')
     script.chmod(0o755)
 
 
@@ -55,6 +58,12 @@ def main() -> None:
         assert refused.returncode != 0 and "has 4 GB" in refused.stdout
         assert not home.exists()
 
+        fake_card(bin_folder, 8188, "579.99")
+        refused = install(env)
+        print(refused.stdout)
+        assert refused.returncode != 0 and "This computer has version 579.99" in refused.stdout
+        assert not home.exists()
+
         fake_card(bin_folder, 8188)
         for run in ("first installation", "update"):
             result = install(env)
@@ -69,6 +78,8 @@ def main() -> None:
             urllib.request.urlopen(off).close()
             with urllib.request.urlopen(address) as response:
                 assert b"Audio Q&amp;A" in response.read()
+            with urllib.request.urlopen(f"{address}/THIRD_PARTY_NOTICES.txt") as response:
+                assert b"SIL OPEN FONT LICENSE" in response.read()
 
         uv = shutil.which("uv", path=f"{Path.home() / '.local/bin'}{os.pathsep}{env['PATH']}")
         tools = Path(subprocess.run([uv, "tool", "dir", "--bin"], env=env, text=True, capture_output=True, check=True).stdout.strip())

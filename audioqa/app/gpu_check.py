@@ -6,6 +6,7 @@ import subprocess
 from dataclasses import asdict, dataclass
 
 MIN_MEMORY_MIB = 7600
+MIN_DRIVER = 580
 
 
 @dataclass(frozen=True)
@@ -57,4 +58,9 @@ def check(gpus: list[Gpu] | None = None) -> GpuStatus:
     if gpu.memory_mib < MIN_MEMORY_MIB:
         return GpuStatus(False, gpu.name, gpu.memory_mib,
                          f"Audio Q&A needs a graphics card with 8 GB of memory. The {gpu.name} has {gpu.memory_mib / 1024:.0f} GB.")
+    major = gpu.driver.split(".")[0]
+    if major.isdigit() and int(major) < MIN_DRIVER:
+        return GpuStatus(False, gpu.name, gpu.memory_mib,
+                         f"Audio Q&A needs version {MIN_DRIVER} or newer of the NVIDIA driver. This computer has version {gpu.driver}. "
+                         "Update the driver, then restart the computer.")
     return GpuStatus(True, gpu.name, gpu.memory_mib, None)

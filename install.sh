@@ -5,6 +5,7 @@ RELEASE_URL="${AUDIOQA_RELEASE_URL:-https://github.com/hippomasters/audio-qa-app
 TORCH_BACKEND="${AUDIOQA_TORCH_BACKEND:-auto}"
 UV_VERSION=0.14.0
 MIN_GPU_MIB=7600
+MIN_DRIVER=580
 LIBRARY="${AUDIOQA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/audio-qa}"
 if [ -f "$LIBRARY/app.sqlite" ]; then FIRST=no; MIN_DISK_GB=10; else FIRST=yes; MIN_DISK_GB=30; fi
 MIN_DISK_GB="${AUDIOQA_MIN_DISK_GB:-$MIN_DISK_GB}"
@@ -28,6 +29,12 @@ check_computer() {
   esac
   [ "$memory" -ge "$MIN_GPU_MIB" ] ||
     fail "Audio Q&A needs a graphics card with 8 GB of memory. This one has $((memory / 1024)) GB. Nothing was installed."
+  driver=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader 2>/dev/null | head -n 1 | tr -d ' ')
+  case "${driver%%.*}" in
+    '' | *[!0-9]*) fail "The version of the NVIDIA driver could not be read. Repair the driver, then run this command again. Nothing was installed." ;;
+  esac
+  [ "${driver%%.*}" -ge "$MIN_DRIVER" ] ||
+    fail "Audio Q&A needs version $MIN_DRIVER or newer of the NVIDIA driver. This computer has version $driver. Update the driver, restart the computer and run this command again. Nothing was installed."
   free=$(df -Pk "$HOME" | awk 'NR == 2 { print int($4 / 1000000) }')
   [ "$free" -ge "$MIN_DISK_GB" ] ||
     fail "Audio Q&A needs $MIN_DISK_GB GB of free disk space. There are $free GB. Nothing was installed."

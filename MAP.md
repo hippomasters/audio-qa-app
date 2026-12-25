@@ -151,6 +151,7 @@ Each row is one fact that stands in more than one file. Nothing warns you when o
 | Model files to download | `MODEL_FILES` in `downloads.py`; `asr.py:resolve_model_path` |
 | Context size | `CONTEXT_TOKENS` in `audioqa/app/ollama.py`; default of `lc.py:make_chat` |
 | Smallest graphics card | `MIN_MEMORY_MIB` in `gpu_check.py`; `MIN_GPU_MIB` in `install.sh`; `$minGpuMiB` in `install.ps1` |
+| Oldest NVIDIA driver | `MIN_DRIVER` in `gpu_check.py` and `install.sh`; `$minDriver` in `install.ps1` |
 | Port 47821 | `PORT` in `service.py`; `SERVER` in `web/vite.config.ts` |
 | Longest question (1000), longest name (60) | `server.py:NewQuestion`, `server.py:SpeakerName`; `MAX_LENGTH` in `AskBox.tsx` and `Speakers.tsx` |
 | Model process interface | `worker.py:run_model_job`, `models.py:ModelHost`; the fake in `tests/app/fake_models.py` |
@@ -313,14 +314,14 @@ Log set-up for each process.
 
 ### `audioqa/app/gpu_check.py`
 
-Is there an NVIDIA card with about 8 GB?
+Is there an NVIDIA card with about 8 GB and a driver that is new enough?
 
-- L12 `Gpu` — One card as `nvidia-smi` reports it.
-- L20 `GpuStatus` — Supported or not, with the text for the user.
-- L26 `GpuStatus.to_dict` — For `/api/state`.
-- L30 `list_gpus` — Ask `nvidia-smi`; an empty list on any failure.
-- L48 `best_gpu` — The card with the most memory.
-- L52 `check` — Status of the best card.
+- L13 `Gpu` — One card as `nvidia-smi` reports it.
+- L21 `GpuStatus` — Supported or not, with the text for the user.
+- L27 `GpuStatus.to_dict` — For `/api/state`.
+- L31 `list_gpus` — Ask `nvidia-smi`; an empty list on any failure.
+- L49 `best_gpu` — The card with the most memory.
+- L53 `check` — Status of the best card.
 
 ## App: server and jobs
 
@@ -443,11 +444,12 @@ Start, talk to and stop a worker process. Texts `CRASHED` and `KILLED`.
 
 Code that runs inside the two worker processes. Privacy variables are set here.
 
-- L23 `_start` — Environment, log file, and a thread that ends the worker when the server ends.
-- L38 `models_main` — Entry of the model process: offline mode, card, CPU threads, ffmpeg, then wait for jobs.
-- L58 `run_model_job` — Job types `prepare`, `ask`, `transcribe` → the matching `ModelHost` method.
-- L91 `download_main` — Entry of the download process: `runtime`, `answers`, or a model repository.
-- L112 `serve` — Job loop. `JobError` and `IngestError` keep their text; other errors become `UNEXPECTED` and restart the process, or `DISK_FULL`.
+- L25 `keep_private` — Tracing off, and no proxy for requests to this computer, whatever the settings of the computer are.
+- L31 `_start` — Environment, log file, and a thread that ends the worker when the server ends.
+- L45 `models_main` — Entry of the model process: offline mode, card, CPU threads, ffmpeg, then wait for jobs.
+- L65 `run_model_job` — Job types `prepare`, `ask`, `transcribe` → the matching `ModelHost` method.
+- L98 `download_main` — Entry of the download process: `runtime`, `answers`, or a model repository.
+- L119 `serve` — Job loop. `JobError` and `IngestError` keep their text; other errors become `UNEXPECTED` and restart the process, or `DISK_FULL`.
 
 ### `audioqa/app/events.py`
 
@@ -1369,21 +1371,27 @@ Check the citations and decide whether to refuse.
 
 Linux installer and updater.
 
-- L12 `say` — Print a line.
-- L13 `fail` — Print an error and stop.
-- L15 `check_computer` — System, processor, graphics card and disk space, before anything is installed.
-- L36 `find_uv` — Use uv, or install it.
-- L47 `download` — One file of the release.
-- L51 `main` — Check, download, compare checksums, stop the old copy, install, add the menu entry, open.
+- L13 `say` — Print a line.
+- L14 `fail` — Print an error and stop.
+- L16 `check_computer` — System, processor, graphics card and disk space, before anything is installed.
+- L43 `find_uv` — Use uv, or install it.
+- L54 `download` — One file of the release.
+- L58 `main` — Check, download, compare checksums, stop the old copy, install, add the menu entry, open.
 
 ### `install.ps1`
 
 Windows installer and updater, same steps.
 
-- L15 `Test-Computer` — Processor, graphics card and disk space.
-- L30 `Test-Uv` — Is a suitable uv installed?
-- L35 `Get-ReleaseFile` — One file of the release.
-- L40 `Invoke-Checked` — Run a program and stop on an error code.
+- L16 `Test-Computer` — Processor, graphics card and disk space.
+- L37 `Test-Uv` — Is a suitable uv installed?
+- L42 `Get-ReleaseFile` — One file of the release.
+- L47 `Invoke-Checked` — Run a program and stop on an error code.
+
+### `audioqa/app/web/notices.ts`
+
+Last step of the web build: writes `static/THIRD_PARTY_NOTICES.txt` with the licence text of each package that the page contains. The build stops when a package has no licence file.
+
+- L4 `Entry` — One package in `package-lock.json`.
 
 ### `scripts/build_release.sh`
 

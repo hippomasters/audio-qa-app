@@ -112,6 +112,7 @@ export function AskBox({ recording, recordings, names, suggestions, onAsk, onErr
         </button>
       </div>
       </form>
+      <p className="ask-note">Answers can be wrong. Check the quotes.</p>
     </div>
   );
 }

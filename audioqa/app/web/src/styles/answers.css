@@ -264,6 +264,13 @@
     font-size: 17px;
     line-height: 25px;
   }
+  .ask-note {
+    margin: 8px 0 0;
+    color: var(--soft-ink);
+    font-size: 15px;
+    line-height: 21px;
+    text-align: center;
+  }
   .scope {
     max-width: min(320px, 70%);
   }

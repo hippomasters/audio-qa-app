@@ -6,6 +6,7 @@
     $torchBackend = if ($env:AUDIOQA_TORCH_BACKEND) { $env:AUDIOQA_TORCH_BACKEND } else { 'auto' }
     $uvVersion = '0.14.0'
     $minGpuMiB = 7600
+    $minDriver = 580
     $library = if ($env:AUDIOQA_HOME) { $env:AUDIOQA_HOME } else { Join-Path $env:LOCALAPPDATA 'audio-qa' }
     $first = -not (Test-Path (Join-Path $library 'app.sqlite'))
     $minDiskGB = if ($env:AUDIOQA_MIN_DISK_GB) { [int]$env:AUDIOQA_MIN_DISK_GB }
@@ -22,6 +23,12 @@
         if (-not $memory) { throw 'The NVIDIA driver does not work. Install or repair it, then run this command again. Nothing was installed.' }
         if ($memory -lt $minGpuMiB) {
             throw "Audio Q&A needs a graphics card with 8 GB of memory. This one has $([math]::Floor($memory / 1024)) GB. Nothing was installed."
+        }
+        $driver = & nvidia-smi --query-gpu=driver_version --format=csv,noheader |
+            Where-Object { $_ -match '^\s*\d+(\.\d+)*\s*$' } | ForEach-Object { $_.Trim() } | Select-Object -First 1
+        if (-not $driver) { throw 'The version of the NVIDIA driver could not be read. Repair the driver, then run this command again. Nothing was installed.' }
+        if ([int]($driver -split '\.')[0] -lt $minDriver) {
+            throw "Audio Q&A needs version $minDriver or newer of the NVIDIA driver. This computer has version $driver. Update the driver, restart the computer and run this command again. Nothing was installed."
         }
         $free = [math]::Floor((Get-Item $env:USERPROFILE).PSDrive.Free / 1e9)
         if ($free -lt $minDiskGB) { throw "Audio Q&A needs $minDiskGB GB of free disk space. There are $free GB. Nothing was installed." }

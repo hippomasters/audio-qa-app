@@ -16,13 +16,20 @@ CPU_THREADS = 12
 CLOSEST = 2
 PRIVACY = {
     "HF_HUB_DISABLE_TELEMETRY": "1", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1", "HF_HUB_DISABLE_PROGRESS_BARS": "1", "DO_NOT_TRACK": "1",
-    "LANGSMITH_TRACING": "false", "LANGCHAIN_TRACING_V2": "false", "TOKENIZERS_PARALLELISM": "false",
+    "LANGSMITH_TRACING": "false", "LANGSMITH_TRACING_V2": "false", "LANGCHAIN_TRACING": "false", "LANGCHAIN_TRACING_V2": "false",
+    "TOKENIZERS_PARALLELISM": "false",
 }
+PROXY_EXCEPTIONS = ("no_proxy", "NO_PROXY")
+
+
+def keep_private() -> None:
+    os.environ.update(PRIVACY)
+    hosts = ",".join(dict.fromkeys(filter(None, [*(os.environ.get(name) for name in PROXY_EXCEPTIONS), "127.0.0.1", "localhost"])))
+    os.environ.update(dict.fromkeys(PROXY_EXCEPTIONS, hosts))
 
 
 def _start(paths: Paths, name: str) -> None:
-    os.environ.update(PRIVACY)
-    os.environ["NO_PROXY"] = ",".join(filter(None, [os.environ.get("NO_PROXY"), "127.0.0.1", "localhost"]))
+    keep_private()
     from .logs import configure
 
     configure(paths.logs / f"{name}.log")

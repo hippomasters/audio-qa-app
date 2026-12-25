@@ -14,6 +14,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from langsmith import utils as langsmith
 
 from audioqa import lc
 from audioqa.app import downloads, gpu_check, models, ollama, service, shortcut, worker
@@ -234,6 +235,30 @@ def test_graphics_card_check():
     assert gpu_check.check([small, card]).supported
     assert "has 4 GB" in gpu_check.check([small]).message
     assert "None was found" in gpu_check.check([]).message
+    old, edge, unknown = (Gpu("GPU-3", "NVIDIA GeForce RTX 3070", 8192, driver) for driver in ("579.99", "580.65.06", "[N/A]"))
+    assert "This computer has version 579.99" in gpu_check.check([old]).message
+    assert not gpu_check.check([old]).supported
+    assert gpu_check.check([edge]).supported and gpu_check.check([unknown]).supported
+
+
+@pytest.mark.parametrize("name", ["LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2"])
+def test_settings_of_the_computer_cannot_turn_tracing_on(monkeypatch, name):
+    monkeypatch.setattr(worker.os, "environ", {name: "true"})
+    langsmith.get_env_var.cache_clear()
+    assert name == "LANGCHAIN_TRACING" or langsmith.tracing_is_enabled()
+    worker.keep_private()
+    langsmith.get_env_var.cache_clear()
+    assert not langsmith.tracing_is_enabled()
+    langsmith.get_env_var.cache_clear()
+
+
+@pytest.mark.parametrize("name", ["no_proxy", "NO_PROXY"])
+def test_a_proxy_never_gets_the_requests_to_the_answer_model(monkeypatch, name):
+    monkeypatch.setattr(worker.os, "environ", {"http_proxy": "http://proxy:3128", name: "office.example"})
+    worker.keep_private()
+    for host in ("127.0.0.1:11434", "localhost:11434", "office.example"):
+        assert urllib.request.proxy_bypass_environment(host)
+    assert not urllib.request.proxy_bypass_environment("example.org")
 
 
 def test_graphics_card_list(monkeypatch):
