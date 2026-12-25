@@ -11,18 +11,10 @@ WINDOW = 3
 EDGE = 0.25
 FINISH = 2
 REST = 0.25
-UNITS = {w: str(n) for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
-                                         "fifteen sixteen seventeen eighteen nineteen".split())}
-TENS = {w: str(n) for n, w in zip(range(20, 100, 10), "twenty thirty forty fifty sixty seventy eighty ninety".split(), strict=True)}
-TENS_AND_UNIT = re.compile(rf"\b({'|'.join(TENS)})[\s-]+({'|'.join(list(UNITS)[1:10])})\b")
 
 
 def _words(text: str) -> set[str]:
-    short = {w.lower() for w in re.findall(r"\b[A-Z]{2}\b", text)}
-    low = re.sub(r"(?<=\d),(?=\d{3})", "", text.lower())
-    low = TENS_AND_UNIT.sub(lambda m: str(int(TENS[m[1]]) + int(UNITS[m[2]])), low)
-    found = set(re.findall(r"\d+(?:\.\d+)?|[a-z0-9]{3,}", low)) | short
-    return {UNITS.get(w) or TENS.get(w) or w for w in found - STOPWORDS}
+    return set(re.findall(r"[a-z0-9]{3,}", text.lower())) - STOPWORDS
 
 
 def shares_words(lines: list[Segment], text: str) -> bool:
