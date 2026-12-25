@@ -299,3 +299,37 @@ def test_file_names_that_the_system_cannot_print_do_not_stop_the_import(tmp_path
     source = tmp_path / "बैठक é.wav"
     write_tone_wav(source, 1.0, 16000, 1)
     assert ingest(source, big).name == "बैठक é.wav"
+
+
+def write_channels(path, *channels, rate=16000):
+    """A WAV file without channel names; each argument is the loudness of a 440 Hz tone in one channel."""
+    tone = np.sin(2 * np.pi * 440 * np.arange(2 * rate) / rate)
+    data = (np.stack([c * tone for c in channels], axis=1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(len(channels))
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(data.tobytes())
+    return path
+
+
+def loudest(path):
+    return float(np.abs(read_wav(path)[0]).max())
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("count", [3, 4, 5, 6, 8])
+def test_every_microphone_of_a_multichannel_file_is_heard(tmp_path, count):
+    for i in range(count):
+        src = write_channels(tmp_path / f"{i}.wav", *[0.8 if k == i else 0 for k in range(count)])
+        ing.decode_to_wav(src, tmp_path / "out.wav")
+        assert loudest(tmp_path / "out.wav") == pytest.approx(0.8 / count, rel=0.05)
+
+
+@needs_ffmpeg
+def test_microphones_are_heard_in_a_file_with_several_tracks(tmp_path):
+    src = write_channels(tmp_path / "in.wav", 0, 0, 0.6)
+    two = tmp_path / "two.mkv"
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", src, "-i", src, "-map", "0:a", "-map", "1:a", "-c", "copy", two], check=True)
+    ing.decode_to_wav(two, tmp_path / "out.wav")
+    assert loudest(tmp_path / "out.wav") > 0.3

@@ -20,7 +20,7 @@ import struct
 import subprocess
 import unicodedata
 import wave
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import SAMPLE_RATE, Settings
@@ -32,6 +32,7 @@ ALLOWED_EXTENSIONS = frozenset({
 _RECORDING_ID = re.compile(r"^[0-9a-f]{16}$")
 _JOINERS = "\u200c\u200d"  # not printable, but some alphabets need them inside a word
 _AUDIO_STREAM = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: (\S+)", re.M)
+_CHANNELS = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: [^\n]*?\b(\d+) channels", re.M)  # so many channels, no names for them
 _VIDEO_STREAM = re.compile(r"^  Stream #0:\d+[^\n]*?: Video: (?![^\n]*\(attached pic\))", re.M)
 _DURATION = re.compile(r"^  Duration: (\d+):(\d+):(\d+\.\d+)", re.M)
 _READ_STOPPED = ("Error during demuxing", "File ended prematurely", ": partial file")
@@ -59,6 +60,7 @@ class Probe:
     tracks: list[int]           # stream numbers of the audio tracks that FFmpeg can decode
     duration_s: float | None    # length of the audio in the file header; None when unknown or only estimated
     is_mp3: bool = False
+    microphones: dict[int, int] = field(default_factory=dict)  # track -> channels, for 3 or more channels without names
 
 
 def safe_filename(name: str, max_len: int = 120) -> str:
@@ -118,11 +120,13 @@ def _run_ffmpeg(args: list[str], timeout: float) -> tuple[int, str]:
 
 def probe(src: Path) -> Probe:
     """Audio tracks and length as the file header gives them."""
-    _, text = _run_ffmpeg(["-i", str(src)], timeout=120)
+    _, text = _run_ffmpeg(["-guess_layout_max", "2", "-i", str(src)], timeout=120)  # name no more than two channels
     tracks = list(dict.fromkeys(int(n) for n, codec in _AUDIO_STREAM.findall(text) if codec.rstrip(",") != "none"))
     m = _DURATION.search(text)
     known = m and "Estimating duration" not in text and not _VIDEO_STREAM.search(text)  # a video can be longer than its sound
-    return Probe(tracks, int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if known else None, "\nInput #0, mp3," in "\n" + text)
+    unnamed = {int(n): int(count) for n, count in _CHANNELS.findall(text)}
+    return Probe(tracks, int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if known else None, "\nInput #0, mp3," in "\n" + text,
+                 {n: count for n, count in unnamed.items() if count > 2 and n in tracks})
 
 
 def ends_early(src: Path) -> bool:
@@ -173,9 +177,19 @@ def _missing_part(src: Path, info: Probe, duration: float, code: int, messages: 
     return None
 
 
-def _mix(tracks: list[int]) -> list[str]:
+def _all_microphones(count: int) -> str:
+    """Filter for the mean of all channels.
+
+    For channels without names FFmpeg guesses a cinema layout. Then it drops the bass channel, which is the third
+    microphone of a 3-channel file and the fourth of a 6- or 8-channel file, and it lowers others.
+    """
+    return "pan=mono|c0<" + "+".join(f"c{i}" for i in range(count))
+
+
+def _mix(tracks: list[int], microphones: dict[int, int]) -> list[str]:
     """Add all tracks. Each one starts at its own time in the file. The limiter prevents clipping."""
-    each = ";".join(f"[0:{n}]aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
+    first = {n: _all_microphones(count) + "," for n, count in microphones.items()}
+    each = ";".join(f"[0:{n}]{first.get(n, '')}aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
     joined = "".join(f"[t{n}]" for n in tracks)
     return ["-filter_complex", f"{each};{joined}amix=inputs={len(tracks)}:duration=longest:normalize=0,alimiter=limit=0.95:level=0[mix]", "-map", "[mix]"]
 
@@ -209,7 +223,9 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
     try:
         info = probe(src)
         warning = None
-        code, messages, duration = decode(_mix(info.tracks) if len(info.tracks) > 1 else one_track)
+        if len(info.tracks) == 1 and info.microphones:
+            one_track += ["-af", _all_microphones(info.microphones[info.tracks[0]])]
+        code, messages, duration = decode(_mix(info.tracks, info.microphones) if len(info.tracks) > 1 else one_track)
         if duration <= 0.1 and len(info.tracks) > 1:
             code, messages, duration = decode(one_track)
             warning = f"Only one of the {len(info.tracks)} audio tracks could be read."
