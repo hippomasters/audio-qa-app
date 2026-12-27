@@ -320,6 +320,11 @@
     outline-offset: -3px;
   }
 
+  @media (max-width: 1290px) {
+    .conversation {
+      padding-top: 64px;
+    }
+  }
   @media (max-width: 1180px) {
     .answer,
     .hint h2 {

@@ -3,6 +3,7 @@ from __future__ import annotations
 import multiprocessing
 import os
 import signal
+import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import psutil
 from .errors import DISK_FULL, JobError, no_space
 from .ollama import stop_process_tree
 
+SHUTDOWN_S = 10
 CRASHED = "The program that runs the models stopped unexpectedly. Try again."
 KILLED = "The system stopped the models, probably because the computer ran out of memory. Close other programs and try again."
 
@@ -55,7 +57,21 @@ class WorkerProcess:
                 if message["type"] == "done":
                     return
         except (EOFError, OSError) as exc:
+            if self._ended_by_shutdown(cancelled):
+                self.stop()
+                return
             raise JobError(self._reason_of_death()) from exc
+
+    def _ended_by_shutdown(self, cancelled: Callable[[], bool]) -> bool:
+        self._process.join(timeout=5)
+        if os.name != "posix" or self._process.exitcode != -signal.SIGTERM:
+            return False
+        deadline = time.monotonic() + SHUTDOWN_S
+        while not cancelled():
+            if time.monotonic() > deadline:
+                return False
+            time.sleep(0.05)
+        return True
 
     def _reason_of_death(self) -> str:
         process = self._process

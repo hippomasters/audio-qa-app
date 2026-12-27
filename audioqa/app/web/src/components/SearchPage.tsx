@@ -57,7 +57,7 @@ export function SearchPage({ onOpen, onClose }: Props) {
                     <span className="meta">
                       {h.speaker_name}, <time>{clock(h.start)}</time>
                     </span>
-                    <span>{h.text}</span>
+                    <span>{h.parts.map(([part, wasFound], i) => (wasFound ? <em key={i}>{part}</em> : part))}</span>
                   </button>
                 </li>
               ))}

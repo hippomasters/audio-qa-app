@@ -93,6 +93,24 @@ test("open at the newest answer", async ({ page }) => {
   await expect(page.getByRole("article").first().getByRole("heading")).toBeInViewport();
 });
 
+test("the notes button covers no text", async ({ page }) => {
+  for (const width of [390, 700, 800, 1000, 1200, 1270, 1300, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page.locator(".quote blockquote").first()).toBeAttached();
+    const covered = await page.evaluate(() => {
+      document.querySelector("article")?.scrollIntoView({ block: "start" });
+      const b = document.querySelector(".notes-button")?.getBoundingClientRect();
+      if (!b) return -1;
+      return [...document.querySelectorAll("article h2, article button, article p")].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top;
+      }).length;
+    });
+    expect(covered, `width ${width}`).toBe(0);
+  }
+});
+
 test("what came before and after a quote", async ({ page }) => {
   await page.goto("/");
   const quote = page.locator(".quote").first();
@@ -135,6 +153,7 @@ test("keep notes, cut a clip and save both", async ({ page }) => {
   await answer.getByRole("button", { name: "Keep in notes" }).click();
   const notes = page.getByRole("complementary", { name: "Notes" });
   await expect(notes.getByRole("listitem")).toHaveCount(1);
+  expect((await notes.getByRole("button", { name: /^Remove/ }).boundingBox())?.height).toBeLessThan(30);
 
   const words = answer.locator("blockquote").first().locator(".w");
   const from = await words.nth(0).boundingBox();
@@ -200,6 +219,7 @@ test("correct a line that was misheard", async ({ page }) => {
   await expect(page.locator(".line", { hasText: "economics" })).toBeVisible();
   await page.keyboard.press("Control+k");
   await page.getByLabel("Search in all recordings").fill("economics of the");
+  await expect(page.locator(".result em")).toHaveText("economics of the");
   await page.getByRole("button", { name: /economics of the design/ }).click();
   await expect(page.locator(".line", { hasText: "economics" })).toBeInViewport();
 });
@@ -333,6 +353,20 @@ test("cancel a recording and a question", async ({ page }) => {
   await expect(waiting.getByText("Writing the answer")).toBeVisible();
   await waiting.getByRole("button", { name: "Cancel this question" }).click();
   await expect(waiting).toHaveCount(0);
+});
+
+test("ask before an answer is deleted", async ({ page }) => {
+  await page.goto("/");
+  const answer = await ask(page, "Is this answer kept?");
+  await expect(answer.locator("blockquote").first()).toBeVisible();
+  const dialog = page.getByRole("dialog", { name: "Delete this answer?" });
+  await answer.getByRole("button", { name: "Delete this question" }).click();
+  await dialog.getByRole("button", { name: "Cancel" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(answer).toHaveCount(1);
+  await answer.getByRole("button", { name: "Delete this question" }).click();
+  await dialog.getByRole("button", { name: "Delete" }).click();
+  await expect(answer).toHaveCount(0);
 });
 
 test("explain a file that cannot be used", async ({ page }) => {

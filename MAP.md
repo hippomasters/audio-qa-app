@@ -364,15 +364,15 @@ HTTP routes. They check input and call the engine or the database; no job logic 
 - L243 `create_app.clip` **GET /api/recordings/{recording_id}/clip** — Piece of the audio as a WAV file.
 - L252 `create_app.notes` **GET /api/recordings/{recording_id}/notes** — Notes of a recording.
 - L257 `create_app.add_note` **POST /api/recordings/{recording_id}/notes** — Keep an answer or a quote.
-- L264 `create_app.delete_note` **DELETE /api/notes/{note_id}** — Remove a note.
-- L269 `create_app.search` **GET /api/search** — Exact words in all recordings, with speaker names.
-- L277 `create_app.rename_speaker` **PUT /api/recordings/{recording_id}/speakers/{speaker}** — Save a name; an empty name restores the default.
-- L286 `create_app.delete_recording` **DELETE /api/recordings/{recording_id}** — Delete a recording and what belongs to it.
-- L291 `create_app.audio` **GET /api/recordings/{recording_id}/audio** — The WAV file; supports ranges for seeking.
-- L299 `create_app.questions` **GET /api/recordings/{recording_id}/questions** — Questions and answers of one recording.
-- L312 `create_app.ask` **POST /api/recordings/{recording_id}/questions** — Add a question; no scope means only this recording.
-- L320 `create_app.retry_question` **POST /api/questions/{question_id}/retry** — Queue a failed question again; it keeps its place.
-- L324 `create_app.remove_question` **DELETE /api/questions/{question_id}** — Cancel or delete a question.
+- L268 `create_app.delete_note` **DELETE /api/notes/{note_id}** — Remove a note.
+- L273 `create_app.search` **GET /api/search** — Exact words in all recordings, with speaker names.
+- L281 `create_app.rename_speaker` **PUT /api/recordings/{recording_id}/speakers/{speaker}** — Save a name; an empty name restores the default.
+- L290 `create_app.delete_recording` **DELETE /api/recordings/{recording_id}** — Delete a recording and what belongs to it.
+- L295 `create_app.audio` **GET /api/recordings/{recording_id}/audio** — The WAV file; supports ranges for seeking.
+- L303 `create_app.questions` **GET /api/recordings/{recording_id}/questions** — Questions and answers of one recording.
+- L316 `create_app.ask` **POST /api/recordings/{recording_id}/questions** — Add a question; no scope means only this recording.
+- L324 `create_app.retry_question` **POST /api/questions/{question_id}/retry** — Queue a failed question again; it keeps its place.
+- L328 `create_app.remove_question` **DELETE /api/questions/{question_id}** — Cancel or delete a question.
 
 ### `audioqa/app/engine.py`
 
@@ -425,28 +425,29 @@ The heart of the application: one thread, one job at a time, setup → questions
 - L463 `Engine._with_limit` — Cancel function that also stops after 120 s.
 - L467 `Engine.correct_line` — Save a corrected line, drop the old index entries, index again after 20 s or before the next question.
 - L483 `Engine._run_prepare` — Load the question models early; a failure is only logged.
-- L490 `Engine.add_question` — Save a question and wake the thread.
+- L490 `Engine.add_question` — Save a question, with links for speaker names, and wake the thread.
 - L496 `Engine.retry_question` — `failed` → `queued`, without a new entry.
 - L503 `Engine.remove_question` — Cancel and delete a question.
 - L511 `Engine._names` — Recording names and speaker labels (the name of the user, else "Speaker 2") for a question.
 - L515 `Engine._ask_job` — The job for the model process: question, recordings, names and labels, address of the answer model.
-- L519 `Engine._run_question` — Index if needed, start Ollama, ask the model process, stop after 120 s, turn the result into an outcome, save it.
-- L571 `Engine._quote` — One quote as it is stored: passage, lines and playback time.
-- L576 `Engine._citations` — Quoted lines and playback time of a cited passage, and a second quote when the first one does not cover the answer.
-- L583 `Engine._closest` — Citation for a refusal: only when the lines share a content word with the question.
+- L519 `Engine._run_question` — Index if needed, start Ollama, ask the model process, stop after 120 s, turn the result into an outcome, save it with links for speaker names.
+- L573 `Engine._quote` — One quote as it is stored: passage, lines and playback time.
+- L578 `Engine._citations` — Quoted lines and playback time of a cited passage, and a second quote when the first one does not cover the answer.
+- L585 `Engine._closest` — Citation for a refusal: only when the lines share a content word with the question.
 
 ### `audioqa/app/process.py`
 
 Start, talk to and stop a worker process. Texts `CRASHED` and `KILLED`.
 
-- L18 `WorkerProcess` — One process that stays alive between jobs.
-- L19 `WorkerProcess.__init__` — Function to run, data folder, optional graphics card.
-- L25 `WorkerProcess.running` — Is the process alive?
-- L28 `WorkerProcess._start` — Start it with a new pipe (method `spawn`).
-- L35 `WorkerProcess.run` — Send one job and yield its messages until `done`. Ends early on cancel; raises `JobError` on failure or death.
-- L60 `WorkerProcess._reason_of_death` — Killed by the system (memory), full disk, or crashed.
-- L69 `WorkerProcess.reply` — Send an answer to a question of the worker.
-- L72 `WorkerProcess.stop` — Stop the process and everything it started.
+- L20 `WorkerProcess` — One process that stays alive between jobs.
+- L21 `WorkerProcess.__init__` — Function to run, data folder, optional graphics card.
+- L27 `WorkerProcess.running` — Is the process alive?
+- L30 `WorkerProcess._start` — Start it with a new pipe (method `spawn`).
+- L37 `WorkerProcess.run` — Send one job and yield its messages until `done`. Ends early on cancel or shutdown; raises `JobError` on failure or death.
+- L65 `WorkerProcess._ended_by_shutdown` — True when the system ended the models (SIGTERM) and the engine then stops too, as in a logout. The job stays open and starts again later. Waits up to `SHUTDOWN_S`. Linux only.
+- L76 `WorkerProcess._reason_of_death` — Killed by the system (memory), full disk, or crashed.
+- L85 `WorkerProcess.reply` — Send an answer to a question of the worker.
+- L88 `WorkerProcess.stop` — Stop the process and everything it started.
 
 ### `audioqa/app/worker.py`
 
@@ -501,39 +502,39 @@ Time that remains for a recording, learned from earlier ones.
 - L133 `Database._index_old_lines` — At start: fill the word search for recordings of an older version.
 - L142 `Database.rename_recording` — New display name.
 - L146 `Database.change_transcript` — Replace the transcript after a correction. The search table is rebuilt and the log emptied, so that the old words leave the file.
-- L154 `Database.search` — Exact words in all recordings, at most 200 lines.
-- L164 `Database.recordings` — List for the picker, newest first.
-- L169 `Database.recording` — One recording with loudness, without transcript.
-- L175 `Database.transcript` — The transcript of one recording.
-- L180 `Database.delete_recording` — Also deletes answers that cite it and open questions that include it, then rebuilds the keyword index and empties the log.
-- L190 `Database.speakers` — Speaker ids of each recording.
-- L197 `Database.speaker_names` — Speaker id → name.
-- L202 `Database.set_speaker_name` — Save a name, or delete it when empty.
-- L209 `Database.add_import` — New job with status `queued`.
-- L213 `Database.imports` — Jobs for the page: `queued`, `running` or `failed`.
-- L218 `Database.import_paths` — Upload paths that are still needed.
-- L222 `Database.import_` — One job with its path.
-- L227 `Database.set_import` — Change status and error.
-- L231 `Database.delete_import` — Delete the job.
-- L236 `Database.next_import` — Oldest queued recording.
-- L241 `Database.add_question` — Save question and scope.
-- L250 `Database._question` — Add scope and citations to a row.
-- L260 `Database.questions` — All questions of one recording, oldest first.
-- L265 `Database.question` — One question.
-- L270 `Database.next_question` — Oldest queued question.
-- L275 `Database.set_question` — Change status and error.
-- L279 `Database.answer_question` — Save outcome, answer, times and citations; nothing if the question was deleted.
-- L288 `Database.delete_question` — Delete the question with scope and citations.
-- L293 `Database.requeue_interrupted` — `running` → `queued` at start.
-- L298 `Database.stage_costs` — Learned stage costs.
-- L302 `Database.notes` — Notes of a recording.
-- L308 `Database.add_note` — Save a note with its pieces of sound.
-- L315 `Database.delete_note` — Delete a note and return its recording.
-- L322 `Database.suggestions` — Checked questions of a recording.
-- L327 `Database.next_without_suggestions` — Newest recording without suggested questions.
-- L332 `Database.add_suggestions` — Save new questions, not checked yet.
-- L338 `Database.next_suggestion` — Next question to check, until a recording has three good ones.
-- L345 `Database.set_suggestion` — Save the result of the check.
+- L154 `Database.search` — Exact words in all recordings, at most 200 lines. `parts` splits each line into found and other text.
+- L169 `Database.recordings` — List for the picker, newest first.
+- L174 `Database.recording` — One recording with loudness, without transcript.
+- L180 `Database.transcript` — The transcript of one recording.
+- L185 `Database.delete_recording` — Also deletes answers that cite it and open questions that include it, then rebuilds the keyword index and empties the log.
+- L195 `Database.speakers` — Speaker ids of each recording.
+- L202 `Database.speaker_names` — Speaker id → name.
+- L207 `Database.set_speaker_name` — Save a name, or delete it when empty.
+- L214 `Database.add_import` — New job with status `queued`.
+- L218 `Database.imports` — Jobs for the page: `queued`, `running` or `failed`.
+- L223 `Database.import_paths` — Upload paths that are still needed.
+- L227 `Database.import_` — One job with its path.
+- L232 `Database.set_import` — Change status and error.
+- L236 `Database.delete_import` — Delete the job.
+- L241 `Database.next_import` — Oldest queued recording.
+- L246 `Database.add_question` — Save question and scope.
+- L255 `Database._question` — Add scope and citations to a row.
+- L265 `Database.questions` — All questions of one recording, oldest first.
+- L270 `Database.question` — One question.
+- L275 `Database.next_question` — Oldest queued question.
+- L280 `Database.set_question` — Change status and error.
+- L284 `Database.answer_question` — Save outcome, answer, times and citations; nothing if the question was deleted.
+- L293 `Database.delete_question` — Delete the question with scope and citations.
+- L298 `Database.requeue_interrupted` — `running` → `queued` at start.
+- L303 `Database.stage_costs` — Learned stage costs.
+- L307 `Database.notes` — Notes of a recording.
+- L313 `Database.add_note` — Save a note with its pieces of sound.
+- L320 `Database.delete_note` — Delete a note and return its recording.
+- L327 `Database.suggestions` — Checked questions of a recording.
+- L332 `Database.next_without_suggestions` — Newest recording without suggested questions.
+- L337 `Database.add_suggestions` — Save new questions, not checked yet.
+- L343 `Database.next_suggestion` — Next question to check, until a recording has three good ones.
+- L350 `Database.set_suggestion` — Save the result of the check.
 
 ### `audioqa/app/index.py`
 
@@ -653,13 +654,15 @@ Corrected transcript lines keep their word times.
 
 Files that the user can save.
 
-- L18 `labels_of` — Speaker id to shown name.
-- L22 `library_labels` — `labels_of` for several recordings, with one read of the speakers.
-- L27 `speaker_labels` — Name or `Speaker 1` for each speaker, as on the page.
-- L31 `with_names` — Replace "Speaker 2" in a saved answer with the current name.
-- L41 `notes_as_markdown` — Notes with times.
-- L53 `export` — `txt`, `srt` or `md`.
-- L60 `clip` — Piece of a WAV file.
+- L21 `labels_of` — Speaker id to shown name.
+- L25 `library_labels` — `labels_of` for several recordings, with one read of the speakers.
+- L30 `speaker_labels` — Name or `Speaker 1` for each speaker, as on the page.
+- L34 `with_names` — Replace "Speaker 2" in a saved answer with the current name.
+- L44 `link_speakers` — Replace each speaker name in a text by a link to the voice, for saving. A name that two voices share, and "Will", "May", "Can" or "Do" at the start of a question, stay as text.
+- L63 `show_speakers` — Fill the links in the given fields with the current names. A voice of a deleted recording becomes "Speaker".
+- L73 `notes_as_markdown` — Notes with times.
+- L85 `export` — `txt`, `srt` or `md`.
+- L92 `clip` — Piece of a WAV file.
 
 ## Web page: state and data
 
@@ -695,45 +698,45 @@ All calls to the server and the types of its data. The types must match `server.
 - L49 `NewNote` — A note before it is saved.
 - L56 `Note` — A saved note.
 - L60 `SearchHit` — A line found in all recordings.
-- L69 `ExportKind` — File types.
-- L71 `Citation` — Source of an answer: playback time, passage, quoted lines.
-- L79 `Question` — Question with status, outcome, answer and citations.
-- L91 `SetupItem` — One download.
-- L98 `Setup` — State of the setup.
-- L104 `Progress` — Progress of a recording or a question.
-- L108 `AppState` — Answer of `/api/state`.
-- L118 `ServerEvent` — All event types.
-- L126 `ApiError` — Error with a text for the user.
-- L128 `OFFLINE` — Text when the server does not answer.
-- L130 `call` — One request; turns failures into `ApiError`.
-- L142 `detailOf` — The error text in a reply of the server, or null.
-- L151 `errorMessage` — Text from the server, or a general text.
-- L155 `json` — Options for a request with a JSON body.
-- L161 `api` — One function for each route.
-- L162 `api.state` **GET /api/state** — Setup, card and progress.
-- L163 `api.startSetup` **POST /api/setup** — Start the downloads.
-- L164 `api.cancelSetup` **DELETE /api/setup** — Pause the downloads.
-- L165 `api.quit` **POST /api/quit** — Stop the application.
-- L166 `api.setAutostart` **PUT /api/autostart** — PUT /api/autostart
-- L167 `api.library` **GET /api/library** — Recordings and imports.
-- L168 `api.recording` **GET /api/recordings/{id}** — Transcript, names and loudness.
-- L169 `api.deleteRecording` **DELETE /api/recordings/{id}** — Delete a recording.
-- L170 `api.renameSpeaker` **PUT /api/recordings/{id}/speakers/{speaker}** — Name a speaker.
-- L172 `api.retryImport` **POST /api/imports/{id}/retry** — Try a failed recording again.
-- L173 `api.removeImport` **DELETE /api/imports/{id}** — Cancel or remove a recording in progress.
-- L174 `api.questions` **GET /api/recordings/{id}/questions** — Questions of a recording.
-- L175 `api.ask` **POST /api/recordings/{id}/questions** — Ask a question.
-- L177 `api.retryQuestion` **POST /api/questions/{id}/retry** — POST /api/questions/{id}/retry
-- L178 `api.renameRecording` **GET /api/recordings/{id}** — PATCH /api/recordings/{id}
-- L179 `api.correctLine` **PUT /api/recordings/{id}/lines/{line}** — PUT /api/recordings/{id}/lines/{line}
-- L180 `api.notes` **GET /api/recordings/{id}/notes** — GET notes.
-- L181 `api.addNote` **POST /api/recordings/{id}/notes** — POST a note.
-- L182 `api.removeNote` **DELETE /api/notes/{id}** — DELETE a note.
-- L183 `api.search` **GET /api/search?q={text}** — GET /api/search
-- L184 `api.removeQuestion` **DELETE /api/questions/{id}** — Cancel or delete a question.
-- L187 `upload` — Send one file with progress (XMLHttpRequest).
-- L203 `exportUrl` — Address of an export.
-- L204 `clipUrl` — Address of a piece of sound.
+- L70 `ExportKind` — File types.
+- L72 `Citation` — Source of an answer: playback time, passage, quoted lines.
+- L80 `Question` — Question with status, outcome, answer and citations.
+- L92 `SetupItem` — One download.
+- L99 `Setup` — State of the setup.
+- L105 `Progress` — Progress of a recording or a question.
+- L109 `AppState` — Answer of `/api/state`.
+- L119 `ServerEvent` — All event types.
+- L127 `ApiError` — Error with a text for the user.
+- L129 `OFFLINE` — Text when the server does not answer.
+- L131 `call` — One request; turns failures into `ApiError`.
+- L143 `detailOf` — The error text in a reply of the server, or null.
+- L152 `errorMessage` — Text from the server, or a general text.
+- L156 `json` — Options for a request with a JSON body.
+- L162 `api` — One function for each route.
+- L163 `api.state` **GET /api/state** — Setup, card and progress.
+- L164 `api.startSetup` **POST /api/setup** — Start the downloads.
+- L165 `api.cancelSetup` **DELETE /api/setup** — Pause the downloads.
+- L166 `api.quit` **POST /api/quit** — Stop the application.
+- L167 `api.setAutostart` **PUT /api/autostart** — PUT /api/autostart
+- L168 `api.library` **GET /api/library** — Recordings and imports.
+- L169 `api.recording` **GET /api/recordings/{id}** — Transcript, names and loudness.
+- L170 `api.deleteRecording` **DELETE /api/recordings/{id}** — Delete a recording.
+- L171 `api.renameSpeaker` **PUT /api/recordings/{id}/speakers/{speaker}** — Name a speaker.
+- L173 `api.retryImport` **POST /api/imports/{id}/retry** — Try a failed recording again.
+- L174 `api.removeImport` **DELETE /api/imports/{id}** — Cancel or remove a recording in progress.
+- L175 `api.questions` **GET /api/recordings/{id}/questions** — Questions of a recording.
+- L176 `api.ask` **POST /api/recordings/{id}/questions** — Ask a question.
+- L178 `api.retryQuestion` **POST /api/questions/{id}/retry** — POST /api/questions/{id}/retry
+- L179 `api.renameRecording` **GET /api/recordings/{id}** — PATCH /api/recordings/{id}
+- L180 `api.correctLine` **PUT /api/recordings/{id}/lines/{line}** — PUT /api/recordings/{id}/lines/{line}
+- L181 `api.notes` **GET /api/recordings/{id}/notes** — GET notes.
+- L182 `api.addNote` **POST /api/recordings/{id}/notes** — POST a note.
+- L183 `api.removeNote` **DELETE /api/notes/{id}** — DELETE a note.
+- L184 `api.search` **GET /api/search?q={text}** — GET /api/search
+- L185 `api.removeQuestion` **DELETE /api/questions/{id}** — Cancel or delete a question.
+- L188 `upload` — Send one file with progress (XMLHttpRequest).
+- L204 `exportUrl` — Address of an export.
+- L205 `clipUrl` — Address of a piece of sound.
 
 ### `audioqa/app/web/src/live.ts`
 
@@ -743,7 +746,7 @@ The event stream.
 - L6 `Connection` — `connecting`, `open`, `lost` or `closed`.
 - L7 `Added` — Event for a finished recording.
 - L9 `refresh` — Event → which data loads again.
-- L33 `useLive` — Open the stream; returns connection and last progress.
+- L34 `useLive` — Open the stream; returns connection and last progress.
 
 ### `audioqa/app/web/src/uploads.ts`
 
@@ -965,7 +968,7 @@ Question box with the choice of recordings.
 
 One question with its state. `STAGES` has the texts.
 
-- L25 `QuestionItem` — Working, failed with retry, answered with sources, or refusal.
+- L27 `QuestionItem` — Working, failed with retry, answered with sources, or refusal.
 
 ### `audioqa/app/web/src/components/Answer.tsx`
 
@@ -1115,29 +1118,29 @@ Settings with environment overrides (`AUDIOQA_...`): limits, model names, batch 
 
 Check a file and decode it with ffmpeg to 16 kHz mono WAV.
 
-- L47 `IngestError` — Problem with a file, with a text for the user.
-- L52 `Recording` — Id, name, WAV path, length, size.
-- L62 `Probe` — Audio tracks and length from the file header.
-- L70 `safe_filename` — Base name with only ASCII letters, digits and `._ -`; everything else becomes `_`.
-- L88 `is_recording_id` — 16 hexadecimal characters?
-- L92 `check_extension` — Refuse other file types.
-- L99 `content_hash` — Recording id: start of the SHA-256 of the content. The same file always gets the same id.
-- L108 `find_ffmpeg` — `AUDIOQA_FFMPEG`, else ffmpeg on the PATH.
-- L115 `wav_duration` — Length from the WAV header.
-- L120 `_run_ffmpeg` — Run ffmpeg and return exit code and messages.
-- L125 `probe` — Read `Probe` from the messages of ffmpeg.
-- L137 `ends_early` — Is the last part of an Ogg, WAV, AVI or WMA file missing?
-- L166 `_clock` — Seconds as `m:ss`.
-- L171 `_missing_part` — Warning for the user when a part could not be read.
-- L185 `_all_microphones` — FFmpeg filter for the mean of all channels.
-- L194 `_level` — Loudness of a WAV, 0 to 1.
-- L200 `_opposite` — Stereo tracks whose channels cancel each other, from the levels in the messages of ffmpeg.
-- L206 `_mix` — ffmpeg options that add all audio tracks. The same run can measure the stereo tracks, so a second run is necessary only when channels cancel each other.
-- L218 `decode_to_wav` — Run ffmpeg into a `.part` file, then rename. Fails on the exit code; messages of ffmpeg with exit code 0 are ignored.
-- L281 `_store_warning` — Write the warning into the WAV file.
-- L294 `wav_warning` — Read the warning from the WAV file.
-- L305 `ingest` — All checks, then the WAV from the cache or from ffmpeg.
-- L333 `read_wav` — WAV → samples from -1 to 1.
+- L50 `IngestError` — Problem with a file, with a text for the user.
+- L55 `Recording` — Id, name, WAV path, length, size.
+- L65 `Probe` — Audio tracks and length from the file header.
+- L73 `safe_filename` — Base name with only ASCII letters, digits and `._ -`; everything else becomes `_`.
+- L91 `is_recording_id` — 16 hexadecimal characters?
+- L95 `check_extension` — Refuse other file types.
+- L102 `content_hash` — Recording id: start of the SHA-256 of the content. The same file always gets the same id.
+- L111 `find_ffmpeg` — `AUDIOQA_FFMPEG`, else ffmpeg on the PATH.
+- L118 `wav_duration` — Length from the WAV header.
+- L123 `_run_ffmpeg` — Run ffmpeg and return exit code and messages.
+- L128 `probe` — Read `Probe` from the messages of ffmpeg.
+- L140 `ends_early` — Is the last part of an Ogg, WAV, AVI or WMA file missing?
+- L169 `_clock` — Seconds as `m:ss`.
+- L174 `_missing_part` — Warning for the user when a part could not be read.
+- L188 `_all_microphones` — FFmpeg filter for the mean of all channels.
+- L197 `_level` — Loudness of a WAV, 0 to 1.
+- L203 `_opposite` — Stereo tracks whose channels cancel each other, from the levels in the messages of ffmpeg.
+- L209 `_mix` — ffmpeg options that add all audio tracks. The same run can measure the stereo tracks, so a second run is necessary only when channels cancel each other.
+- L221 `decode_to_wav` — Run ffmpeg into a `.part` file, then rename. Fails on the exit code; messages of ffmpeg with exit code 0 are ignored.
+- L285 `_store_warning` — Write the warning into the WAV file.
+- L298 `wav_warning` — Read the warning from the WAV file.
+- L309 `ingest` — All checks, then the WAV from the cache or from ffmpeg.
+- L337 `read_wav` — WAV → samples from -1 to 1.
 
 ### `audioqa/transcriber.py`
 

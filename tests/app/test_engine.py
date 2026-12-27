@@ -1,6 +1,9 @@
+import os
 import shutil
+import signal
 import sqlite3
 import sys
+import time
 
 import pytest
 
@@ -186,6 +189,36 @@ def test_engine_stops_while_it_waits_for_the_library(make_engine):
     wait_for(lambda: engine.snapshot["problem"])
     engine.stop()
     assert not engine._thread.is_alive()
+
+
+@needs_ffmpeg
+@pytest.mark.skipif("sys.platform == 'win32'")
+def test_shutdown_during_an_import_starts_it_again_later(make_engine, started, paths, tone):
+    engine = make_engine()
+    engine.start()
+    add_file(engine, paths, "slow.wav", tone())
+    wait_for(lambda: (engine.snapshot["progress"] or {}).get("stage") == "asr")
+    os.kill(engine._models._process.pid, signal.SIGTERM)
+    time.sleep(1)
+    assert engine.db.imports()[0]["status"] == "running"
+    engine.stop()
+    assert engine.db.imports()[0]["status"] == "running"
+    later = started()
+    wait_for(lambda: (later.snapshot["progress"] or {}).get("stage") == "asr")
+
+
+@pytest.mark.skipif("sys.platform == 'win32'")
+def test_models_that_the_system_ends_without_a_shutdown_fail_the_job(paths, monkeypatch):
+    monkeypatch.setattr("audioqa.app.process.SHUTDOWN_S", 0.3)
+    process = WorkerProcess(fake_models.models_main, paths.root)
+    list(process.run({"type": "prepare", "host": ""}, lambda: False))
+    os.kill(process._process.pid, signal.SIGTERM)
+    process._process.join()
+    process._start = lambda: None
+    monkeypatch.setattr(WorkerProcess, "running", property(lambda self: False))
+    monkeypatch.setattr(WorkerProcess, "stop", lambda self: None)
+    with pytest.raises(JobError, match="stopped unexpectedly"):
+        list(process.run({"type": "prepare", "host": ""}, lambda: False))
 
 
 def test_crash_on_a_full_disk_is_explained(paths, monkeypatch):

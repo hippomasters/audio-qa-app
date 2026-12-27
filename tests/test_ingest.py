@@ -143,11 +143,12 @@ def test_hostile_name_is_not_used_as_path_or_option(tmp_path, settings):
 
 
 @needs_ffmpeg
-def test_garbage_with_audio_extension_is_rejected_and_leaves_no_file(tmp_path, settings):
+def test_garbage_with_audio_extension_is_rejected_and_leaves_no_file(tmp_path, settings, caplog):
     bad = tmp_path / "fake.mp3"
     bad.write_bytes(b"this is not audio" * 100)
-    with pytest.raises(IngestError, match="could not decode"):
+    with caplog.at_level("WARNING"), pytest.raises(IngestError, match="could not be read"):
         ingest(bad, settings)
+    assert "Invalid data found" in caplog.text
     assert not list((settings.cache_dir / "wav").glob("*"))
 
 

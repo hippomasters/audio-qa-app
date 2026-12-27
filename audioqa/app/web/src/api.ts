@@ -64,6 +64,7 @@ export interface SearchHit {
   speaker: string;
   speaker_name: string;
   text: string;
+  parts: [text: string, found: boolean][];
 }
 
 export type ExportKind = "txt" | "srt" | "md";

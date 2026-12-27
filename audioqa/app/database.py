@@ -156,10 +156,15 @@ class Database:
         if not words:
             return []
         with self._connect() as db:
-            rows = db.execute("SELECT l.recording_id, r.name AS recording, l.start, l.speaker, l.text FROM lines l "
+            rows = db.execute("SELECT l.recording_id, r.name AS recording, l.start, l.speaker, l.text, "
+                              "highlight(lines, 0, char(2), char(3)) AS marked FROM lines l "
                               "JOIN recordings r ON r.id=l.recording_id WHERE lines MATCH ? "
                               "ORDER BY r.created_at DESC, r.id, l.position LIMIT ?", (f'"{" ".join(words)}" *', SEARCH_LIMIT)).fetchall()
-        return [dict(r) for r in rows]
+        found = [dict(r) for r in rows]
+        for hit in found:
+            pieces = [p.partition("\x03") for p in ("\x03" + hit.pop("marked")).split("\x02")]
+            hit["parts"] = [part for said, _, rest in pieces for part in ((said, True), (rest, False)) if part[0]]
+        return found
 
     def recordings(self) -> list[dict]:
         with self._connect() as db:

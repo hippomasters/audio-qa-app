@@ -19,7 +19,7 @@ from .database import Database
 from .errors import JobError, is_disk_full, job_message
 from .estimate import Estimator
 from .events import EventBus
-from .exports import library_labels
+from .exports import library_labels, link_speakers, show_speakers
 from .index import LibraryIndex
 from .locate import Source, remaining_lines, shares_words, supporting_lines, without_labels
 from .paths import Paths
@@ -488,7 +488,7 @@ class Engine:
             log.warning("could not load the question models early: %s", exc)
 
     def add_question(self, recording_id: str, question: str, scope: list[str]) -> str:
-        question_id = self.db.add_question(recording_id, question, scope)
+        question_id = self.db.add_question(recording_id, link_speakers(question, library_labels(self.db, scope)), scope)
         self.bus.publish({"type": "questions", "recording_id": recording_id})
         self.wake()
         return question_id
@@ -517,6 +517,7 @@ class Engine:
                 "host": self.runtime.ensure_running()}
 
     def _run_question(self, item: dict) -> None:
+        [item] = show_speakers(self.db, [item], "question")
         job_id, home = item["id"], item["recording_id"]
         scope = item["scope"] or [home]
         self.db.set_question(job_id, "running")
@@ -550,7 +551,8 @@ class Engine:
         if outcome == "unusable":
             self._fail("question", job_id, UNUSABLE)
             return
-        texts = {"answered": result["answer"], "not_found": NOT_FOUND if len(scope) == 1 else NOT_FOUND_MANY,
+        named = {c["recording_id"]: job["labels"][c["recording_id"]] for c in result["citations"]}
+        texts = {"answered": link_speakers(result["answer"], named), "not_found": NOT_FOUND if len(scope) == 1 else NOT_FOUND_MANY,
                  "unsupported": UNSUPPORTED_TEXT}
 
         @functools.cache

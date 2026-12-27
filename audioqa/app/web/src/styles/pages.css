@@ -172,6 +172,10 @@
   .result:hover {
     background: var(--wash);
   }
+  .result em {
+    font-style: normal;
+    background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% 34% no-repeat;
+  }
 
   .side {
     min-height: 0;
@@ -227,6 +231,9 @@
     justify-content: space-between;
     align-items: start;
     gap: 10px;
+  }
+  .note-head .link {
+    flex: none;
   }
   .counts {
     display: flex;

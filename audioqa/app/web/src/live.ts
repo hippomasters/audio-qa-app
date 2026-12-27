@@ -14,6 +14,7 @@ function refresh(client: QueryClient, event: ServerEvent) {
     case "library":
       void client.invalidateQueries({ queryKey: ["library"] });
       void client.invalidateQueries({ queryKey: ["questions"] });
+      void client.invalidateQueries({ queryKey: ["notes"] });
       break;
     case "questions":
     case "notes":

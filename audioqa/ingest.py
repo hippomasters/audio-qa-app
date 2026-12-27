@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import errno
 import hashlib
+import logging
 import os
 import re
 import shutil
@@ -24,6 +25,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .config import SAMPLE_RATE, Settings
+
+log = logging.getLogger(__name__)
 
 ALLOWED_EXTENSIONS = frozenset({
     ".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg", ".oga", ".opus", ".wma", ".webm",
@@ -264,14 +267,15 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
             if code == 0:
                 raise IngestError("file contains no audio")
             lines = messages.strip().splitlines()
-            raise IngestError("ffmpeg could not decode the file: " + (lines[-1] if lines else "no audio stream"))
+            log.warning("ffmpeg could not decode the file: %s", lines[-1] if lines else "no audio stream")
+            raise IngestError("this file could not be read. It may be damaged, or it may not be an audio or video file.")
         if not (max_seconds and duration >= max_seconds - 0.1):
             warning = _missing_part(src, info, duration, code, messages) or warning
         if warning:
             _store_warning(tmp, warning)
         os.replace(tmp, dst)
     except subprocess.TimeoutExpired as exc:
-        raise IngestError("ffmpeg timed out while decoding the file") from exc
+        raise IngestError("reading this file took too long, so it was stopped") from exc
     finally:
         tmp.unlink(missing_ok=True)
         left.unlink(missing_ok=True)

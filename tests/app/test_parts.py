@@ -18,7 +18,7 @@ import pytest
 from langsmith import utils as langsmith
 
 from audioqa import lc
-from audioqa.app import downloads, gpu_check, models, ollama, service, shortcut, worker
+from audioqa.app import downloads, exports, gpu_check, models, ollama, service, shortcut, worker
 from audioqa.app.corrections import corrected
 from audioqa.app.database import Database
 from audioqa.app.engine import outcome_of, sample_of
@@ -903,3 +903,18 @@ def test_suggested_questions_claim_nothing():
     asked = ["Why was the LCD removed?", "What did they decide about the LCD? ", "How much is it?", "How did they save money?",
              "What about it", "What did they decide about the LCD?", "Which color did the speaker prefer?"]
     assert models.neutral_questions(asked) == ["What did they decide about the LCD?", "How much is it?"]
+
+
+def test_speakers_are_linked_only_when_the_name_is_clear():
+    labels = {"a" * 16: {"S0": "Will", "S1": "Ann", "S2": "Speaker 3"}, "b" * 16: {"S0": "Ann", "S1": "Ann Lee"}}
+
+    def link(text):
+        return exports.link_speakers(text, labels)
+
+    will, lee = f"\x02{'a' * 16}/S0\x03", f"\x02{'b' * 16}/S1\x03"
+    assert link("Will agrees. I will go. Willow's plan is Will's.") == f"{will} agrees. I will go. Willow's plan is {will}'s."
+    assert link("Will the team ship? Will said so.") == f"Will the team ship? {will} said so."
+    assert link("Will it work? Will it last?") == "Will it work? Will it last?"
+    assert link("Ann and Ann Lee met.") == f"Ann and {lee} met."
+    assert link("speaker 3, Speaker 33") == f"\x02{'a' * 16}/S2\x03, Speaker 33"
+    assert link("a\x02b\x03c") == "abc"

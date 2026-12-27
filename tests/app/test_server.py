@@ -151,7 +151,7 @@ def test_broken_graphics_driver_state_does_not_fail_later_jobs(client, tone):
 def test_unreadable_file_can_be_removed(client):
     upload(client, b"not audio", "broken.mp3")
     failed = wait_for(lambda: next((i for i in library(client)["imports"] if i["status"] == "failed"), None))
-    assert "could not decode" in failed["error"]
+    assert failed["error"] == "This file could not be read. It may be damaged, or it may not be an audio or video file."
 
 
 @pytest.mark.parametrize(("name", "data", "status"), [("notes.pdf", b"x", 415), ("empty.wav", b"", 422)])
@@ -404,3 +404,65 @@ def test_answers_name_a_voice_as_the_screen_does_also_after_a_later_rename(clien
     assert finished(client, rid, qid)["answer"] == "Sarah said it was four euros over budget. Speaker 2 did not agree."
     client.put(f"/api/recordings/{rid}/speakers/SPEAKER_00", json={"name": ""})
     assert finished(client, rid, qid)["answer"].startswith("Speaker 1 said")
+
+
+def name_voice(client, rid, speaker, name):
+    assert client.put(f"/api/recordings/{rid}/speakers/{speaker}", json={"name": name}).status_code == 204
+
+
+def test_saved_answers_and_notes_follow_every_rename(client, tone):
+    rid = add_recording(client, tone())
+    notes = f"/api/recordings/{rid}/notes"
+    name_voice(client, rid, "SPEAKER_00", "Priya")
+    qid = ask(client, rid, "Who said that Priya and speaker 2 were over budget?")
+    saved = finished(client, rid, qid)
+    assert saved["answer"] == "Speaker 1 said it was four euros over budget. Speaker 2 did not agree.".replace("Speaker 1", "Priya")
+    clip = {"recording_id": rid, "start": 0, "end": 1}
+    client.post(notes, json={"question": saved["question"], "text": saved["answer"], "clips": [clip]})
+    client.post(notes, json={"speaker": "SPEAKER_00", "text": "Priya is not here today.", "clips": [clip]})
+
+    name_voice(client, rid, "SPEAKER_00", "Tom")
+    name_voice(client, rid, "SPEAKER_01", "Priya")
+    name_voice(client, rid, "SPEAKER_00", "Anna")
+    answer = "Anna said it was four euros over budget. Priya did not agree."
+    saved = finished(client, rid, qid)
+    assert (saved["question"], saved["answer"]) == ("Who said that Anna and Priya were over budget?", answer)
+    kept, quote = client.get(notes).json()
+    assert (kept["question"], kept["text"]) == (saved["question"], answer)
+    assert quote["text"] == "Priya is not here today."
+    exported = client.get(f"/api/recordings/{rid}/export?kind=md").text
+    assert answer in exported and "> Priya is not here today." in exported and "\x02" not in exported
+    name_voice(client, rid, "SPEAKER_00", "")
+    assert finished(client, rid, qid)["answer"].startswith("Speaker 1 said")
+
+
+def test_a_question_with_an_old_name_is_asked_again_with_the_new_name(client, tone, paths):
+    rid = add_recording(client, tone())
+    name_voice(client, rid, "SPEAKER_00", "Priya")
+    qid = ask(client, rid, "unusable reply: what did Priya say about plastic?")
+    assert finished(client, rid, qid)["status"] == "failed"
+    name_voice(client, rid, "SPEAKER_00", "Anna")
+    client.post(f"/api/questions/{qid}/retry")
+    prompt = paths.media / "prompt.txt"
+    wait_for(lambda: "what did Anna say" in prompt.read_text(encoding="utf-8"))
+    assert "\x02" not in prompt.read_text(encoding="utf-8")
+
+
+def test_a_deleted_recording_takes_its_speaker_names_with_it(client, tone, paths):
+    first = add_recording(client, tone(), "First.wav")
+    second = add_recording(client, tone(7), "Second.wav")
+    name_voice(client, second, "SPEAKER_00", "Quentin")
+    qid = ask(client, first, "Which TV company did Quentin mention?", [first, second])
+    asked = finished(client, first, qid)
+    assert asked["question"] == "Which TV company did Quentin mention?"
+    client.delete(f"/api/recordings/{second}")
+    left = [q["question"] for q in client.get(f"/api/recordings/{first}/questions").json()]
+    assert left in ([], ["Which TV company did Speaker mention?"])
+    assert not any(b"Quentin" in f.read_bytes() for f in paths.root.glob("app.sqlite*"))
+
+
+def test_search_shows_which_words_were_found(client, tone):
+    add_recording(client, tone())
+    [hit] = client.get("/api/search", params={"q": "FOUR euro"}).json()
+    assert [text for text, found in hit["parts"] if found] == ["four euros"]
+    assert "".join(text for text, _ in hit["parts"]) == hit["text"]

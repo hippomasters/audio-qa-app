@@ -236,7 +236,7 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
     @app.get("/api/recordings/{recording_id}/export")
     def export(recording_id: str, kind: Literal["txt", "srt", "md"]) -> Response:
         found = recording_or_404(recording_id)
-        text = exports.export(kind, found["name"], db.transcript(recording_id), db.speaker_names(recording_id), db.notes(recording_id))
+        text = exports.export(kind, found["name"], db.transcript(recording_id), db.speaker_names(recording_id), notes(recording_id))
         return download(text.encode(), f"{Path(found['name']).stem}.{kind}", f"{exports.FORMATS[kind]}; charset=utf-8")
 
     @app.get("/api/recordings/{recording_id}/clip")
@@ -251,12 +251,16 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
     @app.get("/api/recordings/{recording_id}/notes")
     def notes(recording_id: str) -> list[dict]:
         recording_or_404(recording_id)
-        return db.notes(recording_id)
+        return exports.show_speakers(db, db.notes(recording_id), "question", "text")
 
     @app.post("/api/recordings/{recording_id}/notes", status_code=201)
     def add_note(recording_id: str, body: NewNote) -> dict:
         recording_or_404(recording_id)
-        note_id = db.add_note(recording_id, body.question, body.speaker, body.text, [c.model_dump() for c in body.clips])
+        question, text = body.question, body.text.translate(exports.LINK_MARKS)
+        if question:
+            labels = exports.library_labels(db, {c.recording_id for c in body.clips} or {recording_id})
+            question, text = exports.link_speakers(question, labels), exports.link_speakers(text, labels)
+        note_id = db.add_note(recording_id, question, body.speaker, text, [c.model_dump() for c in body.clips])
         bus.publish({"type": "notes", "recording_id": recording_id})
         return {"id": note_id}
 
@@ -298,7 +302,7 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
     @app.get("/api/recordings/{recording_id}/questions")
     def questions(recording_id: str) -> list[dict]:
         recording_or_404(recording_id)
-        found, unnamed = db.questions(recording_id), []
+        found, unnamed = exports.show_speakers(db, db.questions(recording_id), "question", "answer"), []
         for question in found:
             cited = {c["recording_id"] for c in question["citations"]}
             if question["outcome"] == "answered" and len(cited) == 1 and exports.UNNAMED.search(question["answer"]):
