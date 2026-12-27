@@ -39,17 +39,17 @@ class Answer:
 
 class Pipeline:
     def __init__(self, store, embedder, llm, reranker=None, top_k: int = 5, pool: int = 20, rerank_floor: float | None = None,
-                 names: dict[str, str] | None = None, fits: Callable[[list], bool] | None = None,
-                 people: dict[str, dict[str, str]] | None = None):
+                 names: dict[str, str] | None = None, labels: lc.Labels | None = None, fits: Callable[[list], bool] | None = None):
         """`llm` is a LangChain chat model, normally `lc.make_chat(...)` (ChatOllama).
 
         `fits(messages)` says if a prompt is short enough. The last passages are left out until it is.
-        `people` (recording id -> speaker id -> name) are the speakers that the user named. The search uses the names.
+        `labels` (recording id -> speaker id -> name) puts a speaker label on each line of the passages. The search uses the names,
+        but not a label such as "Speaker 2".
         """
         self.store, self.embedder, self.llm, self.reranker = store, embedder, llm, reranker
         self.top_k, self.pool, self.rerank_floor = top_k, pool, rerank_floor
-        self.names, self.fits = names or {}, fits
-        self.people = {rid: {s: n for s, n in named.items() if not NOT_A_NAME.fullmatch(n.strip())} for rid, named in (people or {}).items()}
+        self.names, self.labels, self.fits = names or {}, labels, fits
+        self.people = {rid: {s: n for s, n in named.items() if not NOT_A_NAME.fullmatch(n.strip())} for rid, named in (labels or {}).items()}
 
     def retrieve(self, question: str, recording_ids: list[str] | None, timings: dict[str, float]) -> list:
         ret = lc.retriever(self.store, self.embedder, self.reranker, self.top_k, self.pool, recording_ids or None, self.people)
@@ -66,10 +66,10 @@ class Pipeline:
                 return {**x, "raw": None, "res": None}
             hits = x["hits"]
             if self.fits:
-                hits = lc.fitting_hits(x["question"], hits, self.names, self.fits)
+                hits = lc.fitting_hits(x["question"], hits, self.names, self.labels, self.fits)
                 if len(hits) < len(x["hits"]):
                     log.info("the prompt has room for %d of %d passages", len(hits), len(x["hits"]))
-            raw, res = lc.generate_structured(self.llm, x["question"], hits, self.names)
+            raw, res = lc.generate_structured(self.llm, x["question"], hits, self.names, self.labels)
             return {**x, "hits": hits, "raw": raw, "res": res}
 
         # Plain sequence steps: a parallel LCEL step would run the search in another thread, and the

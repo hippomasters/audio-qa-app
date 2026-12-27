@@ -199,7 +199,8 @@ def test_the_search_gets_the_speaker_names_of_the_user(client, tone, paths):
     assert client.put(f"/api/recordings/{first}/speakers/SPEAKER_00", json={"name": "Sarah"}).status_code == 204
     asked = finished(client, first, ask(client, first, "What did Sarah say about the budget?", [first, second]))
     assert asked["status"] == "done"
-    assert json.loads((paths.media / "people.json").read_text(encoding="utf-8")) == {first: {"SPEAKER_00": "Sarah"}, second: {}}
+    assert json.loads((paths.media / "labels.json").read_text(encoding="utf-8")) == {
+        first: {"SPEAKER_00": "Sarah", "SPEAKER_01": "Speaker 2"}, second: {"SPEAKER_00": "Speaker 1", "SPEAKER_01": "Speaker 2"}}
 
 
 def test_question_needs_known_recordings(client, tone):
@@ -393,3 +394,13 @@ def test_no_answer_in_several_recordings(client, tone):
 def test_words_have_times(client, tone):
     rid = add_recording(client, tone())
     assert all(isinstance(s["words"], list) for s in client.get(f"/api/recordings/{rid}").json()["segments"])
+
+
+def test_answers_name_a_voice_as_the_screen_does_also_after_a_later_rename(client, tone):
+    rid = add_recording(client, tone())
+    qid = ask(client, rid, "Who said that the budget was too small?")
+    assert finished(client, rid, qid)["answer"].startswith("Speaker 1 said")
+    client.put(f"/api/recordings/{rid}/speakers/SPEAKER_00", json={"name": "Sarah"})
+    assert finished(client, rid, qid)["answer"] == "Sarah said it was four euros over budget. Speaker 2 did not agree."
+    client.put(f"/api/recordings/{rid}/speakers/SPEAKER_00", json={"name": ""})
+    assert finished(client, rid, qid)["answer"].startswith("Speaker 1 said")

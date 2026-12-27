@@ -108,6 +108,12 @@ def speaker_name(speaker: str, names: dict[str, str] | None = None) -> str:
     return f"Speaker {int(m.group(1)) + 1}" if m else speaker
 
 
+def speaker_lines(turns: list[dict], names: dict[str, str] | None = None) -> str:
+    """One line for each speaker change: "Asha: Twenty five euros." """
+    return "\n".join(f"{' '.join(speaker_name(t['speaker'], names).split())}: {t['text']}"
+                     for t in _merge([t for t in turns if t["text"].strip()]))
+
+
 def make_blocks(turns: list[dict], recording_id: str, max_words: int = BLOCK_WORDS, names: dict[str, str] | None = None) -> list[Block]:
     pieces = [p for t in readable_turns(turns) for p in _sentences(t, max_words)]
     groups: list[list[dict]] = []
@@ -121,7 +127,7 @@ def make_blocks(turns: list[dict], recording_id: str, max_words: int = BLOCK_WOR
             groups.append([p])
             size = n
     return [Block(recording_id, g[0]["start"], max(t["end"] for t in g),
-                  "\n".join(f"{speaker_name(t['speaker'], names)}: {t['text']}" for t in _merge(g)), g) for g in groups]
+                  speaker_lines(g, names), g) for g in groups]
 
 
 def estimate_tokens(text: str) -> int:

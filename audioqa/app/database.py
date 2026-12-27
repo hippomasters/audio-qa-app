@@ -185,6 +185,13 @@ class Database:
             rebuild_lines(db)
         self._empty_log()
 
+    def speakers(self) -> dict[str, list[str]]:
+        found: dict[str, list[str]] = {}
+        with self._connect() as db:
+            for recording_id, speaker in db.execute("SELECT DISTINCT recording_id, speaker FROM lines"):
+                found.setdefault(recording_id, []).append(speaker)
+        return found
+
     def speaker_names(self, recording_id: str) -> dict[str, str]:
         with self._connect() as db:
             rows = db.execute("SELECT speaker, name FROM speaker_names WHERE recording_id=?", (recording_id,)).fetchall()

@@ -3,6 +3,7 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
+from collections.abc import Iterable
 
 from audioqa.retrieval.store import STOPWORDS
 from audioqa.transcript import SENTENCE_END, Segment, Transcript
@@ -15,6 +16,11 @@ REST = 0.25
 
 def _words(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]{3,}", text.lower())) - STOPWORDS
+
+
+def without_labels(text: str, labels: Iterable[str]) -> str:
+    known = [re.escape(name) for name in sorted({n for n in labels if n}, key=len, reverse=True)]
+    return re.sub(rf"(?<!\w)(?:{'|'.join([*known, '[Ss]peaker [0-9]+'])})(?!\w)", " ", text)
 
 
 def shares_words(lines: list[Segment], text: str) -> bool:

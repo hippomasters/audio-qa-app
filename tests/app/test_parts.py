@@ -24,6 +24,7 @@ from audioqa.app.database import Database
 from audioqa.app.engine import outcome_of, sample_of
 from audioqa.app.errors import DISK_FULL, JobError, StartError, job_message, library_message
 from audioqa.app.estimate import STAGES, Estimator
+from audioqa.app.exports import labels_of, speaker_labels
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
 from audioqa.app.locate import remaining_lines, supporting_lines
@@ -524,14 +525,14 @@ def asking(paths, monkeypatch):
 
     monkeypatch.setattr(models, "lc", SimpleNamespace(make_chat=make_chat))
 
-    def ask(*word_counts):
+    def ask(*word_counts, labels=None):
         ids = [str(i) * 16 for i in range(len(word_counts))]
         for rid, count in zip(ids, word_counts, strict=True):
             text = " ".join(["budget"] * count)
             chunks = [Chunk(rid, 0, 0, 60, text, [{"speaker": "SPEAKER_00", "start": 0, "end": 60, "text": text, "segment_id": None}])]
             texts = [with_header(c, "Talk.wav") for c in chunks]
             host.index.replace_recording(rid, "Talk.wav", 60.0, chunks, host._embedder.encode_documents(texts), texts)
-        return host.ask("What about the budget?", ids, {}, "http://127.0.0.1:1", lambda stage: None)
+        return host.ask("What about the budget?", ids, {}, "http://127.0.0.1:1", lambda stage: None, labels or {})
 
     return ask, requests
 
@@ -557,6 +558,27 @@ def test_prompt_that_is_too_long_is_an_error_and_is_not_sent(asking, word_counts
     with pytest.raises(JobError, match=TOO_LONG[:60]):
         ask(*word_counts)
     assert requests == []
+
+
+def test_live_request_has_speaker_labels_and_no_presence_penalty(asking):
+    ask, requests = asking
+    ask(5, 5, labels={"0" * 16: {"SPEAKER_00": "Asha"}})
+    prompt = requests[0]["messages"][1]["content"]
+    assert "Asha: budget budget" in prompt and "Speaker 1: budget budget" in prompt
+    assert requests[0]["options"]["presence_penalty"] == 0.0
+
+
+def test_speaker_labels_of_the_model_are_those_of_the_page(tmp_path):
+    db = Database(tmp_path / "app.sqlite")
+    t = transcript()
+    for segment, speaker in zip(t.segments, ("SPEAKER_03", "SPEAKER_01", "SPEAKER_03"), strict=True):
+        segment.speaker = speaker
+    db.add_recording(t, [0.1])
+    labels = labels_of(db.speakers()[t.recording_id], {})
+    assert labels == speaker_labels(t, {}) and labels["SPEAKER_01"] == "Speaker 1"
+    hit = SimpleNamespace(recording_id=t.recording_id, start=0, end=9, text="",
+                          turns=[{"speaker": "SPEAKER_03", "text": "Hello.", "start": 0, "end": 9}])
+    assert f"\n{labels['SPEAKER_03']}: Hello." in lc.prompt_vars("Q?", [hit], {}, {t.recording_id: labels})["passages"]
 
 
 def test_prompt_limit_leaves_room_for_the_answer():

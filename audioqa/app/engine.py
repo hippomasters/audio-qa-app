@@ -18,8 +18,9 @@ from .database import Database
 from .errors import JobError, is_disk_full, job_message
 from .estimate import Estimator
 from .events import EventBus
+from .exports import labels_of
 from .index import LibraryIndex
-from .locate import remaining_lines, shares_words, supporting_lines
+from .locate import remaining_lines, shares_words, supporting_lines, without_labels
 from .paths import Paths
 from .process import WorkerProcess
 
@@ -448,7 +449,7 @@ class Engine:
         good = False
         try:
             self._index_again([recording_id], self._is_cancelled(item["id"]))
-            job = {"type": "ask", "question": item["question"], "recording_ids": [recording_id], "names": {}, "people": {},
+            job = {"type": "ask", "question": item["question"], "recording_ids": [recording_id], **self._names([recording_id]),
                    "host": self.runtime.ensure_running()}
             for message in self._models.run(job, self._with_limit(self._is_cancelled(item["id"]))):
                 good = message["type"] == "done" and message["refusal_reason"] is None
@@ -508,12 +509,16 @@ class Engine:
         self.db.delete_question(question_id)
         self.bus.publish({"type": "questions", "recording_id": question["recording_id"]})
 
+    def _names(self, recording_ids: list[str]) -> dict[str, dict]:
+        speakers = self.db.speakers()
+        return {"names": {r["id"]: r["name"] for r in self.db.recordings() if r["id"] in recording_ids},
+                "labels": {i: labels_of(speakers.get(i, []), self.db.speaker_names(i)) for i in recording_ids}}
+
     def _run_question(self, item: dict) -> None:
         job_id, home = item["id"], item["recording_id"]
         scope = item["scope"] or [home]
         self.db.set_question(job_id, "running")
         self.bus.publish({"type": "questions", "recording_id": home})
-        names = {r["id"]: r["name"] for r in self.db.recordings() if r["id"] in scope}
         cancelled = self._is_cancelled(job_id)
         deadline = [float("inf")]
         result = None
@@ -523,8 +528,7 @@ class Engine:
                 self._index_again(scope, cancelled)
             if cancelled():
                 return
-            job = {"type": "ask", "question": item["question"], "recording_ids": scope, "names": names,
-                   "people": {i: self.db.speaker_names(i) for i in scope},
+            job = {"type": "ask", "question": item["question"], "recording_ids": scope, **self._names(scope),
                    "host": self.runtime.ensure_running()}
             for message in self._models.run(job, lambda: cancelled() or time.monotonic() > deadline[0]):
                 if message["type"] == "progress":
@@ -549,7 +553,8 @@ class Engine:
         if outcome == "not_found":
             citations = [self._closest(c, item["question"]) for c in result["closest"]]
         else:
-            citations = [c for cited in result["citations"] for c in self._citations(cited, item["question"], result["answer"])]
+            said = without_labels(result["answer"], (n for named in job["labels"].values() for n in named.values()))
+            citations = [c for cited in result["citations"] for c in self._citations(cited, item["question"], said)]
         self.db.answer_question(job_id, outcome, texts[outcome], [c for c in citations if c], result["timings"])
         self.bus.publish({"type": "questions", "recording_id": home})
 

@@ -256,14 +256,14 @@ class ModelHost:
         return neutral_questions(parsed.questions) if parsed else []
 
     def ask(self, question: str, recording_ids: list[str], names: dict[str, str], host: str, stage: Callable[[str], None],
-            people: dict[str, dict[str, str]] | None = None) -> Answer:
+            labels: lc.Labels | None = None) -> Answer:
         self._stage = stage
         stage("load")
         self.prepare_answers(host)
-        chat = lc.make_chat(ollama.ANSWER_MODEL, host, num_ctx=ollama.CONTEXT_TOKENS)
+        chat = lc.make_chat(ollama.ANSWER_MODEL, host, num_ctx=ollama.CONTEXT_TOKENS, presence_penalty=0.0)
         limit = chat.num_ctx - chat.num_predict - CHAT_FORMAT_TOKENS
         tokenizer = self._reranker.tok
         chat.callbacks = [PromptSizeCheck(tokenizer, limit, TOO_LONG)]
-        pipeline = Pipeline(self.index, self._embedder, chat, self._reranker, names=names,
-                            fits=lambda messages: prompt_size(tokenizer, messages) <= limit, people=people)
+        pipeline = Pipeline(self.index, self._embedder, chat, self._reranker, names=names, labels=labels,
+                            fits=lambda messages: prompt_size(tokenizer, messages) <= limit)
         return pipeline.ask(question, recording_ids)

@@ -43,6 +43,44 @@ def test_r1_prompt_template_renders_the_current_messages():
     assert msgs[1].content == build_user_prompt(q, hits(), {"r1": "Meeting one"})
 
 
+def test_labelled_prompt_names_the_speaker_of_each_line_for_its_recording():
+    two = hits()
+    two[0].turns = [{"speaker": "SPEAKER_00", "text": "We chose {blue}.", "start": 0, "end": 5},
+                    {"speaker": "SPEAKER_00", "text": "It is cheap.", "start": 5, "end": 8},
+                    {"speaker": "SPEAKER_01", "text": "Agreed.", "start": 8, "end": 12}]
+    two[1].turns[0]["speaker"] = "SPEAKER_01"
+    labels = {"r1": {"SPEAKER_00": "Speaker 1", "SPEAKER_01": "Asha\n Rao"}, "r2": {"SPEAKER_01": "Speaker 2"}}
+    msgs = lc.LABELLED_PROMPT.format_messages(**lc.prompt_vars("Why?", two, {"r1": "Talk.wav", "r2": "Talk.wav"}, labels))
+    assert msgs[0].content == lc.LABELLED_SYSTEM_PROMPT
+    assert ("[1] recording: Talk.wav | time: 0:00-0:12\nSpeaker 1: We chose {blue}. It is cheap.\nAsha Rao: Agreed.\n\n"
+            "[2] recording: Talk.wav (2) | time: 1:01-1:15\nSpeaker 2: The battery lasts one day.\n") in msgs[1].content
+
+
+def test_labelled_prompt_asks_for_a_complete_answer_and_limits_reasons_and_decisions():
+    rule = next(line for line in lc.LABELLED_SYSTEM_PROMPT.splitlines() if line.startswith("5. "))
+    assert "complete answer" in rule and "reason only if a passage states it" in rule and "do not call it a decision" in rule
+    assert "proposed" not in SYSTEM_PROMPT
+
+
+def test_labelled_request_uses_the_labelled_prompt_and_sets_the_penalty():
+    chat, rec = chat_with(json.dumps(REPLY), presence_penalty=0.0)
+    raw, _ = lc.generate_structured(chat, "What colour?", hits(), None, {})
+    sent = rec.calls[0]
+    assert raw == REPLY and sent["messages"][0]["content"] == lc.LABELLED_SYSTEM_PROMPT
+    assert "\nA: We chose {blue}." in sent["messages"][1]["content"]
+    assert sent["options"] == {"num_ctx": 8192, "num_predict": 512, "temperature": 0.0, "seed": 0, "presence_penalty": 0.0}
+
+
+def test_a_citation_of_a_left_out_passage_is_dropped():
+    st, emb = library()
+    chat, rec = chat_with(json.dumps({"answer": "Blue.", "citations": [2, 3], "answerable": True}))
+    fits = lambda messages: "[3]" not in messages[1].content  # noqa: E731
+    got = Pipeline(st, emb, chat, reranker=Scorer(), top_k=4, pool=6, labels={}, fits=fits).ask("blue remote")
+    assert len(got.hits) == 2 and got.dropped_citations == [3]
+    assert [c.chunk_id for c in got.citations] == [got.hits[1].chunk_id]
+    assert got.hits[1].text in rec.calls[0]["messages"][1]["content"]
+
+
 def test_r1_prompt_template_handles_no_passages():
     msgs = lc.ANSWER_PROMPT.format_messages(**lc.prompt_vars("Why?", []))
     assert msgs[1].content == build_user_prompt("Why?", [])

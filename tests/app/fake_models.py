@@ -81,7 +81,7 @@ class FakeHost:
     def suggest(self, text, count, host):
         return ["Why did the team change the case to plastic?", "Which TV company is the buyer?", "How many euros over budget were they?"]
 
-    def ask(self, question, recording_ids, names, host, stage, people=None):
+    def ask(self, question, recording_ids, names, host, stage, labels=None):
         from fake_chat import fake_chat
 
         for name in ("load", "search", "write"):
@@ -89,6 +89,8 @@ class FakeHost:
         if "slow" in question:
             time.sleep(60)
         reply = {"answer": "They changed it to plastic and a solid unit with a single curved design.", "citations": [1], "answerable": True}
+        if "Who said" in question:
+            reply = {**reply, "answer": "Speaker 1 said it was four euros over budget. Speaker 2 did not agree."}
         if "TV company" in question:
             reply = {"answer": "", "citations": [], "answerable": False}
         if "unsupported" in question:
@@ -97,9 +99,12 @@ class FakeHost:
         if "once" in question:
             self.asked.add(question)
         text = "no json" if unusable else json.dumps(reply)
-        (self.settings.cache_dir / "people.json").write_text(json.dumps(people), encoding="utf-8")
-        pipeline = Pipeline(self.index, FakeEmbedder(self.index.dim), fake_chat(text)[0], names=names, people=people)
-        return pipeline.ask(question, recording_ids)
+        (self.settings.cache_dir / "labels.json").write_text(json.dumps(labels), encoding="utf-8")
+        chat, recorder = fake_chat(text)
+        answer = Pipeline(self.index, FakeEmbedder(self.index.dim), chat, names=names, labels=labels).ask(question, recording_ids)
+        if recorder.calls:
+            (self.settings.cache_dir / "prompt.txt").write_text(recorder.calls[0]["messages"][1]["content"], encoding="utf-8")
+        return answer
 
 
 def models_main(pipe, root, gpu_uuid):

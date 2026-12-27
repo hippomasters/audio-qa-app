@@ -282,6 +282,7 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
         if speaker not in db.transcript(recording_id).speakers:
             raise HTTPException(404, "This speaker is not in the recording.")
         db.set_speaker_name(recording_id, speaker, body.name)
+        bus.publish({"type": "library"})
         bus.publish({"type": "recording", "recording_id": recording_id})
 
     @app.delete("/api/recordings/{recording_id}", status_code=204)
@@ -300,7 +301,15 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
     @app.get("/api/recordings/{recording_id}/questions")
     def questions(recording_id: str) -> list[dict]:
         recording_or_404(recording_id)
-        return db.questions(recording_id)
+        found, labels = db.questions(recording_id), {}
+        for question in found:
+            cited = {c["recording_id"] for c in question["citations"]}
+            if question["outcome"] == "answered" and len(cited) == 1 and exports.UNNAMED.search(question["answer"]):
+                [rid] = cited
+                if rid not in labels:
+                    labels[rid] = exports.labels_of(db.speakers().get(rid, []), db.speaker_names(rid))
+                question["answer"] = exports.with_names(question["answer"], labels[rid])
+        return found
 
     @app.post("/api/recordings/{recording_id}/questions", status_code=201)
     def ask(recording_id: str, body: NewQuestion) -> dict:

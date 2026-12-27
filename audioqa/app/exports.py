@@ -1,17 +1,34 @@
 from __future__ import annotations
 
 import io
+import re
 import wave
+from collections.abc import Iterable
 from pathlib import Path
 
 from audioqa.answer import fmt_time
 from audioqa.transcript import Transcript
 
 FORMATS = {"txt": "text/plain", "srt": "application/x-subrip", "md": "text/markdown"}
+UNNAMED = re.compile(r"\bSpeaker (\d{1,3})\b", re.IGNORECASE)
+
+
+def labels_of(speakers: Iterable[str], names: dict[str, str]) -> dict[str, str]:
+    return {s: names.get(s) or f"Speaker {i}" for i, s in enumerate(sorted(speakers), start=1)}
 
 
 def speaker_labels(transcript: Transcript, names: dict[str, str]) -> dict[str, str]:
-    return {s: names.get(s) or f"Speaker {i}" for i, s in enumerate(sorted(transcript.speakers), start=1)}
+    return labels_of(transcript.speakers, names)
+
+
+def with_names(text: str, labels: dict[str, str]) -> str:
+    shown = list(labels.values())
+
+    def name(match: re.Match) -> str:
+        number = int(match[1])
+        return shown[number - 1] if 0 < number <= len(shown) else match[0]
+
+    return UNNAMED.sub(name, text)
 
 
 def notes_as_markdown(name: str, notes: list[dict], labels: dict[str, str]) -> str:

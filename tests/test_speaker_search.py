@@ -112,6 +112,6 @@ def test_order_and_scores_stay_without_a_name():
 def test_a_default_label_starts_no_search():
     st, emb = store(*PASSAGES)
     question = "What did Speaker 2 say about the price?"
-    hits = Pipeline(st, emb, None, top_k=1, people={"r1": {"S0": "Speaker 2"}}).retrieve(question, None, {})
+    hits = Pipeline(st, emb, None, top_k=1, labels={"r1": {"S0": "Speaker 2"}}).retrieve(question, None, {})
     assert len(hits) == 1
-    assert len(Pipeline(st, emb, None, top_k=1, people=ANNA).retrieve(QUESTION, None, {})) == 2
+    assert len(Pipeline(st, emb, None, top_k=1, labels=ANNA).retrieve(QUESTION, None, {})) == 2
