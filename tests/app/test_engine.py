@@ -354,9 +354,15 @@ def test_answer_model_reads_the_names_that_the_user_gave(started, paths, tone):
         wait_for(lambda name=name: any(r["name"] == name for r in engine.db.recordings()))
     first, second = (next(r["id"] for r in engine.db.recordings() if r["name"] == name) for name in ("a.wav", "b.wav"))
     engine.db.set_speaker_name(first, "SPEAKER_01", "Asha")
-    question = engine.add_question(first, "What did Asha say about the prototype?", [first, second])
-    assert wait_for(lambda: engine.db.question(question)["status"] == "done")
-    passages = (paths.media / "prompt.txt").read_text(encoding="utf-8").split("\n\n")
+
+    def passages_for(text):
+        question = engine.add_question(first, text, [first, second])
+        assert wait_for(lambda: engine.db.question(question)["status"] == "done")
+        return (paths.media / "prompt.txt").read_text(encoding="utf-8").split("\n\n")
+
+    of_asha = passages_for("What did Asha say about the prototype?")
+    assert any("recording: a.wav" in p for p in of_asha) and not any("recording: b.wav" in p for p in of_asha)
+    passages = passages_for("What did the prototype give us?")
     of_first, of_second = (next(p for p in passages if f"recording: {name}" in p) for name in ("a.wav", "b.wav"))
     assert "\nAsha: The prototype gave us" in of_first and "\nSpeaker 1: Okay, so" in of_first
     assert "\nSpeaker 2: The prototype gave us" in of_second and "Asha" not in of_second
