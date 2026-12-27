@@ -380,6 +380,12 @@ Make eval/results/RETRIEVAL.md from the JSON files in eval/results/retrieval/. N
 
 L16 `load`; L21 `table`; L27 `f2`; L31 `main`
 
+### `eval/second_look_test.py`
+
+How often is the second look of the outside package (its audioqa/check.py) right? Stored answers, the answer model only.
+
+L40 `lines`; L44 `order`; L48 `group`; L52 `claim_sentences` (The cut that the GPT marks use (answer_v2/claims.py)); L57 `spans`; L66 `pack`; L104 `chosen`; L112 `run`; L145 `rates` (Balanced accuracy, bad ones found, false alarms, flags that are right); L153 `draws`; L161 `report`; L174 `score`; L209 `main`
+
 ### `eval/speech_eval.py`
 
 Speech evaluation: quality (WER, cpWER, DER) and latency of the speech pipeline.
@@ -432,6 +438,42 @@ Validate pilot outputs and summarize paired refusal and laptop latency.
 
 L21 `load`; L38 `interval`; L42 `main`
 
+### `eval/zip_ideas/citations.py`
+
+Idea 4: citations added by support.missing_support on the stored answers of the current pipeline (CPU, no model).
+
+L21 `package_support`; L29 `right`; L38 `ratio`; L46 `main`
+
+### `eval/zip_ideas/known_items.py`
+
+Idea 2, added test: made queries with numbers, accents and apostrophes over the 60 meetings (CPU, no model).
+
+L19 `near` (The 4 nearest content words around words[lo:hi]); L31 `numbers`; L53 `special`; L64 `compare`; L70 `main`
+
+### `eval/zip_ideas/names.py`
+
+Idea 3: search by the name of a speaker, on development questions over the 60 meetings (CPU, saved vectors, no model).
+
+L25 `package_speakers` (speakers.py of the package on the current store module, so that only this idea changes); L34 `role_names` (Label -> name of the role whose reference speech overlaps most (rule of paired_dev.role_names)); L48 `known`; L62 `main`
+
+### `eval/zip_ideas/search.py`
+
+Idea 2: the keyword query of the package against the current one, on the 575 development questions (CPU, no model).
+
+L24 `package_store` (The store module of another checkout, beside the current one); L33 `lines`; L37 `group`; L41 `paired`; L51 `share`; L55 `segments_of`; L62 `build`; L71 `Vectors` (The saved index of the 60 meetings: exact cosine search in numpy, as sqlite-vec does it); L106 `fuse`; L114 `ask` (bm25_search with a query that is already built); L125 `parts_of` (The current query with one change of the package at a time, as lists of words); L135 `respell` (The question with its first number from 10 to 99 in the other spelling, or None); L146 `main`
+
+### `eval/zip_ideas/speakers.py`
+
+Idea 1: align.settle_overlaps on the 60 library meetings, before and after (CPU).
+
+L21 `metrics`; L32 `score`; L45 `meeting`; L83 `interval`; L93 `main`
+
+### `eval/zip_ideas/stored.py`
+
+Idea 5: what the stored development runs say about labels, prompts and presence penalty 0 (no model).
+
+L16 `compare`; L49 `two`
+
 ## tests
 
 ### `tests/app/__init__.py`
@@ -460,7 +502,7 @@ L7 `write_tone`
 
 ### `tests/app/fake_models.py`
 
-L29 `timed`; L35 `FakeHost`; L103 `models_main`; L114 `download_main`; L127 `FakeRuntime`
+L29 `timed`; L35 `FakeHost`; L110 `models_main`; L121 `download_main`; L134 `FakeRuntime`
 
 ### `tests/app/serve_fake.py`
 
@@ -468,7 +510,7 @@ L9 `main`
 
 ### `tests/app/test_deletion.py`
 
-L19 `words`; L24 `meeting`; L33 `fill`; L41 `add`; L52 `unpacked`; L65 `holding`; L71 `assert_searchable`; L82 `library`; L88 `test_deleted_recording_leaves_no_text_in_any_file`; L102 `test_deleted_item_leaves_no_text_in_any_file`; L123 `test_many_small_changes_leave_no_deleted_text`; L139 `old_library`; L164 `check_cleaned`; L171 `clean`; L177 `marked`; L182 `test_old_library_is_cleaned_once`; L194 `test_cleaning_that_stops_in_the_middle_loses_nothing`; L217 `test_engine_cleans_an_old_library_and_goes_on_when_the_disk_is_full`; L239 `test_recording_deleted_while_it_is_indexed_again_stays_deleted`; L274 `test_delete_leaves_a_running_answer_alone`; L301 `test_library_of_the_first_version_is_cleaned`
+L21 `words`; L26 `meeting`; L35 `fill`; L43 `add`; L54 `unpacked`; L67 `holding`; L73 `assert_searchable`; L84 `library`; L90 `test_deleted_recording_leaves_no_text_in_any_file`; L104 `test_deleted_item_leaves_no_text_in_any_file`; L125 `test_many_small_changes_leave_no_deleted_text`; L141 `old_library`; L166 `check_cleaned`; L173 `clean`; L179 `marked`; L184 `orphans`; L190 `test_index_changes_at_the_same_moment_wait_for_each_other`; L226 `test_cleaning_repairs_an_index_with_rows_that_lost_their_passage`; L244 `test_old_library_is_cleaned_once`; L256 `test_cleaning_that_stops_in_the_middle_loses_nothing`; L279 `test_engine_cleans_an_old_library_and_goes_on_when_the_disk_is_full`; L301 `test_recording_deleted_while_it_is_indexed_again_stays_deleted`; L336 `test_delete_leaves_a_running_answer_alone`; L363 `test_library_of_the_first_version_is_cleaned`
 
 ### `tests/app/test_desktop.py`
 
@@ -480,15 +522,15 @@ L19 `serve`; L51 `fake_ollama`; L56 `test_a_second_ollama_without_the_model_does
 
 ### `tests/app/test_engine.py`
 
-L21 `enough_disk_space`; L26 `started`; L40 `missing_from`; L44 `test_setup_downloads_what_is_missing`; L53 `test_failed_setup_can_continue`; L64 `test_unsupported_computer_runs_no_jobs`; L73 `test_interrupted_import_starts_again`; L91 `test_new_recording_does_not_wait_for_early_loading`; L103 `test_worker_process_stops`; L111 `add_file`; L118 `test_database_error_pauses_the_work_and_does_not_end_it`; L135 `test_full_disk_fails_the_recording_and_the_work_continues`; L164 `test_question_fails_when_its_answer_cannot_be_saved`; L178 `test_engine_stops_while_it_waits_for_the_library`; L191 `test_crash_on_a_full_disk_is_explained`; L199 `test_answer_that_takes_too_long_is_stopped`; L213 `test_search_index_is_made_again`; L237 `test_search_index_is_made_again_without_a_question`; L251 `test_search_index_that_disappears_while_the_application_runs`; L263 `test_files_that_no_recording_uses_are_removed`; L272 `test_setup_can_pause_and_continue`; L286 `test_only_questions_with_an_answer_are_suggested`; L301 `test_correction_during_indexing_is_not_lost`; L326 `test_stop_while_questions_are_suggested_keeps_them_for_later`
+L21 `enough_disk_space`; L26 `started`; L40 `missing_from`; L44 `test_setup_downloads_what_is_missing`; L53 `test_failed_setup_can_continue`; L64 `test_unsupported_computer_runs_no_jobs`; L73 `test_interrupted_import_starts_again`; L91 `test_new_recording_does_not_wait_for_early_loading`; L103 `test_worker_process_stops`; L111 `add_file`; L118 `test_database_error_pauses_the_work_and_does_not_end_it`; L135 `test_full_disk_fails_the_recording_and_the_work_continues`; L164 `test_question_fails_when_its_answer_cannot_be_saved`; L178 `test_engine_stops_while_it_waits_for_the_library`; L191 `test_crash_on_a_full_disk_is_explained`; L199 `test_answer_that_takes_too_long_is_stopped`; L213 `test_search_index_is_made_again`; L237 `test_search_index_is_made_again_without_a_question`; L251 `test_search_index_that_disappears_while_the_application_runs`; L263 `test_files_that_no_recording_uses_are_removed`; L272 `test_setup_can_pause_and_continue`; L286 `test_only_questions_with_an_answer_are_suggested`; L301 `test_correction_during_indexing_is_not_lost`; L326 `test_stop_while_questions_are_suggested_keeps_them_for_later`; L350 `test_answer_model_reads_the_names_that_the_user_gave`
 
 ### `tests/app/test_parts.py`
 
-L42 `transcript`; L47 `fill`; L53 `test_index_replace_and_remove`; L70 `test_failed_write_changes_nothing`; L80 `test_playback_starts_at_the_supporting_line`; L86 `test_quote_ends_with_a_full_sentence`; L93 `test_playback_on_a_real_meeting`; L100 `test_estimate_counts_down_and_learns`; L118 `test_database_refuses_a_newer_library`; L129 `test_deleting_a_recording_deletes_open_questions_about_it`; L143 `test_refusal_reasons`; L147 `FakeSpeechModel`; L169 `host`; L180 `run`; L187 `wav`; L197 `test_speech_models_are_never_loaded_together`; L207 `test_smaller_batches_after_out_of_memory`; L217 `test_file_without_speech`; L223 `test_out_of_memory_detection`; L228 `test_peaks_of_silence`; L233 `test_graphics_card_check`; L246 `test_settings_of_the_computer_cannot_turn_tracing_on`; L257 `test_a_proxy_never_gets_the_requests_to_the_answer_model`; L265 `test_graphics_card_list`; L271 `Response`; L286 `test_download_continues_and_checks_the_file`; L309 `add_tokenizer`; L314 `test_speaker_model_needs_no_tokenizer`; L321 `test_repository_is_ready_only_when_all_weights_are_there`; L333 `test_model_in_the_cache_is_found_without_a_network`; L349 `test_not_enough_disk_space`; L354 `test_own_answer_server_does_not_collect_memory`; L373 `test_no_server_runs`; L380 `test_start_stop_and_remove`; L396 `test_menu_entry`; L406 `WordTokenizer`; L412 `KeepOrder`; L421 `asking`; L446 `test_prompt_that_fits_is_sent`; L453 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L460 `test_prompt_limit_leaves_room_for_the_answer`; L472 `test_full_disk_is_explained`; L488 `test_full_disk_in_the_model_process_is_explained`; L503 `test_library_that_cannot_be_opened_is_explained`; L508 `test_old_library_gets_the_new_column`; L524 `test_full_card_while_speakers_are_found_does_not_repeat_the_transcription`; L535 `test_damaged_index_is_not_kept_open`; L547 `test_index_finds_recordings_that_need_new_passages`; L561 `FakeEmbedding`; L577 `test_transcript_is_indexed`; L586 `test_index_with_a_full_card_is_explained`; L593 `test_question_models_load_once_and_report_a_failure`; L613 `browser`; L622 `test_failed_start_from_the_menu_is_shown_in_the_browser`; L639 `test_library_folder_that_cannot_be_made_is_explained`; L650 `solo`; L663 `test_prompt_fits_for_every_length_and_scope`; L677 `spoken`; L688 `test_corrected_words_keep_their_times`; L698 `test_corrected_line_without_word_times`; L703 `test_lines_of_an_old_library_can_be_searched`; L712 `test_sample_covers_the_whole_recording`; L720 `test_suggested_questions_claim_nothing`
+L45 `transcript`; L50 `fill`; L56 `test_index_replace_and_remove`; L73 `test_failed_write_changes_nothing`; L83 `test_playback_starts_at_the_supporting_line`; L89 `test_quote_stays_inside_the_cited_passage`; L95 `test_quote_without_a_shared_word_starts_at_the_passage`; L101 `test_second_place_of_a_passage_is_shown`; L113 `test_quote_ends_with_a_full_sentence`; L120 `test_playback_on_a_real_meeting`; L127 `test_estimate_counts_down_and_learns`; L145 `test_database_refuses_a_newer_library`; L156 `test_deleting_a_recording_deletes_open_questions_about_it`; L170 `test_refusal_reasons`; L174 `FakeSpeechModel`; L196 `host`; L207 `run`; L214 `wav`; L224 `test_speech_models_are_never_loaded_together`; L234 `test_smaller_batches_after_out_of_memory`; L244 `test_the_smaller_batch_holds_for_one_file_only`; L253 `test_no_second_run_when_the_smallest_step_did_not_fit`; L267 `test_passage_vectors_use_smaller_batches_on_a_full_card`; L289 `test_the_failed_reranker_batch_is_released_before_the_next_try`; L311 `test_file_without_speech`; L317 `test_out_of_memory_detection`; L322 `test_peaks_of_silence`; L327 `test_graphics_card_check`; L340 `test_settings_of_the_computer_cannot_turn_tracing_on`; L351 `test_a_proxy_never_gets_the_requests_to_the_answer_model`; L359 `test_graphics_card_list`; L365 `Response`; L380 `test_download_continues_and_checks_the_file`; L403 `add_tokenizer`; L408 `test_speaker_model_needs_no_tokenizer`; L415 `test_repository_is_ready_only_when_all_weights_are_there`; L427 `test_model_in_the_cache_is_found_without_a_network`; L443 `test_not_enough_disk_space`; L448 `test_own_answer_server_does_not_collect_memory`; L467 `test_no_server_runs`; L474 `test_start_stop_and_remove`; L490 `test_menu_entry`; L500 `WordTokenizer`; L506 `KeepOrder`; L515 `asking`; L540 `test_prompt_that_fits_is_sent`; L546 `test_passages_that_do_not_fit_are_left_out_from_the_last_one`; L556 `test_prompt_that_is_too_long_is_an_error_and_is_not_sent`; L563 `test_live_request_has_speaker_labels_and_no_presence_penalty`; L571 `test_speaker_labels_of_the_model_are_those_of_the_page`; L584 `test_prompt_limit_leaves_room_for_the_answer`; L596 `test_full_disk_is_explained`; L612 `test_full_disk_in_the_model_process_is_explained`; L627 `test_library_that_cannot_be_opened_is_explained`; L632 `test_old_library_gets_the_new_column`; L648 `test_full_card_while_speakers_are_found_does_not_repeat_the_transcription`; L659 `test_damaged_index_is_not_kept_open`; L671 `with_old_vectors`; L681 `test_vectors_of_an_old_index_move_to_small_blocks`; L699 `test_old_vectors_stay_when_the_index_is_busy`; L718 `test_vectors_without_a_passage_are_not_converted`; L728 `test_index_finds_recordings_that_need_new_passages`; L742 `FakeEmbedding`; L758 `test_transcript_is_indexed`; L767 `test_index_with_a_full_card_is_explained`; L774 `test_question_models_load_once_and_report_a_failure`; L794 `browser`; L803 `test_failed_start_from_the_menu_is_shown_in_the_browser`; L820 `test_library_folder_that_cannot_be_made_is_explained`; L831 `solo`; L844 `test_prompt_fits_for_every_length_and_scope`; L858 `spoken`; L869 `test_corrected_words_keep_their_times`; L879 `test_corrected_line_without_word_times`; L884 `test_lines_of_an_old_library_can_be_searched`; L893 `test_sample_covers_the_whole_recording`; L901 `test_suggested_questions_claim_nothing`
 
 ### `tests/app/test_server.py`
 
-L24 `upload`; L30 `library`; L34 `add_recording`; L40 `ask`; L46 `finished`; L54 `test_add_ask_and_play`; L76 `test_answer_that_is_not_in_the_recording`; L83 `test_broken_model_output_is_an_error_not_a_refusal`; L89 `test_same_file_is_added_once`; L96 `test_question_goes_before_waiting_recordings`; L108 `test_cancel_running_recording_leaves_nothing_behind`; L118 `test_cancel_running_question`; L127 `test_worker_crash_fails_the_job_and_the_next_job_works`; L137 `test_out_of_memory_is_explained`; L143 `test_broken_graphics_driver_state_does_not_fail_later_jobs`; L150 `test_unreadable_file_can_be_removed`; L157 `test_bad_uploads_are_refused`; L162 `test_file_names_never_become_paths`; L169 `test_rename_speaker`; L179 `test_ask_about_several_recordings_and_delete_one`; L195 `test_question_needs_known_recordings`; L209 `test_other_web_sites_are_refused`; L214 `test_own_page_is_accepted`; L220 `test_tone_helper_makes_different_files`; L226 `test_half_a_file_is_added_with_a_warning`; L238 `test_complete_file_has_no_warning`; L243 `test_file_names_keep_other_alphabets`; L250 `test_all_audio_tracks_are_mixed`; L262 `test_cancel_while_the_file_is_read_leaves_nothing`; L273 `test_answer_without_a_valid_citation_is_not_shown`; L280 `test_delete_a_recording_while_a_question_about_it_runs`; L290 `test_try_a_failed_question_again`; L301 `test_rename_a_recording`; L308 `test_correct_a_line_changes_transcript_search_and_later_answers`; L327 `test_search_in_all_recordings`; L339 `test_notes_and_exports`; L357 `test_save_a_piece_of_sound`; L367 `test_question_without_an_answer_shows_the_closest_lines`; L376 `test_no_answer_in_several_recordings`; L383 `test_words_have_times`
+L25 `upload`; L31 `library`; L35 `add_recording`; L41 `ask`; L47 `finished`; L55 `test_add_ask_and_play`; L77 `test_answer_that_is_not_in_the_recording`; L84 `test_broken_model_output_is_an_error_not_a_refusal`; L90 `test_same_file_is_added_once`; L97 `test_question_goes_before_waiting_recordings`; L109 `test_cancel_running_recording_leaves_nothing_behind`; L119 `test_cancel_running_question`; L128 `test_worker_crash_fails_the_job_and_the_next_job_works`; L138 `test_out_of_memory_is_explained`; L144 `test_broken_graphics_driver_state_does_not_fail_later_jobs`; L151 `test_unreadable_file_can_be_removed`; L158 `test_bad_uploads_are_refused`; L163 `test_file_names_never_become_paths`; L170 `test_rename_speaker`; L180 `test_ask_about_several_recordings_and_delete_one`; L196 `test_the_search_gets_the_speaker_names_of_the_user`; L206 `test_question_needs_known_recordings`; L220 `test_other_web_sites_are_refused`; L225 `test_own_page_is_accepted`; L231 `test_tone_helper_makes_different_files`; L237 `test_half_a_file_is_added_with_a_warning`; L249 `test_complete_file_has_no_warning`; L254 `test_file_names_keep_other_alphabets`; L261 `test_all_audio_tracks_are_mixed`; L273 `test_cancel_while_the_file_is_read_leaves_nothing`; L284 `test_answer_without_a_valid_citation_is_not_shown`; L291 `test_delete_a_recording_while_a_question_about_it_runs`; L301 `test_try_a_failed_question_again`; L312 `test_rename_a_recording`; L319 `test_correct_a_line_changes_transcript_search_and_later_answers`; L338 `test_search_in_all_recordings`; L350 `test_notes_and_exports`; L368 `test_save_a_piece_of_sound`; L378 `test_question_without_an_answer_shows_the_closest_lines`; L387 `test_no_answer_in_several_recordings`; L394 `test_words_have_times`; L399 `test_answers_name_a_voice_as_the_screen_does_also_after_a_later_rename`
 
 ### `tests/app/test_uninstall.py`
 
@@ -510,11 +552,11 @@ L5 `Recorder` (Stands in for the ollama client inside ChatOllama: records each r
 
 ### `tests/test_align.py`
 
-L5 `W`; L9 `speakers`; L13 `test_word_takes_speaker_with_most_overlap`; L19 `test_overlap_rule_exact`; L25 `test_overlapped_speech_uses_total_overlap_per_speaker`; L31 `test_long_early_turn_still_found`; L37 `test_word_in_gap_takes_nearest_turn_within_limit`; L43 `test_word_far_from_any_turn_copies_previous_speaker`; L49 `test_far_first_word_takes_next_label`; L54 `test_no_turns_uses_default_speaker`; L58 `test_zero_length_word_inside_turn`; L62 `test_input_words_are_not_changed`; L68 `test_relabel_in_order_of_first_word`; L73 `test_segments_break_on_speaker_change_pause_and_cap`; L85 `test_segment_breaks_after_sentence_end_only_when_long_enough`; L95 `test_align_end_to_end_every_word_has_speaker_and_time`; L105 `spoken`; L109 `test_late_border_goes_back_to_the_speaker_of_the_sentence`; L114 `test_early_border_and_stray_word_inside_a_sentence`; L119 `test_sentence_without_a_clear_main_speaker_does_not_change`; L124 `test_short_reply_and_long_pause_keep_their_speaker`; L130 `test_repair_keeps_every_word_and_time`
+L5 `W`; L9 `speakers`; L13 `test_word_takes_speaker_with_most_overlap`; L19 `test_overlap_rule_exact`; L25 `test_overlapped_speech_uses_total_overlap_per_speaker`; L31 `test_long_early_turn_still_found`; L37 `test_word_in_gap_takes_nearest_turn_within_limit`; L43 `test_word_far_from_any_turn_copies_previous_speaker`; L49 `test_far_first_word_takes_next_label`; L54 `test_no_turns_uses_default_speaker`; L58 `test_zero_length_word_inside_turn`; L62 `test_input_words_are_not_changed`; L68 `test_relabel_in_order_of_first_word`; L73 `test_segments_break_on_speaker_change_pause_and_cap`; L85 `test_segment_breaks_after_sentence_end_only_when_long_enough`; L95 `test_align_end_to_end_every_word_has_speaker_and_time`; L105 `spoken`; L109 `test_late_border_goes_back_to_the_speaker_of_the_sentence`; L114 `test_early_border_and_stray_word_inside_a_sentence`; L119 `test_sentence_without_a_clear_main_speaker_does_not_change`; L124 `test_short_reply_and_long_pause_keep_their_speaker`; L130 `test_repair_keeps_every_word_and_time`; L136 `test_nearest_turn_is_found_behind_many_short_turns`; L142 `settled`; L146 `test_word_inside_two_turns_goes_to_the_speaker_of_the_sentence`; L153 `test_short_reply_inside_a_long_turn_stays_with_the_person_who_replies`; L159 `test_word_that_one_speaker_covers_longer_does_not_change`; L165 `test_equal_sentence_keeps_the_first_choice`; L172 `test_align_uses_the_sentence_for_overlapped_words`
 
 ### `tests/test_answer.py`
 
-L13 `hit`; L18 `FakeReranker`; L26 `test_parse_json_variants`; L36 `test_parse_citation_forms`; L49 `test_verify_keeps_valid_drops_invalid`; L60 `test_verify_refusals`; L74 `test_verify_score_floor`; L82 `test_prompt_numbers_chunks_and_marks_data`; L90 `make_store`; L104 `test_pipeline_answer_with_citation_and_timings`; L119 `test_pipeline_refuses_when_model_says_so_and_on_bad_citation`; L129 `test_pipeline_no_hits_skips_llm`; L136 `test_pipeline_reranker_floor_and_order`
+L13 `hit`; L18 `FakeReranker`; L26 `test_parse_json_variants`; L36 `test_parse_citation_forms`; L49 `test_verify_keeps_valid_drops_invalid`; L60 `test_verify_refusals`; L75 `test_says_absent_reads_only_the_opening_statement`; L84 `test_uncited_denial_is_not_a_missing_source`; L94 `test_verify_score_floor`; L102 `test_prompt_numbers_chunks_and_marks_data`; L110 `make_store`; L124 `test_pipeline_answer_with_citation_and_timings`; L139 `test_pipeline_refuses_when_model_says_so_and_on_bad_citation`; L149 `test_pipeline_no_hits_skips_llm`; L156 `test_pipeline_reranker_floor_and_order`
 
 ### `tests/test_context.py`
 
@@ -530,13 +572,13 @@ L9 `Capture`; L19 `test_evidence_is_requested_before_answer_in_one_call`; L32 `t
 
 ### `tests/test_ingest.py`
 
-L37 `test_safe_filename`; L41 `test_safe_filename_never_has_separator_or_is_empty`; L47 `test_safe_filename_length_keeps_extension`; L53 `test_extension_check`; L61 `test_recording_id_format`; L70 `test_hash_depends_on_content_not_name`; L78 `test_rejects_missing_empty_and_wrong_type`; L91 `test_rejects_file_over_size_limit`; L98 `test_ffmpeg_missing_gives_clear_error`; L107 `test_converts_to_16k_mono_and_caches`; L122 `test_hostile_name_is_not_used_as_path_or_option`; L132 `test_garbage_with_audio_extension_is_rejected_and_leaves_no_file`; L141 `test_duration_limit`; L149 `ffmpeg`; L162 `make`; L169 `big`; L176 `test_a_good_file_has_no_warning`; L183 `test_half_a_file_is_read_with_a_warning`; L196 `test_a_damaged_middle_gives_a_warning`; L206 `test_harmless_oddities_give_no_warning`; L223 `test_a_video_that_is_longer_than_its_sound_gives_no_warning`; L231 `test_a_full_disk_is_not_a_damaged_file`; L245 `strength`; L253 `test_all_tracks_are_mixed_and_keep_their_start`; L266 `test_loud_tracks_do_not_clip`; L275 `test_a_track_that_cannot_be_mixed_leaves_the_other_one_with_a_warning`; L284 `test_file_names_that_the_system_cannot_print_do_not_stop_the_import`
+L37 `test_safe_filename`; L41 `test_safe_filename_never_has_separator_or_is_empty`; L47 `test_safe_filename_length_keeps_extension`; L53 `test_extension_check`; L61 `test_recording_id_format`; L70 `test_hash_depends_on_content_not_name`; L78 `test_rejects_missing_empty_and_wrong_type`; L91 `test_rejects_file_over_size_limit`; L98 `test_ffmpeg_missing_gives_clear_error`; L107 `test_converts_to_16k_mono_and_caches`; L122 `test_read_wav_in_parts_gives_every_sample`; L136 `test_hostile_name_is_not_used_as_path_or_option`; L146 `test_garbage_with_audio_extension_is_rejected_and_leaves_no_file`; L155 `test_duration_limit`; L163 `ffmpeg`; L176 `make`; L183 `big`; L190 `test_a_good_file_has_no_warning`; L197 `test_half_a_file_is_read_with_a_warning`; L210 `test_a_damaged_middle_gives_a_warning`; L220 `test_harmless_oddities_give_no_warning`; L237 `test_a_video_that_is_longer_than_its_sound_gives_no_warning`; L245 `test_a_full_disk_is_not_a_damaged_file`; L259 `strength`; L267 `test_all_tracks_are_mixed_and_keep_their_start`; L280 `test_loud_tracks_do_not_clip`; L289 `test_a_track_that_cannot_be_mixed_leaves_the_other_one_with_a_warning`; L298 `test_file_names_that_the_system_cannot_print_do_not_stop_the_import`; L304 `write_channels` (A WAV file without channel names; each argument is the loudness of a 440 Hz tone in one channel); L316 `loudest`; L322 `test_every_microphone_of_a_multichannel_file_is_heard`; L330 `test_microphones_are_heard_in_a_file_with_several_tracks`; L339 `test_opposite_stereo_channels_do_not_become_silence`; L351 `test_normal_quiet_and_one_sided_stereo_keep_the_mean_of_both_channels`
 
 ### `tests/test_lc.py`
 
 LangChain versions of the question path must reproduce the current behaviour (eval/langchain_ab/PLAN.md).
 
-L20 `hits`; L25 `Capture`; L34 `chat_with`; L38 `test_r1_prompt_template_renders_the_current_messages`; L46 `test_r1_prompt_template_handles_no_passages`; L53 `test_r2_parser_gives_the_same_checked_result`; L58 `test_r3_r4_send_the_same_request_and_return_the_same_answer`; L79 `test_r4_invalid_reply_becomes_none_like_the_current_parser`; L85 `Scorer`; L90 `library`; L103 `test_r5_r6_retriever_returns_the_reference_chunks_in_order` (Reference = the code before LangChain: hybrid search, then the reranker on the pool); L111 `test_retriever_without_reranker_keeps_the_search_order`; L117 `test_r12_pipeline_matches_the_code_before_langchain`
+L20 `hits`; L25 `Capture`; L34 `chat_with`; L38 `test_r1_prompt_template_renders_the_current_messages`; L46 `test_labelled_prompt_names_the_speaker_of_each_line_for_its_recording`; L59 `test_labelled_prompt_asks_for_a_complete_answer_and_limits_reasons_and_decisions`; L65 `test_labelled_request_uses_the_labelled_prompt_and_sets_the_penalty`; L74 `test_a_citation_of_a_left_out_passage_is_dropped`; L84 `test_r1_prompt_template_handles_no_passages`; L91 `test_r2_parser_gives_the_same_checked_result`; L96 `test_r3_r4_send_the_same_request_and_return_the_same_answer`; L117 `test_r4_invalid_reply_becomes_none_like_the_current_parser`; L123 `Scorer`; L128 `library`; L141 `test_r5_r6_retriever_returns_the_reference_chunks_in_order` (Reference = the code before LangChain: hybrid search, then the reranker on the pool); L149 `test_retriever_without_reranker_keeps_the_search_order`; L155 `test_r12_pipeline_matches_the_code_before_langchain`
 
 ### `tests/test_library_metrics.py`
 
@@ -546,17 +588,33 @@ L8 `hit`; L17 `test_rank_metrics_and_ndcg`; L26 `test_word_budget_prefix`; L33 `
 
 L6 `make_refs`; L30 `item`; L36 `test_norm_drops_punctuation_underscores_and_braces`; L40 `test_locate_finds_unique_quote_near_time`; L50 `test_multi_place_ok_and_role_checked`; L65 `test_places_closer_than_60s_and_dev_meeting_rejected`; L78 `test_answer_roles_must_be_supported_by_quotes`; L88 `test_multi_turn_needs_three_lines_and_span`; L97 `test_cross_needs_two_meetings`; L110 `test_unanswerable_absent_terms_checked_over_whole_library`; L128 `test_neutralise_pronouns`
 
+### `tests/test_long_recordings.py`
+
+Long files, a full GPU and progress in the speech stage, with fake models (no torch needed).
+
+L19 `FakeProcessor` (Cuts the audio into chunks of 10 s and gives one row for each. The rows hold the first sample of the chunk); L34 `numbered` (Audio whose samples hold the number of their chunk, so that a decoded word names the sound it comes from); L39 `speech_model`; L54 `test_long_file_goes_through_in_blocks_with_the_same_words`; L65 `test_file_up_to_one_hour_is_one_block_with_the_batches_of_the_setting`; L71 `test_full_gpu_repeats_only_the_batch_that_failed`; L79 `test_full_gpu_with_one_chunk_and_other_errors_end_the_job`; L88 `test_chunks_of_digital_silence_do_not_reach_the_model`; L95 `test_very_quiet_sound_reaches_the_model`; L103 `diarizer`; L120 `test_speakers_of_a_long_file_are_found_in_steps`; L128 `test_full_gpu_while_speakers_are_found_goes_on_in_steps`; L141 `test_speaker_stage_reports_its_progress`
+
 ### `tests/test_metrics.py`
 
 L8 `have_normaliser`; L19 `test_edit_counts`; L28 `test_normalisation_removes_fillers_and_case`; L34 `test_cpwer_matches_speakers_by_best_assignment`; L45 `test_cpwer_extra_hypothesis_speaker_counts_insertions`; L50 `test_der_perfect_and_confusion`; L63 `test_speaker_accuracy_counts_only_matched_words`; L71 `test_token_stream_drops_fillers_and_keeps_time`; L77 `test_deletion_profile_marks_overlap`
 
 ### `tests/test_retrieval.py`
 
-L25 `segs`; L35 `test_segment_chunks_one_per_segment_with_turn`; L42 `test_merge_turns_joins_same_speaker`; L48 `test_turn_window_limit_and_overlap`; L64 `test_turn_window_without_overlap_has_no_repeats`; L70 `talk`; L74 `test_long_turn_is_cut_and_keeps_every_word_and_the_times`; L85 `test_one_segment_longer_than_the_limit_is_cut`; L94 `test_turns_below_the_limit_do_not_change`; L100 `test_fixed_window_sizes_overlap_and_times`; L112 `test_fixed_window_rejects_bad_overlap`; L117 `test_fixed_window_without_word_times`; L123 `test_header_text`; L129 `test_fts_query_is_safe`; L135 `build_store`; L144 `test_store_counts_and_bm25_filter`; L156 `test_dense_search_and_partition_filter`; L168 `test_rrf_math_and_order`; L183 `test_rrf_weights_change_order`; L192 `test_search_global_methods`; L201 `test_per_recording_merge_modes`; L220 `test_dim_mismatch_rejected`; L228 `test_rerank_with_scorer_orders_by_score`
+L25 `segs`; L35 `test_segment_chunks_one_per_segment_with_turn`; L42 `test_merge_turns_joins_same_speaker`; L48 `test_turn_window_limit_and_overlap`; L64 `test_turn_window_without_overlap_has_no_repeats`; L70 `talk`; L74 `test_long_turn_is_cut_and_keeps_every_word_and_the_times`; L85 `test_one_segment_longer_than_the_limit_is_cut`; L94 `test_turns_below_the_limit_do_not_change`; L100 `test_fixed_window_sizes_overlap_and_times`; L112 `test_fixed_window_rejects_bad_overlap`; L117 `test_fixed_window_without_word_times`; L123 `test_header_text`; L129 `test_fts_query_is_safe`; L137 `test_keyword_search_finds_both_spellings_of_a_number`; L145 `test_small_numbers_add_no_words`; L151 `test_keyword_search_finds_names_with_accents`; L158 `test_contractions_are_not_search_words`; L162 `build_store`; L171 `test_store_counts_and_bm25_filter`; L183 `test_dense_search_and_partition_filter`; L195 `test_rrf_math_and_order`; L210 `test_rrf_weights_change_order`; L219 `test_search_global_methods`; L228 `test_per_recording_merge_modes`; L247 `test_dim_mismatch_rejected`; L255 `test_rerank_with_scorer_orders_by_score`; L268 `WordTokenizer`; L279 `test_a_long_prompt_keeps_the_end_that_is_scored`; L295 `test_names_with_accents_or_apostrophes_are_found`; L301 `test_contractions_are_not_content_words`
 
 ### `tests/test_retrieval_eval.py`
 
 L13 `hit`; L17 `test_overlap_and_relevance`; L27 `test_question_metrics_ranks`; L37 `test_gold_coverage_union`; L44 `test_budget_recall_counts_words`; L53 `test_auroc`; L60 `test_aggregate_empty_and_means`; L73 `test_question_set_shape`; L96 `test_own_quotes_found_in_reference`
+
+### `tests/test_speaker_search.py`
+
+L25 `test_names_in_the_question`; L29 `test_a_part_of_a_name_does_not_match_inside_another_name`; L38 `store`; L58 `test_only_the_words_of_the_named_person_count`; L67 `test_a_name_that_does_not_tell_the_recordings_apart_changes_nothing`; L74 `CountsPrices`; L81 `test_passage_of_the_named_person_follows_the_normal_ones`; L89 `PrefersAnna`; L96 `test_a_wrong_person_never_pushes_out_a_normal_passage`; L106 `test_order_and_scores_stay_without_a_name`; L112 `test_a_default_label_starts_no_search`
+
+### `tests/test_speech_library.py`
+
+The speech wrappers with the real processors of transformers and small models with random weights (no download, CPU).
+
+L21 `speechlike`; L28 `diarizer`; L49 `test_steps_give_the_logits_of_the_whole_file`; L64 `Requests` (The part of the Cohere processor that needs no tokenizer: the real feature extractor); L76 `test_blocks_have_the_chunks_and_features_of_the_whole_file`
 
 ### `tests/test_transcriber.py`
 
@@ -566,7 +624,7 @@ L9 `FakeASR`; L31 `FakeDiarizer`; L45 `test_transcribe_runs_stages_in_order_with
 
 ### `tests/test_transcript.py`
 
-L9 `make`; L17 `test_json_round_trip_keeps_everything`; L24 `test_segment_ids_are_stable_for_the_same_input`; L28 `test_srt_format`; L37 `test_txt_format_and_renamed_speakers`; L46 `test_srt_never_has_zero_length_cue`; L52 `test_speakers_and_words_properties`; L58 `test_merge_unaligned_spreads_times_between_neighbours`; L66 `test_merge_unaligned_at_the_end_uses_chunk_end`; L72 `test_merge_unaligned_all_unaligned`
+L9 `make`; L17 `test_json_round_trip_keeps_everything`; L24 `test_segment_ids_are_stable_for_the_same_input`; L28 `test_srt_format`; L37 `test_txt_format_and_renamed_speakers`; L46 `test_srt_never_has_zero_length_cue`; L52 `test_speakers_and_words_properties`; L58 `test_merge_unaligned_spreads_times_between_neighbours`; L66 `test_merge_unaligned_at_the_end_uses_chunk_end`; L72 `test_merge_unaligned_all_unaligned`; L77 `test_merge_unaligned_keeps_every_word_when_the_positions_are_wrong`
 
 ### `tests/test_turn_ids.py`
 
