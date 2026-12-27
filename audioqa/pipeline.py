@@ -41,7 +41,7 @@ class Answer:
 class Pipeline:
     def __init__(self, store, embedder, llm, reranker=None, top_k: int = 5, pool: int = 20, rerank_floor: float | None = None,
                  names: dict[str, str] | None = None, labels: lc.Labels | None = None, fits: Callable[[list], bool] | None = None,
-                 person_first: bool = True, person_note: bool = False):
+                 person_first: bool = True, person_note: bool = True):
         """`llm` is a LangChain chat model, normally `lc.make_chat(...)` (ChatOllama).
 
         `fits(messages)` says if a prompt is short enough. The last passages are left out until it is.

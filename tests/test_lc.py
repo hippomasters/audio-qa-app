@@ -183,7 +183,7 @@ def test_person_first_without_a_name_keeps_hits_and_request():
 def test_person_first_answer_sends_one_request_without_a_note(scope):
     st, emb = library()
     chat, rec = chat_with(json.dumps(REPLY))
-    got = Pipeline(st, emb, chat, labels=PEOPLE).ask(PERSON_QUESTION, scope)
+    got = Pipeline(st, emb, chat, labels=PEOPLE, person_note=False).ask(PERSON_QUESTION, scope)
     assert got.answerable and len(rec.calls) == 1
     assert {h.recording_id for h in got.hits} == {"r1"}
     assert rec.calls[0]["messages"][1]["content"].endswith(f"Question: {PERSON_QUESTION}\n\nReply with the JSON object only.")
@@ -193,7 +193,7 @@ def test_person_first_answer_sends_one_request_without_a_note(scope):
 def test_person_first_refusal_retries_normal_search_and_sums_timings(monkeypatch, second):
     st, emb = library()
     chat, rec = chat_with(json.dumps(REFUSAL))
-    pipe = Pipeline(st, emb, chat, labels=PEOPLE)
+    pipe = Pipeline(st, emb, chat, labels=PEOPLE, person_note=False)
     normal = pipe.retrieve(PERSON_QUESTION, None, {})
     attempt = pipe._attempt
     timings = []
@@ -255,7 +255,7 @@ def test_person_note_is_in_the_request_and_the_size_check(scope, note):
         checked.append(messages[1].content)
         return note not in messages[1].content or "[3]" not in messages[1].content
 
-    got = Pipeline(st, emb, chat, labels=PEOPLE, person_note=True, fits=fits).ask(question, scope)
+    got = Pipeline(st, emb, chat, labels=PEOPLE, fits=fits).ask(question, scope)
     sent = rec.calls[0]["messages"][1]["content"]
     assert len(got.hits) == 2 and checked[-1] == sent
     assert sent.endswith(f"Question: {question}{note}\n\nReply with the JSON object only.")
@@ -264,5 +264,5 @@ def test_person_note_is_in_the_request_and_the_size_check(scope, note):
 def test_person_note_ignores_names_outside_scope():
     st, emb = library()
     chat, rec = chat_with(json.dumps(REPLY))
-    Pipeline(st, emb, chat, labels=PEOPLE, person_note=True).ask(PERSON_QUESTION, ["r2"])
+    Pipeline(st, emb, chat, labels=PEOPLE).ask(PERSON_QUESTION, ["r2"])
     assert rec.calls[0]["messages"][1]["content"].endswith(f"Question: {PERSON_QUESTION}\n\nReply with the JSON object only.")

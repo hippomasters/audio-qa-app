@@ -118,7 +118,7 @@ Sent with `events.py:EventBus.publish`, received in `live.ts:useLive`; `live.ts:
 
 **A new recording.** `server.py:create_app.add_import` saves the upload → `database.py:Database.add_import` (`queued`) → engine thread takes it → `ingest.py:ingest` (WAV, id = hash of the content) → the model process asks "continue?"; the engine says no if the library has that id → `asr.py:CohereASR.transcribe` → `diarize.py:NemotronDiarizer.diarize` → `align.py:align` → `chunking.py:turn_window_chunks` → `embed.py:HFEmbedder.encode_documents` → `index.py:LibraryIndex.replace_recording` → back in the engine: `database.py:Database.add_recording` stores the transcript and deletes the import in one step → upload deleted → event `added`.
 
-**A question.** `server.py:create_app.ask` → `database.py:Database.add_question` → engine thread (before waiting recordings) → `ollama.py:OllamaRuntime.ensure_running` → `models.py:ModelHost.prepare_answers` → `pipeline.py:Pipeline.ask`: `search.py:hybrid` (20 passages, and `speakers.py:speaker_search` when the question names a person) → `models.py:StreamedReranker.score` (best 5) → `lc.py:generate_structured` (each line with its speaker) → `verify.py:check_answer` → back in the engine: `engine.py:outcome_of`, `engine.py:Engine._citations` → `database.py:Database.answer_question` → event `questions`.
+**A question.** `server.py:create_app.ask` → `database.py:Database.add_question` → engine thread (before waiting recordings) → `ollama.py:OllamaRuntime.ensure_running` → `models.py:ModelHost.prepare_answers` → `pipeline.py:Pipeline.ask`: `search.py:hybrid` (20 passages; when the question names a person, from the recordings of `speakers.py:person_recordings`, and `speakers.py:speaker_search`) → `models.py:StreamedReranker.score` (best 5) → `lc.py:generate_structured` (each line with its speaker) → `verify.py:check_answer` → back in the engine: `engine.py:outcome_of`, `engine.py:Engine._citations` → `database.py:Database.answer_question` → event `questions`.
 
 ## Stored data
 
@@ -1293,9 +1293,9 @@ Search methods. The app uses `hybrid`.
 - L16 `rrf` — Join ranked lists by rank.
 - L37 `bm25` — Keyword search only.
 - L41 `dense` — Vector search only.
-- L45 `hybrid` — 50 from each search, joined with `rrf`.
-- L57 `search_global` — One index for all recordings; for evaluation.
-- L62 `search_per_recording` — One index for each recording; for evaluation.
+- L45 `hybrid` — 50 from each search, joined with `rrf`. `own` limits both searches to the recordings of a named person.
+- L58 `search_global` — One index for all recordings; for evaluation.
+- L63 `search_per_recording` — One index for each recording; for evaluation.
 
 ### `audioqa/retrieval/embed.py`
 
@@ -1333,9 +1333,10 @@ Search by the speaker names of the user, for questions about a named person.
 - L22 `_whole` — Find a text as whole words in the question.
 - L26 `_part` — Find one capitalised word of a name in the question.
 - L38 `named_speakers` — Speakers that the question names, and the question without the names.
-- L62 `speaker_search` — Passages in which a named person says the other words of the question.
-- L86 `join_speaker` — The normal passages, then at most 2 new ones of `speaker_search`.
-- L98 `top_with_speaker` — The best normal passages, then at most 2 passages of the named person.
+- L62 `person_recordings` — Recordings in which a named person speaks. Empty when that is none or all of the searched ones.
+- L68 `speaker_search` — Passages in which a named person says the other words of the question.
+- L92 `join_speaker` — The normal passages, then at most 2 new ones of `speaker_search`.
+- L104 `top_with_speaker` — The best normal passages, then at most 2 passages of the named person.
 
 ## Pipeline: from question to answer
 
@@ -1343,12 +1344,14 @@ Search by the speaker names of the user, for questions about a named person.
 
 One question from search to checked answer.
 
-- L26 `Answer` — Text, citations, refusal reason and times.
-- L40 `Pipeline` — Search index, embedder, chat model and reranker together.
-- L41 `Pipeline.__init__` — Best 5 of 20 passages. `names` are recording names.
-- L54 `Pipeline.retrieve` — Search and rank.
-- L60 `Pipeline._chain` — The LangChain steps; no parallel steps, because the index allows one thread.
-- L79 `Pipeline.ask` — Question → `Answer`. Without passages it refuses with `no_evidence` and does not call the model.
+- L27 `Answer` — Text, citations, refusal reason and times.
+- L41 `Pipeline` — Search index, embedder, chat model and reranker together.
+- L42 `Pipeline.__init__` — Best 5 of 20 passages. `names` are recording names.
+- L57 `Pipeline.retrieve` — Search and rank.
+- L64 `Pipeline._chain` — The LangChain steps; no parallel steps, because the index allows one thread.
+- L83 `Pipeline._person_note` — The line in the prompt that says which lines are the words of the named person.
+- L93 `Pipeline.ask` — Question → `Answer`. A question about a named person searches the recordings of that person first; without an answer it tries all searched recordings.
+- L114 `Pipeline._attempt` — One search, one call of the model and the check.
 
 ### `audioqa/lc.py`
 
@@ -1359,28 +1362,28 @@ LangChain parts that `pipeline.py` joins.
 - L62 `_prompt` — Chat prompt with a given system text.
 - L75 `_distinct_names` — One different name for each recording of the passages.
 - L88 `prompt_vars` — Passages and question for the prompt. A passage has recording name, time and text, without speakers.
-- L99 `fitting_hits` — Drop the lowest passages until the prompt fits. The first one stays.
-- L107 `answer_prompt` — The prompt with speaker labels when labels are given, else the recorded one.
-- L111 `parse_with_langchain` — Reply → dictionary; for the comparison tests.
-- L118 `verified_tuple` — Checked result; for the comparison tests.
-- L124 `AnswerChat` — ChatOllama that also sends `presence_penalty`.
-- L129 `AnswerChat._chat_params` — Add `presence_penalty` to the options of the request.
-- L136 `make_chat` — Chat model at an Ollama address: no thinking, temperature 0, up to 512 tokens.
-- L144 `_FirstToken` — Measures the time to the first token.
-- L145 `_FirstToken.__init__` — No time yet.
-- L148 `_FirstToken.on_llm_new_token` — Save the time of the first token.
-- L153 `_result` — Reply text, times and token counts.
-- L159 `generate_client` — Older call without a template; for the comparison tests.
-- L169 `structured_chain` — Prompt and model with a fixed reply form.
-- L173 `generate_structured` — The call that the app uses. An unusable reply gives None.
-- L181 `to_doc` — `Hit` → LangChain document.
-- L187 `TranscriptRetriever` — The hybrid search as a LangChain retriever.
-- L198 `TranscriptRetriever._get_relevant_documents` — Embed the question and search.
-- L208 `HitReranker` — The reranker as a LangChain step.
-- L216 `HitReranker.compress_documents` — Rank and keep the best.
-- L223 `TopK` — Used without a reranker.
-- L229 `TopK.compress_documents` — Keep the first ones.
-- L236 `retriever` — Search and ranking together.
+- L100 `fitting_hits` — Drop the lowest passages until the prompt fits. The first one stays.
+- L109 `answer_prompt` — The prompt with speaker labels when labels are given, else the recorded one.
+- L113 `parse_with_langchain` — Reply → dictionary; for the comparison tests.
+- L120 `verified_tuple` — Checked result; for the comparison tests.
+- L126 `AnswerChat` — ChatOllama that also sends `presence_penalty`.
+- L131 `AnswerChat._chat_params` — Add `presence_penalty` to the options of the request.
+- L138 `make_chat` — Chat model at an Ollama address: no thinking, temperature 0, up to 512 tokens.
+- L146 `_FirstToken` — Measures the time to the first token.
+- L147 `_FirstToken.__init__` — No time yet.
+- L150 `_FirstToken.on_llm_new_token` — Save the time of the first token.
+- L155 `_result` — Reply text, times and token counts.
+- L161 `generate_client` — Older call without a template; for the comparison tests.
+- L171 `structured_chain` — Prompt and model with a fixed reply form.
+- L175 `generate_structured` — The call that the app uses. An unusable reply gives None.
+- L184 `to_doc` — `Hit` → LangChain document.
+- L190 `TranscriptRetriever` — The hybrid search as a LangChain retriever.
+- L202 `TranscriptRetriever._get_relevant_documents` — Embed the question and search.
+- L212 `HitReranker` — The reranker as a LangChain step.
+- L220 `HitReranker.compress_documents` — Rank and keep the best.
+- L227 `TopK` — Used without a reranker.
+- L233 `TopK.compress_documents` — Keep the first ones.
+- L240 `retriever` — Search and ranking together.
 
 ### `audioqa/answer.py`
 
