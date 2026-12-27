@@ -43,10 +43,11 @@ def dense(store: Store, question: str, qvec: np.ndarray, k: int = 10, recording_
 
 
 def hybrid(store: Store, question: str, qvec: np.ndarray, k: int = 10, recording_ids=None, pool: int = 50,
-           speakers: dict[str, dict[str, str]] | None = None, **_) -> list[Hit]:
+           speakers: dict[str, dict[str, str]] | None = None, own: list[str] | None = None, **_) -> list[Hit]:
     """Dense and BM25. A question that names one of `speakers` (recording -> label -> name) adds hits after the `k` normal ones."""
-    a = store.dense_search(qvec, pool, recording_ids)
-    b = store.bm25_search(question, pool, recording_ids)
+    scope = recording_ids if own is None else own
+    a = store.dense_search(qvec, pool, scope)
+    b = store.bm25_search(question, pool, scope)
     hits = rrf([a, b], k, names=["dense", "bm25"])
     return join_speaker(hits, speaker_search(store, question, speakers, recording_ids, pool)) if speakers else hits
 

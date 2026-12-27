@@ -62,7 +62,7 @@ Rules:
 def _prompt(system: str) -> ChatPromptTemplate:
     return ChatPromptTemplate.from_messages([
         ("system", _literal(system)),
-        ("human", "<passages>\n{passages}\n</passages>\n\nQuestion: {question}\n\nReply with the JSON object only."),
+        ("human", "<passages>\n{passages}\n</passages>\n\nQuestion: {question}{note}\n\nReply with the JSON object only."),
     ])
 
 
@@ -85,7 +85,8 @@ def _distinct_names(hits: list, names: dict[str, str]) -> dict[str, str]:
     return out
 
 
-def prompt_vars(question: str, hits: list, names: dict[str, str] | None = None, labels: Labels | None = None) -> dict[str, str]:
+def prompt_vars(question: str, hits: list, names: dict[str, str] | None = None, labels: Labels | None = None,
+                note: str = "") -> dict[str, str]:
     names = names or {}
     if labels is not None:
         names = _distinct_names(hits, names)
@@ -93,13 +94,14 @@ def prompt_vars(question: str, hits: list, names: dict[str, str] | None = None, 
     for i, h in enumerate(hits, start=1):
         text = h.text if labels is None else speaker_lines(h.turns, labels.get(h.recording_id)) or h.text
         parts.append(f"[{i}] recording: {names.get(h.recording_id, h.recording_id)} | time: {fmt_time(h.start)}-{fmt_time(h.end)}\n{text}")
-    return {"passages": "\n\n".join(parts) if parts else "(no passages)", "question": question}
+    return {"passages": "\n\n".join(parts) if parts else "(no passages)", "question": question, "note": note}
 
 
-def fitting_hits(question: str, hits: list, names: dict[str, str] | None, labels: Labels | None, fits: Callable[[list], bool]) -> list:
+def fitting_hits(question: str, hits: list, names: dict[str, str] | None, labels: Labels | None, fits: Callable[[list], bool],
+                 note: str = "") -> list:
     """Drop the lowest-ranked passages until `fits(messages)`. The first passage always stays."""
     prompt = answer_prompt(labels)
-    while len(hits) > 1 and not fits(prompt.format_messages(**prompt_vars(question, hits, names, labels))):
+    while len(hits) > 1 and not fits(prompt.format_messages(**prompt_vars(question, hits, names, labels, note))):
         hits = hits[:-1]
     return hits
 
@@ -170,10 +172,11 @@ def structured_chain(chat: ChatOllama, prompt: ChatPromptTemplate = ANSWER_PROMP
     return prompt | chat.with_structured_output(AnswerModel, method="json_schema", include_raw=True)
 
 
-def generate_structured(chat: ChatOllama, question: str, hits: list, names: dict[str, str] | None = None, labels: Labels | None = None):
+def generate_structured(chat: ChatOllama, question: str, hits: list, names: dict[str, str] | None = None, labels: Labels | None = None,
+                        note: str = ""):
     """R1 + R4: prompt template, then ChatOllama with Pydantic structured output."""
     cb, t0 = _FirstToken(), time.perf_counter()
-    out = structured_chain(chat, answer_prompt(labels)).invoke(prompt_vars(question, hits, names, labels), config={"callbacks": [cb]})
+    out = structured_chain(chat, answer_prompt(labels)).invoke(prompt_vars(question, hits, names, labels, note), config={"callbacks": [cb]})
     parsed = out.get("parsed")
     return (parsed.model_dump() if parsed is not None else None), _result(out["raw"], t0, cb)
 
@@ -192,6 +195,7 @@ class TranscriptRetriever(BaseRetriever):
     embedder: Any
     pool: int = 20
     recording_ids: list[str] | None = None
+    own: list[str] | None = None
     speakers: dict[str, dict[str, str]] | None = None
     timings: dict = Field(default_factory=dict)
 
@@ -200,7 +204,7 @@ class TranscriptRetriever(BaseRetriever):
         qvec = self.embedder.encode_queries([query])[0]
         self.timings["embed"] = time.perf_counter() - t
         t = time.perf_counter()
-        hits = hybrid(self.store, query, qvec, k=self.pool, recording_ids=self.recording_ids or None, speakers=self.speakers)
+        hits = hybrid(self.store, query, qvec, k=self.pool, recording_ids=self.recording_ids or None, speakers=self.speakers, own=self.own)
         self.timings["search"] = time.perf_counter() - t
         return [to_doc(h) for h in hits]
 
@@ -235,11 +239,12 @@ class TopK(BaseDocumentCompressor):
 
 def retriever(store, embedder, scorer, top_k: int = 5, pool: int = 20,
               recording_ids: list[str] | None = None,
-              speakers: dict[str, dict[str, str]] | None = None) -> ContextualCompressionRetriever:
+              speakers: dict[str, dict[str, str]] | None = None,
+              own: list[str] | None = None) -> ContextualCompressionRetriever:
     """Hybrid search for `pool` chunks, then the reranker (or a plain top-k cut) keeps `top_k`.
 
     A question that names one of `speakers` can get up to `speakers.ADDED` passages more (retrieval/speakers.py).
     """
-    base = TranscriptRetriever(store=store, embedder=embedder, pool=pool, recording_ids=recording_ids, speakers=speakers)
+    base = TranscriptRetriever(store=store, embedder=embedder, pool=pool, recording_ids=recording_ids, speakers=speakers, own=own)
     step = HitReranker(scorer=scorer, top_k=top_k) if scorer is not None else TopK(top_k=top_k)
     return ContextualCompressionRetriever(base_compressor=step, base_retriever=base)

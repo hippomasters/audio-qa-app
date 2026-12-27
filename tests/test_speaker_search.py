@@ -5,7 +5,7 @@ from audioqa.pipeline import Pipeline
 from audioqa.retrieval import Chunk, Store
 from audioqa.retrieval.embed import FakeEmbedder
 from audioqa.retrieval.search import hybrid
-from audioqa.retrieval.speakers import ADDED, named_speakers, speaker_search, top_with_speaker
+from audioqa.retrieval.speakers import ADDED, named_speakers, person_recordings, speaker_search, top_with_speaker
 
 NAMES = {"r1": {"S0": "Anna Berg", "S1": "Will"}, "r2": {"S0": "Tom"}}
 
@@ -115,3 +115,22 @@ def test_a_default_label_starts_no_search():
     hits = Pipeline(st, emb, None, top_k=1, labels={"r1": {"S0": "Speaker 2"}}).retrieve(question, None, {})
     assert len(hits) == 1
     assert len(Pipeline(st, emb, None, top_k=1, labels=ANNA).retrieve(QUESTION, None, {})) == 2
+
+
+@pytest.mark.parametrize(("question", "scope", "expected"), [
+    ("Tom and Anna?", ["r3", "r2", "r1"], ["r1", "r2"]),
+    ("What is the price?", ["r1", "r2"], []),
+    ("Tom and Anna?", ["r1", "r2"], []),
+    (QUESTION, ["r2", "r3"], []),
+])
+def test_person_recordings(question, scope, expected):
+    assert person_recordings(question, NAMES, scope) == expected
+
+
+def test_own_limits_normal_passages_but_not_speaker_search():
+    st, emb = store(*PASSAGES)
+    vec = emb.encode_queries([QUESTION])[0]
+    hits = hybrid(st, QUESTION, vec, recording_ids=["r1", "r2"], speakers=ANNA, own=["r2"])
+    assert [h.chunk_id for h in hits] == ["r2#00000", "r1#00002"]
+    assert set(hits[0].scores) == {"dense", "bm25"}
+    assert hits[1].scores["added"] == 1.0

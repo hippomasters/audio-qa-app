@@ -163,3 +163,106 @@ def test_r12_pipeline_matches_the_code_before_langchain():
     assert (got.answer, got.answerable, [c.chunk_id for c in got.citations], got.refusal_reason) == \
            (want.answer, want.answerable, [c.chunk_id for c in want.citations], want.refusal_reason)
     assert [h.chunk_id for h in got.hits] == [h.chunk_id for h in ref_hits]
+
+
+PEOPLE = {"r1": {"A": "Anna"}, "r2": {"A": "Tom"}}
+PERSON_QUESTION = "What did Anna say about {blue}?"
+REFUSAL = {"answer": "", "citations": [], "answerable": False}
+
+
+def test_person_first_without_a_name_keeps_hits_and_request():
+    st, emb = library()
+    chat, rec = chat_with(json.dumps(REPLY))
+    normal = Pipeline(st, emb, chat, labels=PEOPLE, person_first=False).ask("blue remote")
+    first = Pipeline(st, emb, chat, labels=PEOPLE, person_first=True).ask("blue remote")
+    assert normal.hits == first.hits
+    assert len(rec.calls) == 2 and rec.calls[0] == rec.calls[1]
+
+
+@pytest.mark.parametrize("scope", [None, [], ["r2", "r1"]])
+def test_person_first_answer_sends_one_request_without_a_note(scope):
+    st, emb = library()
+    chat, rec = chat_with(json.dumps(REPLY))
+    got = Pipeline(st, emb, chat, labels=PEOPLE).ask(PERSON_QUESTION, scope)
+    assert got.answerable and len(rec.calls) == 1
+    assert {h.recording_id for h in got.hits} == {"r1"}
+    assert rec.calls[0]["messages"][1]["content"].endswith(f"Question: {PERSON_QUESTION}\n\nReply with the JSON object only.")
+
+
+@pytest.mark.parametrize("second", [REPLY, REFUSAL])
+def test_person_first_refusal_retries_normal_search_and_sums_timings(monkeypatch, second):
+    st, emb = library()
+    chat, rec = chat_with(json.dumps(REFUSAL))
+    pipe = Pipeline(st, emb, chat, labels=PEOPLE)
+    normal = pipe.retrieve(PERSON_QUESTION, None, {})
+    attempt = pipe._attempt
+    timings = []
+
+    def respond(*args, **kwargs):
+        answer = attempt(*args, **kwargs)
+        timings.append(answer.timings.copy())
+        rec.text = json.dumps(second)
+        return answer
+
+    monkeypatch.setattr(pipe, "_attempt", respond)
+    got = pipe.ask(PERSON_QUESTION)
+    assert len(rec.calls) == 2
+    assert "recording: r2" not in rec.calls[0]["messages"][1]["content"]
+    expected = lc.LABELLED_PROMPT.format_messages(**lc.prompt_vars(PERSON_QUESTION, normal, labels=PEOPLE))
+    assert rec.calls[1]["messages"][1]["content"] == expected[1].content
+    assert got.answerable == second["answerable"]
+    if got.answerable:
+        assert got.hits == normal and got.raw == REPLY
+    else:
+        assert {h.recording_id for h in got.hits} == {"r1"}
+    stages = ("embed", "search", "rerank", "generate", "verify")
+    for stage in stages:
+        assert got.timings[stage] == timings[0][stage] + timings[1][stage]
+    assert got.timings["ttft"] == timings[1 if got.answerable else 0]["ttft"]
+    assert got.timings["total"] >= sum(got.timings[k] for k in stages)
+
+
+def test_person_first_no_hits_returns_second_try_even_on_refusal(monkeypatch):
+    st, emb = library()
+    st.add_recording("empty", "empty")
+    chat, rec = chat_with(json.dumps(REFUSAL))
+    pipe = Pipeline(st, emb, chat, labels={"empty": {"A": "Anna"}})
+    retrieve = pipe.retrieve
+    attempts = []
+
+    def record(*args, **kwargs):
+        attempts.append(retrieve(*args, **kwargs))
+        return attempts[-1]
+
+    monkeypatch.setattr(pipe, "retrieve", record)
+    got = pipe.ask(PERSON_QUESTION)
+    assert attempts == [[], got.hits]
+    assert len(rec.calls) == 1 and got.hits and got.raw == REFUSAL
+
+
+@pytest.mark.parametrize(("scope", "note"), [
+    (["r1"], '\n\nOnly the lines that start with "Anna:" are the words of Anna. Do not say that Anna said what another person said.'),
+    (None, '\n\nOnly the lines that start with "Anna:" or "Tom:" are the words of Anna or Tom. '
+           'Do not say that Anna or Tom said what another person said.'),
+])
+def test_person_note_is_in_the_request_and_the_size_check(scope, note):
+    st, emb = library()
+    chat, rec = chat_with(json.dumps(REPLY))
+    question = "Did Tom and Anna choose {blue}?"
+    checked = []
+
+    def fits(messages):
+        checked.append(messages[1].content)
+        return note not in messages[1].content or "[3]" not in messages[1].content
+
+    got = Pipeline(st, emb, chat, labels=PEOPLE, person_note=True, fits=fits).ask(question, scope)
+    sent = rec.calls[0]["messages"][1]["content"]
+    assert len(got.hits) == 2 and checked[-1] == sent
+    assert sent.endswith(f"Question: {question}{note}\n\nReply with the JSON object only.")
+
+
+def test_person_note_ignores_names_outside_scope():
+    st, emb = library()
+    chat, rec = chat_with(json.dumps(REPLY))
+    Pipeline(st, emb, chat, labels=PEOPLE, person_note=True).ask(PERSON_QUESTION, ["r2"])
+    assert rec.calls[0]["messages"][1]["content"].endswith(f"Question: {PERSON_QUESTION}\n\nReply with the JSON object only.")

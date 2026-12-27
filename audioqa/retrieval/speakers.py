@@ -59,6 +59,12 @@ def named_speakers(question: str, speakers: dict[str, dict[str, str]] | None) ->
     return found, topic
 
 
+def person_recordings(question: str, speakers: dict[str, dict[str, str]] | None, searched: list[str] | set[str]) -> list[str]:
+    scope = set(searched)
+    found = scope.intersection(named_speakers(question, speakers)[0])
+    return sorted(found) if found != scope else []
+
+
 def speaker_search(store: Store, question: str, speakers: dict[str, dict[str, str]] | None, recording_ids: list[str] | None = None,
                    k: int = 50) -> list[Hit]:
     """Passages in which a person named in the question says the other words of the question.
