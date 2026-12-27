@@ -4,7 +4,7 @@ import functools
 import logging
 import re
 import threading
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +45,18 @@ def loudness_peaks(audio: np.ndarray, bins: int = PEAK_BINS) -> list[float]:
     return np.round(np.clip(level / top, 0, 1), 3).tolist() if top > 0 else [0.0] * len(level)
 
 
+def in_smaller_batches[T](what: str, sizes: Iterable[int], run: Callable[[int], T]) -> T:
+    for size in sizes:
+        try:
+            return run(size)
+        except RuntimeError as exc:
+            if not is_out_of_memory(exc):
+                raise
+            log.warning("%s: out of GPU memory at batch size %d", what, size)
+        free_gpu()
+    raise JobError(GPU_FULL)
+
+
 class StreamedReranker(QwenReranker):
     BATCHES = (10, 4, 1)
 
@@ -62,17 +74,7 @@ class StreamedReranker(QwenReranker):
         self.model.forward = functools.partial(self.model.forward, logits_to_keep=1, use_cache=False)
 
     def score(self, question: str, docs: list[str], batch_size: int | None = None) -> list[float]:
-        for size in self.BATCHES:
-            try:
-                scores = super().score(question, docs, size)
-                break
-            except RuntimeError as exc:
-                if not is_out_of_memory(exc):
-                    raise
-                log.warning("reranker: out of GPU memory at batch size %d", size)
-            free_gpu()
-        else:
-            raise JobError(GPU_FULL)
+        scores = in_smaller_batches("reranker", self.BATCHES, functools.partial(super().score, question, docs))
         free_gpu()
         self.on_done()
         return scores
@@ -208,15 +210,7 @@ class ModelHost:
         embedder = None
         try:
             embedder = HFEmbedder(EMBEDDER, "cuda", 1024, revision=REVISIONS[EMBEDDER.hf_id])
-            for size in PASSAGE_BATCHES:
-                try:
-                    vectors = embedder.encode_documents(texts, size)
-                    break
-                except RuntimeError as exc:
-                    if size == PASSAGE_BATCHES[-1] or not is_out_of_memory(exc):
-                        raise
-                    log.warning("embedder: out of GPU memory at batch size %d", size)
-                free_gpu()
+            vectors = in_smaller_batches("embedder", PASSAGE_BATCHES, functools.partial(embedder.encode_documents, texts))
         except RuntimeError as exc:
             if is_out_of_memory(exc):
                 raise JobError(GPU_FULL) from exc

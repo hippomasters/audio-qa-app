@@ -108,9 +108,13 @@ def speaker_name(speaker: str, names: dict[str, str] | None = None) -> str:
     return f"Speaker {int(m.group(1)) + 1}" if m else speaker
 
 
+def line_label(speaker: str, names: dict[str, str] | None = None) -> str:
+    return " ".join(speaker_name(speaker, names).split())
+
+
 def speaker_lines(turns: list[dict], names: dict[str, str] | None = None) -> str:
     """One line for each speaker change: "Asha: Twenty five euros." """
-    return "\n".join(f"{' '.join(speaker_name(t['speaker'], names).split())}: {t['text']}"
+    return "\n".join(f"{line_label(t['speaker'], names)}: {t['text']}"
                      for t in _merge([t for t in turns if t["text"].strip()]))
 
 

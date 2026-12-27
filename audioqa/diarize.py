@@ -41,7 +41,6 @@ def build_diarizer(settings: Settings):
 
 class NemotronDiarizer:
     name = "nemotron-3-diarization"
-    reports_progress = True
 
     def __init__(self, settings: Settings | None = None):
         self.settings = settings or Settings()

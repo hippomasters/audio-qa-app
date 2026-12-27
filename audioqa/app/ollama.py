@@ -16,12 +16,14 @@ from pathlib import Path
 import psutil
 
 from .errors import JobError
+from .gpu_check import NO_WINDOW
 from .paths import Paths
 
 log = logging.getLogger(__name__)
 DEFAULT_HOST = "http://127.0.0.1:11434"
 PRIVATE_PORT = 47822
-PRIVATE_HOST = f"http://127.0.0.1:{PRIVATE_PORT}"
+PRIVATE_ADDRESS = f"127.0.0.1:{PRIVATE_PORT}"
+PRIVATE_HOST = f"http://{PRIVATE_ADDRESS}"
 ANSWER_MODEL = "qwen3.5:9b"
 CONTEXT_TOKENS = 8192
 VERSION = "0.40.25"
@@ -72,10 +74,9 @@ def server_version(host: str) -> str | None:
 
 
 def program_version(program: str) -> str | None:
-    flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
     try:
         result = subprocess.run([program, "--version"], env={**os.environ, "OLLAMA_HOST": "127.0.0.1:9"}, stdin=subprocess.DEVNULL,
-                                capture_output=True, text=True, errors="replace", timeout=10, **flags)
+                                capture_output=True, text=True, errors="replace", timeout=10, **NO_WINDOW)
     except (OSError, subprocess.SubprocessError):
         return None
     output = result.stdout + result.stderr
@@ -91,17 +92,21 @@ def usable(host: str) -> bool:
     return recent(server_version(host))
 
 
+def installed_models(host: str) -> dict[str, str | None]:
+    return {m["name"]: m.get("digest") for m in request(host, "/api/tags")["models"]}
+
+
 def has_model(host: str, model: str = ANSWER_MODEL) -> bool:
     try:
-        return any(m["name"] == model for m in request(host, "/api/tags")["models"])
+        return model in installed_models(host)
     except (OSError, ValueError, KeyError):
         return False
 
 
 def warn_if_untested(host: str) -> None:
     try:
-        digest = next(m.get("digest") for m in request(host, "/api/tags")["models"] if m["name"] == ANSWER_MODEL)
-    except (OSError, ValueError, KeyError, StopIteration):
+        digest = installed_models(host)[ANSWER_MODEL]
+    except (OSError, ValueError, KeyError):
         return
     if digest != TESTED_DIGEST:
         log.warning("the installed answer model %s is not the tested one (digest %s, tested %s)", ANSWER_MODEL, digest, TESTED_DIGEST)
@@ -164,11 +169,11 @@ class OllamaRuntime:
             raise JobError("The program that runs the answer model is missing. Open Audio Q&A setup to download it.")
         if responds(PRIVATE_HOST) and not usable(PRIVATE_HOST):
             raise JobError("Another program uses the network port of the answer engine. Restart the computer and try again.")
-        env = {**os.environ, "OLLAMA_HOST": f"127.0.0.1:{PRIVATE_PORT}", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1",
+        env = {**os.environ, "OLLAMA_HOST": PRIVATE_ADDRESS, "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_NUM_PARALLEL": "1",
                "LLAMA_ARG_CACHE_RAM": "0"}
         if program == str(self.managed_program):
             env["OLLAMA_MODELS"] = str(self.paths.ollama / "models")
-        flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {"start_new_session": True}
+        flags = NO_WINDOW or {"start_new_session": True}
         with open(self.paths.logs / "ollama.log", "ab") as log:
             process = subprocess.Popen([program, "serve"], env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=log, **flags)
         self._pid_file.write_text(str(process.pid))
@@ -185,7 +190,7 @@ class OllamaRuntime:
     def stop(self) -> None:
         try:
             process = psutil.Process(int(self._pid_file.read_text()))
-            if "ollama" in process.name().lower() and process.environ().get("OLLAMA_HOST") == f"127.0.0.1:{PRIVATE_PORT}":
+            if "ollama" in process.name().lower() and process.environ().get("OLLAMA_HOST") == PRIVATE_ADDRESS:
                 stop_process_tree(process)
         except (OSError, ValueError, psutil.Error):
             pass

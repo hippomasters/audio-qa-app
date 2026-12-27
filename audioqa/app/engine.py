@@ -11,6 +11,7 @@ from contextlib import closing
 from pathlib import Path
 
 from audioqa.transcript import Segment, Transcript
+from audioqa.verify import UNSUPPORTED_TEXT
 
 from . import downloads, gpu_check, ollama, worker
 from .corrections import corrected
@@ -18,9 +19,9 @@ from .database import Database
 from .errors import JobError, is_disk_full, job_message
 from .estimate import Estimator
 from .events import EventBus
-from .exports import labels_of
+from .exports import library_labels
 from .index import LibraryIndex
-from .locate import remaining_lines, shares_words, supporting_lines, without_labels
+from .locate import Source, remaining_lines, shares_words, supporting_lines, without_labels
 from .paths import Paths
 from .process import WorkerProcess
 
@@ -34,7 +35,6 @@ SAMPLE_PARTS, SAMPLE_WORDS = 5, 350
 
 NOT_FOUND = "No answer was found in this recording."
 NOT_FOUND_MANY = "No answer was found in the selected recordings."
-UNSUPPORTED = "No passage was found that supports an answer, so none is shown."
 PROBLEM_DISK = "The disk is full, so Audio Q&A cannot save its work. Free some disk space. The work then continues by itself."
 PROBLEM = "Audio Q&A cannot use its library at the moment. It tries again every few seconds. If this message stays, restart Audio Q&A."
 TOO_SLOW = "The answer model did not finish in 2 minutes, so the question was stopped. Try again."
@@ -449,8 +449,7 @@ class Engine:
         good = False
         try:
             self._index_again([recording_id], self._is_cancelled(item["id"]))
-            job = {"type": "ask", "question": item["question"], "recording_ids": [recording_id], **self._names([recording_id]),
-                   "host": self.runtime.ensure_running()}
+            job = self._ask_job(item["question"], [recording_id])
             for message in self._models.run(job, self._with_limit(self._is_cancelled(item["id"]))):
                 good = message["type"] == "done" and message["refusal_reason"] is None
         except JobError as exc:
@@ -510,9 +509,12 @@ class Engine:
         self.bus.publish({"type": "questions", "recording_id": question["recording_id"]})
 
     def _names(self, recording_ids: list[str]) -> dict[str, dict]:
-        speakers = self.db.speakers()
         return {"names": {r["id"]: r["name"] for r in self.db.recordings() if r["id"] in recording_ids},
-                "labels": {i: labels_of(speakers.get(i, []), self.db.speaker_names(i)) for i in recording_ids}}
+                "labels": library_labels(self.db, recording_ids)}
+
+    def _ask_job(self, question: str, recording_ids: list[str]) -> dict:
+        return {"type": "ask", "question": question, "recording_ids": recording_ids, **self._names(recording_ids),
+                "host": self.runtime.ensure_running()}
 
     def _run_question(self, item: dict) -> None:
         job_id, home = item["id"], item["recording_id"]
@@ -528,8 +530,7 @@ class Engine:
                 self._index_again(scope, cancelled)
             if cancelled():
                 return
-            job = {"type": "ask", "question": item["question"], "recording_ids": scope, **self._names(scope),
-                   "host": self.runtime.ensure_running()}
+            job = self._ask_job(item["question"], scope)
             for message in self._models.run(job, lambda: cancelled() or time.monotonic() > deadline[0]):
                 if message["type"] == "progress":
                     if message["stage"] != "load":
@@ -549,29 +550,36 @@ class Engine:
         if outcome == "unusable":
             self._fail("question", job_id, UNUSABLE)
             return
-        texts = {"answered": result["answer"], "not_found": NOT_FOUND if len(scope) == 1 else NOT_FOUND_MANY, "unsupported": UNSUPPORTED}
+        texts = {"answered": result["answer"], "not_found": NOT_FOUND if len(scope) == 1 else NOT_FOUND_MANY,
+                 "unsupported": UNSUPPORTED_TEXT}
+
+        @functools.cache
+        def source(recording_id: str) -> Source | None:
+            transcript = self.db.transcript(recording_id)
+            return Source(transcript) if transcript else None
+
         if outcome == "not_found":
-            citations = [self._closest(c, item["question"]) for c in result["closest"]]
+            citations = [self._closest(source(c["recording_id"]), c, item["question"]) for c in result["closest"]]
         else:
             said = without_labels(result["answer"], (n for named in job["labels"].values() for n in named.values()))
-            citations = [c for cited in result["citations"] for c in self._citations(cited, item["question"], said)]
+            citations = [c for cited in result["citations"]
+                         for c in self._citations(source(cited["recording_id"]), cited, item["question"], said)]
         self.db.answer_question(job_id, outcome, texts[outcome], [c for c in citations if c], result["timings"])
         self.bus.publish({"type": "questions", "recording_id": home})
 
-    def _citations(self, cited: dict, question: str, answer: str) -> list[dict]:
-        transcript = self.db.transcript(cited["recording_id"])
-        if transcript is None:
-            return []
-        start, end = cited["start"], cited["end"]
-        lines = supporting_lines(transcript, start, end, question, answer)
-        rest = remaining_lines(transcript, start, end, answer, lines)
-        return [{"recording_id": cited["recording_id"], "passage_start": start, "passage_end": end,
-                 "play_from": shown[0].start if shown else start,
-                 "lines": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text} for s in shown]}
-                for shown in ([lines, rest] if rest else [lines])]
+    @staticmethod
+    def _quote(cited: dict, lines: list[Segment]) -> dict:
+        return {"recording_id": cited["recording_id"], "passage_start": cited["start"], "passage_end": cited["end"],
+                "play_from": lines[0].start if lines else cited["start"],
+                "lines": [{"speaker": s.speaker, "start": s.start, "end": s.end, "text": s.text} for s in lines]}
 
-    def _closest(self, found: dict, question: str) -> dict | None:
-        citations = self._citations(found, question, "")
-        if not citations or not shares_words([Segment("", **line) for line in citations[0]["lines"]], question):
-            return None
-        return citations[0]
+    def _citations(self, source: Source | None, cited: dict, question: str, answer: str) -> list[dict]:
+        if source is None:
+            return []
+        lines = supporting_lines(source, cited["start"], cited["end"], question, answer)
+        rest = remaining_lines(source, cited["start"], cited["end"], answer, lines)
+        return [self._quote(cited, shown) for shown in ([lines, rest] if rest else [lines])]
+
+    def _closest(self, source: Source | None, found: dict, question: str) -> dict | None:
+        lines = supporting_lines(source, found["start"], found["end"], question, "") if source else []
+        return self._quote(found, lines) if shares_words(lines, question) else None

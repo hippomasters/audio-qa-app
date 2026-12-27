@@ -57,15 +57,16 @@ class LibraryIndex(Store):
         count, longest = self.db.execute(f"SELECT count(*), max({words}) FROM chunks WHERE recording_id=?", (recording_id,)).fetchone()
         return count > 0 and longest <= PASSAGE_WORDS
 
-    def _remove(self, recording_id: str) -> None:
+    def _remove(self, recording_id: str) -> bool:
         rows = self.db.execute("SELECT c.rowid, c.id, t.text FROM chunks c JOIN indexed_texts t ON t.chunk_id=c.id WHERE c.recording_id=?",
                                (recording_id,)).fetchall()
         for rowid, chunk_id, text in rows:
             self.db.execute("INSERT INTO chunks_fts(chunks_fts, rowid, text) VALUES ('delete', ?, ?)", (rowid, text))
             self.db.execute("DELETE FROM chunks_vec WHERE rowid=?", (rowid,))
             self.db.execute("DELETE FROM indexed_texts WHERE chunk_id=?", (chunk_id,))
-        self.db.execute("DELETE FROM chunks WHERE recording_id=?", (recording_id,))
+        removed = self.db.execute("DELETE FROM chunks WHERE recording_id=?", (recording_id,)).rowcount > 0
         self.db.execute("DELETE FROM recordings WHERE id=?", (recording_id,))
+        return removed
 
     def _rebuild_keywords(self, db: sqlite3.Connection) -> None:
         db.execute("INSERT INTO chunks_fts(chunks_fts) VALUES ('delete-all')")
@@ -85,8 +86,8 @@ class LibraryIndex(Store):
     def remove_recording(self, recording_id: str) -> None:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            self._remove(recording_id)
-            self._rebuild_keywords(self.db)
+            if self._remove(recording_id):
+                self._rebuild_keywords(self.db)
         empty_log(self.db)
 
     def replace_recording(self, recording_id: str, name: str, duration_s: float, chunks: list[Chunk], embeddings, texts: list[str]) -> None:

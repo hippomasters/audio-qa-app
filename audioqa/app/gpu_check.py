@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 
 MIN_MEMORY_MIB = 7600
 MIN_DRIVER = 580
+NO_WINDOW = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
 
 
 @dataclass(frozen=True)
@@ -32,10 +33,9 @@ def list_gpus() -> list[Gpu]:
     exe = shutil.which("nvidia-smi")
     if not exe:
         return []
-    flags = {"creationflags": subprocess.CREATE_NO_WINDOW} if os.name == "nt" else {}
     try:
         out = subprocess.run([exe, "--query-gpu=uuid,name,memory.total,driver_version", "--format=csv,noheader,nounits"],
-                             capture_output=True, text=True, timeout=20, check=True, **flags).stdout
+                             capture_output=True, text=True, timeout=20, check=True, **NO_WINDOW).stdout
     except (OSError, subprocess.SubprocessError):
         return []
     gpus = []

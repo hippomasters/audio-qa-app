@@ -267,13 +267,10 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
 
     @app.get("/api/search")
     def search(q: Annotated[str, Query(max_length=200)]) -> list[dict]:
-        names = {}
         found = db.search(q)
+        labels = exports.library_labels(db, {hit["recording_id"] for hit in found})
         for hit in found:
-            rid = hit["recording_id"]
-            if rid not in names:
-                names[rid] = exports.speaker_labels(db.transcript(rid), db.speaker_names(rid))
-            hit["speaker_name"] = names[rid].get(hit["speaker"], "Speaker")
+            hit["speaker_name"] = labels[hit["recording_id"]].get(hit["speaker"], "Speaker")
         return found
 
     @app.put("/api/recordings/{recording_id}/speakers/{speaker}", status_code=204)
@@ -301,14 +298,14 @@ def create_app(engine: Engine, port: int, instance: str, quit_: Callable[[], Non
     @app.get("/api/recordings/{recording_id}/questions")
     def questions(recording_id: str) -> list[dict]:
         recording_or_404(recording_id)
-        found, labels = db.questions(recording_id), {}
+        found, unnamed = db.questions(recording_id), []
         for question in found:
             cited = {c["recording_id"] for c in question["citations"]}
             if question["outcome"] == "answered" and len(cited) == 1 and exports.UNNAMED.search(question["answer"]):
-                [rid] = cited
-                if rid not in labels:
-                    labels[rid] = exports.labels_of(db.speakers().get(rid, []), db.speaker_names(rid))
-                question["answer"] = exports.with_names(question["answer"], labels[rid])
+                unnamed.append((question, cited.pop()))
+        labels = exports.library_labels(db, {rid for _, rid in unnamed})
+        for question, rid in unnamed:
+            question["answer"] = exports.with_names(question["answer"], labels[rid])
         return found
 
     @app.post("/api/recordings/{recording_id}/questions", status_code=201)

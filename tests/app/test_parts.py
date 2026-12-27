@@ -27,7 +27,7 @@ from audioqa.app.estimate import STAGES, Estimator
 from audioqa.app.exports import labels_of, speaker_labels
 from audioqa.app.gpu_check import Gpu
 from audioqa.app.index import LibraryIndex
-from audioqa.app.locate import remaining_lines, supporting_lines
+from audioqa.app.locate import Source, remaining_lines, supporting_lines
 from audioqa.app.models import TOO_LONG, ModelHost, PromptSizeCheck, is_out_of_memory, loudness_peaks
 from audioqa.config import REVISIONS
 from audioqa.gpu import SmallestStepFull
@@ -81,46 +81,47 @@ def test_failed_write_changes_nothing(tmp_path):
 
 
 def test_playback_starts_at_the_supporting_line():
-    lines = supporting_lines(transcript(), 0, 60, "Why is the case cheap?", "The case is cheap because it is plastic.")
+    lines = supporting_lines(Source(transcript()), 0, 60, "Why is the case cheap?", "The case is cheap because it is plastic.")
     assert [line.text for line in lines] == ["Plastic makes the case cheap."]
-    assert supporting_lines(transcript(), 100, 200, "x", "y") == []
+    assert supporting_lines(Source(transcript()), 100, 200, "x", "y") == []
 
 
 def test_quote_stays_inside_the_cited_passage():
     t = transcript(texts=("The production cost is a cheap option.", "Yes, the cost is twelve.", "Lunch is at noon."))
     t.segments[0].end = t.segments[1].start
-    assert [s.text for s in supporting_lines(t, 10, 19, "What is the production cost?", "A cheap twelve.")] == ["Yes, the cost is twelve."]
+    lines = supporting_lines(Source(t), 10, 19, "What is the production cost?", "A cheap twelve.")
+    assert [s.text for s in lines] == ["Yes, the cost is twelve."]
 
 
 def test_quote_without_a_shared_word_starts_at_the_passage():
     t = transcript(texts=("Before.", "We start here.", "Then this.", "And that.", "Yeah."))
     t.segments[0].end = t.segments[1].start
-    assert [s.start for s in supporting_lines(t, 10, 50, "Summarize", "")] == [10, 20, 30]
+    assert [s.start for s in supporting_lines(Source(t), 10, 50, "Summarize", "")] == [10, 20, 30]
 
 
 def test_second_place_of_a_passage_is_shown():
     texts = ("We take the rubber case.", *["Okay, go on."] * 6, "Next point.", "The lithium battery lasts five years.")
     t = transcript(texts=texts)
     answer = "They take a rubber case and a lithium battery that lasts five years."
-    first = supporting_lines(t, 0, 100, "What did they choose?", answer)
-    rest = remaining_lines(t, 0, 100, answer, first)
+    first = supporting_lines(Source(t), 0, 100, "What did they choose?", answer)
+    rest = remaining_lines(Source(t), 0, 100, answer, first)
     assert sorted(line.text for line in first + rest) == ["The lithium battery lasts five years.", "We take the rubber case."]
-    assert remaining_lines(t, 0, 100, "The lithium battery lasts five years.", first) == []
-    assert remaining_lines(t, 0, 100, "", first) == []
-    assert remaining_lines(t, 200, 300, answer, []) == []
+    assert remaining_lines(Source(t), 0, 100, "The lithium battery lasts five years.", first) == []
+    assert remaining_lines(Source(t), 0, 100, "", first) == []
+    assert remaining_lines(Source(t), 200, 300, answer, []) == []
 
 
 def test_quote_ends_with_a_full_sentence():
     t = transcript(texts=("Without the display we could save ourselves", "Never mind.", "x"))
     t.segments[1].speaker = t.segments[0].speaker
-    assert len(supporting_lines(t, 0, 5, "display", "save")) == 1
-    assert [s.text for s in supporting_lines(t, 0, 60, "display", "save")][-1] == "Never mind."
+    assert len(supporting_lines(Source(t), 0, 5, "display", "save")) == 1
+    assert [s.text for s in supporting_lines(Source(t), 0, 60, "display", "save")][-1] == "Never mind."
 
 
 def test_playback_on_a_real_meeting():
     t = Transcript.from_json((ROOT / "eval/results/transcripts/ES2004a.json").read_text())
     target = next(s for s in t.segments if "twenty five" in s.text)
-    lines = supporting_lines(t, 0, 180, "How long is the meeting?", "They have twenty five minutes for it.")
+    lines = supporting_lines(Source(t), 0, 180, "How long is the meeting?", "They have twenty five minutes for it.")
     assert abs(lines[0].start - target.start) < 20
 
 
@@ -188,7 +189,7 @@ class FakeSpeechModel:
             raise RuntimeError("CUDA out of memory")
         return self.result
 
-    def diarize(self, audio):
+    def diarize(self, audio, progress=None):
         return self.result
 
 
@@ -646,7 +647,7 @@ def test_old_library_gets_the_new_column(tmp_path):
 
 @needs_ffmpeg
 def test_full_card_while_speakers_are_found_does_not_repeat_the_transcription(host, wav):
-    def full(audio):
+    def full(audio, progress=None):
         raise RuntimeError("CUDA out of memory")
 
     host.transcriber.diarizer.diarize = full

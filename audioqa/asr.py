@@ -28,14 +28,13 @@ HOP_S = 0.01  # feature hop of the model (160 samples at 16 kHz)
 BLOCK_S = 3600  # longest audio whose features are computed at once
 SILENCE = 2 / 32768  # largest sample of a chunk without any sound (decoders give +-1 step for digital silence)
 
+MODEL_FILES = ["*.json", "*.jinja", "*.safetensors", "*.yaml", "*.bin", "*.npz", "*.txt", "*.model"]
+
 
 def resolve_model_path(repo_id: str, offline: bool) -> str:
     from huggingface_hub import snapshot_download
 
-    return snapshot_download(
-        repo_id, revision=REVISIONS.get(repo_id), local_files_only=offline,
-        allow_patterns=["*.json", "*.jinja", "*.safetensors", "*.yaml", "*.bin", "*.npz", "*.txt", "*.model"],
-    )
+    return snapshot_download(repo_id, revision=REVISIONS.get(repo_id), local_files_only=offline, allow_patterns=MODEL_FILES)
 
 
 def merge_unaligned(chunks: list[dict], unaligned: list[dict], chunk_end: float) -> list[tuple[str, float, float]]:

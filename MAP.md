@@ -181,9 +181,9 @@ The command `audio-qa`. A `StartError` is printed and ends with exit code 1.
 - L60 `_size` — Size of a folder as text, or "size unknown".
 - L72 `_present` — Does a path exist? Yes also when it cannot be read.
 - L82 `_list_models` — Prints the folder and size of each downloaded model of the app that is in the Hugging Face cache.
-- L95 `_mention_ollama_model` — Says how to remove the answer model from the user's own Ollama. Looks only at known folders.
-- L112 `_uninstall` — Stop, remove the menu entry, with `--delete-library` delete the whole data folder, and say what stays on the computer.
-- L133 `main` — Read the arguments and run one of the functions above.
+- L93 `_mention_ollama_model` — Says how to remove the answer model from the user's own Ollama. Looks only at known folders.
+- L110 `_uninstall` — Stop, remove the menu entry, with `--delete-library` delete the whole data folder, and say what stays on the computer.
+- L131 `main` — Read the arguments and run one of the functions above.
 
 ### `audioqa/app/service.py`
 
@@ -320,10 +320,10 @@ Log set-up for each process.
 
 Is there an NVIDIA card with about 8 GB and a driver that is new enough?
 
-- L13 `Gpu` — One card as `nvidia-smi` reports it.
-- L21 `GpuStatus` — Supported or not, with the text for the user.
-- L27 `GpuStatus.to_dict` — For `/api/state`.
-- L31 `list_gpus` — Ask `nvidia-smi`; an empty list on any failure.
+- L14 `Gpu` — One card as `nvidia-smi` reports it.
+- L22 `GpuStatus` — Supported or not, with the text for the user.
+- L28 `GpuStatus.to_dict` — For `/api/state`.
+- L32 `list_gpus` — Ask `nvidia-smi`; an empty list on any failure.
 - L49 `best_gpu` — The card with the most memory.
 - L53 `check` — Status of the best card.
 
@@ -366,13 +366,13 @@ HTTP routes. They check input and call the engine or the database; no job logic 
 - L257 `create_app.add_note` **POST /api/recordings/{recording_id}/notes** — Keep an answer or a quote.
 - L264 `create_app.delete_note` **DELETE /api/notes/{note_id}** — Remove a note.
 - L269 `create_app.search` **GET /api/search** — Exact words in all recordings, with speaker names.
-- L280 `create_app.rename_speaker` **PUT /api/recordings/{recording_id}/speakers/{speaker}** — Save a name; an empty name restores the default.
-- L289 `create_app.delete_recording` **DELETE /api/recordings/{recording_id}** — Delete a recording and what belongs to it.
-- L294 `create_app.audio` **GET /api/recordings/{recording_id}/audio** — The WAV file; supports ranges for seeking.
-- L302 `create_app.questions` **GET /api/recordings/{recording_id}/questions** — Questions and answers of one recording.
-- L315 `create_app.ask` **POST /api/recordings/{recording_id}/questions** — Add a question; no scope means only this recording.
-- L323 `create_app.retry_question` **POST /api/questions/{question_id}/retry** — Queue a failed question again; it keeps its place.
-- L327 `create_app.remove_question` **DELETE /api/questions/{question_id}** — Cancel or delete a question.
+- L277 `create_app.rename_speaker` **PUT /api/recordings/{recording_id}/speakers/{speaker}** — Save a name; an empty name restores the default.
+- L286 `create_app.delete_recording` **DELETE /api/recordings/{recording_id}** — Delete a recording and what belongs to it.
+- L291 `create_app.audio` **GET /api/recordings/{recording_id}/audio** — The WAV file; supports ranges for seeking.
+- L299 `create_app.questions` **GET /api/recordings/{recording_id}/questions** — Questions and answers of one recording.
+- L312 `create_app.ask` **POST /api/recordings/{recording_id}/questions** — Add a question; no scope means only this recording.
+- L320 `create_app.retry_question` **POST /api/questions/{question_id}/retry** — Queue a failed question again; it keeps its place.
+- L324 `create_app.remove_question` **DELETE /api/questions/{question_id}** — Cancel or delete a question.
 
 ### `audioqa/app/engine.py`
 
@@ -422,16 +422,18 @@ The heart of the application: one thread, one job at a time, setup → questions
 - L422 `Engine.delete_recording` — Cancel a running question about it, then delete database rows, index entries and audio.
 - L432 `Engine._run_suggest` — Ask the answer model for six questions about a recording. Runs only when the page is open and nothing else waits.
 - L447 `Engine._run_check` — Ask one suggested question. It is shown only when it gets an answer.
-- L464 `Engine._with_limit` — Cancel function that also stops after 120 s.
-- L468 `Engine.correct_line` — Save a corrected line, drop the old index entries, index again after 20 s or before the next question.
-- L484 `Engine._run_prepare` — Load the question models early; a failure is only logged.
-- L491 `Engine.add_question` — Save a question and wake the thread.
-- L497 `Engine.retry_question` — `failed` → `queued`, without a new entry.
-- L504 `Engine.remove_question` — Cancel and delete a question.
-- L512 `Engine._names` — Recording names and speaker labels (the name of the user, else "Speaker 2") for a question.
-- L517 `Engine._run_question` — Index if needed, start Ollama, ask the model process, stop after 120 s, turn the result into an outcome, save it.
-- L561 `Engine._citations` — Quoted lines and playback time of a cited passage, and a second quote when the first one does not cover the answer.
-- L573 `Engine._closest` — Citation for a refusal: only when the lines share a content word with the question.
+- L463 `Engine._with_limit` — Cancel function that also stops after 120 s.
+- L467 `Engine.correct_line` — Save a corrected line, drop the old index entries, index again after 20 s or before the next question.
+- L483 `Engine._run_prepare` — Load the question models early; a failure is only logged.
+- L490 `Engine.add_question` — Save a question and wake the thread.
+- L496 `Engine.retry_question` — `failed` → `queued`, without a new entry.
+- L503 `Engine.remove_question` — Cancel and delete a question.
+- L511 `Engine._names` — Recording names and speaker labels (the name of the user, else "Speaker 2") for a question.
+- L515 `Engine._ask_job` — The job for the model process: question, recordings, names and labels, address of the answer model.
+- L519 `Engine._run_question` — Index if needed, start Ollama, ask the model process, stop after 120 s, turn the result into an outcome, save it.
+- L571 `Engine._quote` — One quote as it is stored: passage, lines and playback time.
+- L576 `Engine._citations` — Quoted lines and playback time of a cited passage, and a second quote when the first one does not cover the answer.
+- L583 `Engine._closest` — Citation for a refusal: only when the lines share a content word with the question.
 
 ### `audioqa/app/process.py`
 
@@ -544,11 +546,11 @@ Time that remains for a recording, learned from earlier ones.
 - L52 `LibraryIndex.recording_ids` — All recordings in the index.
 - L55 `LibraryIndex.is_current` — Has passages, and none is longer than 500 words.
 - L60 `LibraryIndex._remove` — Delete one recording from all index tables.
-- L70 `LibraryIndex._rebuild_keywords` — Builds the keyword index of the passages again, so that no deleted words stay in it.
-- L75 `LibraryIndex._repair` — Remove texts and vectors without a passage, and build the word index again.
-- L82 `LibraryIndex.clean` — One-time removal of the remains of deleted text.
-- L85 `LibraryIndex.remove_recording` — The same in its own transaction, then rebuilds the keyword index and empties the log.
-- L92 `LibraryIndex.replace_recording` — Delete and write one recording in one transaction.
+- L71 `LibraryIndex._rebuild_keywords` — Builds the keyword index of the passages again, so that no deleted words stay in it.
+- L76 `LibraryIndex._repair` — Remove texts and vectors without a passage, and build the word index again.
+- L83 `LibraryIndex.clean` — One-time removal of the remains of deleted text.
+- L86 `LibraryIndex.remove_recording` — The same in its own transaction. It rebuilds the keyword index when passages were removed, and empties the log.
+- L93 `LibraryIndex.replace_recording` — Delete and write one recording in one transaction.
 
 ## App: models and downloads
 
@@ -557,72 +559,75 @@ Time that remains for a recording, learned from earlier ones.
 Everything that uses the graphics card, in the model process. Speech models and answer model take turns.
 
 - L40 `loudness_peaks` — 1000 loudness values for the waveform.
-- L48 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
-- L51 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
-- L64 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
-- L81 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
-- L82 `QuestionEmbedder.__init__` — Load in half precision.
-- L92 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
-- L101 `Suggestions` — Reply format for suggested questions.
-- L122 `neutral_questions` — Keep questions that claim nothing: a neutral first word, a question mark, not about "the speaker".
-- L127 `prompt_size` — Number of tokens of the messages.
-- L131 `PromptSizeCheck` — LangChain callback that stops a prompt that is too long before it goes to Ollama.
-- L134 `PromptSizeCheck.__init__` — Tokenizer of the reranker, limit in tokens, text for the user.
-- L137 `PromptSizeCheck.on_chat_model_start` — Count the tokens of all messages; raises `JobError` above the limit.
-- L144 `ModelHost` — Holds the models of this process between jobs.
-- L145 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
-- L154 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card during transcription only.
-- L200 `ModelHost.index_transcript` — Free the card and index a saved transcript again.
-- L205 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
-- L229 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
-- L250 `ModelHost.suggest` — Let the answer model write questions about a sample of the transcript.
-- L258 `ModelHost.ask` — Prepare, then run the pipeline for one question, with a `PromptSizeCheck` on the chat model. Gets recording names, not speaker names.
+- L48 `in_smaller_batches` — Try each batch size until one fits on the card. The memory is freed outside the `except` block, because the error keeps the tensors alive.
+- L60 `StreamedReranker` — Pipeline reranker with weights in main memory; each layer goes to the card when it runs.
+- L63 `StreamedReranker.__init__` — Load in half precision and set up the streaming.
+- L76 `StreamedReranker.score` — Score passages; smaller batches when the card is full. Reports the stage `write` at the end.
+- L83 `QuestionEmbedder` — Pipeline embedder on the processor, for questions only.
+- L84 `QuestionEmbedder.__init__` — Load in half precision.
+- L94 `QuestionEmbedder.encode_queries` — Reports the stage `search`, then embeds.
+- L103 `Suggestions` — Reply format for suggested questions.
+- L124 `neutral_questions` — Keep questions that claim nothing: a neutral first word, a question mark, not about "the speaker".
+- L129 `prompt_size` — Number of tokens of the messages.
+- L133 `PromptSizeCheck` — LangChain callback that stops a prompt that is too long before it goes to Ollama.
+- L136 `PromptSizeCheck.__init__` — Tokenizer of the reranker, limit in tokens, text for the user.
+- L139 `PromptSizeCheck.on_chat_model_start` — Count the tokens of all messages; raises `JobError` above the limit.
+- L146 `ModelHost` — Holds the models of this process between jobs.
+- L147 `ModelHost.__init__` — Settings, transcriber and index; loads no model.
+- L156 `ModelHost.transcribe` — Read, transcribe, find speakers, index. One speech model at a time; half the batch size after a full card during transcription only.
+- L202 `ModelHost.index_transcript` — Free the card and index a saved transcript again.
+- L207 `ModelHost._add_to_index` — Cut the transcript into passages (`turn500_o2`), embed on the card, write the index.
+- L223 `ModelHost.prepare_answers` — Load answer model, embedder and reranker if they are not loaded.
+- L244 `ModelHost.suggest` — Let the answer model write questions about a sample of the transcript.
+- L252 `ModelHost.ask` — Prepare, then run the pipeline for one question, with a `PromptSizeCheck` on the chat model. Gets recording names, not speaker names.
 
 ### `audioqa/app/ollama.py`
 
 The Ollama server and the answer model (`ANSWER_MODEL`, `CONTEXT_TOKENS`, `VERSION`).
 
-- L33 `Download` — Address, checksum and size of one Ollama package.
-- L48 `download_for_this_computer` — Package for this system, or None.
-- L52 `request` — One JSON call without a proxy.
-- L59 `recent` — Is an Ollama version at least `MIN_VERSION`? No when it cannot be read.
-- L67 `server_version` — Version of a running Ollama, or `None`.
-- L74 `program_version` — Version of an Ollama program, or `None`.
-- L86 `responds` — Does an Ollama answer at this address?
-- L90 `usable` — Does a server answer, with a version that is new enough?
-- L94 `has_model` — Is the answer model installed there?
-- L101 `warn_if_untested` — Writes a warning to the log when the answer model is not the tested one.
-- L110 `load_model` — Load the answer model with the right context size.
-- L120 `unload_models` — Remove all models from the card before the speech models load.
-- L132 `OllamaRuntime` — Find, start and stop Ollama.
-- L133 `OllamaRuntime.__init__` — Folders and process id file.
-- L138 `OllamaRuntime.managed_program` — Path of the downloaded copy.
-- L142 `OllamaRuntime.program` — Downloaded copy, else `ollama` of the user when its version is new enough.
-- L148 `OllamaRuntime.installed` — Is any Ollama available?
-- L151 `OllamaRuntime.find` — A server that runs and is new enough: first one that has the answer model.
-- L155 `OllamaRuntime.ensure_running` — Address of a running server; starts one on 47822 if there is none, and replaces an old one there.
-- L185 `OllamaRuntime.stop` — Stop only a server that the app started.
-- L195 `stop_process_tree` — End a process and its children, first politely, then by force.
+- L35 `Download` — Address, checksum and size of one Ollama package.
+- L50 `download_for_this_computer` — Package for this system, or None.
+- L54 `request` — One JSON call without a proxy.
+- L61 `recent` — Is an Ollama version at least `MIN_VERSION`? No when it cannot be read.
+- L69 `server_version` — Version of a running Ollama, or `None`.
+- L76 `program_version` — Version of an Ollama program, or `None`.
+- L87 `responds` — Does an Ollama answer at this address?
+- L91 `usable` — Does a server answer, with a version that is new enough?
+- L95 `installed_models` — Name and digest of the models of an Ollama server.
+- L99 `has_model` — Is the answer model installed there?
+- L106 `warn_if_untested` — Writes a warning to the log when the answer model is not the tested one.
+- L115 `load_model` — Load the answer model with the right context size.
+- L125 `unload_models` — Remove all models from the card before the speech models load.
+- L137 `OllamaRuntime` — Find, start and stop Ollama.
+- L138 `OllamaRuntime.__init__` — Folders and process id file.
+- L143 `OllamaRuntime.managed_program` — Path of the downloaded copy.
+- L147 `OllamaRuntime.program` — Downloaded copy, else `ollama` of the user when its version is new enough.
+- L153 `OllamaRuntime.installed` — Is any Ollama available?
+- L156 `OllamaRuntime.find` — A server that runs and is new enough: first one that has the answer model.
+- L160 `OllamaRuntime.ensure_running` — Address of a running server; starts one on 47822 if there is none, and replaces an old one there.
+- L190 `OllamaRuntime.stop` — Stop only a server that the app started.
+- L200 `stop_process_tree` — End a process and its children, first politely, then by force.
 
 ### `audioqa/app/downloads.py`
 
 What setup must download, and how.
 
-- L39 `_stopped` — Error for an interrupted download: full disk or network.
-- L44 `Item` — One line of the download screen.
-- L50 `items` — The six downloads with their sizes.
-- L62 `repositories` — Item id → Hugging Face model.
-- L67 `_marker` — File that marks an unfinished model download.
-- L71 `_snapshot_complete` — All needed small files and all weight files are there.
-- L80 `repository_ready` — Can the pinned version of this model load without a network?
-- L96 `missing` — Items that are not ready. Starts Ollama to look for the answer model and warns when it is not the tested one.
-- L110 `check_space` — Enough disk for the downloads and 3 GB more?
-- L122 `fetch_repository` — Download the pinned version of one model; continues after an interruption.
-- L152 `_folder_size` — Bytes in a folder, for the progress.
-- L162 `fetch_runtime` — Download, check and unpack Ollama.
-- L178 `_download` — One file with resume and checksum.
-- L209 `_unpack` — `.zip` or `.tar.zst`.
-- L222 `fetch_answer_model` — Let Ollama download the answer model; an end without `success` is an error.
+- L38 `_stopped` — Error for an interrupted download: full disk or network.
+- L43 `Item` — One line of the download screen.
+- L49 `items` — The six downloads with their sizes.
+- L61 `repositories` — Item id → Hugging Face model.
+- L66 `_marker` — File that marks an unfinished model download.
+- L70 `_snapshot_complete` — All needed small files and all weight files are there.
+- L79 `repository_ready` — Can the pinned version of this model load without a network?
+- L95 `missing` — Items that are not ready. Starts Ollama to look for the answer model and warns when it is not the tested one.
+- L109 `check_space` — Enough disk for the downloads and 3 GB more?
+- L121 `cache_folder` — Folder of one model in the Hugging Face cache.
+- L127 `fetch_repository` — Download the pinned version of one model; continues after an interruption.
+- L157 `_folder_size` — Bytes in a folder, for the progress.
+- L167 `fetch_runtime` — Download, check and unpack Ollama.
+- L183 `_download` — One file with resume and checksum.
+- L214 `_unpack` — `.zip` or `.tar.zst`.
+- L227 `fetch_answer_model` — Let Ollama download the answer model; an end without `success` is an error.
 
 ## App: evidence
 
@@ -633,9 +638,10 @@ Which lines of a cited passage support the answer.
 - L17 `_words` — Words of three or more characters, without common words.
 - L21 `without_labels` — Text without speaker names and without "Speaker 2", so that a name does not count as evidence.
 - L26 `shares_words` — Do the lines and a text have a content word in common?
-- L31 `_weights` — Weight of each word of a recording: rare words count more.
-- L36 `supporting_lines` — Up to three lines that share the rarest words with question and answer, plus up to two to finish the sentence.
-- L62 `remaining_lines` — A second group of lines for the words of the answer that the first quote does not contain.
+- L31 `Source` — Lines of a transcript with the weight of each word, made one time for all quotes of an answer.
+- L32 `Source.__init__` — A rare word counts more.
+- L38 `supporting_lines` — Up to three lines that share the rarest words with question and answer, plus up to two to finish the sentence.
+- L63 `remaining_lines` — A second group of lines for the words of the answer that the first quote does not contain.
 
 ### `audioqa/app/corrections.py`
 
@@ -647,12 +653,13 @@ Corrected transcript lines keep their word times.
 
 Files that the user can save.
 
-- L16 `labels_of` — Speaker id to shown name.
-- L20 `speaker_labels` — Name or `Speaker 1` for each speaker, as on the page.
-- L24 `with_names` — Replace "Speaker 2" in a saved answer with the current name.
-- L34 `notes_as_markdown` — Notes with times.
-- L46 `export` — `txt`, `srt` or `md`.
-- L53 `clip` — Piece of a WAV file.
+- L18 `labels_of` — Speaker id to shown name.
+- L22 `library_labels` — `labels_of` for several recordings, with one read of the speakers.
+- L27 `speaker_labels` — Name or `Speaker 1` for each speaker, as on the page.
+- L31 `with_names` — Replace "Speaker 2" in a saved answer with the current name.
+- L41 `notes_as_markdown` — Notes with times.
+- L53 `export` — `txt`, `srt` or `md`.
+- L60 `clip` — Piece of a WAV file.
 
 ## Web page: state and data
 
@@ -1145,16 +1152,16 @@ The speech stages in order: ingest, asr, diarize, align.
 
 Speech to text with Cohere Transcribe 2.0.
 
-- L32 `resolve_model_path` — Local folder of a Hugging Face model, at its pinned version.
-- L41 `merge_unaligned` — Put words without a time between their neighbours.
-- L83 `has_sound` — False for a chunk of digital silence.
-- L90 `CohereASR` — The speech model.
-- L93 `CohereASR.__init__` — Settings only; loads nothing.
-- L99 `CohereASR.load` — Load to the card.
-- L112 `CohereASR.unload` — Free the card.
-- L117 `CohereASR._blocks` — Model inputs with start and length of each row, one hour of audio at a time.
-- L137 `CohereASR._decode` — Text and word times of some rows.
-- L149 `CohereASR.transcribe` — Samples → words with times, in batches of 35 s parts. English only.
+- L34 `resolve_model_path` — Local folder of a Hugging Face model, at its pinned version.
+- L40 `merge_unaligned` — Put words without a time between their neighbours.
+- L82 `has_sound` — False for a chunk of digital silence.
+- L89 `CohereASR` — The speech model.
+- L92 `CohereASR.__init__` — Settings only; loads nothing.
+- L98 `CohereASR.load` — Load to the card.
+- L111 `CohereASR.unload` — Free the card.
+- L116 `CohereASR._blocks` — Model inputs with start and length of each row, one hour of audio at a time.
+- L136 `CohereASR._decode` — Text and word times of some rows.
+- L148 `CohereASR.transcribe` — Samples → words with times, in batches of 35 s parts. English only.
 
 ### `audioqa/diarize.py`
 
@@ -1162,14 +1169,14 @@ Who speaks when, with NVIDIA Nemotron-3-Diarization.
 
 - L30 `build_diarizer` — Model that the setting names.
 - L42 `NemotronDiarizer` — The speaker model.
-- L46 `NemotronDiarizer.__init__` — Settings only; loads nothing.
-- L52 `NemotronDiarizer.load` — Load to the card.
-- L63 `NemotronDiarizer.unload` — Free the card.
-- L68 `NemotronDiarizer.logits` — Speaker scores for each 10 ms; the whole recording in one call.
-- L78 `NemotronDiarizer.logits_in_steps` — The result of `logits` with a small and constant amount of memory.
-- L117 `NemotronDiarizer._frames` — Feature frames of one step.
-- L131 `NemotronDiarizer.turns_from_logits` — Scores above the threshold → speaker turns, which may overlap.
-- L139 `NemotronDiarizer.diarize` — Samples → turns.
+- L45 `NemotronDiarizer.__init__` — Settings only; loads nothing.
+- L51 `NemotronDiarizer.load` — Load to the card.
+- L62 `NemotronDiarizer.unload` — Free the card.
+- L67 `NemotronDiarizer.logits` — Speaker scores for each 10 ms; the whole recording in one call.
+- L77 `NemotronDiarizer.logits_in_steps` — The result of `logits` with a small and constant amount of memory.
+- L116 `NemotronDiarizer._frames` — Feature frames of one step.
+- L130 `NemotronDiarizer.turns_from_logits` — Scores above the threshold → speaker turns, which may overlap.
+- L138 `NemotronDiarizer.diarize` — Samples → turns.
 
 ### `audioqa/align.py`
 
@@ -1333,10 +1340,11 @@ Search by the speaker names of the user, for questions about a named person.
 - L22 `_whole` — Find a text as whole words in the question.
 - L26 `_part` — Find one capitalised word of a name in the question.
 - L38 `named_speakers` — Speakers that the question names, and the question without the names.
-- L62 `person_recordings` — Recordings in which a named person speaks. Empty when that is none or all of the searched ones.
-- L68 `speaker_search` — Passages in which a named person says the other words of the question.
-- L92 `join_speaker` — The normal passages, then at most 2 new ones of `speaker_search`.
-- L104 `top_with_speaker` — The best normal passages, then at most 2 passages of the named person.
+- L62 `searched_recordings` — The given recordings, or all of them when none are given.
+- L66 `person_recordings` — Recordings in which a named person speaks. Empty when that is none or all of the searched ones.
+- L72 `speaker_search` — Passages in which a named person says the other words of the question.
+- L96 `join_speaker` — The normal passages, then at most 2 new ones of `speaker_search`.
+- L108 `top_with_speaker` — The best normal passages, then at most 2 passages of the named person.
 
 ## Pipeline: from question to answer
 
@@ -1344,14 +1352,14 @@ Search by the speaker names of the user, for questions about a named person.
 
 One question from search to checked answer.
 
-- L27 `Answer` — Text, citations, refusal reason and times.
-- L41 `Pipeline` — Search index, embedder, chat model and reranker together.
-- L42 `Pipeline.__init__` — Best 5 of 20 passages. `names` are recording names.
-- L57 `Pipeline.retrieve` — Search and rank.
-- L64 `Pipeline._chain` — The LangChain steps; no parallel steps, because the index allows one thread.
-- L83 `Pipeline._person_note` — The line in the prompt that says which lines are the words of the named person.
-- L93 `Pipeline.ask` — Question → `Answer`. A question about a named person searches the recordings of that person first; without an answer it tries all searched recordings.
-- L114 `Pipeline._attempt` — One search, one call of the model and the check.
+- L28 `Answer` — Text, citations, refusal reason and times.
+- L42 `Pipeline` — Search index, embedder, chat model and reranker together.
+- L43 `Pipeline.__init__` — Best 5 of 20 passages. `names` are recording names.
+- L58 `Pipeline.retrieve` — Search and rank.
+- L65 `Pipeline._chain` — The LangChain steps; no parallel steps, because the index allows one thread.
+- L84 `Pipeline._person_note` — The line in the prompt that says which lines are the words of the named person.
+- L94 `Pipeline.ask` — Question → `Answer`. A question about a named person searches the recordings of that person first; without an answer it tries all searched recordings.
+- L115 `Pipeline._attempt` — One search, one call of the model and the check.
 
 ### `audioqa/lc.py`
 
@@ -1411,14 +1419,15 @@ Experiment of the pipeline chat: speaker-labelled context. The question path doe
 - L63 `readable_turns` — Clean turns for the prompt.
 - L85 `_sentences` — Cut a long turn at sentence ends.
 - L104 `speaker_name` — Name of a speaker, or `Speaker 1`.
-- L111 `speaker_lines` — One line for each speaker change: "Asha: Twenty five euros."
-- L117 `make_blocks` — Transcript as numbered blocks.
-- L133 `estimate_tokens` — Tokens from the number of characters.
-- L137 `unique_turns` — Turns of several passages without repeats.
-- L146 `blocks_from_hits` — Blocks from the passages of the search.
-- L163 `fit_passages` — Keep what fits in the token budget.
-- L180 `fmt_time` — Time as text.
-- L185 `render` — Blocks as the text of the prompt.
+- L111 `line_label` — Name of a speaker on one line, as the passages show it.
+- L115 `speaker_lines` — One line for each speaker change: "Asha: Twenty five euros."
+- L121 `make_blocks` — Transcript as numbered blocks.
+- L137 `estimate_tokens` — Tokens from the number of characters.
+- L141 `unique_turns` — Turns of several passages without repeats.
+- L150 `blocks_from_hits` — Blocks from the passages of the search.
+- L167 `fit_passages` — Keep what fits in the token budget.
+- L184 `fmt_time` — Time as text.
+- L189 `render` — Blocks as the text of the prompt.
 
 ### `audioqa/verify.py`
 

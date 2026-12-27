@@ -82,10 +82,7 @@ class Transcriber:
 
             emit("diarize", 0.0)
             t0 = time.perf_counter()
-            if getattr(self.diarizer, "reports_progress", False):
-                turns = self.diarizer.diarize(audio, progress=lambda f: emit("diarize", f))
-            else:
-                turns = self.diarizer.diarize(audio)
+            turns = self.diarizer.diarize(audio, progress=lambda f: emit("diarize", f))
             sync_cuda()
             timings["diarize"] = time.perf_counter() - t0
             emit("diarize", 1.0)

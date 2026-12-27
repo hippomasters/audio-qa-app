@@ -141,7 +141,6 @@ def test_full_gpu_while_speakers_are_found_goes_on_in_steps(monkeypatch):
 def test_speaker_stage_reports_its_progress(tmp_path, settings):
     class Model:
         name = "fake"
-        reports_progress = True
 
         def load(self):
             pass

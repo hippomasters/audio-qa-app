@@ -87,6 +87,17 @@ def library(paths):
     index.close()
 
 
+def test_keywords_are_rebuilt_only_when_passages_were_removed(library, monkeypatch):
+    _, index = library
+    rebuilds, rebuild = [], index._rebuild_keywords
+    monkeypatch.setattr(index, "_rebuild_keywords", lambda db: rebuilds.append(1) or rebuild(db))
+    first = meeting("a" * 16, KEPT)
+    fill(index, first, 1)
+    for _ in range(3):
+        index.remove_recording(first.recording_id)
+    assert rebuilds == [1] and index.bm25_search(first.segments[0].text.split()[0]) == []
+
+
 def test_deleted_recording_leaves_no_text_in_any_file(paths, library):
     db, index = library
     gone, kept = meeting("a" * 16, SECRET), meeting("b" * 16, KEPT, seed=2)

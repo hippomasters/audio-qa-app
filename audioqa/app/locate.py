@@ -28,21 +28,22 @@ def shares_words(lines: list[Segment], text: str) -> bool:
     return any(_words(s.text) & wanted for s in lines)
 
 
-def _weights(transcript: Transcript) -> dict[str, float]:
-    frequency = Counter(w for s in transcript.segments for w in _words(s.text))
-    return {w: math.log(1 + len(transcript.segments) / n) for w, n in frequency.items()}
+class Source:
+    def __init__(self, transcript: Transcript):
+        self.segments = transcript.segments
+        frequency = Counter(w for s in self.segments for w in _words(s.text))
+        self.weight = {w: math.log(1 + len(self.segments) / n) for w, n in frequency.items()}
 
 
-def supporting_lines(transcript: Transcript, start: float, end: float, question: str, answer: str) -> list[Segment]:
-    inside = [s for s in transcript.segments if s.end >= start and s.start <= end]
+def supporting_lines(source: Source, start: float, end: float, question: str, answer: str) -> list[Segment]:
+    inside = [s for s in source.segments if s.end >= start and s.start <= end]
     if not inside:
         return []
     wanted = _words(answer) | _words(question)
-    weight = _weights(transcript)
     cited = [s.end > start and s.start < end for s in inside]
     if not any(cited):
         cited = [True] * len(inside)
-    scores = [sum(weight[w] for w in _words(s.text) & wanted) if c else 0.0 for s, c in zip(inside, cited, strict=True)]
+    scores = [sum(source.weight[w] for w in _words(s.text) & wanted) if c else 0.0 for s, c in zip(inside, cited, strict=True)]
     if not any(scores):
         return [s for s, c in zip(inside, cited, strict=True) if c][:WINDOW]
     first = max(range(len(inside)), key=lambda i: sum(scores[i:i + WINDOW]))
@@ -59,16 +60,14 @@ def supporting_lines(transcript: Transcript, start: float, end: float, question:
     return inside[first:end]
 
 
-def remaining_lines(transcript: Transcript, start: float, end: float, answer: str, shown: list[Segment]) -> list[Segment]:
-    weight = _weights(transcript)
-
+def remaining_lines(source: Source, start: float, end: float, answer: str, shown: list[Segment]) -> list[Segment]:
     def found(lines: list[Segment], wanted: set[str]) -> set[str]:
         return {w for s in lines for w in _words(s.text)} & wanted
 
     def score(words: set[str]) -> float:
-        return sum(weight[w] for w in words)
+        return sum(source.weight[w] for w in words)
 
-    inside = [s for s in transcript.segments if s.end > start and s.start < end]
+    inside = [s for s in source.segments if s.end > start and s.start < end]
     wanted = found(inside, _words(answer))
     left = wanted - found(shown, wanted)
     if not left:

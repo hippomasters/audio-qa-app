@@ -80,11 +80,9 @@ def _present(path: Path) -> bool:
 
 
 def _list_models() -> None:
-    from huggingface_hub.constants import HF_HUB_CACHE
-
     from . import downloads
 
-    folders = [Path(HF_HUB_CACHE).absolute() / f"models--{repo.replace('/', '--')}" for repo in downloads.repositories().values()]
+    folders = [downloads.cache_folder(repo).absolute() for repo in downloads.repositories().values()]
     folders = [folder for folder in folders if _present(folder)]
     if folders:
         print("These downloaded models stay on this computer. Other programs can use them. To remove one, delete its folder:")

@@ -15,7 +15,7 @@ from pathlib import Path
 
 import httpx2
 
-from audioqa.asr import resolve_model_path
+from audioqa.asr import MODEL_FILES, resolve_model_path
 from audioqa.config import REVISIONS, Settings
 
 from . import ollama
@@ -24,7 +24,6 @@ from .index import EMBEDDER
 from .paths import Paths
 
 Progress = Callable[[int, int], None]
-MODEL_FILES = ["*.json", "*.jinja", "*.safetensors", "*.yaml", "*.bin", "*.npz", "*.txt", "*.model"]
 RERANKER = "Qwen/Qwen3-Reranker-0.6B"
 FREE_SPACE_MARGIN = 3_000_000_000
 STOPPED = "The download stopped. Check the internet connection and continue; finished parts are kept."
@@ -119,8 +118,14 @@ def check_space(paths: Paths, needed: int) -> None:
                            f"and the disk has {free / 1e9:.0f} GB free.")
 
 
+def cache_folder(repo: str) -> Path:
+    from huggingface_hub.constants import HF_HUB_CACHE
+
+    return Path(HF_HUB_CACHE) / f"models--{repo.replace('/', '--')}"
+
+
 def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
-    from huggingface_hub import HfApi, snapshot_download
+    from huggingface_hub import HfApi
     from huggingface_hub.constants import HF_HUB_CACHE
     from huggingface_hub.utils import filter_repo_objects
 
@@ -129,7 +134,7 @@ def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
     try:
         files = HfApi().model_info(repo, revision=REVISIONS.get(repo), files_metadata=True).siblings or []
         total = sum(f.size or 0 for f in filter_repo_objects(files, allow_patterns=MODEL_FILES, key=lambda f: f.rfilename))
-        blobs = Path(HF_HUB_CACHE) / f"models--{repo.replace('/', '--')}" / "blobs"
+        blobs = cache_folder(repo) / "blobs"
         finished = threading.Event()
 
         def watch() -> None:
@@ -139,7 +144,7 @@ def fetch_repository(paths: Paths, repo: str, progress: Progress) -> None:
         watcher = threading.Thread(target=watch, daemon=True)
         watcher.start()
         try:
-            snapshot_download(repo, revision=REVISIONS.get(repo), allow_patterns=MODEL_FILES)
+            resolve_model_path(repo, offline=False)
         finally:
             finished.set()
             watcher.join()

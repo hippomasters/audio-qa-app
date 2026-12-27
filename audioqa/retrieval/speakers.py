@@ -59,6 +59,10 @@ def named_speakers(question: str, speakers: dict[str, dict[str, str]] | None) ->
     return found, topic
 
 
+def searched_recordings(store: Store, recording_ids: list[str] | None) -> set[str]:
+    return set(recording_ids) if recording_ids else {rid for (rid,) in store.db.execute("SELECT id FROM recordings")}
+
+
 def person_recordings(question: str, speakers: dict[str, dict[str, str]] | None, searched: list[str] | set[str]) -> list[str]:
     scope = set(searched)
     found = scope.intersection(named_speakers(question, speakers)[0])
@@ -72,7 +76,7 @@ def speaker_search(store: Store, question: str, speakers: dict[str, dict[str, st
     Empty when the question names nobody, or when the name does not tell the searched recordings apart.
     """
     found, topic = named_speakers(question, speakers)
-    searched = set(recording_ids) if recording_ids else {rid for (rid,) in store.db.execute("SELECT id FROM recordings")}
+    searched = searched_recordings(store, recording_ids)
     found = {rid: labels for rid, labels in found.items() if rid in searched}
     query = fts_query(topic)
     if not found or 2 * len(found) > len(searched) or query is None:

@@ -37,7 +37,7 @@ class FakeDiarizer:
     def unload(self):
         pass
 
-    def diarize(self, audio):
+    def diarize(self, audio, progress=None):
         return [Turn("X", 0.0, 1.0), Turn("Y", 1.2, 2.0)]
 
 

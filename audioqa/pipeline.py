@@ -16,7 +16,8 @@ from dataclasses import dataclass, field
 from langchain_core.runnables import RunnableLambda
 
 from . import lc
-from .retrieval.speakers import named_speakers, person_recordings
+from .context import line_label
+from .retrieval.speakers import named_speakers, person_recordings, searched_recordings
 from .verify import REFUSAL_TEXT, Citation, check_answer
 
 log = logging.getLogger(__name__)
@@ -82,7 +83,7 @@ class Pipeline:
 
     def _person_note(self, question: str, searched: set[str]) -> str:
         found, _ = named_speakers(question, self.people)
-        names = sorted({" ".join(self.people[rid][label].split()) for rid in searched.intersection(found) for label in found[rid]})
+        names = sorted({line_label(label, self.people[rid]) for rid in searched.intersection(found) for label in found[rid]})
         if not names:
             return ""
         starts = " or ".join(f'"{name}:"' for name in names)
@@ -95,7 +96,7 @@ class Pipeline:
         t0 = time.perf_counter()
         own, note = [], ""
         if self.people and (self.person_first or self.person_note):
-            searched = set(recording_ids) if recording_ids else {rid for (rid,) in self.store.db.execute("SELECT id FROM recordings")}
+            searched = searched_recordings(self.store, recording_ids)
             if self.person_first:
                 own = person_recordings(question, self.people, searched)
             if self.person_note:

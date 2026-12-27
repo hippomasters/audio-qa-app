@@ -71,7 +71,7 @@ class PyannoteDiarizer:
         self.pipeline = None
         free_gpu()
 
-    def diarize(self, audio) -> list[Turn]:
+    def diarize(self, audio, progress=None) -> list[Turn]:
         import torch
 
         if self.pipeline is None:
