@@ -347,6 +347,29 @@ def test_opposite_stereo_channels_do_not_become_silence(tmp_path):
 
 
 @needs_ffmpeg
+@pytest.mark.parametrize("right, heard", [(-0.4, 0.4), (0.4, 0.4 * 2**0.5), (0, 0.2 * 2**0.5)])
+def test_opposite_channels_are_heard_in_a_file_with_several_tracks(tmp_path, right, heard):
+    other, both = write_channels(tmp_path / "other.wav", 0.1), tmp_path / "both.mkv"
+    stereo = write_channels(tmp_path / "stereo.wav", 0.4, right)
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", other, "-i", stereo, "-map", "0", "-map", "1", "-c:a", "flac", both], check=True)
+    _, warning = ing.decode_to_wav(both, tmp_path / "out.wav")
+    assert warning is None and loudest(tmp_path / "out.wav") == pytest.approx(heard + 0.1, rel=0.05)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["both.mkv", "other.wav", "out.wav", "stereo.wav"]
+
+
+@needs_ffmpeg
+def test_two_opposite_tracks_and_a_late_start_are_kept(tmp_path):
+    a, b = write_channels(tmp_path / "a.wav", 0.3, -0.3), write_channels(tmp_path / "b.wav", 0.2, -0.2)
+    both = tmp_path / "both.mkv"
+    subprocess.run([ing.find_ffmpeg(), "-v", "error", "-i", a, "-itsoffset", "3", "-i", b, "-map", "0", "-map", "1", "-c:a", "flac", both], check=True)
+    duration, warning = ing.decode_to_wav(both, tmp_path / "out.wav")
+    audio, rate = read_wav(tmp_path / "out.wav")
+    assert warning is None and duration == pytest.approx(5, abs=0.1)
+    assert np.abs(audio[: 2 * rate]).max() == pytest.approx(0.3, rel=0.05)
+    assert np.abs(audio[int(3.2 * rate):]).max() == pytest.approx(0.2, rel=0.05)
+
+
+@needs_ffmpeg
 @pytest.mark.parametrize("left, right, mix", [(0.5, 0.5, 0.5), (0, 0.5, 0.25), (0.5, 0, 0.25), (0, 0, 0), (0.002, 0.002, 0.002)])
 def test_normal_quiet_and_one_sided_stereo_keep_the_mean_of_both_channels(tmp_path, left, right, mix):
     ing.decode_to_wav(write_channels(tmp_path / "in.wav", left, right), tmp_path / "out.wav")

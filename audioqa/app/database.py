@@ -148,6 +148,8 @@ class Database:
         with self._connect() as db:
             db.execute("UPDATE recordings SET transcript=? WHERE id=?", (blob, transcript.recording_id))
             self._write_lines(db, transcript)
+            rebuild_lines(db)
+        self._empty_log()
 
     def search(self, text: str) -> list[dict]:
         words = re.findall(r"\w+", text)

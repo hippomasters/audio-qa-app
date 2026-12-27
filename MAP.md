@@ -500,40 +500,40 @@ Time that remains for a recording, learned from earlier ones.
 - L128 `Database._write_lines` — Fill the word search of one recording.
 - L133 `Database._index_old_lines` — At start: fill the word search for recordings of an older version.
 - L142 `Database.rename_recording` — New display name.
-- L146 `Database.change_transcript` — Replace the transcript after a correction.
-- L152 `Database.search` — Exact words in all recordings, at most 200 lines.
-- L162 `Database.recordings` — List for the picker, newest first.
-- L167 `Database.recording` — One recording with loudness, without transcript.
-- L173 `Database.transcript` — The transcript of one recording.
-- L178 `Database.delete_recording` — Also deletes answers that cite it and open questions that include it, then rebuilds the keyword index and empties the log.
-- L188 `Database.speakers` — Speaker ids of each recording.
-- L195 `Database.speaker_names` — Speaker id → name.
-- L200 `Database.set_speaker_name` — Save a name, or delete it when empty.
-- L207 `Database.add_import` — New job with status `queued`.
-- L211 `Database.imports` — Jobs for the page: `queued`, `running` or `failed`.
-- L216 `Database.import_paths` — Upload paths that are still needed.
-- L220 `Database.import_` — One job with its path.
-- L225 `Database.set_import` — Change status and error.
-- L229 `Database.delete_import` — Delete the job.
-- L234 `Database.next_import` — Oldest queued recording.
-- L239 `Database.add_question` — Save question and scope.
-- L248 `Database._question` — Add scope and citations to a row.
-- L258 `Database.questions` — All questions of one recording, oldest first.
-- L263 `Database.question` — One question.
-- L268 `Database.next_question` — Oldest queued question.
-- L273 `Database.set_question` — Change status and error.
-- L277 `Database.answer_question` — Save outcome, answer, times and citations; nothing if the question was deleted.
-- L286 `Database.delete_question` — Delete the question with scope and citations.
-- L291 `Database.requeue_interrupted` — `running` → `queued` at start.
-- L296 `Database.stage_costs` — Learned stage costs.
-- L300 `Database.notes` — Notes of a recording.
-- L306 `Database.add_note` — Save a note with its pieces of sound.
-- L313 `Database.delete_note` — Delete a note and return its recording.
-- L320 `Database.suggestions` — Checked questions of a recording.
-- L325 `Database.next_without_suggestions` — Newest recording without suggested questions.
-- L330 `Database.add_suggestions` — Save new questions, not checked yet.
-- L336 `Database.next_suggestion` — Next question to check, until a recording has three good ones.
-- L343 `Database.set_suggestion` — Save the result of the check.
+- L146 `Database.change_transcript` — Replace the transcript after a correction. The search table is rebuilt and the log emptied, so that the old words leave the file.
+- L154 `Database.search` — Exact words in all recordings, at most 200 lines.
+- L164 `Database.recordings` — List for the picker, newest first.
+- L169 `Database.recording` — One recording with loudness, without transcript.
+- L175 `Database.transcript` — The transcript of one recording.
+- L180 `Database.delete_recording` — Also deletes answers that cite it and open questions that include it, then rebuilds the keyword index and empties the log.
+- L190 `Database.speakers` — Speaker ids of each recording.
+- L197 `Database.speaker_names` — Speaker id → name.
+- L202 `Database.set_speaker_name` — Save a name, or delete it when empty.
+- L209 `Database.add_import` — New job with status `queued`.
+- L213 `Database.imports` — Jobs for the page: `queued`, `running` or `failed`.
+- L218 `Database.import_paths` — Upload paths that are still needed.
+- L222 `Database.import_` — One job with its path.
+- L227 `Database.set_import` — Change status and error.
+- L231 `Database.delete_import` — Delete the job.
+- L236 `Database.next_import` — Oldest queued recording.
+- L241 `Database.add_question` — Save question and scope.
+- L250 `Database._question` — Add scope and citations to a row.
+- L260 `Database.questions` — All questions of one recording, oldest first.
+- L265 `Database.question` — One question.
+- L270 `Database.next_question` — Oldest queued question.
+- L275 `Database.set_question` — Change status and error.
+- L279 `Database.answer_question` — Save outcome, answer, times and citations; nothing if the question was deleted.
+- L288 `Database.delete_question` — Delete the question with scope and citations.
+- L293 `Database.requeue_interrupted` — `running` → `queued` at start.
+- L298 `Database.stage_costs` — Learned stage costs.
+- L302 `Database.notes` — Notes of a recording.
+- L308 `Database.add_note` — Save a note with its pieces of sound.
+- L315 `Database.delete_note` — Delete a note and return its recording.
+- L322 `Database.suggestions` — Checked questions of a recording.
+- L327 `Database.next_without_suggestions` — Newest recording without suggested questions.
+- L332 `Database.add_suggestions` — Save new questions, not checked yet.
+- L338 `Database.next_suggestion` — Next question to check, until a recording has three good ones.
+- L345 `Database.set_suggestion` — Save the result of the check.
 
 ### `audioqa/app/index.py`
 
@@ -1115,28 +1115,29 @@ Settings with environment overrides (`AUDIOQA_...`): limits, model names, batch 
 
 Check a file and decode it with ffmpeg to 16 kHz mono WAV.
 
-- L46 `IngestError` — Problem with a file, with a text for the user.
-- L51 `Recording` — Id, name, WAV path, length, size.
-- L61 `Probe` — Audio tracks and length from the file header.
-- L69 `safe_filename` — Base name with only ASCII letters, digits and `._ -`; everything else becomes `_`.
-- L87 `is_recording_id` — 16 hexadecimal characters?
-- L91 `check_extension` — Refuse other file types.
-- L98 `content_hash` — Recording id: start of the SHA-256 of the content. The same file always gets the same id.
-- L107 `find_ffmpeg` — `AUDIOQA_FFMPEG`, else ffmpeg on the PATH.
-- L114 `wav_duration` — Length from the WAV header.
-- L119 `_run_ffmpeg` — Run ffmpeg and return exit code and messages.
-- L124 `probe` — Read `Probe` from the messages of ffmpeg.
-- L136 `ends_early` — Is the last part of an Ogg, WAV, AVI or WMA file missing?
-- L165 `_clock` — Seconds as `m:ss`.
-- L170 `_missing_part` — Warning for the user when a part could not be read.
-- L184 `_all_microphones` — FFmpeg filter for the mean of all channels.
-- L193 `_level` — Loudness of a WAV, 0 to 1.
-- L199 `_mix` — ffmpeg options that add all audio tracks.
-- L207 `decode_to_wav` — Run ffmpeg into a `.part` file, then rename. Fails on the exit code; messages of ffmpeg with exit code 0 are ignored.
-- L264 `_store_warning` — Write the warning into the WAV file.
-- L277 `wav_warning` — Read the warning from the WAV file.
-- L288 `ingest` — All checks, then the WAV from the cache or from ffmpeg.
-- L316 `read_wav` — WAV → samples from -1 to 1.
+- L47 `IngestError` — Problem with a file, with a text for the user.
+- L52 `Recording` — Id, name, WAV path, length, size.
+- L62 `Probe` — Audio tracks and length from the file header.
+- L70 `safe_filename` — Base name with only ASCII letters, digits and `._ -`; everything else becomes `_`.
+- L88 `is_recording_id` — 16 hexadecimal characters?
+- L92 `check_extension` — Refuse other file types.
+- L99 `content_hash` — Recording id: start of the SHA-256 of the content. The same file always gets the same id.
+- L108 `find_ffmpeg` — `AUDIOQA_FFMPEG`, else ffmpeg on the PATH.
+- L115 `wav_duration` — Length from the WAV header.
+- L120 `_run_ffmpeg` — Run ffmpeg and return exit code and messages.
+- L125 `probe` — Read `Probe` from the messages of ffmpeg.
+- L137 `ends_early` — Is the last part of an Ogg, WAV, AVI or WMA file missing?
+- L166 `_clock` — Seconds as `m:ss`.
+- L171 `_missing_part` — Warning for the user when a part could not be read.
+- L185 `_all_microphones` — FFmpeg filter for the mean of all channels.
+- L194 `_level` — Loudness of a WAV, 0 to 1.
+- L200 `_opposite` — Stereo tracks whose channels cancel each other, from the levels in the messages of ffmpeg.
+- L206 `_mix` — ffmpeg options that add all audio tracks. The same run can measure the stereo tracks, so a second run is necessary only when channels cancel each other.
+- L218 `decode_to_wav` — Run ffmpeg into a `.part` file, then rename. Fails on the exit code; messages of ffmpeg with exit code 0 are ignored.
+- L281 `_store_warning` — Write the warning into the WAV file.
+- L294 `wav_warning` — Read the warning from the WAV file.
+- L305 `ingest` — All checks, then the WAV from the cache or from ffmpeg.
+- L333 `read_wav` — WAV → samples from -1 to 1.
 
 ### `audioqa/transcriber.py`
 

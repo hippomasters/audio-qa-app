@@ -35,7 +35,8 @@ _AUDIO_STREAM = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: (\S+)", re.M)
 _CHANNELS = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: [^\n]*?\b(\d+) channels", re.M)  # so many channels, no names for them
 _VIDEO_STREAM = re.compile(r"^  Stream #0:\d+[^\n]*?: Video: (?![^\n]*\(attached pic\))", re.M)
 _DURATION = re.compile(r"^  Duration: (\d+):(\d+):(\d+\.\d+)", re.M)
-_STEREO = re.compile(r"^  Stream #0:\d+[^\n]*?: Audio: [^\n]*?, stereo\b", re.M)
+_STEREO = re.compile(r"^  Stream #0:(\d+)[^\n]*?: Audio: [^\n]*?, stereo\b", re.M)
+_LEVEL = re.compile(r"^\[volumedetect@(both|left)(\d+) @ [^\]]*\] mean_volume: (-?[\d.]+) dB", re.M)
 _READ_STOPPED = ("Error during demuxing", "File ended prematurely", ": partial file")
 CANCELLED_LEVEL = 0.003  # -50 dB; a stereo file whose mix is below this can have two opposite channels
 MAX_BAD_PACKETS = 20    # about half a second of sound; good files can have some bad packets at the start or the end
@@ -63,7 +64,7 @@ class Probe:
     duration_s: float | None    # length of the audio in the file header; None when unknown or only estimated
     is_mp3: bool = False
     microphones: dict[int, int] = field(default_factory=dict)  # track -> channels, for 3 or more channels without names
-    is_stereo: bool = False     # one audio track with two channels
+    stereo: list[int] = field(default_factory=list)  # audio tracks with two channels
 
 
 def safe_filename(name: str, max_len: int = 120) -> str:
@@ -128,9 +129,9 @@ def probe(src: Path) -> Probe:
     m = _DURATION.search(text)
     known = m and "Estimating duration" not in text and not _VIDEO_STREAM.search(text)  # a video can be longer than its sound
     unnamed = {int(n): int(count) for n, count in _CHANNELS.findall(text)}
-    stereo = len(tracks) == 1 and (unnamed.get(tracks[0]) == 2 or bool(_STEREO.search(text)))
+    named = {int(n) for n in _STEREO.findall(text)}
     return Probe(tracks, int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if known else None, "\nInput #0, mp3," in "\n" + text,
-                 {n: count for n, count in unnamed.items() if count > 2 and n in tracks}, stereo)
+                 {n: count for n, count in unnamed.items() if count > 2 and n in tracks}, [n for n in tracks if n in named or unnamed.get(n) == 2])
 
 
 def ends_early(src: Path) -> bool:
@@ -196,10 +197,20 @@ def _level(path: Path) -> float:
     return float((audio @ audio / max(len(audio), 1)) ** 0.5)
 
 
-def _mix(tracks: list[int], microphones: dict[int, int]) -> list[str]:
-    """Add all tracks. Each one starts at its own time in the file. The limiter prevents clipping."""
-    first = {n: _all_microphones(count) + "," for n, count in microphones.items()}
-    each = ";".join(f"[0:{n}]{first.get(n, '')}aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
+def _opposite(messages: str) -> list[int]:
+    """Tracks whose two channels cancel each other in the mix, from the levels that ``_mix`` measured."""
+    level = {(of, int(n)): 10 ** (float(db) / 20) for of, n, db in _LEVEL.findall(messages)}
+    return [n for (of, n), both in level.items() if of == "both" and both < CANCELLED_LEVEL and level.get(("left", n), 0) > 10 * both]
+
+
+def _mix(tracks: list[int], first: dict[int, str], measured: list[int]) -> list[str]:
+    """Add all tracks. Each one starts at its own time in the file. The limiter prevents clipping.
+
+    ``first``: track -> filter that makes it mono. ``measured``: stereo tracks whose level FFmpeg writes to its messages.
+    """
+    levels = "".join(f"[0:{n}]asplit[b{n}][l{n}];[b{n}]pan=mono|c0=0.5*c0+0.5*c1,volumedetect@both{n},anullsink;"
+                     f"[l{n}]pan=mono|c0=c0,volumedetect@left{n},anullsink;" for n in measured)
+    each = levels + ";".join(f"[0:{n}]{first[n] + ',' if n in first else ''}aresample={SAMPLE_RATE}:async=1:first_pts=0,aformat=channel_layouts=mono[t{n}]" for n in tracks)
     joined = "".join(f"[t{n}]" for n in tracks)
     return ["-filter_complex", f"{each};{joined}amix=inputs={len(tracks)}:duration=longest:normalize=0,alimiter=limit=0.95:level=0[mix]", "-map", "[mix]"]
 
@@ -219,8 +230,8 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
     tmp = dst.with_name(dst.name + ".part")
     limit = ["-t", f"{max_seconds:.3f}"] if max_seconds else []
 
-    def decode(select: list[str], tmp: Path = tmp) -> tuple[int, str, float]:
-        code, messages = _run_ffmpeg(["-loglevel", "repeat+error", "-y", "-i", str(src), *select, "-ac", "1", "-ar", str(SAMPLE_RATE),
+    def decode(select: list[str], tmp: Path = tmp, loglevel: str = "error") -> tuple[int, str, float]:
+        code, messages = _run_ffmpeg(["-nostats", "-loglevel", f"repeat+{loglevel}", "-y", "-i", str(src), *select, "-ac", "1", "-ar", str(SAMPLE_RATE),
                                       "-c:a", "pcm_s16le", *limit, "-f", "wav", str(tmp)], timeout)
         if "No space left on device" in messages:
             raise OSError(errno.ENOSPC, "the disk is full")
@@ -236,8 +247,14 @@ def decode_to_wav(src: str | Path, dst: str | Path, timeout: float = 3600, max_s
         warning = None
         if len(info.tracks) == 1 and info.microphones:
             one_track += ["-af", _all_microphones(info.microphones[info.tracks[0]])]
-        code, messages, duration = decode(_mix(info.tracks, info.microphones) if len(info.tracks) > 1 else one_track)
-        if info.is_stereo and duration > 0.1 and (level := _level(tmp)) < CANCELLED_LEVEL:
+        if len(info.tracks) > 1:
+            first = {n: _all_microphones(count) for n, count in info.microphones.items()}
+            code, messages, duration = decode(_mix(info.tracks, first, info.stereo), loglevel="info" if info.stereo else "error")
+            if opposite := _opposite(messages):
+                code, messages, duration = decode(_mix(info.tracks, first | dict.fromkeys(opposite, "pan=mono|c0=c0"), []))
+        else:
+            code, messages, duration = decode(one_track)
+        if len(info.tracks) == 1 and info.stereo and duration > 0.1 and (level := _level(tmp)) < CANCELLED_LEVEL:
             if decode([*one_track, "-af", "pan=mono|c0=c0"], left)[2] > 0.1 and _level(left) > 10 * level:
                 os.replace(left, tmp)
         if duration <= 0.1 and len(info.tracks) > 1:

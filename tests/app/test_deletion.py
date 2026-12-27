@@ -87,6 +87,19 @@ def library(paths):
     index.close()
 
 
+def test_corrected_line_leaves_no_old_text_in_any_file(paths, library, make_engine):
+    db, _ = library
+    line = meeting("a" * 16, KEPT)
+    line.segments[7].text = f"{SECRET}word is private"
+    line.segments[7].words = [Word(w, 35.0, 36.0) for w in line.segments[7].text.split()]
+    db.add_recording(line, [0.1])
+    assert holding(paths.root, SECRET)
+    engine = make_engine()
+    assert engine.correct_line(line.recording_id, 7, "nothing to see")
+    assert holding(paths.root, SECRET) == []
+    assert db.search("nothing to see") and not db.search(f"{SECRET}word")
+
+
 def test_keywords_are_rebuilt_only_when_passages_were_removed(library, monkeypatch):
     _, index = library
     rebuilds, rebuild = [], index._rebuild_keywords
