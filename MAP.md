@@ -118,7 +118,7 @@ Sent with `events.py:EventBus.publish`, received in `live.ts:useLive`; `live.ts:
 
 **A new recording.** `server.py:create_app.add_import` saves the upload → `database.py:Database.add_import` (`queued`) → engine thread takes it → `ingest.py:ingest` (WAV, id = hash of the content) → the model process asks "continue?"; the engine says no if the library has that id → `asr.py:CohereASR.transcribe` → `diarize.py:NemotronDiarizer.diarize` → `align.py:align` → `chunking.py:turn_window_chunks` → `embed.py:HFEmbedder.encode_documents` → `index.py:LibraryIndex.replace_recording` → back in the engine: `database.py:Database.add_recording` stores the transcript and deletes the import in one step → upload deleted → event `added`.
 
-**A question.** `server.py:create_app.ask` → `database.py:Database.add_question` → engine thread (before waiting recordings) → `ollama.py:OllamaRuntime.ensure_running` → `models.py:ModelHost.prepare_answers` → `pipeline.py:Pipeline.ask`: `search.py:hybrid` (20 passages; when the question names a person, from the recordings of `speakers.py:person_recordings`, and `speakers.py:speaker_search`) → `models.py:StreamedReranker.score` (best 5) → `lc.py:generate_structured` (each line with its speaker) → `verify.py:check_answer` → back in the engine: `engine.py:outcome_of`, `engine.py:Engine._citations` → `database.py:Database.answer_question` → event `questions`.
+**A question.** `server.py:create_app.ask` → `database.py:Database.add_question` → engine thread (before waiting recordings) → `ollama.py:OllamaRuntime.for_answers` → `models.py:ModelHost.prepare_answers` → `pipeline.py:Pipeline.ask`: `search.py:hybrid` (20 passages; when the question names a person, from the recordings of `speakers.py:person_recordings`, and `speakers.py:speaker_search`) → `models.py:StreamedReranker.score` (best 5) → `lc.py:generate_structured` (each line with its speaker) → `verify.py:check_answer` → back in the engine: `engine.py:outcome_of`, `engine.py:Engine._citations` → `database.py:Database.answer_question` → event `questions`.
 
 ## Stored data
 
@@ -384,56 +384,56 @@ The heart of the application: one thread, one job at a time, setup → questions
 - L71 `Engine.__init__` — Connects the parts. Tests pass fakes for the workers, the runtime, the card and the setup check.
 - L101 `Engine.start` — Queue interrupted jobs again, delete stray uploads, start the thread.
 - L107 `Engine._remove_stray_uploads` — Delete uploads without an import.
-- L113 `Engine.stop` — End the thread, both workers and an Ollama that the app started.
-- L122 `Engine.wake` — Tell the thread to look for work.
-- L126 `Engine.prepare` — Ask for an early load of the question models.
-- L131 `Engine.cancel` — Stop a job if it runs now, and wait until it has ended. The caller changes the database.
-- L140 `Engine.snapshot` — Setup, last progress and problem text for `/api/state`.
-- L144 `Engine.ready` — Card supported and setup finished; without it only setup runs.
-- L147 `Engine.start_setup` — Request the downloads.
-- L154 `Engine.cancel_setup` — Pause the downloads.
-- L157 `Engine._loop` — The thread: check setup, then take and run jobs. No exception ends it: see `_pause`.
-- L168 `Engine._wait_for_job` — Wait for the next job and mark it as current; clears the problem text, stops the model process after 30 idle minutes.
-- L182 `Engine._run` — Run one job. Any exception becomes a failed job; then `_settle`, then the job is no longer current.
-- L197 `Engine._settle` — Run the saves that finished jobs still owe (`_owed`). One that fails stays first in the list.
-- L202 `Engine._pause` — After an error of the thread itself: tell the page why, wait `RETRY_S`, try again.
-- L210 `Engine._set_problem` — Remember and send the reason why no job can run; None when work continues.
-- L215 `Engine._next` — Choose the next job. This is where the order is decided.
-- L238 `Engine._is_cancelled` — Function that tells a worker call whether to stop.
-- L241 `Engine._fail` — Note that a job failed; `_settle` saves it. Does nothing for a cancelled job.
-- L245 `Engine._save_failure` — Write the error of a job to the database and tell the page.
-- L255 `Engine._report` — Remember and send a progress event.
-- L259 `Engine._set_setup` — Change the setup state and send it.
-- L263 `Engine._check_setup` — Find what is missing; sets `needed` or `ready`.
-- L272 `Engine._run_setup` — Check disk space, download each missing item, check again.
-- L292 `Engine._item_progress` — Bytes done of one download.
-- L295 `Engine.add_import` — Save a new recording job; stops an early load, because the speech models need the card.
-- L305 `Engine._run_import` — Transcribe one file in the model process, answer its "continue?" question, save the result. Always owes a `_discard`, which does nothing when the recording was saved.
-- L342 `Engine._remove_strays` — Delete audio files and index entries that no recording of the library uses. Runs at start and after each import.
-- L349 `Engine._clean_library` — Removes the remains of deleted text from libraries of older versions, one time.
-- L356 `Engine._remove_files` — Remove a recording from the index and delete its WAV.
-- L363 `Engine._with_index` — Open the search index for one action. A damaged index is deleted and made again.
-- L379 `Engine._unindexed` — Recordings without passages, or with passages that are too long.
-- L382 `Engine._find_unindexed` — At start: note which recordings need a new index.
-- L385 `Engine._run_index` — Index one recording again when nothing else waits.
-- L391 `Engine._index_again` — Index recordings from their saved transcripts. Also runs before a question that needs it. Removes a recording that was deleted in the meantime.
-- L406 `Engine.remove_import` — Cancel, delete the entry and the upload.
-- L415 `Engine.retry_import` — `failed` → `queued`.
-- L422 `Engine.delete_recording` — Cancel a running question about it, then delete database rows, index entries and audio.
-- L432 `Engine._run_suggest` — Ask the answer model for six questions about a recording. Runs only when the page is open and nothing else waits.
-- L447 `Engine._run_check` — Ask one suggested question. It is shown only when it gets an answer.
-- L463 `Engine._with_limit` — Cancel function that also stops after 120 s.
-- L467 `Engine.correct_line` — Save a corrected line, drop the old index entries, index again after 20 s or before the next question.
-- L483 `Engine._run_prepare` — Load the question models early; a failure is only logged.
-- L490 `Engine.add_question` — Save a question, with links for speaker names, and wake the thread.
-- L496 `Engine.retry_question` — `failed` → `queued`, without a new entry.
-- L503 `Engine.remove_question` — Cancel and delete a question.
-- L511 `Engine._names` — Recording names and speaker labels (the name of the user, else "Speaker 2") for a question.
-- L515 `Engine._ask_job` — The job for the model process: question, recordings, names and labels, address of the answer model.
-- L519 `Engine._run_question` — Index if needed, start Ollama, ask the model process, stop after 120 s, turn the result into an outcome, save it with links for speaker names.
-- L573 `Engine._quote` — One quote as it is stored: passage, lines and playback time.
-- L578 `Engine._citations` — Quoted lines and playback time of a cited passage, and a second quote when the first one does not cover the answer.
-- L585 `Engine._closest` — Citation for a refusal: only when the lines share a content word with the question.
+- L113 `Engine.stop` — End the thread and both workers, release the answer model, end an Ollama that the app started.
+- L123 `Engine.wake` — Tell the thread to look for work.
+- L127 `Engine.prepare` — Ask for an early load of the question models.
+- L132 `Engine.cancel` — Stop a job if it runs now, and wait until it has ended. The caller changes the database.
+- L141 `Engine.snapshot` — Setup, last progress and problem text for `/api/state`.
+- L145 `Engine.ready` — Card supported and setup finished; without it only setup runs.
+- L148 `Engine.start_setup` — Request the downloads.
+- L155 `Engine.cancel_setup` — Pause the downloads.
+- L158 `Engine._loop` — The thread: check setup, then take and run jobs. No exception ends it: see `_pause`.
+- L169 `Engine._wait_for_job` — Wait for the next job and mark it as current; clears the problem text, stops the model process after 30 idle minutes.
+- L183 `Engine._run` — Run one job. Any exception becomes a failed job; then `_settle`, then the job is no longer current.
+- L198 `Engine._settle` — Run the saves that finished jobs still owe (`_owed`). One that fails stays first in the list.
+- L203 `Engine._pause` — After an error of the thread itself: tell the page why, wait `RETRY_S`, try again.
+- L211 `Engine._set_problem` — Remember and send the reason why no job can run; None when work continues.
+- L216 `Engine._next` — Choose the next job. This is where the order is decided.
+- L239 `Engine._is_cancelled` — Function that tells a worker call whether to stop.
+- L242 `Engine._fail` — Note that a job failed; `_settle` saves it. Does nothing for a cancelled job.
+- L246 `Engine._save_failure` — Write the error of a job to the database and tell the page.
+- L256 `Engine._report` — Remember and send a progress event.
+- L260 `Engine._set_setup` — Change the setup state and send it.
+- L264 `Engine._check_setup` — Find what is missing; sets `needed` or `ready`.
+- L273 `Engine._run_setup` — Check disk space, download each missing item, check again.
+- L293 `Engine._item_progress` — Bytes done of one download.
+- L296 `Engine.add_import` — Save a new recording job; stops an early load, because the speech models need the card.
+- L306 `Engine._run_import` — Transcribe one file in the model process, answer its "continue?" question, save the result. Always owes a `_discard`, which does nothing when the recording was saved.
+- L343 `Engine._remove_strays` — Delete audio files and index entries that no recording of the library uses. Runs at start and after each import.
+- L350 `Engine._clean_library` — Removes the remains of deleted text from libraries of older versions, one time.
+- L357 `Engine._remove_files` — Remove a recording from the index and delete its WAV.
+- L364 `Engine._with_index` — Open the search index for one action. A damaged index is deleted and made again.
+- L380 `Engine._unindexed` — Recordings without passages, or with passages that are too long.
+- L383 `Engine._find_unindexed` — At start: note which recordings need a new index.
+- L386 `Engine._run_index` — Index one recording again when nothing else waits.
+- L392 `Engine._index_again` — Index recordings from their saved transcripts. Also runs before a question that needs it. Removes a recording that was deleted in the meantime.
+- L407 `Engine.remove_import` — Cancel, delete the entry and the upload.
+- L416 `Engine.retry_import` — `failed` → `queued`.
+- L423 `Engine.delete_recording` — Cancel a running question about it, then delete database rows, index entries and audio.
+- L433 `Engine._run_suggest` — Ask the answer model for six questions about a recording. Runs only when the page is open and nothing else waits.
+- L448 `Engine._run_check` — Ask one suggested question. It is shown only when it gets an answer.
+- L464 `Engine._with_limit` — Cancel function that also stops after 120 s.
+- L468 `Engine.correct_line` — Save a corrected line, drop the old index entries, index again after 20 s or before the next question.
+- L484 `Engine._run_prepare` — Load the question models early; a failure is only logged.
+- L491 `Engine.add_question` — Save a question, with links for speaker names, and wake the thread.
+- L497 `Engine.retry_question` — `failed` → `queued`, without a new entry.
+- L504 `Engine.remove_question` — Cancel and delete a question.
+- L512 `Engine._names` — Recording names and speaker labels (the name of the user, else "Speaker 2") for a question.
+- L516 `Engine._ask_job` — The job for the model process: question, recordings, names and labels, address of the answer model.
+- L520 `Engine._run_question` — Index if needed, start Ollama, ask the model process, stop after 120 s, turn the result into an outcome, save it with links for speaker names.
+- L574 `Engine._quote` — One quote as it is stored: passage, lines and playback time.
+- L579 `Engine._citations` — Quoted lines and playback time of a cited passage, and a second quote when the first one does not cover the answer.
+- L586 `Engine._closest` — Citation for a refusal: only when the lines share a content word with the question.
 
 ### `audioqa/app/process.py`
 
@@ -586,28 +586,30 @@ Everything that uses the graphics card, in the model process. Speech models and 
 
 The Ollama server and the answer model (`ANSWER_MODEL`, `CONTEXT_TOKENS`, `VERSION`).
 
-- L35 `Download` — Address, checksum and size of one Ollama package.
-- L50 `download_for_this_computer` — Package for this system, or None.
-- L54 `request` — One JSON call without a proxy.
-- L61 `recent` — Is an Ollama version at least `MIN_VERSION`? No when it cannot be read.
-- L69 `server_version` — Version of a running Ollama, or `None`.
-- L76 `program_version` — Version of an Ollama program, or `None`.
-- L87 `responds` — Does an Ollama answer at this address?
-- L91 `usable` — Does a server answer, with a version that is new enough?
-- L95 `installed_models` — Name and digest of the models of an Ollama server.
-- L99 `has_model` — Is the answer model installed there?
-- L106 `warn_if_untested` — Writes a warning to the log when the answer model is not the tested one.
-- L115 `load_model` — Load the answer model with the right context size.
-- L125 `unload_models` — Remove all models from the card before the speech models load.
-- L137 `OllamaRuntime` — Find, start and stop Ollama.
-- L138 `OllamaRuntime.__init__` — Folders and process id file.
-- L143 `OllamaRuntime.managed_program` — Path of the downloaded copy.
-- L147 `OllamaRuntime.program` — Downloaded copy, else `ollama` of the user when its version is new enough.
-- L153 `OllamaRuntime.installed` — Is any Ollama available?
-- L156 `OllamaRuntime.find` — A server that runs and is new enough: first one that has the answer model.
-- L160 `OllamaRuntime.ensure_running` — Address of a running server; starts one on 47822 if there is none, and replaces an old one there.
-- L190 `OllamaRuntime.stop` — Stop only a server that the app started.
-- L200 `stop_process_tree` — End a process and its children, first politely, then by force.
+- L36 `Download` — Address, checksum and size of one Ollama package.
+- L51 `download_for_this_computer` — Package for this system, or None.
+- L55 `request` — One JSON call without a proxy.
+- L62 `recent` — Is an Ollama version at least `MIN_VERSION`? No when it cannot be read.
+- L70 `server_version` — Version of a running Ollama, or `None`.
+- L77 `program_version` — Version of an Ollama program, or `None`.
+- L88 `responds` — Does an Ollama answer at this address?
+- L92 `usable` — Does a server answer, with a version that is new enough?
+- L96 `installed_models` — Name and digest of the models of an Ollama server.
+- L100 `has_model` — Is the answer model installed there?
+- L107 `warn_if_untested` — Writes a warning to the log when the answer model is not the tested one.
+- L116 `load_model` — Load the answer model with the right context size.
+- L126 `unload_models` — Remove all models from the card before the speech models load.
+- L138 `OllamaRuntime` — Find, start and stop Ollama.
+- L139 `OllamaRuntime.__init__` — Folders, process id file, and the user's server that the app used.
+- L145 `OllamaRuntime.managed_program` — Path of the downloaded copy.
+- L149 `OllamaRuntime.program` — Downloaded copy, else `ollama` of the user when its version is new enough.
+- L155 `OllamaRuntime.installed` — Is any Ollama available?
+- L158 `OllamaRuntime.find` — A server that runs and is new enough: first one that has the answer model.
+- L162 `OllamaRuntime.ensure_running` — Address of a running server; starts one on 47822 if there is none, and replaces an old one there.
+- L192 `OllamaRuntime.for_answers` — The same address for work with the answer model. Remembers when it is the server of the user, for `release`.
+- L197 `OllamaRuntime.release` — Asks the Ollama of the user to take the answer model off the card, when the app used the model there. A check of the installed models does not count. Never fails.
+- L206 `OllamaRuntime.stop` — Stop only a server that the app started.
+- L216 `stop_process_tree` — End a process and its children, first politely, then by force.
 
 ### `audioqa/app/downloads.py`
 

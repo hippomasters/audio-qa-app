@@ -117,6 +117,7 @@ class Engine:
         self._thread.join(timeout=30)
         self._models.stop()
         self._downloads.stop()
+        self.runtime.release()
         self.runtime.stop()
 
     def wake(self) -> None:
@@ -436,7 +437,7 @@ class Engine:
             return
         questions: list[str] = []
         try:
-            job = {"type": "suggest", "text": sample_of(transcript), "count": SUGGESTION_CANDIDATES, "host": self.runtime.ensure_running()}
+            job = {"type": "suggest", "text": sample_of(transcript), "count": SUGGESTION_CANDIDATES, "host": self.runtime.for_answers()}
             for message in self._models.run(job, self._with_limit(self._is_cancelled(item["id"]))):
                 questions = message.get("questions", [])
         except JobError as exc:
@@ -482,7 +483,7 @@ class Engine:
 
     def _run_prepare(self, _: dict) -> None:
         try:
-            for _message in self._models.run({"type": "prepare", "host": self.runtime.ensure_running()}, self._is_cancelled("prepare")):
+            for _message in self._models.run({"type": "prepare", "host": self.runtime.for_answers()}, self._is_cancelled("prepare")):
                 pass
         except JobError as exc:
             log.warning("could not load the question models early: %s", exc)
@@ -514,7 +515,7 @@ class Engine:
 
     def _ask_job(self, question: str, recording_ids: list[str]) -> dict:
         return {"type": "ask", "question": question, "recording_ids": recording_ids, **self._names(recording_ids),
-                "host": self.runtime.ensure_running()}
+                "host": self.runtime.for_answers()}
 
     def _run_question(self, item: dict) -> None:
         [item] = show_speakers(self.db, [item], "question")

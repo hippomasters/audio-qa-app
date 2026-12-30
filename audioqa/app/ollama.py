@@ -22,6 +22,7 @@ from .paths import Paths
 log = logging.getLogger(__name__)
 DEFAULT_HOST = "http://127.0.0.1:11434"
 PRIVATE_PORT = 47822
+RELEASE_TIMEOUT_S = 5
 PRIVATE_ADDRESS = f"127.0.0.1:{PRIVATE_PORT}"
 PRIVATE_HOST = f"http://{PRIVATE_ADDRESS}"
 ANSWER_MODEL = "qwen3.5:9b"
@@ -138,6 +139,7 @@ class OllamaRuntime:
     def __init__(self, paths: Paths):
         self.paths = paths
         self._pid_file = paths.state / "ollama.pid"
+        self._borrowed: str | None = None
 
     @property
     def managed_program(self) -> Path:
@@ -186,6 +188,20 @@ class OllamaRuntime:
             time.sleep(0.2)
         self.stop()
         raise JobError(f"The answer model could not start. Details are in {self.paths.logs / 'ollama.log'}")
+
+    def for_answers(self) -> str:
+        host = self.ensure_running()
+        self._borrowed = host if host == DEFAULT_HOST else None
+        return host
+
+    def release(self) -> None:
+        host, self._borrowed = self._borrowed, None
+        if host is None:
+            return
+        try:
+            request(host, "/api/generate", {"model": ANSWER_MODEL, "keep_alive": 0}, timeout=RELEASE_TIMEOUT_S)
+        except (OSError, ValueError):
+            log.warning("the answer model stays on the graphics card until Ollama removes it")
 
     def stop(self) -> None:
         try:

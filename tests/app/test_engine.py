@@ -178,6 +178,17 @@ def test_question_fails_when_its_answer_cannot_be_saved(started, paths, tone):
     assert engine.db.question(question)["error"] == DISK_FULL
 
 
+def test_quit_releases_the_answer_model_after_the_models_stopped(make_engine):
+    engine = make_engine()
+    engine.start()
+    order = []
+    engine._models.stop = lambda: order.append("models")
+    engine.runtime.release = lambda: order.append("release")
+    engine.runtime.stop = lambda: order.append("server")
+    engine.stop()
+    assert order[-3:] == ["models", "release", "server"]
+
+
 def test_engine_stops_while_it_waits_for_the_library(make_engine):
     engine = make_engine(retry_s=60)
 

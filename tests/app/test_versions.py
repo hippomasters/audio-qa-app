@@ -150,6 +150,47 @@ def test_only_the_server_that_the_app_started_is_stopped(paths, monkeypatch, hos
     assert bool(ended) is stopped
 
 
+def test_quit_releases_the_answer_model_of_the_users_server(paths, monkeypatch):
+    calls = []
+    monkeypatch.setattr(ollama, "DEFAULT_HOST", "http://user")
+    monkeypatch.setattr(ollama, "usable", lambda host: host == "http://user")
+    monkeypatch.setattr(ollama, "responds", lambda host: host == "http://user")
+    monkeypatch.setattr(ollama, "has_model", lambda host, *_: host == "http://user")
+    monkeypatch.setattr(ollama, "request", lambda host, path, body=None, timeout=10: calls.append((host, path, body, timeout)))
+    runtime = ollama.OllamaRuntime(paths)
+    runtime.release()
+    assert runtime.find() == "http://user"
+    runtime.release()
+    assert runtime.ensure_running() == "http://user"
+    runtime.release()
+    assert calls == []
+    assert runtime.for_answers() == "http://user"
+    runtime.release()
+    runtime.release()
+    (host, path, body, timeout), = calls
+    assert (host, path, body) == ("http://user", "/api/generate", {"model": ollama.ANSWER_MODEL, "keep_alive": 0}) and timeout <= 5
+
+
+def test_quit_works_when_the_users_server_is_gone(paths, serve, monkeypatch):
+    monkeypatch.setattr(ollama, "DEFAULT_HOST", serve(Answers(ollama.VERSION, ollama.ANSWER_MODEL)))
+    runtime = ollama.OllamaRuntime(paths)
+    assert runtime.for_answers() == ollama.DEFAULT_HOST
+
+    def gone(*_, **__):
+        raise ConnectionRefusedError
+
+    monkeypatch.setattr(ollama, "request", gone)
+    runtime.release()
+
+
+def test_the_server_of_the_app_is_only_stopped(paths, serve, monkeypatch):
+    runtime = own_copy(paths)
+    starts(monkeypatch, serve)
+    assert runtime.for_answers() == ollama.PRIVATE_HOST
+    monkeypatch.setattr(ollama, "request", lambda *_, **__: pytest.fail("no request"))
+    runtime.release()
+
+
 @pytest.mark.parametrize("digest, warnings", [(ollama.TESTED_DIGEST, 0), ("0" * 64, 1)])
 def test_another_answer_model_gives_one_warning_and_no_block(paths, serve, monkeypatch, caplog, digest, warnings):
     monkeypatch.setattr(ollama, "DEFAULT_HOST", serve(Answers(ollama.VERSION, ollama.ANSWER_MODEL, digest=digest)))

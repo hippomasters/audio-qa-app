@@ -141,5 +141,11 @@ class FakeRuntime:
     def ensure_running(self):
         return "http://127.0.0.1:1"
 
+    def for_answers(self):
+        return self.ensure_running()
+
+    def release(self):
+        pass
+
     def stop(self):
         self.stops += 1

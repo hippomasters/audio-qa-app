@@ -26,7 +26,7 @@ Files are in `~/.local/share/audio-qa` (Linux) or `%LOCALAPPDATA%\audio-qa` (Win
 - Main memory: the search models load in half precision. In full precision the worker needed about 6 GB, and Linux stopped it on a 16 GB laptop with 4 GB free.
 - The Ollama that the application starts has no prompt cache in main memory (`LLAMA_ARG_CACHE_RAM=0`). With the cache, it grew by about 220 MB for each question. An Ollama that the user runs keeps its own settings.
 - If the card is full during speech to text, the batch becomes smaller and the job starts again.
-- After 30 minutes without work, the models leave the graphics card.
+- After 30 minutes without work, the models leave the graphics card. They also leave it when the application stops, also when the Ollama of the user runs the answer model.
 
 ## Behaviour that is easy to miss
 
