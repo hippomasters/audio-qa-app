@@ -54,11 +54,17 @@ For work on the page, run `npm --prefix audioqa/app/web run dev` at the same tim
 |---|---|
 | `python -m pytest tests/app` | Server, engine and worker process with fake models |
 | `npm test`, `npm run e2e` in `audioqa/app/web` | The page, in a real browser |
-| `python tests/app/check_install.py dist` | The real installer, an update and the removal (CI, Linux and Windows) |
+| `python tests/app/check_install.py dist` | The real installer, an update and the removal (CI, Linux and Windows). It also accepts the web address of a release. |
 | `python tests/app/check_models.py FILE "Question?"` | The real models. Needs the graphics card, so CI cannot run it. |
 
 ## Release
 
 1. Change `__version__` in `audioqa/app/__init__.py`.
 2. Run `check_models.py` on a computer with a graphics card.
-3. Push the tag `v<version>`. GitHub Actions runs all tests, then publishes the installers, the package and the checksums.
+3. Merge into `main`. GitHub Actions does the rest (`release.yml`):
+   - It runs all tests on Linux and Windows.
+   - It adds the tag and publishes the files as a pre-release.
+   - It installs the published files on Linux and Windows.
+   - Only if that installation works, the install commands in the README give the new version.
+
+A merge that does not change the version runs the tests and publishes nothing.

@@ -2,31 +2,100 @@ name: release
 
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: release
+
 jobs:
+  version:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      new: ${{ steps.version.outputs.new }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for a version that has no release
+        id: version
+        run: |
+          tag="v$(sed -n 's/^__version__ = "\(.*\)"$/\1/p' audioqa/app/__init__.py)"
+          test "$tag" != v
+          tags="$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags" --jq '.[].name')"
+          if grep -qxF "$tag" <<< "$tags"; then new=false; else new=true; fi
+          echo "$tag, new: $new"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   app:
+    needs: version
+    if: needs.version.outputs.new == 'true'
     uses: ./.github/workflows/app.yml
 
   pipeline:
+    needs: version
+    if: needs.version.outputs.new == 'true'
     uses: ./.github/workflows/tests.yml
 
   publish:
-    needs: [app, pipeline]
+    needs: [version, app, pipeline]
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.version.outputs.tag }}
     steps:
-      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: release
           path: dist
-      - name: The tag must match the version of the application
-        run: test -f "dist/audio_qa-${GITHUB_REF_NAME#v}-py3-none-any.whl"
-      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes --title "Audio Q&A ${GITHUB_REF_NAME#v}" dist/*
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: test -f "dist/audio_qa-${TAG#v}-py3-none-any.whl"
+      - run: gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --generate-notes --title "Audio Q&A ${TAG#v}" dist/*
+
+  verify:
+    needs: [version, publish]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python tests/app/check_install.py "https://github.com/${{ github.repository }}/releases/download/${{ needs.version.outputs.tag }}"
+
+  latest:
+    needs: [version, verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - run: gh release edit "$TAG" --prerelease=false --latest
+      - name: The install links of the README must give this version
+        run: |
+          links="https://github.com/$GITHUB_REPOSITORY/releases/latest/download"
+          for _ in 1 2 3 4 5 6; do
+            if curl -LsSf "$links/SHA256SUMS" | grep -F "audio_qa-${TAG#v}-py3-none-any.whl"; then
+              curl -LsSf -o /dev/null "$links/install.sh"
+              curl -LsSf -o /dev/null "$links/install.ps1"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

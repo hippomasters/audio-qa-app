@@ -486,7 +486,7 @@ L6 `wait_for`
 
 ### `tests/app/check_install.py`
 
-L17 `fake_card`; L31 `install`; L40 `main`
+L17 `fake_card`; L31 `install`; L40 `release_url`; L49 `main`
 
 ### `tests/app/check_models.py`
 

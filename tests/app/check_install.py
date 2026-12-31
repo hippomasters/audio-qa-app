@@ -37,11 +37,17 @@ def install(env: dict) -> subprocess.CompletedProcess:
     return subprocess.run(command, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
 
 
-def main() -> None:
-    dist = Path(sys.argv[1]).resolve()
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=dist)
+def release_url(source: str) -> str:
+    if source.startswith("https://"):
+        return source
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=Path(source).resolve())
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    return f"http://127.0.0.1:{server.server_port}"
+
+
+def main() -> None:
+    release = release_url(sys.argv[1])
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         temporary = Path(folder)
@@ -49,7 +55,7 @@ def main() -> None:
         bin_folder.mkdir()
         inherited = {k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}
         env = {**inherited, "PATH": f"{bin_folder}{os.pathsep}{os.environ['PATH']}", "AUDIOQA_HOME": str(home),
-               "AUDIOQA_RELEASE_URL": f"http://127.0.0.1:{server.server_port}", "AUDIOQA_TORCH_BACKEND": "cpu", "AUDIOQA_MIN_DISK_GB": "5",
+               "AUDIOQA_RELEASE_URL": release, "AUDIOQA_TORCH_BACKEND": "cpu", "AUDIOQA_MIN_DISK_GB": "5",
                "BROWSER": "true"}
 
         fake_card(bin_folder, 4096)
